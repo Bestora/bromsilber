@@ -1,0 +1,65 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-portable-photo-printer",
+  "name": "Mi Portable Photo Printer (ZINK, XMKDDYJ01HT)",
+  "technology": "zink",
+  "inks": [],
+  "media": [
+    {
+      "id": "zink-2x3-sticker",
+      "name": "ZINK 2x3 in sticker paper (head 313 dpi, feed 400 dpi)",
+      "widthMm": 50,
+      "heightMm": 76,
+      "printWidthMm": 50,
+      "printHeightMm": 76,
+      "dpi": 313,
+      "pxWidth": 616,
+      "pxHeight": 937,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. ZINK: yellow, magenta and cyan layers inside the paper; no black. Expect a clearly smaller gamut and lower maximum density than sRGB or dye sublimation (estimate). Calibration with the orange card from the paper pack. Native raster is anisotropic (313x400 dpi, about 616x1197); the listed pixel size is the square-pixel export raster."
+  },
+  "howToPrint": {
+    "android": "Save the image to the gallery, then Share > Xiaomi Home (or open Xiaomi Home > printer). Turn on Bluetooth, add the printer with '+', print. Sharing from the gallery is documented by Xiaomi for the Pro and Printer 2 only; if it is missing, pick the image inside the app.",
+    "windows": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "macos": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "linux": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "ios": "Same as Android: Photos > Share > Xiaomi Home, or pick the image inside the printer page. Sharing from the gallery is documented by Xiaomi for the Pro and Printer 2 only; if it is missing, pick the image inside the app."
+  },
+  "disableEnhancements": "In Xiaomi Home choose no filter and no template, frame or AR/audio extra. Fill the 2:3 frame with a 2:3 export so the app has nothing to crop.",
+  "sources": [
+    {
+      "title": "Xiaomi UK specs, Mi Portable Photo Printer",
+      "url": "https://www.mi.com/uk/product/mi-portable-photo-printer/specs/"
+    },
+    {
+      "title": "Xiaomi UK overview",
+      "url": "https://www.mi.com/uk/product/mi-portable-photo-printer/"
+    },
+    {
+      "title": "Xiaomi FAQ KA-04791",
+      "url": "https://www.mi.com/global/support/faq/details/KA-04791/"
+    },
+    {
+      "title": "Xiaomi Taiwan specs (model XMKDDYJ01HT)",
+      "url": "https://www.mi.com/tw/mi-pocket-photo-printer/specs/"
+    }
+  ],
+  "unverified": [
+    "overscanMm (estimate)",
+    "pxWidth/pxHeight (derived from dpi and paper size)",
+    "gamut statement (estimate)",
+    "borderless edge accuracy"
+  ]
+}

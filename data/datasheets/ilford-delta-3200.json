@@ -1,0 +1,1854 @@
+{
+ "schema": "datasheet/1",
+ "id": "ilford-delta-3200",
+ "name": "Ilford Delta 3200 Professional",
+ "manufacturer": "Ilford",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 1000,
+ "years": [
+  1998,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -3.816,
+    0.301
+   ],
+   [
+    -3.6369,
+    0.302
+   ],
+   [
+    -3.4869,
+    0.31
+   ],
+   [
+    -3.3869,
+    0.324
+   ],
+   [
+    -3.2869,
+    0.34
+   ],
+   [
+    -3.1869,
+    0.369
+   ],
+   [
+    -3.0869,
+    0.406
+   ],
+   [
+    -2.9869,
+    0.457
+   ],
+   [
+    -2.8869,
+    0.516
+   ],
+   [
+    -2.7869,
+    0.579
+   ],
+   [
+    -2.6369,
+    0.68
+   ],
+   [
+    -2.4869,
+    0.78
+   ],
+   [
+    -2.3369,
+    0.883
+   ],
+   [
+    -2.1369,
+    1.015
+   ],
+   [
+    -1.9369,
+    1.139
+   ],
+   [
+    -1.7369,
+    1.253
+   ],
+   [
+    -1.4869,
+    1.385
+   ],
+   [
+    -1.2369,
+    1.508
+   ],
+   [
+    -0.9869,
+    1.615
+   ],
+   [
+    -0.7369,
+    1.712
+   ],
+   [
+    -0.4869,
+    1.806
+   ],
+   [
+    -0.2369,
+    1.884
+   ],
+   [
+    0.0131,
+    1.943
+   ],
+   [
+    0.2131,
+    1.985
+   ],
+   [
+    0.3878,
+    2.018
+   ]
+  ]
+ },
+ "curvesNote": "Ilfotec DD-X 1+4, 9 min, 20 C, intermittent agitation (the published time with contrast closest to the ISO criterion; average gradient over 1.3 log H from the speed point = 0.63). Datasheet axis is relative log exposure; shifted by -3.837 so that base+fog+0.10 of this curve lies at H = 0.8/ISO lux s with ISO 1000. The same shift is applied to all curveFamily curves, assuming that Ilford's DD-X and Microphen charts share one relative exposure origin. The ISO 1000 rating was measured by Ilford in ID-11, for which no characteristic curve is published. Density includes base+fog.",
+ "curveFamily": [
+  {
+   "label": "Ilfotec DD-X 1+4, 7 min",
+   "process": "BW",
+   "developer": "Ilfotec DD-X 1+4",
+   "minutes": 7,
+   "celsius": 20,
+   "contrastIndex": 0.51,
+   "curves": {
+    "visual": [
+     [
+      -3.8189,
+      0.28
+     ],
+     [
+      -3.6369,
+      0.28
+     ],
+     [
+      -3.4869,
+      0.281
+     ],
+     [
+      -3.3869,
+      0.291
+     ],
+     [
+      -3.2869,
+      0.309
+     ],
+     [
+      -3.1869,
+      0.329
+     ],
+     [
+      -3.0869,
+      0.358
+     ],
+     [
+      -2.9869,
+      0.394
+     ],
+     [
+      -2.8869,
+      0.44
+     ],
+     [
+      -2.7869,
+      0.494
+     ],
+     [
+      -2.6369,
+      0.578
+     ],
+     [
+      -2.4869,
+      0.664
+     ],
+     [
+      -2.3369,
+      0.749
+     ],
+     [
+      -2.1369,
+      0.86
+     ],
+     [
+      -1.9369,
+      0.964
+     ],
+     [
+      -1.7369,
+      1.064
+     ],
+     [
+      -1.4869,
+      1.188
+     ],
+     [
+      -1.2369,
+      1.3
+     ],
+     [
+      -0.9869,
+      1.405
+     ],
+     [
+      -0.7369,
+      1.506
+     ],
+     [
+      -0.4869,
+      1.602
+     ],
+     [
+      -0.2369,
+      1.683
+     ],
+     [
+      0.0131,
+      1.747
+     ],
+     [
+      0.2131,
+      1.787
+     ],
+     [
+      0.417,
+      1.819
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Ilfotec DD-X 1+4, 9 min",
+   "process": "BW",
+   "developer": "Ilfotec DD-X 1+4",
+   "minutes": 9,
+   "celsius": 20,
+   "contrastIndex": 0.6,
+   "curves": {
+    "visual": [
+     [
+      -3.816,
+      0.301
+     ],
+     [
+      -3.6369,
+      0.302
+     ],
+     [
+      -3.4869,
+      0.31
+     ],
+     [
+      -3.3869,
+      0.324
+     ],
+     [
+      -3.2869,
+      0.34
+     ],
+     [
+      -3.1869,
+      0.369
+     ],
+     [
+      -3.0869,
+      0.406
+     ],
+     [
+      -2.9869,
+      0.457
+     ],
+     [
+      -2.8869,
+      0.516
+     ],
+     [
+      -2.7869,
+      0.579
+     ],
+     [
+      -2.6369,
+      0.68
+     ],
+     [
+      -2.4869,
+      0.78
+     ],
+     [
+      -2.3369,
+      0.883
+     ],
+     [
+      -2.1369,
+      1.015
+     ],
+     [
+      -1.9369,
+      1.139
+     ],
+     [
+      -1.7369,
+      1.253
+     ],
+     [
+      -1.4869,
+      1.385
+     ],
+     [
+      -1.2369,
+      1.508
+     ],
+     [
+      -0.9869,
+      1.615
+     ],
+     [
+      -0.7369,
+      1.712
+     ],
+     [
+      -0.4869,
+      1.806
+     ],
+     [
+      -0.2369,
+      1.884
+     ],
+     [
+      0.0131,
+      1.943
+     ],
+     [
+      0.2131,
+      1.985
+     ],
+     [
+      0.3878,
+      2.018
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Ilfotec DD-X 1+4, 12 min",
+   "process": "BW",
+   "developer": "Ilfotec DD-X 1+4",
+   "minutes": 12,
+   "celsius": 20,
+   "contrastIndex": 0.72,
+   "curves": {
+    "visual": [
+     [
+      -3.7985,
+      0.319
+     ],
+     [
+      -3.6369,
+      0.326
+     ],
+     [
+      -3.4869,
+      0.339
+     ],
+     [
+      -3.3869,
+      0.355
+     ],
+     [
+      -3.2869,
+      0.382
+     ],
+     [
+      -3.1869,
+      0.423
+     ],
+     [
+      -3.0869,
+      0.474
+     ],
+     [
+      -2.9869,
+      0.535
+     ],
+     [
+      -2.8869,
+      0.604
+     ],
+     [
+      -2.7869,
+      0.685
+     ],
+     [
+      -2.6369,
+      0.819
+     ],
+     [
+      -2.4869,
+      0.947
+     ],
+     [
+      -2.3369,
+      1.07
+     ],
+     [
+      -2.1369,
+      1.228
+     ],
+     [
+      -1.9369,
+      1.375
+     ],
+     [
+      -1.7369,
+      1.509
+     ],
+     [
+      -1.4869,
+      1.647
+     ],
+     [
+      -1.2369,
+      1.772
+     ],
+     [
+      -0.9869,
+      1.879
+     ],
+     [
+      -0.7369,
+      1.977
+     ],
+     [
+      -0.4869,
+      2.071
+     ],
+     [
+      -0.2369,
+      2.147
+     ],
+     [
+      0.0131,
+      2.21
+     ],
+     [
+      0.2131,
+      2.244
+     ],
+     [
+      0.3951,
+      2.261
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Ilfotec DD-X 1+4, 16 min",
+   "process": "BW",
+   "developer": "Ilfotec DD-X 1+4",
+   "minutes": 16,
+   "celsius": 20,
+   "contrastIndex": 0.83,
+   "curves": {
+    "visual": [
+     [
+      -3.8189,
+      0.329
+     ],
+     [
+      -3.6369,
+      0.341
+     ],
+     [
+      -3.4869,
+      0.356
+     ],
+     [
+      -3.3869,
+      0.376
+     ],
+     [
+      -3.2869,
+      0.406
+     ],
+     [
+      -3.1869,
+      0.445
+     ],
+     [
+      -3.0869,
+      0.501
+     ],
+     [
+      -2.9869,
+      0.572
+     ],
+     [
+      -2.8869,
+      0.656
+     ],
+     [
+      -2.7869,
+      0.753
+     ],
+     [
+      -2.6369,
+      0.902
+     ],
+     [
+      -2.4869,
+      1.058
+     ],
+     [
+      -2.3369,
+      1.203
+     ],
+     [
+      -2.1369,
+      1.38
+     ],
+     [
+      -1.9369,
+      1.54
+     ],
+     [
+      -1.7369,
+      1.667
+     ],
+     [
+      -1.4869,
+      1.806
+     ],
+     [
+      -1.2369,
+      1.937
+     ],
+     [
+      -0.9869,
+      2.045
+     ],
+     [
+      -0.7369,
+      2.145
+     ],
+     [
+      -0.4869,
+      2.238
+     ],
+     [
+      -0.2369,
+      2.309
+     ],
+     [
+      0.0131,
+      2.369
+     ],
+     [
+      0.2131,
+      2.405
+     ],
+     [
+      0.3878,
+      2.431
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Microphen stock, 7 min",
+   "process": "BW",
+   "developer": "Microphen stock",
+   "minutes": 7,
+   "celsius": 20,
+   "contrastIndex": 0.54,
+   "curves": {
+    "visual": [
+     [
+      -3.8218,
+      0.247
+     ],
+     [
+      -3.6369,
+      0.25
+     ],
+     [
+      -3.4869,
+      0.258
+     ],
+     [
+      -3.3869,
+      0.269
+     ],
+     [
+      -3.2869,
+      0.286
+     ],
+     [
+      -3.1869,
+      0.312
+     ],
+     [
+      -3.0869,
+      0.346
+     ],
+     [
+      -2.9869,
+      0.391
+     ],
+     [
+      -2.8869,
+      0.445
+     ],
+     [
+      -2.7869,
+      0.504
+     ],
+     [
+      -2.6369,
+      0.596
+     ],
+     [
+      -2.4869,
+      0.69
+     ],
+     [
+      -2.3369,
+      0.785
+     ],
+     [
+      -2.1369,
+      0.908
+     ],
+     [
+      -1.9369,
+      1.024
+     ],
+     [
+      -1.7369,
+      1.132
+     ],
+     [
+      -1.4869,
+      1.268
+     ],
+     [
+      -1.2369,
+      1.392
+     ],
+     [
+      -0.9869,
+      1.5
+     ],
+     [
+      -0.7369,
+      1.603
+     ],
+     [
+      -0.4869,
+      1.697
+     ],
+     [
+      -0.2369,
+      1.78
+     ],
+     [
+      0.0131,
+      1.855
+     ],
+     [
+      0.2131,
+      1.899
+     ],
+     [
+      0.4184,
+      1.932
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Microphen stock, 9 min",
+   "process": "BW",
+   "developer": "Microphen stock",
+   "minutes": 9,
+   "celsius": 20,
+   "contrastIndex": 0.63,
+   "curves": {
+    "visual": [
+     [
+      -3.8145,
+      0.276
+     ],
+     [
+      -3.6369,
+      0.278
+     ],
+     [
+      -3.4869,
+      0.288
+     ],
+     [
+      -3.3869,
+      0.304
+     ],
+     [
+      -3.2869,
+      0.326
+     ],
+     [
+      -3.1869,
+      0.355
+     ],
+     [
+      -3.0869,
+      0.402
+     ],
+     [
+      -2.9869,
+      0.458
+     ],
+     [
+      -2.8869,
+      0.521
+     ],
+     [
+      -2.7869,
+      0.592
+     ],
+     [
+      -2.6369,
+      0.706
+     ],
+     [
+      -2.4869,
+      0.822
+     ],
+     [
+      -2.3369,
+      0.932
+     ],
+     [
+      -2.1369,
+      1.067
+     ],
+     [
+      -1.9369,
+      1.191
+     ],
+     [
+      -1.7369,
+      1.306
+     ],
+     [
+      -1.4869,
+      1.443
+     ],
+     [
+      -1.2369,
+      1.556
+     ],
+     [
+      -0.9869,
+      1.667
+     ],
+     [
+      -0.7369,
+      1.776
+     ],
+     [
+      -0.4869,
+      1.869
+     ],
+     [
+      -0.2369,
+      1.955
+     ],
+     [
+      0.0131,
+      2.033
+     ],
+     [
+      0.2131,
+      2.085
+     ],
+     [
+      0.4214,
+      2.123
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Microphen stock, 12 min",
+   "process": "BW",
+   "developer": "Microphen stock",
+   "minutes": 12,
+   "celsius": 20,
+   "contrastIndex": 0.73,
+   "curves": {
+    "visual": [
+     [
+      -3.8189,
+      0.307
+     ],
+     [
+      -3.6369,
+      0.307
+     ],
+     [
+      -3.4869,
+      0.325
+     ],
+     [
+      -3.3869,
+      0.343
+     ],
+     [
+      -3.2869,
+      0.371
+     ],
+     [
+      -3.1869,
+      0.416
+     ],
+     [
+      -3.0869,
+      0.474
+     ],
+     [
+      -2.9869,
+      0.54
+     ],
+     [
+      -2.8869,
+      0.617
+     ],
+     [
+      -2.7869,
+      0.702
+     ],
+     [
+      -2.6369,
+      0.833
+     ],
+     [
+      -2.4869,
+      0.969
+     ],
+     [
+      -2.3369,
+      1.093
+     ],
+     [
+      -2.1369,
+      1.244
+     ],
+     [
+      -1.9369,
+      1.386
+     ],
+     [
+      -1.7369,
+      1.508
+     ],
+     [
+      -1.4869,
+      1.639
+     ],
+     [
+      -1.2369,
+      1.755
+     ],
+     [
+      -0.9869,
+      1.864
+     ],
+     [
+      -0.7369,
+      1.962
+     ],
+     [
+      -0.4869,
+      2.056
+     ],
+     [
+      -0.2369,
+      2.135
+     ],
+     [
+      0.0131,
+      2.197
+     ],
+     [
+      0.2131,
+      2.238
+     ],
+     [
+      0.4126,
+      2.271
+     ]
+    ]
+   }
+  },
+  {
+   "label": "Microphen stock, 16 min",
+   "process": "BW",
+   "developer": "Microphen stock",
+   "minutes": 16,
+   "celsius": 20,
+   "contrastIndex": 0.8,
+   "curves": {
+    "visual": [
+     [
+      -3.8189,
+      0.338
+     ],
+     [
+      -3.6369,
+      0.341
+     ],
+     [
+      -3.4869,
+      0.361
+     ],
+     [
+      -3.3869,
+      0.384
+     ],
+     [
+      -3.2869,
+      0.413
+     ],
+     [
+      -3.1869,
+      0.46
+     ],
+     [
+      -3.0869,
+      0.521
+     ],
+     [
+      -2.9869,
+      0.596
+     ],
+     [
+      -2.8869,
+      0.684
+     ],
+     [
+      -2.7869,
+      0.782
+     ],
+     [
+      -2.6369,
+      0.939
+     ],
+     [
+      -2.4869,
+      1.094
+     ],
+     [
+      -2.3369,
+      1.234
+     ],
+     [
+      -2.1369,
+      1.412
+     ],
+     [
+      -1.9369,
+      1.562
+     ],
+     [
+      -1.7369,
+      1.686
+     ],
+     [
+      -1.4869,
+      1.828
+     ],
+     [
+      -1.2369,
+      1.948
+     ],
+     [
+      -0.9869,
+      2.051
+     ],
+     [
+      -0.7369,
+      2.144
+     ],
+     [
+      -0.4869,
+      2.233
+     ],
+     [
+      -0.2369,
+      2.313
+     ],
+     [
+      0.0131,
+      2.376
+     ],
+     [
+      0.2131,
+      2.414
+     ],
+     [
+      0.4243,
+      2.453
+     ]
+    ]
+   }
+  }
+ ],
+ "spectralSensitivity": {
+  "pan": [
+   [
+    370,
+    -0.223
+   ],
+   [
+    375,
+    -0.135
+   ],
+   [
+    380,
+    -0.055
+   ],
+   [
+    385,
+    -0.015
+   ],
+   [
+    390,
+    0.0
+   ],
+   [
+    395,
+    -0.001
+   ],
+   [
+    400,
+    -0.011
+   ],
+   [
+    410,
+    -0.044
+   ],
+   [
+    420,
+    -0.08
+   ],
+   [
+    435,
+    -0.151
+   ],
+   [
+    450,
+    -0.231
+   ],
+   [
+    465,
+    -0.311
+   ],
+   [
+    475,
+    -0.378
+   ],
+   [
+    485,
+    -0.459
+   ],
+   [
+    495,
+    -0.528
+   ],
+   [
+    505,
+    -0.585
+   ],
+   [
+    515,
+    -0.626
+   ],
+   [
+    525,
+    -0.641
+   ],
+   [
+    535,
+    -0.631
+   ],
+   [
+    545,
+    -0.617
+   ],
+   [
+    555,
+    -0.622
+   ],
+   [
+    565,
+    -0.639
+   ],
+   [
+    575,
+    -0.659
+   ],
+   [
+    590,
+    -0.708
+   ],
+   [
+    605,
+    -0.761
+   ],
+   [
+    620,
+    -0.806
+   ],
+   [
+    635,
+    -0.839
+   ],
+   [
+    645,
+    -0.849
+   ],
+   [
+    655,
+    -0.858
+   ],
+   [
+    662,
+    -0.874
+   ],
+   [
+    668,
+    -0.911
+   ],
+   [
+    673,
+    -0.971
+   ],
+   [
+    678,
+    -1.105
+   ],
+   [
+    682,
+    -1.254
+   ],
+   [
+    686,
+    -1.422
+   ],
+   [
+    690,
+    -1.609
+   ],
+   [
+    694,
+    -1.805
+   ],
+   [
+    697,
+    -1.938
+   ]
+  ]
+ },
+ "granularity": {
+  "rms": null,
+  "printGrainIndex": null,
+  "note": "Ilford publishes no RMS granularity or print grain index for this film."
+ },
+ "reciprocity": [
+  {
+   "seconds": 0.5,
+   "stops": 0.0,
+   "filter": null
+  },
+  {
+   "seconds": 1,
+   "stops": 0.0,
+   "filter": null
+  },
+  {
+   "seconds": 2,
+   "stops": 0.33,
+   "filter": null
+  },
+  {
+   "seconds": 4,
+   "stops": 0.66,
+   "filter": null
+  },
+  {
+   "seconds": 8,
+   "stops": 0.99,
+   "filter": null
+  },
+  {
+   "seconds": 15,
+   "stops": 1.29,
+   "filter": null
+  },
+  {
+   "seconds": 30,
+   "stops": 1.62,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400,
+   "contrastIndex": 0.46
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 800,
+   "contrastIndex": 0.51
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 1600,
+   "contrastIndex": 0.56
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 9.5,
+   "iso": 3200,
+   "contrastIndex": 0.62
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 12.5,
+   "iso": 6400,
+   "contrastIndex": 0.74
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 12500,
+   "contrastIndex": 0.85
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 400
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 800
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 9.5,
+   "iso": 1600
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10.5,
+   "iso": 3200
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 6400
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 12500
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400,
+   "contrastIndex": 0.49
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 800,
+   "contrastIndex": 0.54
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 1600,
+   "contrastIndex": 0.59
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 3200,
+   "contrastIndex": 0.63
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 12,
+   "iso": 6400,
+   "contrastIndex": 0.73
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 16.5,
+   "iso": 12500
+  },
+  {
+   "name": "Perceptol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 400
+  },
+  {
+   "name": "Perceptol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 800
+  },
+  {
+   "name": "Perceptol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 15,
+   "iso": 1600
+  },
+  {
+   "name": "Perceptol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 18,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 800
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 18,
+   "iso": 6400
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 400
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 800
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 15.5,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfosol 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 23,
+   "iso": 6400
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+15",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+15",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+15",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 6400
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 800
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfotec HC",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 14.5,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 3200
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 6400
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 800
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 1600
+  },
+  {
+   "name": "Ilfotec LC29",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 14.5,
+   "iso": 3200
+  },
+  {
+   "name": "Rodinal (Agfa)",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 5.5,
+   "iso": 400
+  },
+  {
+   "name": "Rodinal (Agfa)",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 800
+  },
+  {
+   "name": "Rodinal (Agfa)",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 1600
+  },
+  {
+   "name": "Rodinal (Agfa)",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 3200
+  },
+  {
+   "name": "Rodinal (Agfa)",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 20,
+   "iso": 6400
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 400
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 800
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 9.5,
+   "iso": 1600
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10.5,
+   "iso": 3200
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 6400
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 12500
+  },
+  {
+   "name": "HC-110",
+   "dilution": "A",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 1600
+  },
+  {
+   "name": "HC-110",
+   "dilution": "A",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 3200
+  },
+  {
+   "name": "HC-110",
+   "dilution": "A",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 6400
+  },
+  {
+   "name": "HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 400
+  },
+  {
+   "name": "HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 800
+  },
+  {
+   "name": "HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 1600
+  },
+  {
+   "name": "HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 14.5,
+   "iso": 3200
+  },
+  {
+   "name": "Microdol-X",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 400
+  },
+  {
+   "name": "Microdol-X",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 11.5,
+   "iso": 800
+  },
+  {
+   "name": "Microdol-X",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 1600
+  },
+  {
+   "name": "Microdol-X",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 18,
+   "iso": 3200
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 5.5,
+   "iso": 400
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 800
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 1600
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 8.5,
+   "iso": 3200
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 6400
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 14,
+   "iso": 12500
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 400
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 800
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 1600
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 3200
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 6400
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 12.5,
+   "iso": 12500
+  },
+  {
+   "name": "Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 25,
+   "iso": 25000,
+   "contrastIndex": 0.91
+  },
+  {
+   "name": "Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 22,
+   "iso": 25000
+  }
+ ],
+ "physical": {
+  "baseMaterial": "acetate",
+  "baseThicknessUm": 125,
+  "antihalation": "unknown",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null
+  }
+ },
+ "character": "Very fast panchromatic black-and-white film with a true speed of about ISO 1000, designed to be rated at EI 3200 (usable from EI 400 to 6400, up to EI 25000) with extended development. Used for available light and action, with prominent grain, a long toe and a gently rolling shoulder.",
+ "sources": [
+  {
+   "title": "ILFORD Delta 3200 Professional, Technical Information, June 2025 (HARMAN technology)",
+   "url": "https://www.ilfordphoto.com/amfile/file/download/file/1913/product/682",
+   "usedFor": [
+    "developers",
+    "reciprocity",
+    "physical",
+    "iso",
+    "checking of curves and spectralSensitivity"
+   ]
+  },
+  {
+   "title": "ILFORD Delta 3200 Professional, Technical Information, May 2010 (HARMAN technology; vector edition of the same charts, mirrored by macodirect.de)",
+   "url": "https://www.macodirect.de/media/pdf/78/ff/75/ID3201_Datenblatt_e.pdf",
+   "usedFor": [
+    "curves",
+    "curveFamily",
+    "contrastIndex",
+    "spectralSensitivity",
+    "developers (non-Ilford)"
+   ]
+  },
+  {
+   "title": "Wikipedia: Ilford Delta",
+   "url": "https://en.wikipedia.org/wiki/Ilford_Delta",
+   "usedFor": [
+    "years"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "vector",
+  "spectralSensitivity": "vector",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "missing",
+  "notes": "Characteristic curves and wedge spectrogram are the vector paths of the 2010 PDF; they match the raster charts of the June 2025 edition by overlay. Spectral sensitivity: Ilford shows a wedge spectrogram to tungsten light (2856 K). Its height (read as log10 units) was converted to equal-energy sensitivity by subtracting log10 of the 2856 K Planck spectrum (relative to 560 nm), then normalised to a peak of 0 (chart height h = value + 1.589 + log10(P2856(nm)/P2856(560))). The values are therefore relative only (no absolute erg/cm2 level is published); below about 390 nm they are less reliable because of the spectrograph's own cutoff, and the trace below 370 nm is omitted. contrastIndex is Ilford's average gradient (G-bar) read from the contrast-time graphs. Reciprocity is the formula Ta = Tm^1.33 of the June 2025 edition expressed in stops (Tm above 1 s). The graph in the May 2010 edition asks for clearly more exposure (read from its vector path: about 31 s instead of 21 s at 10 s metered, about 154 s instead of 92 s at 30 s); the newer Ilford figure is used here. Non-Ilford developer times come from the 2010 edition (no longer listed in 2025). MTF, resolving power, granularity and antihalation type are not published."
+ }
+}

@@ -1,0 +1,512 @@
+{
+  "schema": "printer/1",
+  "id": "epson-et-8550",
+  "name": "Epson EcoTank ET-8550 (A3+)",
+  "technology": "inkjet",
+  "inks": [
+    "Black (pigment)",
+    "Photo Black (dye)",
+    "Gray (dye)",
+    "Cyan (dye)",
+    "Magenta (dye)",
+    "Yellow (dye)"
+  ],
+  "media": [
+    {
+      "id": "10x15-glossy",
+      "name": "10 x 15 cm (4 x 6 in) photo, glossy, borderless",
+      "widthMm": 101.6,
+      "heightMm": 152.4,
+      "printWidthMm": 101.6,
+      "printHeightMm": 152.4,
+      "dpi": 360,
+      "pxWidth": 1440,
+      "pxHeight": 2160,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "10x15-semigloss",
+      "name": "10 x 15 cm (4 x 6 in) photo, semi-gloss, borderless",
+      "widthMm": 101.6,
+      "heightMm": 152.4,
+      "printWidthMm": 101.6,
+      "printHeightMm": 152.4,
+      "dpi": 360,
+      "pxWidth": 1440,
+      "pxHeight": 2160,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "luster"
+    },
+    {
+      "id": "100x148-glossy",
+      "name": "100 x 148 mm postcard, glossy, borderless",
+      "widthMm": 100,
+      "heightMm": 148,
+      "printWidthMm": 100,
+      "printHeightMm": 148,
+      "dpi": 360,
+      "pxWidth": 1417,
+      "pxHeight": 2098,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "13x18-glossy",
+      "name": "13 x 18 cm (5 x 7 in), glossy, borderless",
+      "widthMm": 127,
+      "heightMm": 178,
+      "printWidthMm": 127,
+      "printHeightMm": 178,
+      "dpi": 360,
+      "pxWidth": 1800,
+      "pxHeight": 2523,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "20x25-glossy",
+      "name": "20 x 25 cm (8 x 10 in), glossy, borderless",
+      "widthMm": 203.2,
+      "heightMm": 254,
+      "printWidthMm": 203.2,
+      "printHeightMm": 254,
+      "dpi": 360,
+      "pxWidth": 2880,
+      "pxHeight": 3600,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a6-glossy",
+      "name": "A6, glossy, with margins",
+      "widthMm": 105,
+      "heightMm": 148,
+      "printWidthMm": 99,
+      "printHeightMm": 142.0,
+      "dpi": 360,
+      "pxWidth": 1403,
+      "pxHeight": 2013,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a5-glossy",
+      "name": "A5, glossy, with margins",
+      "widthMm": 148,
+      "heightMm": 210,
+      "printWidthMm": 142,
+      "printHeightMm": 204.0,
+      "dpi": 360,
+      "pxWidth": 2013,
+      "pxHeight": 2891,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a4-glossy",
+      "name": "A4, glossy, borderless",
+      "widthMm": 210,
+      "heightMm": 297,
+      "printWidthMm": 210,
+      "printHeightMm": 297,
+      "dpi": 360,
+      "pxWidth": 2976,
+      "pxHeight": 4209,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a4-luster",
+      "name": "A4, luster, borderless",
+      "widthMm": 210,
+      "heightMm": 297,
+      "printWidthMm": 210,
+      "printHeightMm": 297,
+      "dpi": 360,
+      "pxWidth": 2976,
+      "pxHeight": 4209,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "luster"
+    },
+    {
+      "id": "a4-matte",
+      "name": "A4, matte, borderless",
+      "widthMm": 210,
+      "heightMm": 297,
+      "printWidthMm": 210,
+      "printHeightMm": 297,
+      "dpi": 360,
+      "pxWidth": 2976,
+      "pxHeight": 4209,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "matte"
+    },
+    {
+      "id": "a4-velvet",
+      "name": "A4, Velvet Fine Art type (single sheet, top rear feeder), borderless",
+      "widthMm": 210,
+      "heightMm": 297,
+      "printWidthMm": 210,
+      "printHeightMm": 297,
+      "dpi": 360,
+      "pxWidth": 2976,
+      "pxHeight": 4209,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "fine-art"
+    },
+    {
+      "id": "a4-fine-art-thick",
+      "name": "A4, thick art board up to 1.3 mm (back straight slot)",
+      "widthMm": 210,
+      "heightMm": 297,
+      "printWidthMm": 204,
+      "printHeightMm": 274.0,
+      "dpi": 360,
+      "pxWidth": 2891,
+      "pxHeight": 3883,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "fine-art"
+    },
+    {
+      "id": "11x14-glossy",
+      "name": "11 x 14 in, glossy, borderless",
+      "widthMm": 279.4,
+      "heightMm": 355.6,
+      "printWidthMm": 279.4,
+      "printHeightMm": 355.6,
+      "dpi": 360,
+      "pxWidth": 3960,
+      "pxHeight": 5040,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a3-glossy",
+      "name": "A3, glossy, borderless",
+      "widthMm": 297,
+      "heightMm": 420,
+      "printWidthMm": 297,
+      "printHeightMm": 420,
+      "dpi": 360,
+      "pxWidth": 4209,
+      "pxHeight": 5953,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a3-luster",
+      "name": "A3, luster, borderless",
+      "widthMm": 297,
+      "heightMm": 420,
+      "printWidthMm": 297,
+      "printHeightMm": 420,
+      "dpi": 360,
+      "pxWidth": 4209,
+      "pxHeight": 5953,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "luster"
+    },
+    {
+      "id": "a3plus-glossy",
+      "name": "A3+ (13 x 19 in), glossy, borderless",
+      "widthMm": 329,
+      "heightMm": 483,
+      "printWidthMm": 329,
+      "printHeightMm": 483,
+      "dpi": 360,
+      "pxWidth": 4663,
+      "pxHeight": 6846,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "a3plus-luster",
+      "name": "A3+ (13 x 19 in), luster, borderless",
+      "widthMm": 329,
+      "heightMm": 483,
+      "printWidthMm": 329,
+      "printHeightMm": 483,
+      "dpi": 360,
+      "pxWidth": 4663,
+      "pxHeight": 6846,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "luster"
+    },
+    {
+      "id": "a3plus-matte",
+      "name": "A3+ (13 x 19 in), matte, borderless",
+      "widthMm": 329,
+      "heightMm": 483,
+      "printWidthMm": 329,
+      "printHeightMm": 483,
+      "dpi": 360,
+      "pxWidth": 4663,
+      "pxHeight": 6846,
+      "borderless": true,
+      "overscanMm": {
+        "left": 3.4,
+        "right": 3.4,
+        "top": 3.0,
+        "bottom": 4.9
+      },
+      "surface": "matte"
+    },
+    {
+      "id": "a3plus-fine-art-thick",
+      "name": "A3+, thick art board up to 1.3 mm (back straight slot)",
+      "widthMm": 329,
+      "heightMm": 483,
+      "printWidthMm": 323,
+      "printHeightMm": 460.0,
+      "dpi": 360,
+      "pxWidth": 4578,
+      "pxHeight": 6520,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "fine-art"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [
+      {
+        "name": "EPSON ET-8550 L8180 Series Exhibition Fiber Paper",
+        "url": "https://ftp.epson.com/drivers/Signature_Worthy_Exhibition_Fiber_Paper_for_ET-8550.zip",
+        "medium": "Epson Exhibition Fiber; driver media type Ultra Premium Photo Paper Luster (US name; see notes)"
+      },
+      {
+        "name": "EPSON ET-8550 L8180 Series Hot Press Bright",
+        "url": "https://ftp.epson.com/drivers/Signature_Worthy_Hot_Press_Bright_for_ET-8550.zip",
+        "medium": "Epson Hot Press Bright; driver media type Velvet Fine Art Paper"
+      },
+      {
+        "name": "EPSON ET-8550 L8180 Series Hot Press Natural",
+        "url": "https://ftp.epson.com/drivers/Signature_Worthy_Hot_Press_Natural_for_ET-8550.zip",
+        "medium": "Epson Hot Press Natural; driver media type Velvet Fine Art Paper"
+      },
+      {
+        "name": "EPSON ET-8550 L8180 Series Metallic Photo Paper Glossy",
+        "url": "https://ftp.epson.com/drivers/Signature_Worthy_Metallic_Photo_Paper_Glossy_for_ET-8550.zip",
+        "medium": "Epson Metallic Glossy; driver media type Ultra Premium Photo Paper Luster (US name; see notes)"
+      },
+      {
+        "name": "EPSON ET-8550 L8180 Series Metallic Photo Paper Luster",
+        "url": "https://ftp.epson.com/drivers/Signature_Worthy_Metallic_Photo_Paper_Luster_for_ET-8550.zip",
+        "medium": "Epson Metallic Luster; driver media type Ultra Premium Photo Paper Luster (US name; see notes)"
+      },
+      {
+        "name": "Canson Infinity profiles for EcoTank ET-8500/8550 (finder page)",
+        "url": "https://www.canson-infinity.com/en/icc-profiles",
+        "medium": "Canson Infinity / Arches / Somerset papers"
+      },
+      {
+        "name": "Red River Paper ET-85xx profiles v2.6 (zip)",
+        "url": "https://www.redrivercatalog.com/profiles/epson-et8550/Red%20River%20Paper%20Epson%20ET-85xx%20ICC%20Profiles%20v2.6.zip",
+        "medium": "Red River papers"
+      },
+      {
+        "name": "Hahnemuehle ICC download center (ET-8550 set announced 2025, current availability not confirmed)",
+        "url": "https://www.hahnemuehle.com/en/digital-papers/icc-profile/download-center.html",
+        "medium": "Hahnemuehle FineArt papers"
+      }
+    ],
+    "notes": "Profiles are valid only with the driver media type, quality and colour-management-off setting stated by their maker. Do not redistribute Epson or vendor profiles; link to them. Epson data sheets (reflective, L*): Exhibition Fiber black 5 / white 97; Hot Press Bright and Natural black 13 / white 97; Metallic black 3 / white 95. Epson states reduced print quality may occur near the leading and trailing edges (borderless: top 44 mm, bottom 40 mm; with margins: top 41 mm, bottom 37 mm); keep calibration patches out of these zones where possible. Borderless overscan values are estimates. 'Ultra Premium Photo Paper Luster' is the US media type name; European drivers may not offer it (the Linux PPD has no luster type), then Premium Semigloss is a substitute and the Epson profile is only approximate. Each Epson profile embeds a CxF tag with 1457 RGB patches and their measured spectra (M0, M1, M2)."
+  },
+  "howToPrint": {
+    "android": "Not suitable for calibrated prints: Epson Print Enabler or Mopria / Default Print Service offer no documented way to use an ICC profile or to switch off printer colour processing. Share the sRGB file, choose the exact paper size, paper type and borderless, and turn off any enhancement. For colour-critical prints use a desktop computer.",
+    "windows": "Install the Epson driver. In an application that manages colour (for example one that can convert to the paper's ICC profile): choose Document Size, tick Borderless if wanted, set Paper Type to the type named by the profile, Quality High or Best. Tab More Options > Color Correction: Custom > Advanced > No Color Adjustment. Without a profile: send sRGB and leave the driver's default colour correction, with Fix Photo off.",
+    "macos": "Use the Epson driver, not the AirPrint driver. Let the application apply the ICC profile. Print dialog: Color Matching > EPSON Color Controls; Color Options > Off (No Color Adjustment). Choose the paper size variant named Borderless, the matching Media Type and Best Quality. Print at 100 percent scale.",
+    "linux": "Epson driver epson-inkjet-printer-escpr2. Its PPD has no option to switch off colour processing and no 11x14, 11x17 or custom page sizes. Example (untested), with a PNG tagged as 360 dpi: lp -d <queue> -o PageSize=T4X6FULL -o MediaType=PMPHOTO_HIGH -o Ink=COLOR -o print-scaling=none file.png. Profile the whole driver path with a printed chart. Gutenprint has no ET-8550 support up to the 5.3.6 pre-release of 2026-02-01; TurboPrint (commercial) supports the printer.",
+    "ios": "Epson Print Layout (iOS/iPadOS 15.5 or later) lists the ET-8550 and can print with an ICC paper profile. AirPrint alone offers no ICC control."
+  },
+  "disableEnhancements": "Windows: leave Fix Photo, Fix Red-Eye, Edge Smoothing and Emphasize Text/Thin Lines off. macOS: do not use EPSON Vivid or Fix Photo. In all applications print at 100 percent scale. With a paper profile, set Color Correction to No Color Adjustment and keep the High Speed setting named by the profile (Epson's profiles: High Speed on).",
+  "sources": [
+    {
+      "title": "Epson ET-8500/8550 User's Guide (PDF)",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879.pdf"
+    },
+    {
+      "title": "Epson: Printable area specifications",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/specifications/references/et8500_8550_l8160_l8180/spex_printable_area_et8500_8550.html"
+    },
+    {
+      "title": "Epson: Borderless paper type compatibility",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/printers/source/paper_loading/reference/et8500_8550_l8160_l8180/paper_borderless_types_us_can_et8500.html"
+    },
+    {
+      "title": "Epson: Paper loading capacity (thick paper)",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/printers/source/paper_loading/reference/et8500_8550_l8160_l8180/paper_loading_capacity_us_can_et8500.html"
+    },
+    {
+      "title": "Epson: Paper type settings in printing software",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/printers/source/paper_loading/reference/et8500_8550_l8160_l8180/paper_type_settings_driver_us_can_et8500.html"
+    },
+    {
+      "title": "Epson: Scanning specifications",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/specifications/references/et8500_8550_l8160_l8180/spex_scanning_spc_et8500_8550.html"
+    },
+    {
+      "title": "Epson UK product page ET-8550",
+      "url": "https://www.epson.co.uk/en_GB/products/printers/inkjet/consumer/ecotank-et-8550-a3%2B-wi-fi-ink-tank-photo-printer/p/29217"
+    },
+    {
+      "title": "Epson US support page ET-8550 (ICC zip links not visible in the fetched HTML; zips are linked directly under colour.iccProfiles)",
+      "url": "https://epson.com/Support/Printers/All-In-Ones/ET-Series/Epson-ET-8550/s/SPT_C11CJ21201"
+    },
+    {
+      "title": "Epson ESC/P-R driver 2 mirror: ET-8550 PPD and library media header (library LGPL-2.1; filter program GPL-2.0-or-later, not copied)",
+      "url": "https://github.com/mark-nicholson/epson-inkjet-printer-escpr2"
+    },
+    {
+      "title": "Canson Infinity ICC profiles",
+      "url": "https://www.canson-infinity.com/en/icc-profiles"
+    },
+    {
+      "title": "Red River Paper ET-8500/8550 profiles",
+      "url": "https://www.redrivercatalog.com/profiles/epson-ecotank-photo-et-8500-8550-color-icc-printer-profiles.html"
+    },
+    {
+      "title": "Northlight Images: ET-8550 review",
+      "url": "https://www.northlight-images.co.uk/epson-et-8550-printer-review/"
+    },
+    {
+      "title": "Gutenprint feature request 743 (ET-8550)",
+      "url": "https://sourceforge.net/p/gimp-print/feature-requests/743/"
+    },
+    {
+      "title": "Epson Print Layout on the App Store",
+      "url": "https://apps.apple.com/us/app/epson-print-layout/id1498023575"
+    },
+    {
+      "title": "Epson ET-8500/8550 ink specifications",
+      "url": "https://files.support.epson.com/docid/cpd5/cpd59879/source/specifications/references/et8500_8550_l8160_l8180/spex_ink_et8500_8550_us_can.html"
+    },
+    {
+      "title": "Red River Paper ET-8550/8500 guide (driver B&W mode)",
+      "url": "https://www.redrivercatalog.com/infocenter/epson-et-8550-et-8500-insiders-guide.html"
+    },
+    {
+      "title": "TurboPrint ET-8550 driver page",
+      "url": "https://www.turboprint.info/printer_Epson_EcoTank_ET8550.html"
+    }
+  ],
+  "unverified": [
+    "media[].overscanMm (estimate from the generic ESC/P-R media table; expansion settings may differ)",
+    "media[].dpi (360 chosen; Windows high-quality modes reportedly accept 720)",
+    "media[] 100x148 borderless (in the Linux PPD, not in Epson's borderless list)",
+    "colour: availability of the Luster media type in European drivers",
+    "howToPrint.linux example command (not run on a printer)",
+    "howToPrint.macos on current macOS releases",
+    "howToPrint.android",
+    "whether Hahnemuehle currently offers ET-8550 profiles",
+    "official Ilford profiles (none found)"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "datasheet/1",
+  "id": "ilford-xp2-super",
+  "name": "Ilford XP2 Super",
+  "manufacturer": "Ilford (HARMAN technology)",
+  "kind": "bw-negative",
+  "process": "C-41",
+  "iso": 400,
+  "years": [1998, null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-3.753, 0.268], [-3.641, 0.268], [-3.529, 0.268], [-3.417, 0.268], [-3.305, 0.268], [-3.203, 0.271], [-3.103, 0.279], [-2.994, 0.292], [-2.887, 0.312], [-2.692, 0.37], [-2.546, 0.437], [-2.398, 0.528], [-2.264, 0.627], [-2.132, 0.732], [-2.001, 0.834], [-1.871, 0.931], [-1.685, 1.065], [-1.499, 1.191], [-1.372, 1.272], [-1.249, 1.347], [-1.137, 1.409], [-1.03, 1.463], [-0.923, 1.511], [-0.828, 1.551], [-0.706, 1.6], [-0.596, 1.642], [-0.491, 1.68], [-0.387, 1.715], [-0.284, 1.748], [-0.184, 1.778], [0.009, 1.828], [0.188, 1.864], [0.352, 1.887], [0.502, 1.897]]
+  },
+  "curvesNote": "exposure axis absolute by convention: the datasheet gives relative log exposure only; shifted by -3.924 so that base+fog (D 0.27) + 0.10 lies at H = 0.8/400 lux s (log10 H = -2.699). Ilford states that its EI 400 is a practical rating, not an ISO foot speed, so the absolute placement is uncertain by a fraction of a stop.",
+  "spectralSensitivity": {
+    "pan": [[353.2, -0.224], [356.0, -0.219], [364.2, -0.163], [371.4, -0.118], [379.1, -0.075], [386.4, -0.034], [393.9, -0.003], [400.5, -0.002], [409.7, -0.027], [417.7, -0.057], [424.4, -0.088], [430.4, -0.116], [442.3, -0.17], [452.8, -0.224], [462.4, -0.278], [472.0, -0.333], [481.6, -0.388], [490.2, -0.447], [498.0, -0.498], [505.9, -0.533], [512.8, -0.546], [519.5, -0.552], [530.8, -0.551], [541.4, -0.548], [552.8, -0.543], [562.8, -0.547], [569.2, -0.561], [575.4, -0.575], [582.8, -0.606], [589.2, -0.648], [595.0, -0.687], [603.8, -0.723], [610.1, -0.738], [616.1, -0.742], [626.7, -0.754], [631.4, -0.795], [633.5, -0.861], [636.5, -0.995], [639.8, -1.15], [643.1, -1.291], [650.2, -1.562], [656.1, -1.74]]
+  },
+  "reciprocity": [
+    {"seconds": 0.0001, "stops": 0, "filter": null},
+    {"seconds": 1, "stops": 0, "filter": null},
+    {"seconds": 2, "stops": 0.31, "filter": null},
+    {"seconds": 4, "stops": 0.62, "filter": null},
+    {"seconds": 8, "stops": 0.93, "filter": null},
+    {"seconds": 15, "stops": 1.21, "filter": null},
+    {"seconds": 30, "stops": 1.52, "filter": null},
+    {"seconds": 50, "stops": 1.75, "filter": null}
+  ],
+  "developers": [
+    {"name": "C-41 (standard process)", "dilution": "working strength", "celsius": 37.8, "minutes": 3.25, "iso": 400}
+  ],
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": null,
+    "note": "Ilford publishes no RMS granularity or print grain index for XP2 Super. Qualitative behaviour stated in the datasheet (chromogenic film): more exposure (EI 200 down to EI 50) gives finer grain and denser negatives, the opposite of conventional film; underexposure (up to EI 800) costs only a little quality; best balance of sharpness and grain at EI 400."
+  },
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 125,
+    "antihalation": "unknown",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {"tocLow": null, "tocHigh": null}
+  },
+  "character": "Chromogenic black and white film developed in C-41: very wide exposure latitude with a soft, long shoulder, fine grain that gets finer with more exposure, and sharp negatives with a pink to red-brown cast. A general-purpose film for high-contrast scenes, lab processing and scanning.",
+  "sources": [
+    {
+        "title": "HARMAN/Ilford Technical Information XP2 SUPER, Nov 2018",
+        "url": "https://www.ilfordphoto.com/amfile/file/download/file/1909/product/704",
+        "usedFor": ["spectralSensitivity", "reciprocity", "curves", "iso", "granularity", "physical", "character"]
+      },
+    {
+        "title": "Ilford XP2 SUPER fact sheet, 2002 PDF with vector artwork (125px.com archive)",
+        "url": "https://125px.com/docs/film/ilford/XP2_Super-200101.pdf",
+        "usedFor": ["curves"]
+      },
+    {"title": "Wikipedia: Ilford XP", "url": "https://en.wikipedia.org/wiki/Ilford_XP", "usedFor": ["years"]},
+    {"title": "Wikipedia: C-41 process", "url": "https://en.wikipedia.org/wiki/C-41_process", "usedFor": ["developers"]}
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "raster",
+    "dyeDensity": "missing",
+    "mtf": "missing",
+    "granularity": "missing",
+    "notes": "Characteristic curve: one published curve (standard C-41, representative of 35mm and 120), taken from the Bezier paths of the 2002 sheet; it overlays the raster figure of the Nov 2018 sheet. Only the relative-to-absolute exposure shift is our convention (see curvesNote). The sheet does not name the densitometry; 'visual' is assumed. No push/pull family: Ilford advises against push processing. Spectral sensitivity: traced from the Nov 2018 wedge spectrogram (tungsten 2856 K), whose artwork differs slightly from the 2002 one near 575-660 nm. Its vertical axis ('Sensitivity', ticks 0.5 and 1.0, floor 0) is read as log10 units, as is usual for wedge spectrograms; the sheet does not say so. To obtain an equal-energy sensitivity the source was divided out: pan = h - log10(A(nm)/100) - 1.5115, A = CIE illuminant A (100 at 560 nm), h = height as printed; this shifts the maximum to about 398 nm. Values are RELATIVE (maximum = 0), not reciprocal erg/cm2. The points near 355 and 655 nm are where the trace meets the plot floor, not zero sensitivity, and the UV end also includes the spectrograph optics. Reciprocity: Ta = Tm^1.31 above 1 s, stops = 0.31*log2(Tm), graph shown to 50 s (the 2010 edition stated a 1/2 s limit and a stronger correction). Developer time and temperature are the generic C-41 values, the Ilford sheet only says 'standard C41'. Base thickness 125 um is for 35mm; 120 is 110 um and has an anti-halation backing that clears in processing; the 35mm anti-halation system is not stated. Dye density, MTF, granularity and resolving power are not published."
+  }
+}

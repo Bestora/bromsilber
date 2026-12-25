@@ -1,0 +1,465 @@
+{
+ "schema": "datasheet/1",
+ "id": "adox-cms-20-ii",
+ "name": "Adox CMS 20 II",
+ "manufacturer": "Adox",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 20,
+ "years": [
+  2011,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -2.248,
+    0.05
+   ],
+   [
+    -2.098,
+    0.051
+   ],
+   [
+    -1.948,
+    0.055
+   ],
+   [
+    -1.818,
+    0.064
+   ],
+   [
+    -1.698,
+    0.079
+   ],
+   [
+    -1.598,
+    0.096
+   ],
+   [
+    -1.498,
+    0.12
+   ],
+   [
+    -1.398,
+    0.15
+   ],
+   [
+    -1.298,
+    0.184
+   ],
+   [
+    -1.198,
+    0.225
+   ],
+   [
+    -1.098,
+    0.271
+   ],
+   [
+    -0.948,
+    0.352
+   ],
+   [
+    -0.798,
+    0.447
+   ],
+   [
+    -0.648,
+    0.551
+   ],
+   [
+    -0.498,
+    0.659
+   ],
+   [
+    -0.298,
+    0.804
+   ],
+   [
+    -0.09,
+    0.95
+   ],
+   [
+    0.102,
+    1.078
+   ],
+   [
+    0.302,
+    1.199
+   ],
+   [
+    0.502,
+    1.307
+   ],
+   [
+    0.702,
+    1.401
+   ],
+   [
+    0.952,
+    1.503
+   ],
+   [
+    1.202,
+    1.585
+   ]
+  ]
+ },
+ "curvesNote": "ESTIMATED, not measured: ADOX publishes no characteristic curve and no independent measurement was found. Built for ADOTECH IV 1+14 at EI 20 (24 C, 11 min) from published statements only; see quality.notes. Exposure axis absolute by construction: net density 0.10 (base+fog 0.05, estimated) at H = 0.8/20 lux s.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    402.3,
+    0.269
+   ],
+   [
+    409.3,
+    0.195
+   ],
+   [
+    418.0,
+    0.086
+   ],
+   [
+    424.3,
+    0.026
+   ],
+   [
+    430.7,
+    -0.034
+   ],
+   [
+    438.5,
+    -0.121
+   ],
+   [
+    439.5,
+    -0.127
+   ],
+   [
+    447.1,
+    -0.198
+   ],
+   [
+    452.1,
+    -0.236
+   ],
+   [
+    456.4,
+    -0.263
+   ],
+   [
+    457.0,
+    -0.271
+   ],
+   [
+    458.8,
+    -0.28
+   ],
+   [
+    464.2,
+    -0.326
+   ],
+   [
+    469.5,
+    -0.367
+   ],
+   [
+    471.5,
+    -0.372
+   ],
+   [
+    473.9,
+    -0.389
+   ],
+   [
+    478.8,
+    -0.397
+   ],
+   [
+    483.0,
+    -0.383
+   ],
+   [
+    487.3,
+    -0.337
+   ],
+   [
+    488.5,
+    -0.329
+   ],
+   [
+    490.7,
+    -0.302
+   ],
+   [
+    496.9,
+    -0.184
+   ],
+   [
+    503.2,
+    -0.067
+   ],
+   [
+    509.3,
+    0.059
+   ],
+   [
+    515.5,
+    0.187
+   ],
+   [
+    517.5,
+    0.214
+   ],
+   [
+    519.0,
+    0.22
+   ],
+   [
+    527.0,
+    0.217
+   ],
+   [
+    529.8,
+    0.195
+   ],
+   [
+    532.9,
+    0.162
+   ],
+   [
+    540.9,
+    0.053
+   ],
+   [
+    543.5,
+    0.026
+   ],
+   [
+    547.8,
+    -0.037
+   ],
+   [
+    552.2,
+    -0.091
+   ],
+   [
+    553.3,
+    -0.091
+   ],
+   [
+    553.9,
+    -0.089
+   ],
+   [
+    556.7,
+    -0.05
+   ],
+   [
+    557.6,
+    -0.034
+   ],
+   [
+    563.2,
+    0.046
+   ],
+   [
+    568.8,
+    0.13
+   ],
+   [
+    577.1,
+    0.236
+   ],
+   [
+    585.5,
+    0.348
+   ],
+   [
+    589.2,
+    0.383
+   ],
+   [
+    592.4,
+    0.383
+   ],
+   [
+    594.3,
+    0.362
+   ],
+   [
+    595.7,
+    0.337
+   ],
+   [
+    602.4,
+    0.203
+   ],
+   [
+    603.4,
+    0.138
+   ],
+   [
+    604.6,
+    0.086
+   ],
+   [
+    612.6,
+    -0.229
+   ],
+   [
+    620.6,
+    -0.547
+   ],
+   [
+    621.2,
+    -0.67
+   ],
+   [
+    628.4,
+    -0.94
+   ],
+   [
+    635.6,
+    -1.201
+   ],
+   [
+    642.7,
+    -1.467
+   ]
+  ]
+ },
+ "granularity": {
+  "rms": 7.3,
+  "printGrainIndex": null,
+  "note": "ESTIMATED. ADOX prints RMS 14 at density 1.0 measured with a 25 um aperture (and calls the value theoretical). Converted to the 48 um aperture of this format with Selwyn's law: 14 x 25/48 = 7.3."
+ },
+ "reciprocity": [
+  {
+   "seconds": 0.001,
+   "stops": 0.5,
+   "filter": null
+  },
+  {
+   "seconds": 0.1,
+   "stops": 0,
+   "filter": null
+  },
+  {
+   "seconds": 1,
+   "stops": 0.5,
+   "filter": null
+  },
+  {
+   "seconds": 10,
+   "stops": 1,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 3
+  },
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 10.75,
+   "iso": 6
+  },
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 22,
+   "minutes": 10.5,
+   "iso": 10
+  },
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 23,
+   "minutes": 10,
+   "iso": 12
+  },
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 24,
+   "minutes": 11,
+   "iso": 20
+  },
+  {
+   "name": "Adox Adotech IV",
+   "dilution": "1+14",
+   "celsius": 26,
+   "minutes": 11,
+   "iso": 25
+  }
+ ],
+ "physical": {
+  "baseMaterial": "polyester",
+  "baseThicknessUm": 100,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": 800
+  }
+ },
+ "character": "Ultra-high-resolution, practically grainless orthopanchromatic document film on clear PET, made pictorial with the dedicated low-contrast developer ADOTECH. Slow (EI 12 to 20) and contrasty, with a slight sag in the shadows at the higher ratings and very high sharpness.",
+ "sources": [
+  {
+   "title": "ADOX CMS 20 Hochaufloesungsfilm, datasheet (2006), archived copy",
+   "url": "https://web.archive.org/web/20061019135233/http://www.adox.eu/Datenblatt_ADOX_CMS20.pdf",
+   "usedFor": [
+    "spectralSensitivity"
+   ]
+  },
+  {
+   "title": "ADOX CMS 20 II & ADOTECH IV, data sheet (English, 2019)",
+   "url": "https://www.fotoimpex.com/shop/images/products/media/30945_5_PDF-Datasheet.pdf",
+   "usedFor": [
+    "spectralSensitivity",
+    "developers",
+    "reciprocity",
+    "physical",
+    "granularity",
+    "curves",
+    "character"
+   ]
+  },
+  {
+   "title": "ADOX CMS 20 II & ADOTECH IV, Datenblatt (German, 2018)",
+   "url": "https://www.fotoimpex.de/shop/images/products/media/62175_4_PDF-Datenblatt.pdf",
+   "usedFor": [
+    "curves",
+    "years",
+    "physical"
+   ]
+  },
+  {
+   "title": "ADOX product page CMS 20 II",
+   "url": "https://www.adox.de/Photo/films/cms20ii-en/",
+   "usedFor": [
+    "reciprocity",
+    "character"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "estimated",
+  "spectralSensitivity": "raster",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "estimated",
+  "notes": "CHARACTERISTIC CURVE IS AN ESTIMATE; do not treat it as data. Published anchors used: (1) ADOTECH IV development at EI 20 is rated normal (N) contrast; (2) at EI 20 skin tones (zone VI) have a density of about 0.9, the same as with N development at the nominal speed (read here as density above base+fog, zone VI = 1 stop above a mid-grey of 8.125/EI lux s); (3) above ISO 3-6 the shadow zones II and III are lower, a slight sag; (4) the curve is roughly that of a normal B&W film with highlights not too steep and a very long range (up to 14 stops claimed). Net 0.10 is placed at H = 0.8/20. The local gradient was chosen by hand (rising to about 0.7, easing to 0.3 in the far highlights) and everything above zone VI is the least certain. Base+fog 0.05 is assumed (clear PET, antihalation layer dissolves). Spectral sensitivity: the only ADOX graph is titled 'ADOX CMS Microfilm' and was published for CMS 20; the CMS 20 II sheets print the same graph. Its values are relative (the graph's own 0), traced from a filled area, range 400-650 nm, no density criterion or light source stated. The filled-area style suggests a wedge spectrogram, which would include the spectrum of its (unknown) light source; in that case the blue end is too low compared with an equal-energy sensitivity (inference, not stated by ADOX). No MTF curve published. Reciprocity: 0.1 s as no correction follows the product page ('1/1000 to 1/10 s at regular speed') although the same page also asks for +1/2 stop at 1/1000 s. ADOX states ISO 12 for normal to high and ISO 20 for reduced to normal subject contrast; 20 is used as box speed."
+ }
+}

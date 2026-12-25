@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+coverage/
+/samples/
+test-results/
+playwright-report/
+*.tsbuildinfo
+__pycache__/

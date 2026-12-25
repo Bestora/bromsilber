@@ -1,0 +1,366 @@
+{
+  "close": "Schließen",
+  "cancel": "Abbrechen",
+  "retry": "Noch einmal",
+  "mode": {
+    "label": "Ausgabe",
+    "print": "Drucken",
+    "file": "Als Datei"
+  },
+  "printer": {
+    "title": "Drucker und Papier",
+    "printer": "Drucker",
+    "paper": "Eingelegtes Papier",
+    "other": "Anderer Drucker oder Labor",
+    "otherGroup": "Sonstige",
+    "codes": "Papiersätze: {codes}",
+    "estimates": "Einige Angaben zu diesem Drucker sind geschätzt, etwa wie viel beim randlosen Druck wegfällt. Erst einen Probedruck machen.",
+    "widthMm": "Breite in mm",
+    "heightMm": "Höhe in mm",
+    "marginMm": "Nicht bedruckbarer Rand, mm",
+    "dpi": "Auflösung in dpi"
+  },
+  "surface": {
+    "glossy": "glänzend",
+    "luster": "seidenglänzend",
+    "matte": "matt",
+    "fine-art": "Fine Art"
+  },
+  "paperKind": {
+    "borderless": "randlos",
+    "margin": "mit Rand",
+    "thick": "dicker Karton",
+    "label": "Etikett",
+    "sticker": "Sticker",
+    "duo": "halbes Blatt"
+  },
+  "layout": {
+    "title": "Anordnung",
+    "what": "Auf dem Blatt",
+    "single": "Ein Bild",
+    "grid": "Mehrere",
+    "contact": "Kontaktbogen",
+    "contactTitle": "Überschrift über den Streifen",
+    "cropMarks": "Schnittmarken",
+    "allowTrim": "Abstand zum Beschnitt halten",
+    "allowTrimHelp": "Beim randlosen Druck wird die Datei leicht vergrößert, die Ränder fallen weg. An: Die Anordnung wird so verkleinert, dass nichts Wichtiges verloren geht. Aus: Das Bild läuft so groß wie möglich und verliert seine Ränder.",
+    "rollFrames": "{n} Bild auf diesem Film | {n} Bilder auf diesem Film",
+    "noTitle": "Ohne Überschrift"
+  },
+  "border": {
+    "label": "Rahmen",
+    "none": "Ohne Rand",
+    "white": "Weißer Rand",
+    "wide-bottom": "Breiter Rand unten",
+    "passepartout": "Passepartout",
+    "film": "Filmstreifen mit Randbeschriftung",
+    "width": "Randbreite",
+    "sprockets": "Perforation zeigen"
+  },
+  "line": {
+    "label": "Linie ums Bild",
+    "none": "Keine",
+    "keyline": "Feine schwarze Linie",
+    "carrier": "Ausgefeilte Negativbühne"
+  },
+  "fit": {
+    "label": "Bild",
+    "fit": "Ganz zeigen",
+    "fill": "Fläche füllen"
+  },
+  "cell": {
+    "label": "Format der kleinen Abzüge",
+    "passport": "Passbild",
+    "tooSmall": "Für mehrere Abzüge ist dieses Papier zu klein."
+  },
+  "gridSource": {
+    "label": "Welche Bilder",
+    "current": "Dieses",
+    "roll": "Ganzer Film"
+  },
+  "contactScale": {
+    "label": "Größe der Negative",
+    "roll": "Ganzer Film",
+    "actual": "Originalgröße"
+  },
+  "orientation": {
+    "label": "Ausrichtung",
+    "auto": "Automatisch",
+    "portrait": "Hoch",
+    "landscape": "Quer"
+  },
+  "colour": {
+    "title": "Farbe",
+    "source": "Farben wandelt um",
+    "printer": "Der Drucker selbst (sRGB)",
+    "profiles": "Papierprofile",
+    "calibrations": "Eigene Kalibrierungen",
+    "printerHint": "Für eine Vorschau des Drucks ein Papierprofil laden oder kalibrieren.",
+    "elsewhere": "Diese Kalibrierung wurde auf einem anderen Drucker oder einer anderen Papiersorte gemessen.",
+    "quality": "Erwarteter Abstand zum Bildschirm: {after} mit Korrektur, {before} ohne (ΔE2000, kleiner ist besser).",
+    "intent": {
+      "label": "Farben außerhalb des Papiers",
+      "relative": "Abschneiden",
+      "perceptual": "Alle stauchen"
+    },
+    "softProof": "Druck simulieren",
+    "paperSim": "Papierweiß und Schwarz zeigen",
+    "gamut": "Nicht druckbare Farben schraffieren",
+    "calibrate": "Kalibrieren",
+    "load": "ICC-Profil laden",
+    "remove": "Entfernen",
+    "confirmRemove": "„{name}“ von diesem Gerät entfernen? Das lässt sich nicht zurücknehmen.",
+    "notProfile": "{name} ist kein ICC-Profil. Die .icc- oder .icm-Datei des Papierherstellers wählen.",
+    "notRgb": "{name} ist kein RGB-Profil. Fotodrucker für zu Hause brauchen das RGB-Profil für Drucker und Papier.",
+    "notRgbShort": "Das ist kein RGB-Druckerprofil. Ein anderes wählen.",
+    "where": "Profile für diesen Drucker finden",
+    "whereHint": "Von Dritten, nicht Teil von bromsilber. Herunterladen, entpacken, dann hier laden.",
+    "removeTitle": "Farbdaten entfernen"
+  },
+  "output": {
+    "format": "Dateiformat",
+    "print": "Drucken",
+    "saveFile": "{format} speichern",
+    "savePdf": "PDF speichern",
+    "share": "Teilen",
+    "guide": "So druckt man auf diesem Gerät",
+    "developing": "Entwickeln",
+    "making": "Datei wird erstellt",
+    "saved": "{name} gespeichert",
+    "failed": "Die Datei konnte nicht erstellt werden: {reason}",
+    "printFailed": "Kein Druckdialog erschienen. Druckdatei oder PDF speichern und aus einer anderen App drucken.",
+    "profiled": "Der Druckdialog kann kein Papierprofil verwenden, „Drucken“ schickt deshalb normales sRGB. Mit Profil: Datei speichern und ohne Farbmanagement drucken.",
+    "title": "Für den Drucker",
+    "shareFailed": "Teilen hat nicht geklappt. Stattdessen die Datei speichern.",
+    "ready": "{name} ist fertig.",
+    "shareNow": "Jetzt teilen",
+    "saveInstead": "Lieber speichern",
+    "sheets": "Drucken und Bilddatei nehmen das gezeigte Blatt. Das PDF enthält alle {pages}.",
+    "developingFrame": "Bild {frame} von {frames} wird entwickelt"
+  },
+  "file": {
+    "title": "Bilddatei",
+    "format": "Format",
+    "depth": "Bit pro Kanal",
+    "bit": "{bits} Bit",
+    "float": "32 Bit Gleitkomma",
+    "quality": "JPEG-Qualität",
+    "size": "Größe",
+    "full": "Volle Größe",
+    "fullPx": "Voll, {width} × {height} px",
+    "longSide": "{px} px lange Seite",
+    "space": "Farbraum",
+    "dpi": "Druckauflösung in der Datei",
+    "printSize": "{width} × {height} cm bei {dpi} dpi",
+    "about": "Etwa {bytes}",
+    "save": "Als {format} speichern",
+    "noPhoto": "Ein Foto auf dem Film öffnen, um es zu speichern.",
+    "grain": "Korn",
+    "grains": {
+      "crystals": "Jeder Kristall",
+      "fast": "Schnell"
+    },
+    "grainHelp": {
+      "crystals": "Simuliert jeden Kristall des Negativs. Dauert länger, vor allem am Handy.",
+      "fast": "Gleich starkes Korn, statistisch berechnet. In Sekunden fertig."
+    }
+  },
+  "space": {
+    "srgb": "sRGB",
+    "display-p3": "Display P3",
+    "adobe-rgb": "Adobe RGB",
+    "prophoto": "ProPhoto RGB",
+    "rec2020": "Rec. 2020",
+    "linear-rec2020": "Rec. 2020, linear",
+    "xyz-d50": "CIE XYZ (D50)"
+  },
+  "spaceHelp": {
+    "srgb": "Richtig für Handy, Web und die meisten Drucker.",
+    "display-p3": "Kräftigere Farben auf neueren Handys und Bildschirmen.",
+    "adobe-rgb": "Für Druckereien, die es verlangen.",
+    "prophoto": "Sehr weit, zum Weiterbearbeiten in 16 Bit.",
+    "rec2020": "Weit, zum Weiterbearbeiten und für HDR.",
+    "linear-rec2020": "Lineares Licht fürs Compositing.",
+    "xyz-d50": "Geräteunabhängige Messwerte."
+  },
+  "stage": {
+    "noPhoto": "Ein Foto auf dem Film öffnen, um es aufs Papier zu legen.",
+    "noFrames": "Auf dem Film sind noch keine Bilder.",
+    "noFit": "Das passt nicht auf dieses Papier. Schmaleren Rand, kleinere Abzüge oder größeres Papier wählen.",
+    "loadError": "Das Bild konnte nicht für die Vorschau entwickelt werden.",
+    "renderError": "Die Vorschau ließ sich nicht zeichnen. Eine Einstellung ändern oder die Seite neu laden.",
+    "preparing": "Blatt wird gesetzt",
+    "updating": "Wird aktualisiert",
+    "proofed": "Simulierter Druck",
+    "preview": "Vorschau des Drucks. {facts}",
+    "facts": "{width} × {height} mm, Datei {pxw} × {pxh} px bei {dpi} dpi",
+    "cut": "Schraffiertes wird abgeschnitten: {sides} mm an den Seiten, {ends} mm oben und unten.",
+    "margin": "Der weiße Rand bleibt: Dort kann der Drucker nicht drucken.",
+    "lost": "{share} des Bildes werden zum Füllen beschnitten.",
+    "soft": "Nur {ppi} Pixel pro Zoll: Aus der Nähe wirkt das weich.",
+    "undeveloped": "{n} Bild ist noch nicht entwickelt und zeigt die Kameravorschau. Zum Drucken wird es entwickelt. | {n} Bilder sind noch nicht entwickelt und zeigen die Kameravorschau. Zum Drucken werden sie entwickelt.",
+    "inGamut": "Der Drucker erreicht alle Farben dieses Bildes.",
+    "outOfGamut": "Schraffiert: {share} % des Bildes kann dieser Drucker nicht drucken.",
+    "noMarks": "Kein Platz für Schnittmarken, ohne einen Abzug zu verlieren.",
+    "page": "Blatt {page} von {pages}",
+    "previousPage": "Voriges Blatt",
+    "nextPage": "Nächstes Blatt",
+    "reading": "Foto wird gelesen",
+    "reduced": "Originalgröße passt nicht auf dieses Papier: Die Negative werden mit {share} gedruckt."
+  },
+  "guide": {
+    "title": "Anleitung zum Drucken",
+    "system": "Dieses Gerät läuft mit",
+    "unsupported": "Dieses System kann den Drucker nicht direkt ansteuern. Die Schritte gehen übers Handy.",
+    "other": "Für diesen Drucker gibt es keine Anleitung. Datei mit 100 % drucken und jede automatische Verbesserung ausschalten."
+  },
+  "wizard": {
+    "title": "Drucker kalibrieren",
+    "step": {
+      "chart": "Testchart drucken",
+      "load": "Einlesen",
+      "check": "Messung prüfen",
+      "save": "Speichern"
+    },
+    "rule": {
+      "off": "Jede Bildverbesserung am Drucker und im Druckdialog ausschalten. Mit 100 % drucken.",
+      "same": "Das Chart genauso drucken wie später die Bilder: gleiches Papier, gleiche App, gleiche Einstellungen.",
+      "dry": "Den Druck trocknen lassen. Tintendrucke brauchen mindestens eine Stunde."
+    },
+    "pagesLabel": "Seiten im Chart",
+    "chartPages": "1 Seite | {n} Seiten, genauer",
+    "patches": "{patches} Farbfelder",
+    "chartImage": "Testchart mit {patches} Farbfeldern und vier Eckmarken",
+    "print": "Chart drucken",
+    "printPage": "Seite {page} drucken",
+    "savePng": "PNG speichern",
+    "chartFailed": "Die Chart-Datei ließ sich nicht erstellen. Noch einmal versuchen.",
+    "tooSmall": "Für ein Chart ist dieses Papier zu klein. Zum Kalibrieren mindestens Postkartenformat wählen.",
+    "printed": "Ist gedruckt",
+    "method": {
+      "label": "Einlesen mit",
+      "scanner": "Flachbettscanner",
+      "camera": "Kamera (RAW)"
+    },
+    "scanner": {
+      "1": "Den Druck mit der Bildseite aufs Glas legen, so dass alle vier Eckquadrate drauf sind.",
+      "2": "Mit mindestens 300 dpi scannen. Jede Automatik, Schärfung und Farbrestaurierung ausschalten.",
+      "3": "Den Scan als TIFF, PNG oder JPEG speichern. Ein TIFF mit 16 Bit behält am meisten."
+    },
+    "camera": {
+      "1": "Den Druck flach in gleichmäßiges Tageslicht legen, im Schatten. Nichts darf sich darin spiegeln.",
+      "2": "Format füllen, Kamera parallel halten, in RAW mit niedriger ISO fotografieren.",
+      "3": "Das Papierweiß darf nicht ausfressen: im Zweifel etwas knapper belichten."
+    },
+    "choose": {
+      "scanner": "Scan laden",
+      "camera": "Foto laden"
+    },
+    "loadOne": "Aufnahme des gedruckten Charts hierher ziehen",
+    "loadPage": "Jetzt Chart-Seite {page} von {pages}",
+    "reading": "Chart wird gesucht",
+    "unreadable": "{name} lässt sich nicht lesen. Als TIFF, PNG oder JPEG speichern oder ein anderes Foto probieren.",
+    "failed": "Das hat nicht geklappt: {reason}",
+    "problem": {
+      "not-found": "Kein Chart gefunden. Die ganze Seite mit allen vier Eckquadraten zeigen, gleichmäßig beleuchtet, nichts darauf.",
+      "cut-off": "Ein Teil des Charts fehlt im Bild. Mehr Abstand nehmen oder die Seite gerader legen.",
+      "mismatch": "Das passt nicht zum Chart für dieses Papier. Wurde es unskaliert gedruckt und liegt es flach?",
+      "too-small": "Das Chart ist im Bild zu klein. Format mehr füllen oder mit mindestens 300 dpi scannen.",
+      "blurred": "Die Aufnahme ist nicht scharf genug. Auf die Seite fokussieren, ruhig halten, Scannerglas putzen.",
+      "clipped": "Das Papierweiß ist ausgefressen. Knapper belichten; beim Scanner die Automatik ausschalten.",
+      "glare": "Spiegelungen oder Schatten liegen auf der Seite. Von den Seiten beleuchten oder den Flachbettscanner nehmen."
+    },
+    "found": "{patches} Felder gelesen",
+    "foundImage": "Die geladene Aufnahme mit den {patches} gelesenen Feldern markiert",
+    "foundCaption": "Jedes kleine Quadrat zeigt die gelesene Farbe an der Stelle, an der sie gemessen wurde.",
+    "unevenness": "Ungleichmäßigkeit des Lichts nach Ausgleich: {percent} %.",
+    "warning": {
+      "marker": "Ein Eckquadrat war nicht lesbar. Liegt etwas darauf?",
+      "bent": "Die Seite wirkt gewölbt oder das Objektiv verzeichnet. Flach legen.",
+      "dark": "Die Aufnahme ist dunkel. Mehr Licht verringert das Rauschen.",
+      "patchy": "Das Licht auf der Seite ist fleckig, das senkt die Genauigkeit.",
+      "falloff": "Eine Seite bekommt deutlich weniger Licht.",
+      "noisy": "Die Aufnahme rauscht. Niedrigere ISO und mehr Licht verwenden.",
+      "few": "Wenige Felder. Eine zweite Seite macht die Korrektur verlässlicher.",
+      "inconsistent": "Die Messwerte widersprechen sich. Bei gleichmäßigem Licht neu aufnehmen.",
+      "lightBlack": "Das gedruckte Schwarz ist sehr hell. Papiereinstellung prüfen oder ob es gespiegelt hat.",
+      "ramp": "Die Graustufen werden nicht gleichmäßig dunkler. Messung wiederholen.",
+      "clippedParts": "Kleine Stellen des Papierweiß sind ausgefressen. Etwas knapper belichten.",
+      "crushed": "Die schwarzen Felder sind in der Datei reines Schwarz. Jede Automatik ausschalten und neu einlesen.",
+      "noGain": "Diese Korrektur verbessert die Drucke voraussichtlich nicht. Zeigt die Aufnahme dieses Chart von diesem Drucker?"
+    },
+    "calculate": "Korrektur berechnen",
+    "nextPage": "Seite {page} laden",
+    "showReading": "Messung zeigen",
+    "back": "Zurück",
+    "fitting": "Korrektur wird berechnet. Das dauert ein paar Sekunden.",
+    "difference": "Erwarteter Unterschied zwischen Bildschirm und Druck",
+    "uncorrected": "ohne Korrektur",
+    "corrected": "mit dieser Korrektur",
+    "scale": "In ΔE2000: etwa 1 sieht man kaum, 5 deutlich.",
+    "honest": "Das sind Vorhersagen für druckbare Farben, das sind {gamut} % von sRGB. Unbekannte Felder trifft das Modell im Mittel auf {fit}, im schlechtesten Zwanzigstel auf {worst}.",
+    "limit": {
+      "scanner": "Nicht enthalten: Ein Scanner sieht Farben anders als das Auge, kräftige Farben können einige ΔE mehr abweichen. Ein Testbild drucken.",
+      "camera": "Nicht enthalten: Eine Kamera sieht Farben nicht genau wie das Auge, kräftige Farben können einige ΔE mehr abweichen. Ein Testbild drucken."
+    },
+    "name": "Name dieser Kalibrierung",
+    "save": "Kalibrierung speichern",
+    "discard": "Die Messung vom Chart geht verloren.",
+    "tooBig": "Dieses Blatt ist größer als ein Flachbettscanner. Zum Kalibrieren A4 oder Postkarte vom selben Papier wählen, oder den Druck fotografieren.",
+    "discardTitle": "Kalibrierung schließen?",
+    "keepGoing": "Weitermachen",
+    "discardNow": "Schließen und verwerfen"
+  },
+  "quick": {
+    "title": "Schnellwahl",
+    "family": {
+      "selphy": {
+        "name": "SELPHY",
+        "size": "vom Android-Handy"
+      },
+      "pocket": {
+        "name": "Xiaomi Taschen­drucker",
+        "size": "5 × 7,6 cm"
+      },
+      "six": {
+        "name": "Xiaomi 6 Zoll",
+        "size": "10 × 14,8 cm"
+      }
+    },
+    "selphy": {
+      "set": "Eingestellt: Postkarte ohne Rand, das Bild füllt sie, die Farben übernimmt der Drucker.",
+      "print": "Auf dem SELPHY drucken",
+      "share": "An andere App senden",
+      "once": "Einmal vor dem ersten Druck: den Mopria Print Service einschalten und Handy und Drucker ins selbe WLAN bringen. Im Druckfenster SELPHY CP1500, Postkarte, randlos wählen.",
+      "app": "„An andere App senden“ ist für Canons SELPHY Photo Layout."
+    },
+    "pocket": "Passt in die Jackentasche. Welches Papierpaket legst du ein?",
+    "six": "Ein Kasten, der auf dem Tisch steht. Welches Papier nimmt er?",
+    "model": {
+      "xiaomi-portable-photo-printer": "Ohne Farbband: Klebepapier mit einer orangen Karte in jeder Packung.",
+      "xiaomi-portable-photo-printer-1s": "Gleiches Papier wie beim oberen; nur die Modellnummer unterscheidet sie.",
+      "xiaomi-portable-photo-printer-pro": "Mit Farbband. Foto- oder Klebepapier.",
+      "xiaomi-instant-photo-printer-1s": "WLAN. Nimmt auch quadratische Sticker.",
+      "xiaomi-mijia-instant-photo-printer-2": "Nur Bluetooth. Langes Papier mit Abreißenden.",
+      "xiaomi-mijia-photo-printer": "Der erste, in China verkauft. Nur Postkartenpapier."
+    },
+    "number": "Modell {number}"
+  },
+  "test": {
+    "open": "Testseite drucken",
+    "title": "Testseite",
+    "image": "Testseite mit Schnittskalen an allen vier Kanten, zwei Linealen, Graustufen, Farbfeldern und feinen Linien",
+    "intro": "Drucke sie auf diesem Papier so, wie du deine Bilder druckst. Profil und Kalibrierung werden nicht angewendet.",
+    "size": "Größe",
+    "sizeHow": "Lege ein Lineal auf den Druck. Das quer liegende soll {across} mm messen, das senkrechte {down} mm. Sind sie länger, vergrößert der Drucker.",
+    "trim": "Beschnitt",
+    "trimHow": "Suche an jeder Kante die kleinste Zahl, deren Strich noch da ist. Fehlen 1 und 2 und die 3 ist da, werden 2 bis 3 mm abgeschnitten.",
+    "expected": "Hier erwartet: etwa {sides} mm an den Seiten, {ends} mm oben und unten.",
+    "tones": "Grau und Farbe",
+    "tonesHow": "Jede Graustufe soll sich von der nächsten unterscheiden, und die schwachen Quadrate auf Schwarz und auf Weiß sollen zu sehen sein.",
+    "lines": "Schärfe",
+    "linesHow": "Die Felder sind Linien von 1 und 2 Pixeln. Gleichmäßiges Grau oder wellige Streifen heißen: Der Drucker skaliert das Bild um oder zeichnet es weich.",
+    "print": "Testseite drucken",
+    "save": "PNG speichern"
+  }
+}

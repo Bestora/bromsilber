@@ -1,0 +1,109 @@
+{
+  "viewer": {
+    "label": "Bild {frame}",
+    "labelEmpty": "Bild",
+    "keys": "Plus und Minus zoomen. Pfeiltasten verschieben das vergrößerte Bild; ist das ganze Bild zu sehen, wechseln links und rechts zum nächsten Bild. 0 passt ein, Z wechselt zwischen Einpassen und 100 %, G zeigt das Korn, C gedrückt halten zeigt das Bild ohne Film, S teilt, H zeigt das Histogramm.",
+    "zoom": {
+      "button": "Zoom, {zoom}",
+      "fit": "Einpassen",
+      "grain": "Einzelne Kristalle",
+      "announce": "Ausschnitt: {zoom}",
+      "wide": "{width} breit"
+    },
+    "compare": {
+      "button": "Ohne Film",
+      "hold": "Gedrückt halten zeigt das Bild ohne Film (C)",
+      "hint": "Gedrückt halten, um das Bild ohne Film zu sehen.",
+      "split": "Geteilte Ansicht",
+      "without": "Ohne Film",
+      "with": "Mit Film",
+      "handle": "Trennlinie: links ohne Film",
+      "splitShort": "Trennlinie",
+      "handleValue": "{percent} % ohne Film"
+    },
+    "view": {
+      "button": "Ansicht",
+      "final": "Fertiges Bild",
+      "exposure": "Belichtung auf dem Film",
+      "halation": "Nur Lichthof",
+      "bath": "Entwicklererschöpfung",
+      "negative": "Negativ",
+      "back": "Fertiges Bild zeigen",
+      "about": {
+        "exposure": "Das Licht, das am Film ankam, vor der Entwicklung.",
+        "halation": "Nur das Licht, das vom Filmträger zurückgeworfen wurde.",
+        "bath": "Wo beim Entwickeln Entwickler verbraucht wurde.",
+        "negative": "Der entwickelte Film selbst, vor Scan oder Abzug."
+      }
+    },
+    "histogram": {
+      "button": "Histogramm"
+    },
+    "scale": "Maßstab: Diese Strecke ist auf dem Film {length} lang",
+    "locator": "Sichtbarer Ausschnitt des Negativs. Ganzes Bild einpassen",
+    "micro": {
+      "title": "Mikroskop",
+      "show": "Anzeigen",
+      "crystals": "Kristalle",
+      "clouds": "Farbstoffwolken",
+      "silver": "Silber",
+      "crystalsAbout": "Vor der Entwicklung. Die dunklen Kristalle werden zum Bild.",
+      "cloudsAbout": "Der entwickelte Film im Durchlicht.",
+      "layers": "Schichten empfindlich für",
+      "line": "{count} Kristalle im Bild, Median {size}",
+      "drawing": "Kristalle werden gezeichnet",
+      "layer": {
+        "red": "Rot",
+        "green": "Grün",
+        "blue": "Blau",
+        "panchromatic": "Panchromatisch",
+        "orthochromatic": "Orthochromatisch"
+      },
+      "layerAbout": {
+        "red": "Rotempfindliche Schicht",
+        "green": "Grünempfindliche Schicht",
+        "blue": "Blauempfindliche Schicht",
+        "panchromatic": "Panchromatische Schicht",
+        "orthochromatic": "Orthochromatische Schicht"
+      },
+      "dyeLayers": "Farbstoffschichten",
+      "dye": {
+        "yellow": "Gelb",
+        "magenta": "Magenta",
+        "cyan": "Cyan"
+      },
+      "forms": {
+        "yellow": "{layer}, bildet Gelb",
+        "magenta": "{layer}, bildet Magenta",
+        "cyan": "{layer}, bildet Cyan"
+      }
+    },
+    "empty": {
+      "title": "Kein Bild geöffnet",
+      "text": "Wähle ein Bild auf der Rolle oder füge dort RAW-Dateien und JPEGs hinzu.",
+      "action": "Zur Rolle"
+    },
+    "loading": "Datei wird gelesen",
+    "fileError": {
+      "title": "Diese Datei ließ sich nicht öffnen",
+      "action": "Noch einmal versuchen"
+    },
+    "renderError": {
+      "title": "Das Bild ließ sich nicht berechnen",
+      "action": "Noch einmal versuchen"
+    },
+    "tour": {
+      "button": "Zu den Kristallen zoomen",
+      "menu": "Geführter Zoom zu den Kristallen",
+      "title": "Geführter Zoom",
+      "frame": "Das ist das ganze Bild. Seine lange Seite misst auf dem Film {length}.",
+      "grain": "Näher dran lösen sich glatte Töne in Pixel und Korn auf.",
+      "crystals": "Jedes Körnchen ist ein Silberhalogenid-Kristall. Die dunklen haben genug Licht abbekommen, um entwickelt zu werden.",
+      "step": "Schritt {step} von 3",
+      "stop": "Anhalten",
+      "next": "Weiter",
+      "done": "Fertig",
+      "back": "Ganzes Bild zeigen"
+    }
+  }
+}

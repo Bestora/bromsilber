@@ -1,0 +1,191 @@
+{
+  "develop": {
+    "noPhoto": "Öffne ein Foto, um es zu belichten und zu entwickeln.",
+    "expose": {
+      "title": "Belichtung",
+      "reset": "Zurücksetzen",
+      "resetAll": "Belichtung zurücksetzen",
+      "ratedAs": "{film} belichtet wie",
+      "atBox": "Nennempfindlichkeit, so wie der Belichtungsmesser das Motiv liest.",
+      "atMeter": "Genau so, wie der Belichtungsmesser das Motiv liest.",
+      "over": "{stops} Blende mehr als bei normaler Belichtung. | {stops} Blenden mehr als bei normaler Belichtung.",
+      "under": "{stops} Blende weniger als bei normaler Belichtung. | {stops} Blenden weniger als bei normaler Belichtung.",
+      "filterCounted": "Die {stops} Blende des Filters ist mitgerechnet. | Die {stops} Blenden des Filters sind mitgerechnet.",
+      "slider": "Belichtungskorrektur",
+      "meter": "Messung",
+      "curveTitle": "Wo die Tonwerte landen",
+      "curveNote": "Der graue Berg ist dein Motiv, das meiste liegt zwischen {from} und {to} Blenden um Mittelgrau. Was auf den flachen Enden der Kurve liegt, verliert Zeichnung.",
+      "curveNoteReversal": "Der graue Berg ist dein Motiv, das meiste liegt zwischen {from} und {to} Blenden um Mittelgrau. Beim Dia wird alles jenseits der Kurvenenden schwarz oder glasklar.",
+      "stop": "Blende",
+      "timeCounted": "Die {stops} Blende Verlust durch die lange Zeit ist mitgerechnet. | Die {stops} Blenden Verlust durch die lange Zeit sind mitgerechnet.",
+      "bothCounted": "Filter und lange Belichtung sind mitgerechnet.",
+      "blind": "Der Filter lässt fast kein Licht zu diesem Film durch.",
+      "curveGone": "Dieses Motiv liegt weit unter dem, was der Film aufzeichnen kann."
+    },
+    "light": {
+      "title": "Licht und Weißabgleich",
+      "label": "Farbe des Lichts",
+      "film": "Wie es war",
+      "corrected": "Auf den Film gefiltert",
+      "filmDaylight": "Der Film ist auf Tageslicht mit {kelvin} K abgestimmt. Lampenlicht bleibt orange, Schatten bleiben blau.",
+      "filmTungsten": "Der Film ist auf Kunstlicht mit {kelvin} K abgestimmt. Tageslicht wird blau, wie auf echtem Kunstlichtfilm.",
+      "corrected_note": "Das Licht wird auf die {kelvin} K des Films gebracht, wie mit einem Konversionsfilter. Grau bleibt neutral.",
+      "warmth": "Wärme",
+      "warmthHelp": "Verschiebt das Licht in Mired, wie Skylight- und Konversionsfilter. Plus ist wärmer.",
+      "tint": "Farbstich",
+      "tintHelp": "Plus geht Richtung Magenta, Minus Richtung Grün.",
+      "filmBw": "Das Licht behält seine Farbe. Bei Lampenlicht kommt Rot heller und Blau dunkler.",
+      "correctedBw": "Das Licht wird auf die {kelvin} K des Films gebracht, die Farben werden so zu den Grauwerten aus dem Datenblatt."
+    },
+    "filter": {
+      "title": "Filter vor dem Objektiv",
+      "label": "Filter",
+      "none": "Ohne",
+      "yellow": "Gelb",
+      "orange": "Orange",
+      "red": "Rot",
+      "green": "Grün",
+      "f85b": "85B",
+      "f80a": "80A",
+      "f81a": "81A",
+      "about": {
+        "none": "Nichts vor dem Objektiv.",
+        "yellow": "Dunkelt blauen Himmel leicht ab, die Wolken treten hervor.",
+        "orange": "Dunklerer Himmel, hellere Haut, weniger Dunst.",
+        "red": "Fast schwarzer Himmel und harter Kontrast. Laub wird dunkel.",
+        "green": "Laub kommt viel heller, Rotes fast schwarz.",
+        "f85b": "Passt Tageslicht an Kunstlichtfilm an.",
+        "f80a": "Passt Lampenlicht an Tageslichtfilm an.",
+        "f81a": "Leichtes Wärmen für Schatten und bedeckten Himmel.",
+        "deepYellow": "Zwischen Gelb und Orange: deutlich dunklerer Himmel.",
+        "deepRed": "Das stärkste Rot: schwarzer Himmel, dunkles Laub, härtester Kontrast.",
+        "yellowGreen": "Helleres Laub und natürliche Haut bei Tageslicht.",
+        "blue": "Dunkelt Rot und Gelb ab, hellt Himmel und Dunst auf.",
+        "uv": "Hält ultravioletten Dunst zurück. Die Simulation beginnt bei 380 nm, er ändert also sehr wenig."
+      },
+      "swallows": "Schluckt auf diesem Film {stops} Blende. | Schluckt auf diesem Film {stops} Blenden.",
+      "madeUp": "Schluckt auf diesem Film {stops} Blende. Deine Belichtung gleicht das aus. | Schluckt auf diesem Film {stops} Blenden. Deine Belichtung gleicht das aus.",
+      "add": "{stops} Blende zugeben | {stops} Blenden zugeben",
+      "doubled": "Das Licht ist schon auf den Film gefiltert, dieses Glas färbt das Bild also nur ein.",
+      "keepLight": "Licht lassen, wie es war",
+      "blind": "Durch dieses Glas sieht der Film fast nichts: Das Bild bleibt schwarz.",
+      "deepYellow": "Dunkelgelb",
+      "deepRed": "Dunkelrot",
+      "yellowGreen": "Gelbgrün",
+      "blue": "Blau",
+      "uv": "UV",
+      "tints": "Ein Filter für Schwarzweißfilm: Auf Farbfilm färbt er das ganze Bild ein.",
+      "meter": "Der Belichtungsmesser liest hindurch {stops} Blende weniger. | Der Belichtungsmesser liest hindurch {stops} Blenden weniger.",
+      "meterMadeUp": "Der Belichtungsmesser liest hindurch {stops} Blende weniger. Deine Belichtung gleicht das aus. | Der Belichtungsmesser liest hindurch {stops} Blenden weniger. Deine Belichtung gleicht das aus.",
+      "all": "Alle Filter",
+      "fewer": "Weniger Filter"
+    },
+    "time": {
+      "title": "Belichtungszeit auf dem Film",
+      "label": "Verschlusszeit",
+      "camera": "Die Kamera hat mit {time} belichtet.",
+      "fine": "Bei dieser Zeit noch kein merklicher Schwarzschildeffekt.",
+      "loses": "Schwarzschildeffekt: Bei dieser langen Zeit verliert der Film {stops} Blende Empfindlichkeit. | Schwarzschildeffekt: Bei dieser langen Zeit verliert der Film {stops} Blenden Empfindlichkeit.",
+      "colour": "Die Schichten verlieren verschieden viel, deshalb kippen auch die Farben.",
+      "made": "Deine Belichtung gleicht das aus.",
+      "add": "{stops} Blende zugeben | {stops} Blenden zugeben",
+      "together": "Mit dem Filter zusammen fehlt {stops} Blende. | Mit dem Filter zusammen fehlen {stops} Blenden.",
+      "same": "Eine andere Zeit ändert hier nicht die Helligkeit, nur wie der Film damit zurechtkommt."
+    },
+    "corners": {
+      "title": "Bildecken",
+      "vignette": "Randabschattung",
+      "vignetteHelp": "Zu den Ecken fällt das Licht ab wie bei einem echten Objektiv. Das passiert vor dem Film, Korn und Tonwerte ändern sich also mit.",
+      "stops": "Blenden"
+    },
+    "process": {
+      "title": "Prozess",
+      "reset": "Entwicklung zurücksetzen",
+      "note": "{process}, {time} min bei {celsius} °C",
+      "push": "Push {stops}",
+      "pull": "Pull {stops}",
+      "firstDeveloper": "Zeit im Erstentwickler",
+      "bypass": "Bleichbad-Überbrückung {percent}",
+      "agitation": {
+        "continuous": "ständig bewegt",
+        "normal": "normal bewegt",
+        "reduced": "selten bewegt",
+        "stand": "Standentwicklung"
+      },
+      "estimated": "Zeit geschätzt: Für diesen Film ist keine veröffentlicht.",
+      "at": "bei {celsius} °C"
+    },
+    "push": {
+      "label": "Pushen und Pullen",
+      "normal": "Normal",
+      "pushStep": "Push {stops}",
+      "pullStep": "Pull {stops}",
+      "normalNote": "Nach Datenblatt. Push entwickelt länger und rettet unterbelichteten Film, Pull kürzer und zähmt überbelichteten.",
+      "pushNote": "Länger im Entwickler: mehr Kontrast und Korn. Gedacht für Film, der wie ISO {iso} belichtet wurde.",
+      "pullNote": "Kürzer im Entwickler: weicher und feiner. Gedacht für Film, der wie ISO {iso} belichtet wurde."
+    },
+    "temperature": {
+      "label": "Temperatur",
+      "standard": "{celsius} °C ist der Standard für diesen Prozess.",
+      "warmer": "Wärmer arbeitet schneller: In gleicher Zeit wirkt das wie {stops} Blende Push. | Wärmer arbeitet schneller: In gleicher Zeit wirkt das wie {stops} Blenden Push.",
+      "colder": "Kälter arbeitet langsamer: In gleicher Zeit wirkt das wie {stops} Blende Pull. | Kälter arbeitet langsamer: In gleicher Zeit wirkt das wie {stops} Blenden Pull."
+    },
+    "developer": {
+      "title": "Entwickler",
+      "label": "Entwickler",
+      "minutes": "{time} min",
+      "approx": "etwa {time} min",
+      "reference": "Standard für diesen Film",
+      "standardName": "Entwickler des Films",
+      "standardText": "Mit diesem Entwickler wurde das Datenblatt des Films gemessen.",
+      "times": "Zeiten mit deinem Push oder Pull, angesetzt bei {celsius} °C."
+    },
+    "agitation": {
+      "label": "Bewegung",
+      "continuous": "Ständig",
+      "normal": "Normal",
+      "reduced": "Selten",
+      "stand": "Stand",
+      "note": {
+        "continuous": "Überall immer frischer Entwickler: gleichmäßig, voller Kontrast, kaum Kanteneffekt.",
+        "normal": "Ab und zu kippen, wie in den meisten Datenblättern.",
+        "reduced": "Der Entwickler ermüdet, wo viel entwickelt wird: Lichter bleiben zurück, Kanten werden knackiger.",
+        "stand": "Standentwicklung: starker Ausgleich und Kantenlinien. Die Lichter bleiben weich."
+      },
+      "how": "Kipprhythmus"
+    },
+    "bleach": {
+      "title": "Bleichbad",
+      "label": "Bleichbad überbrücken",
+      "help": "Das Bleichbad nimmt beim Farbfilm normalerweise alles Silber heraus. Lässt man es aus, bleibt Silber neben den Farbstoffen.",
+      "off": "Normal gebleicht: Nur Farbstoff bleibt im Film.",
+      "on": "Silber bleibt neben dem Farbstoff: härterer Kontrast, blassere Farben, tiefere Schatten.",
+      "normal": "Normal",
+      "skipped": "Ausgelassen"
+    },
+    "curve": {
+      "title": "Schwärzungskurve",
+      "standard": "Standardentwicklung",
+      "note": "Je steiler die Kurve, desto mehr Kontrast.",
+      "label": "Schwärzungskurven, Dichte über Belichtung",
+      "compare": "Je steiler die Kurve, desto mehr Kontrast. Vergleiche mit der dünnen Standardlinie.",
+      "agitation": "Die Bewegung zeigt sich auf gleichmäßigem Grau kaum, schau auf die Kanten im Bild."
+    },
+    "undo": {
+      "exposure": "Belichtung",
+      "light": "Weißabgleich",
+      "filter": "Filter",
+      "time": "Belichtungszeit",
+      "vignette": "Randabschattung",
+      "push": "Pushen und Pullen",
+      "temperature": "Temperatur",
+      "developer": "Entwickler",
+      "agitation": "Bewegung",
+      "bleach": "Bleichbad"
+    },
+    "missingFilm": {
+      "what": "Der Film dieses Fotos ist nicht mehr auf diesem Gerät.",
+      "next": "Lege einen anderen ein, um es weiter zu belichten und zu entwickeln."
+    }
+  }
+}

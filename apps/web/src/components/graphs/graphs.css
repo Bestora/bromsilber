@@ -1,0 +1,53 @@
+/*
+ * Shared look of the graphs. Chrome uses the tokens only. The six literals below are not interface colours but the
+ * light and dyes a line stands for; in the safelight theme they give way to the ink and lines differ by dash pattern.
+ */
+.g-graph { display: grid; gap: 4px; min-width: 0; color: var(--ink); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.g-graph text { font: 500 12px/1 var(--font, 'Archivo Variable', sans-serif); font-stretch: 80%; font-variant-numeric: tabular-nums; }
+.g-graph .g-tick { fill: var(--ink-soft); }
+.g-graph .g-title { fill: var(--ink-soft); }
+.g-graph .g-label { fill: var(--ink); font-weight: 700; }
+/* Text that may cross a line gets a halo in the colour behind it (`--graph-surface` on other surfaces than a panel). */
+.g-graph .g-halo { paint-order: stroke; stroke: var(--graph-surface, var(--panel)); stroke-width: 3px; stroke-linejoin: round; }
+.g-graph .g-grid { stroke: var(--groove); stroke-width: 1; opacity: 0.4; shape-rendering: crispEdges; }
+.g-graph .g-axis { stroke: var(--groove); stroke-width: 1; shape-rendering: crispEdges; }
+.g-graph .g-mark { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
+.g-graph .g-cursor { stroke: var(--ink); stroke-width: 1; }
+.g-graph .g-casing, .g-graph .g-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.g-graph .g-casing { stroke: var(--ink); stroke-width: 4.5; }
+.g-graph .g-line { stroke: var(--c, var(--ink)); stroke-width: 2.25; }
+.g-graph .g-dot { fill: var(--c, var(--ink)); stroke: var(--ink); stroke-width: 1.25; }
+/* 0.6 keeps the second curve above 3:1 against the panel while clearly second. */
+.g-graph .g-faint { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.6; }
+.g-graph .g-handle { fill: var(--panel-raised); stroke: var(--ink); stroke-width: 2; }
+.g-graph .g-empty { fill: var(--ink-soft); }
+
+.g-c-ink { --c: var(--ink); }
+.g-c-red { --c: #c00000; }
+.g-c-green { --c: #00d070; }
+.g-c-blue { --c: #0038ff; }
+.g-c-cyan { --c: #00c8dc; }
+.g-c-magenta { --c: #dc0a96; }
+.g-c-yellow { --c: #ffdc00; }
+
+:root[data-theme='safelight'] .g-graph [class*='g-c-'],
+:root[data-theme='safelight'] .g-graph [style*='--c'] { --c: var(--ink) !important; }
+:root[data-theme='safelight'] .g-graph .g-casing { display: none; }
+:root[data-theme='safelight'] .g-graph .g-grid { opacity: 1; }
+:root[data-theme='safelight'] .g-graph .g-d1 .g-line { stroke-dasharray: 7 4; }
+:root[data-theme='safelight'] .g-graph .g-d2 .g-line { stroke-dasharray: 1.5 4; }
+:root[data-theme='safelight'] .g-graph .g-d3 .g-line { stroke-dasharray: 9 3 1.5 3; }
+
+/* Lines that are all drawn in ink differ by dash pattern in every theme. */
+.g-graph .g-c-ink.g-d1 .g-line { stroke-dasharray: 7 4; }
+.g-graph .g-c-ink.g-d2 .g-line { stroke-dasharray: 1.5 4; }
+.g-graph .g-c-ink.g-d3 .g-line { stroke-dasharray: 9 3 1.5 3; }
+.g-graph .g-c-ink .g-casing { display: none; }
+
+.g-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (forced-colors: active) {
+  .g-graph .g-line, .g-graph .g-faint, .g-graph .g-cursor, .g-graph .g-mark { stroke: CanvasText; }
+  .g-graph .g-casing { display: none; }
+  .g-graph text { fill: CanvasText; }
+}

@@ -1,0 +1,109 @@
+{
+  "viewer": {
+    "label": "Picture, frame {frame}",
+    "labelEmpty": "Picture",
+    "keys": "Plus and minus zoom. Arrow keys move the zoomed picture; left and right change frames when the whole picture is in view. 0 fits, Z switches between fit and 100 %, G shows the grain, hold C to see the picture without film, S splits, H shows the histogram.",
+    "zoom": {
+      "button": "Zoom, {zoom}",
+      "fit": "Fit",
+      "grain": "Single crystals",
+      "announce": "View: {zoom}",
+      "wide": "{width} wide"
+    },
+    "compare": {
+      "button": "Without film",
+      "hold": "Hold to see the picture without film (C)",
+      "hint": "Keep it pressed to see the picture without film.",
+      "split": "Split view",
+      "without": "Without film",
+      "with": "With film",
+      "handle": "Split line: without film on the left",
+      "splitShort": "Split",
+      "handleValue": "{percent} % without film"
+    },
+    "view": {
+      "button": "View",
+      "final": "Finished picture",
+      "exposure": "Exposure on film",
+      "halation": "Halation only",
+      "bath": "Developer exhaustion",
+      "negative": "Negative",
+      "back": "Show the finished picture",
+      "about": {
+        "exposure": "The light that reached the film, before development.",
+        "halation": "Only the light that bounced back from the film base.",
+        "bath": "Where developing used up the developer.",
+        "negative": "The developed film itself, before scanning or printing."
+      }
+    },
+    "histogram": {
+      "button": "Histogram"
+    },
+    "scale": "Scale: this line is {length} on the film",
+    "locator": "Visible part of the frame. Fit the whole picture",
+    "micro": {
+      "title": "Microscope",
+      "show": "Show",
+      "crystals": "Crystals",
+      "clouds": "Dye clouds",
+      "silver": "Silver",
+      "crystalsAbout": "Before development. Dark crystals will form the image.",
+      "cloudsAbout": "The developed film, light shining through.",
+      "layers": "Layers sensitive to",
+      "line": "{count} crystals in view, median {size}",
+      "drawing": "Drawing crystals",
+      "layer": {
+        "red": "Red",
+        "green": "Green",
+        "blue": "Blue",
+        "panchromatic": "Panchromatic",
+        "orthochromatic": "Orthochromatic"
+      },
+      "layerAbout": {
+        "red": "Red-sensitive layer",
+        "green": "Green-sensitive layer",
+        "blue": "Blue-sensitive layer",
+        "panchromatic": "Panchromatic layer",
+        "orthochromatic": "Orthochromatic layer"
+      },
+      "dyeLayers": "Dye layers",
+      "dye": {
+        "yellow": "Yellow",
+        "magenta": "Magenta",
+        "cyan": "Cyan"
+      },
+      "forms": {
+        "yellow": "{layer}, forms yellow dye",
+        "magenta": "{layer}, forms magenta dye",
+        "cyan": "{layer}, forms cyan dye"
+      }
+    },
+    "empty": {
+      "title": "No picture open",
+      "text": "Choose a frame on the roll, or add RAW files or JPEGs there.",
+      "action": "Go to the roll"
+    },
+    "loading": "Reading the file",
+    "fileError": {
+      "title": "This file could not be opened",
+      "action": "Try again"
+    },
+    "renderError": {
+      "title": "The picture could not be rendered",
+      "action": "Try again"
+    },
+    "tour": {
+      "button": "Zoom to the crystals",
+      "menu": "Guided zoom to the crystals",
+      "title": "Guided zoom",
+      "frame": "This is the whole frame. Its long side measures {length} on the film.",
+      "grain": "Closer in, smooth tones break up into pixels and grain.",
+      "crystals": "Each speck is one silver halide crystal. The dark ones caught enough light to be developed.",
+      "step": "Step {step} of 3",
+      "stop": "Stop",
+      "next": "Next",
+      "done": "Done",
+      "back": "Show the whole picture"
+    }
+  }
+}

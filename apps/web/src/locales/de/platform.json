@@ -1,0 +1,18 @@
+{
+  "platform.update.ready": "Eine neue Version von bromsilber ist da.",
+  "platform.update.readyBusy": "Eine neue Version ist da. Beim Neuladen beginnt das laufende Bild von vorn.",
+  "platform.update.reload": "Neu laden",
+  "platform.update.later": "Später",
+  "platform.notice": "Hinweis",
+  "platform.install.offer": "bromsilber installieren, um Fotos direkt aus Dateien und anderen Apps darin zu öffnen.",
+  "platform.install.accept": "Installieren",
+  "platform.install.later": "Jetzt nicht",
+  "platform.install.ios": "Zum Installieren auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Die installierte App beginnt mit einer eigenen, leeren Rolle.",
+  "platform.install.iosDone": "Verstanden",
+  "platform.offlineReady": "bromsilber läuft jetzt auch ohne Netz.",
+  "platform.incoming.filmAdded": "{name} steht jetzt im Filmregal.",
+  "platform.incoming.unsupported": "{name} ist weder ein Foto noch eine Filmdatei.",
+  "platform.incoming.unsupportedMany": "{count} Dateien sind weder Fotos noch Filmdateien.",
+  "platform.incoming.emptyShare": "Nichts zu öffnen: Beim Teilen kam keine Datei an. Bitte das Foto selbst teilen, nicht einen Link darauf.",
+  "platform.incoming.failedShare": "Die geteilten Dateien konnten nicht gespeichert werden. Bitte Speicherplatz freimachen und noch einmal teilen."
+}

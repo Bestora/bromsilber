@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "adox-cms-20-ii",
+  "name": "Adox CMS 20 II",
+  "maker": "Adox",
+  "description": "Ultra-high-resolution, practically grainless orthopanchromatic document film on clear PET, made pictorial with the dedicated low-contrast developer ADOTECH. Slow (EI 12 to 20) and contrasty, with a slight sag in the shadows at the higher ratings and very high sharpness.",
+  "kind": "bw-negative",
+  "iso": 20,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 100,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.04848],[390,0.04848],[400,0.04848],[410,0.04848],[420,0.04848],[430,0.04848],[440,0.04848],[450,0.04848],[460,0.04848],[470,0.04848],[480,0.04848],[490,0.04848],[500,0.04848],[510,0.04848],[520,0.04848],[530,0.04848],[540,0.04848],[550,0.04848],[560,0.04848],[570,0.04848],[580,0.04848],[590,0.04848],[600,0.04848],[610,0.04848],[620,0.04848],[630,0.04848],[640,0.04848],[650,0.04848],[660,0.04848],[670,0.04848],[680,0.04848],[690,0.04848],[700,0.04848],[710,0.04848],[720,0.04848],[730,0.04848]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0.269],[402.3,0.269],[409.3,0.195],[418,0.086],[424.3,0.026],[430.7,-0.034],[438.5,-0.121],[439.5,-0.127],[447.1,-0.198],[452.1,-0.236],[456.4,-0.263],[457,-0.271],[458.8,-0.28],[464.2,-0.326],[469.5,-0.367],[471.5,-0.372],[473.9,-0.389],[478.8,-0.397],[483,-0.383],[487.3,-0.337],[488.5,-0.329],[490.7,-0.302],[496.9,-0.184],[503.2,-0.067],[509.3,0.059],[515.5,0.187],[517.5,0.214],[519,0.22],[527,0.217],[529.8,0.195],[532.9,0.162],[540.9,0.053],[543.5,0.026],[547.8,-0.037],[552.2,-0.091],[553.3,-0.091],[553.9,-0.089],[556.7,-0.05],[557.6,-0.034],[563.2,0.046],[568.8,0.13],[577.1,0.236],[585.5,0.348],[589.2,0.383],[592.4,0.383],[594.3,0.362],[595.7,0.337],[602.4,0.203],[603.4,0.138],[604.6,0.086],[612.6,-0.229],[620.6,-0.547],[621.2,-0.67],[628.4,-0.94],[635.6,-1.201],[642.7,-1.467]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 20.98,
+          "diameterUm": 0.2041,
+          "sizeSpread": 0.296,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1358,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.269,
+          "densityPerCrystal": 0.06532
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 46.9,
+          "diameterUm": 0.1316,
+          "sizeSpread": 0.312,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04713,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.08,
+          "densityPerCrystal": 0.03222
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 55.53,
+          "diameterUm": 0.08493,
+          "sizeSpread": 0.307,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01257,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 4.31,
+          "densityPerCrystal": 0.0175
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "adotech",
+    "minutes": 11,
+    "celsius": 24,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00147,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#20242a","#c9a24a"],
+    "edgeText": "ADOX CMS 20 II"
+  },
+  "provenance": {
+    "datasheets": ["adox-cms-20-ii"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "low",
+    "fitError": 0.00236
+  }
+}

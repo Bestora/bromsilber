@@ -1,0 +1,30 @@
+{
+  "schema": "developer/1",
+  "id": "d-76",
+  "name": "Kodak D-76 / Ilford ID-11 (stock)",
+  "description": "The all-round metol-hydroquinone developer everything else is compared with: full speed, moderate grain, gentle highlights.",
+  "activity": 1.0,
+  "thresholdShift": 0,
+  "solvent": 0.5,
+  "exhaustion": 1.0,
+  "acutance": 1.0,
+  "fog": 1.0,
+  "times": {
+    "adox-chs-100-ii": 6.5,
+    "fuji-neopan-acros-100-ii": 7.25,
+    "ilford-delta-100": 9,
+    "ilford-delta-400": 9.5,
+    "ilford-fp4-plus": 8,
+    "ilford-hp5-plus": 7.5,
+    "ilford-ortho-plus": 8,
+    "ilford-pan-f-plus": 6.5,
+    "ilford-sfx-200": 10,
+    "kentmere-400": 9.5,
+    "kodak-5222": 7,
+    "kodak-t-max-100": 6.5,
+    "kodak-t-max-400": 7.5,
+    "kodak-t-max-p3200": 11.5,
+    "kodak-tri-x-400": 6.75,
+    "rollei-retro-80s": 9
+  }
+}

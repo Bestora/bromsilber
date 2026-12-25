@@ -1,0 +1,191 @@
+{
+  "develop": {
+    "noPhoto": "Open a photo to expose and develop it.",
+    "expose": {
+      "title": "Exposure",
+      "reset": "Reset",
+      "resetAll": "Reset exposure settings",
+      "ratedAs": "{film} exposed like",
+      "atBox": "Box speed, as the meter reads this scene.",
+      "atMeter": "Exactly as the meter reads this scene.",
+      "over": "{stops} stop more than a normal exposure. | {stops} stops more than a normal exposure.",
+      "under": "{stops} stop short of a normal exposure. | {stops} stops short of a normal exposure.",
+      "filterCounted": "The filter’s {stops} stop is counted. | The filter’s {stops} stops are counted.",
+      "slider": "Exposure compensation",
+      "meter": "Meter",
+      "curveTitle": "Where the tones land",
+      "curveNote": "The grey hill is this scene, mostly {from} to {to} stops from mid grey. What lies on the flat ends of the curve loses detail.",
+      "curveNoteReversal": "The grey hill is this scene, mostly {from} to {to} stops from mid grey. On slide film, what lies past the ends of the curve turns black or clear.",
+      "stop": "stop",
+      "timeCounted": "The {stops} stop lost to the long time is counted. | The {stops} stops lost to the long time are counted.",
+      "bothCounted": "Filter and long exposure are counted.",
+      "blind": "The filter lets almost no light through to this film.",
+      "curveGone": "This scene lies far below what the film can record."
+    },
+    "light": {
+      "title": "Light and white balance",
+      "label": "Colour of the light",
+      "film": "As it was",
+      "corrected": "Filtered to the film",
+      "filmDaylight": "The film is balanced for {kelvin} K daylight. Lamp light stays orange and shade stays blue.",
+      "filmTungsten": "The film is balanced for {kelvin} K lamp light. Daylight turns blue, as it does on real tungsten film.",
+      "corrected_note": "The light is matched to the film’s {kelvin} K, as a conversion filter would. Greys stay neutral.",
+      "warmth": "Warmth",
+      "warmthHelp": "Shifts the light in mired, like warming and cooling filters. Plus is warmer.",
+      "tint": "Tint",
+      "tintHelp": "Plus goes towards magenta, minus towards green.",
+      "filmBw": "The light keeps its colour. Under lamps, reds come out lighter and blues darker.",
+      "correctedBw": "The light is matched to the film’s {kelvin} K, so colours turn into the greys the data sheet promises."
+    },
+    "filter": {
+      "title": "Filter on the lens",
+      "label": "Filter",
+      "none": "None",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "red": "Red",
+      "green": "Green",
+      "f85b": "85B",
+      "f80a": "80A",
+      "f81a": "81A",
+      "about": {
+        "none": "Nothing in front of the lens.",
+        "yellow": "Darkens a blue sky a little, so clouds stand out.",
+        "orange": "Darker sky, lighter skin, less haze.",
+        "red": "Nearly black sky and hard contrast. Foliage goes dark.",
+        "green": "Foliage comes out much lighter, red things nearly black.",
+        "f85b": "Makes daylight fit tungsten film.",
+        "f80a": "Makes lamp light fit daylight film.",
+        "f81a": "A slight warming for shade and overcast days.",
+        "deepYellow": "Between yellow and orange: a clearly darker sky.",
+        "deepRed": "The strongest red here: black sky, dark foliage, the hardest contrast.",
+        "yellowGreen": "Lighter leaves and natural skin in daylight.",
+        "blue": "Darkens reds and yellows, lightens sky and haze.",
+        "uv": "Holds back ultraviolet haze. The simulation starts at 380 nm, so it changes very little."
+      },
+      "swallows": "Swallows {stops} stop on this film. | Swallows {stops} stops on this film.",
+      "madeUp": "Swallows {stops} stop on this film. Your exposure makes up for it. | Swallows {stops} stops on this film. Your exposure makes up for it.",
+      "add": "Add {stops} stop | Add {stops} stops",
+      "doubled": "The light is already filtered to the film, so this glass only tints the picture.",
+      "keepLight": "Keep the light as it was",
+      "blind": "This film hardly sees through this glass: the picture stays black.",
+      "deepYellow": "Deep yellow",
+      "deepRed": "Deep red",
+      "yellowGreen": "Yellow-green",
+      "blue": "Blue",
+      "uv": "UV",
+      "tints": "A filter for black-and-white film: on colour film it tints the whole picture.",
+      "meter": "A light meter reads {stops} stop less through it. | A light meter reads {stops} stops less through it.",
+      "meterMadeUp": "A light meter reads {stops} stop less through it. Your exposure makes up for it. | A light meter reads {stops} stops less through it. Your exposure makes up for it.",
+      "all": "All filters",
+      "fewer": "Fewer filters"
+    },
+    "time": {
+      "title": "Exposure time on film",
+      "label": "Shutter time",
+      "camera": "The camera shot this at {time}.",
+      "fine": "No noticeable reciprocity failure at this time.",
+      "loses": "Reciprocity failure: in this long exposure the film loses {stops} stop of speed. | Reciprocity failure: in this long exposure the film loses {stops} stops of speed.",
+      "colour": "The layers lose unequally, so colours shift too.",
+      "made": "Your exposure makes up for it.",
+      "add": "Add {stops} stop | Add {stops} stops",
+      "together": "With the filter, {stops} stop is missing. | With the filter, {stops} stops are missing.",
+      "same": "Another time here changes no brightness, only how the film copes with it."
+    },
+    "corners": {
+      "title": "Corners",
+      "vignette": "Vignetting",
+      "vignetteHelp": "Light falls off towards the corners, as with a real lens. It happens before the film, so grain and tone change with it.",
+      "stops": "stops"
+    },
+    "process": {
+      "title": "Process",
+      "reset": "Reset development settings",
+      "note": "{process}, {time} min at {celsius} °C",
+      "push": "push {stops}",
+      "pull": "pull {stops}",
+      "firstDeveloper": "Time of the first developer",
+      "bypass": "bleach bypass {percent}",
+      "agitation": {
+        "continuous": "constant agitation",
+        "normal": "normal agitation",
+        "reduced": "reduced agitation",
+        "stand": "stand development"
+      },
+      "estimated": "Estimated time: no published one for this film.",
+      "at": "at {celsius} °C"
+    },
+    "push": {
+      "label": "Push and pull",
+      "normal": "Normal",
+      "pushStep": "Push {stops}",
+      "pullStep": "Pull {stops}",
+      "normalNote": "As the data sheet says. Push develops longer to rescue underexposed film, pull shorter to tame overexposed film.",
+      "pushNote": "Longer in the developer: more contrast and grain. Meant for film exposed like ISO {iso}.",
+      "pullNote": "Shorter in the developer: softer and finer. Meant for film exposed like ISO {iso}."
+    },
+    "temperature": {
+      "label": "Temperature",
+      "standard": "{celsius} °C is the standard for this process.",
+      "warmer": "Warmer works faster: in the same time this acts like a push of {stops} stop. | Warmer works faster: in the same time this acts like a push of {stops} stops.",
+      "colder": "Colder works slower: in the same time this acts like a pull of {stops} stop. | Colder works slower: in the same time this acts like a pull of {stops} stops."
+    },
+    "developer": {
+      "title": "Developer",
+      "label": "Developer",
+      "minutes": "{time} min",
+      "approx": "about {time} min",
+      "reference": "Standard for this film",
+      "standardName": "Film’s own developer",
+      "standardText": "The developer the data sheet of this film is measured with.",
+      "times": "Times with your push or pull, used at {celsius} °C."
+    },
+    "agitation": {
+      "label": "Agitation",
+      "continuous": "Constant",
+      "normal": "Normal",
+      "reduced": "Reduced",
+      "stand": "Stand",
+      "note": {
+        "continuous": "Fresh developer everywhere all the time: even, full contrast, hardly any edge effect.",
+        "normal": "Tilted now and then, as on most data sheets.",
+        "reduced": "Developer tires where much develops: highlights are held back and edges get crisper.",
+        "stand": "Left standing: strong compensation and edge lines. Highlights stay soft."
+      },
+      "how": "Moving the tank"
+    },
+    "bleach": {
+      "title": "Bleach",
+      "label": "Bleach bypass",
+      "help": "The bleach step normally removes all silver from colour film. Skipping it leaves silver next to the dyes.",
+      "off": "Normal bleach: only dye stays in the film.",
+      "on": "Silver stays next to the dye: harder contrast, paler colour, deeper shadows.",
+      "normal": "Normal",
+      "skipped": "Skipped"
+    },
+    "curve": {
+      "title": "Characteristic curve",
+      "standard": "standard development",
+      "note": "The steeper the curve, the more contrast.",
+      "label": "Characteristic curves, density over exposure",
+      "compare": "The steeper the curve, the more contrast. Compare with the thin standard line.",
+      "agitation": "Agitation hardly shows on an even grey, look at edges in the picture."
+    },
+    "undo": {
+      "exposure": "exposure",
+      "light": "white balance",
+      "filter": "filter",
+      "time": "exposure time",
+      "vignette": "vignetting",
+      "push": "push and pull",
+      "temperature": "temperature",
+      "developer": "developer",
+      "agitation": "agitation",
+      "bleach": "bleach bypass"
+    },
+    "missingFilm": {
+      "what": "The film of this photo is no longer on this device.",
+      "next": "Load another one to go on exposing and developing it."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "developer/1",
+  "id": "perceptol",
+  "name": "Ilford Perceptol (stock)",
+  "description": "Very fine grain from a lot of silver solvent, paid for with about two thirds of a stop of speed and soft edges.",
+  "activity": 0.63,
+  "thresholdShift": 1.8,
+  "solvent": 0.9,
+  "exhaustion": 0.9,
+  "acutance": 0.8,
+  "fog": 0.8,
+  "times": {
+    "ilford-delta-100": 15,
+    "ilford-fp4-plus": 12,
+    "ilford-pan-f-plus": 14,
+    "ilford-sfx-200": 14.5
+  }
+}

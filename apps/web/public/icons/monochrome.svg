@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- bromsilber: a tabular silver bromide crystal with its latent image speck, on an 18 % grey card. -->
+  <g transform="translate(256 256) scale(0.95) translate(-3 -13)">
+    <mask id="m" maskUnits="userSpaceOnUse" x="-256" y="-256" width="512" height="512"><rect x="-256" y="-256" width="512" height="512" fill="#fff"/><circle cx="18" cy="-97" r="13" fill="#000"/><circle cx="38" cy="-100" r="12" fill="#000"/><circle cx="26" cy="-80" r="12" fill="#000"/><circle cx="45" cy="-82" r="10" fill="#000"/><polyline points="-176,41 -84,139 130,110 182,-7" fill="none" stroke="#000" stroke-width="13"/></mask>
+    <polygon points="-99,-132 46,-152 182,-7 182,31 130,148 -84,177 -176,79 -176,41" fill="#fff" mask="url(#m)"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-mijia-photo-printer",
+  "name": "Xiaomi Mijia Photo Printer (first generation, 6 inch, ZPDYJ01HT)",
+  "technology": "dye-sublimation",
+  "inks": [
+    "yellow",
+    "magenta",
+    "cyan",
+    "protective overcoat"
+  ],
+  "media": [
+    {
+      "id": "dye-6in",
+      "name": "6 in photo paper 100x148 mm",
+      "widthMm": 100,
+      "heightMm": 148,
+      "printWidthMm": 100,
+      "printHeightMm": 148,
+      "dpi": 300,
+      "pxWidth": 1181,
+      "pxHeight": 1748,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.5,
+        "bottom": 1.5
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. Three-colour dye sublimation with automatic lamination, 256 levels per colour."
+  },
+  "howToPrint": {
+    "android": "Mi Home app (the China-region printer may only appear with the app region set to Mainland China). The China spec page also lists printing from a WeChat mini program. Mopria system printing is not documented for this model.",
+    "windows": "Same 2.4 GHz network; add the printer under Settings > Bluetooth & devices > Printers. Paper 100x148 mm, borderless (unverified).",
+    "macos": "Same network; AirPrint printer in the print dialog (inferred from AirPrint support).",
+    "linux": "Same network; try CUPS driverless (IPP/AirPrint). Unverified.",
+    "ios": "AirPrint from the share sheet > Print, or Mi Home."
+  },
+  "disableEnhancements": "In Mi Home use no filter. In system print dialogs switch off auto-enhance if offered and check the crop preview.",
+  "sources": [
+    {
+      "title": "mi.com/photoprinter specs (China)",
+      "url": "https://www.mi.com/photoprinter/specs"
+    },
+    {
+      "title": "China-Gadgets hands-on (German)",
+      "url": "https://www.china-gadgets.de/xiaomi-mijia-foto-drucker"
+    },
+    {
+      "title": "e-catalog listing with model ZPDYJ01HT (seen only as a search excerpt)",
+      "url": "https://e-catalog.co.uk/XIAOMI-MIJIA-PHOTO-PRINTER.htm"
+    }
+  ],
+  "unverified": [
+    "model code ZPDYJ01HT",
+    "overscanMm (estimate)",
+    "unseparated sheet length (perforated tear-off strips)",
+    "howToPrint windows/macos/linux"
+  ]
+}

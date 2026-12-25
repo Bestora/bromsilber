@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "ilford-delta-100",
+  "name": "Ilford Delta 100 Professional",
+  "maker": "Ilford",
+  "description": "Medium-speed black and white film with tabular grains, fine grain and high sharpness, used for pictorial and fine-art work. Broad panchromatic sensitivity up to about 640 nm, with a long, gently rising toe and a straight upper scale.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.08323],[390,0.08323],[400,0.08323],[410,0.08323],[420,0.08323],[430,0.08323],[440,0.08323],[450,0.08323],[460,0.08323],[470,0.08323],[480,0.08323],[490,0.08323],[500,0.08323],[510,0.08323],[520,0.08323],[530,0.08323],[540,0.08323],[550,0.08323],[560,0.08323],[570,0.08323],[580,0.08323],[590,0.08323],[600,0.08323],[610,0.08323],[620,0.08323],[630,0.08323],[640,0.08323],[650,0.08323],[660,0.08323],[670,0.08323],[680,0.08323],[690,0.08323],[700,0.08323],[710,0.08323],[720,0.08323],[730,0.08323]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[355,-0.155],[358,-0.146],[362,-0.13],[367,-0.104],[372,-0.076],[378,-0.043],[385,-0.014],[392,0],[400,-0.002],[410,-0.025],[420,-0.065],[430,-0.116],[440,-0.171],[450,-0.225],[460,-0.279],[470,-0.333],[480,-0.392],[490,-0.457],[500,-0.517],[510,-0.553],[520,-0.563],[530,-0.559],[540,-0.556],[550,-0.559],[560,-0.571],[570,-0.594],[580,-0.631],[590,-0.688],[600,-0.742],[608,-0.764],[616,-0.765],[622,-0.767],[627,-0.794],[630,-0.843],[633,-0.956],[637,-1.108],[641,-1.255],[645,-1.395],[649,-1.525],[653,-1.639]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 12.98,
+          "diameterUm": 0.784,
+          "sizeSpread": 0.218,
+          "aspectRatio": 7.13,
+          "habit": "tabular",
+          "quantumEfficiency": 0.1138,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 0.401,
+          "densityPerCrystal": 0.09717
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 29.02,
+          "diameterUm": 0.5058,
+          "sizeSpread": 0.233,
+          "aspectRatio": 4.6,
+          "habit": "tabular",
+          "quantumEfficiency": 0.03975,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 1.6,
+          "densityPerCrystal": 0.0564
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 34.37,
+          "diameterUm": 0.3263,
+          "sizeSpread": 0.216,
+          "aspectRatio": 2.97,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01415,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 6.41,
+          "densityPerCrystal": 0.06546
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8.5,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0291,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8e6e1","#22262c"],
+    "edgeText": "ILFORD DELTA 100 PROFESSIONAL"
+  },
+  "provenance": {
+    "datasheets": ["ilford-delta-100"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0041
+  }
+}

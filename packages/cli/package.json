@@ -1,0 +1,23 @@
+{
+  "name": "@bromsilber/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Command line: develop RAW files with simulated film.",
+  "bin": {
+    "bromsilber": "./src/bin.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@bromsilber/engine": "*",
+    "@bromsilber/printing": "*",
+    "@bromsilber/raw": "*",
+    "webgpu": "^0.6.2"
+  }
+}

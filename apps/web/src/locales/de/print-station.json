@@ -1,0 +1,208 @@
+{
+  "empty": "Öffne ein Foto von der Rolle, um es abzuziehen.",
+  "close": "Schließen",
+  "stops": "Blenden",
+  "mode": {
+    "title": "Vom Negativ zum Bild",
+    "scan": "Scan",
+    "print": "Abzug",
+    "direct": "Der Film",
+    "scanAbout": "Ein Scanner liest den Film und macht daraus ein Positiv.",
+    "printAbout": "Ein Vergrößerer belichtet durch den Film auf Fotopapier.",
+    "directAbout": "Den entwickelten Film selbst ansehen.",
+    "slide": "Diafilm ist schon ein Positiv, deshalb gibt es keinen Abzug."
+  },
+  "look": {
+    "red": "röter",
+    "green": "grüner",
+    "blue": "blauer",
+    "cyan": "mehr Cyan",
+    "magenta": "mehr Magenta",
+    "magentier": "mehr Magenta",
+    "yellow": "gelber",
+    "redder": "röter",
+    "greener": "grüner",
+    "bluer": "blauer",
+    "cyaner": "mehr Cyan",
+    "yellower": "gelber",
+    "direction": "Zurückdrehen macht das Bild {left}, aufdrehen {right}.",
+    "out": "ohne Filter",
+    "directionUp": "Bei null ist kein Filter im Licht. Aufdrehen macht das Bild {right}."
+  },
+  "scan": {
+    "scanner": "Scanner",
+    "colour": "Farbbalance",
+    "red": "Rot",
+    "green": "Grün",
+    "blue": "Blau",
+    "saturation": "Sättigung",
+    "negative": {
+      "title": "Umkehrung",
+      "profiled": "Neutrale Grautöne",
+      "basic": "Farben des Films",
+      "profiledAbout": "Der Scanner kennt diesen Film: Grau bleibt von den Schatten bis in die Lichter grau.",
+      "basicAbout": "Nur die orange Maske wird abgezogen. Farbstiche und Charakter des Films bleiben."
+    },
+    "bw": {
+      "title": "Umkehrung",
+      "profiled": "Gleichmäßige Tonwerte",
+      "basic": "Kurve des Films",
+      "profiledAbout": "Die Kurve des Films wird begradigt, bevor die Tonwerte gesetzt werden.",
+      "basicAbout": "Durchhang und Schulter des Films bleiben in Schatten und Lichtern sichtbar."
+    },
+    "slide": {
+      "title": "Farbwiedergabe",
+      "profiled": "Wie auf dem Leuchttisch",
+      "basic": "Blick des Scanners",
+      "profiledAbout": "Mit einem Profil für diesen Film: die Farben entsprechen dem Dia.",
+      "basicAbout": "Die Farbfilter des Scanners ohne Profil."
+    }
+  },
+  "tone": {
+    "title": "Tonwerte",
+    "brightness": "Helligkeit",
+    "contrast": "Kontrast",
+    "black": "Schwarzpunkt",
+    "blackHelp": "Höhere Werte lassen mehr dunkle Töne in reinem Schwarz versinken.",
+    "white": "Weißpunkt",
+    "whiteHelp": "Niedrigere Werte lassen mehr helle Töne zu reinem Weiß ausfressen.",
+    "pureBlack": "Reines Schwarz",
+    "pureWhite": "Reines Weiß"
+  },
+  "direct": {
+    "view": "Ansehen auf",
+    "lightbox": "Leuchttisch",
+    "projection": "Projektor",
+    "lightboxAbout": "Tageslicht von unten, mit der Farbe des Trägers.",
+    "projectionAbout": "Eine Halogenlampe im dunklen Raum; klarer Film ist Weiß.",
+    "negative": "Ein Negativ bleibt hier ein Negativ."
+  },
+  "paper": {
+    "title": "Papier",
+    "black": "Tiefstes Schwarz: Dichte {density}.",
+    "none": "Für diesen Film gibt es kein passendes Papier. Scanne ihn stattdessen.",
+    "surface": {
+      "glossy": "Glänzend",
+      "luster": "Seidenglänzend",
+      "matte": "Matt",
+      "film": "Printfilm für die Projektion"
+    },
+    "all": "Alle {count} Papiere",
+    "fewer": "Weniger zeigen"
+  },
+  "exposure": {
+    "title": "Belichtung",
+    "time": "Schaltuhr des Vergrößerers",
+    "neutral": "Mittelgrau wird bei {base} s neutral",
+    "darker": "{stops} Blende, dunkler | {stops} Blenden, dunkler",
+    "lighter": "{stops} Blende, heller | {stops} Blenden, heller",
+    "shorter": "Kürzer belichten, hellerer Abzug",
+    "longer": "Länger belichten, dunklerer Abzug",
+    "step": "Schritt in Blenden",
+    "back": "Zurück auf {base} s"
+  },
+  "head": {
+    "title": "Farbmischkopf",
+    "about": "Ein Filter hält Licht seiner Farbe zurück, und das Papier antwortet mit der Farbe am jeweiligen Ende.",
+    "yellow": "Gelbfilter",
+    "magenta": "Magentafilter",
+    "cyan": "Cyanfilter"
+  },
+  "grade": {
+    "title": "Kontrast",
+    "label": "Gradation",
+    "about": "00 ist am weichsten, 5 am härtesten. 2 ist normal."
+  },
+  "preflash": {
+    "title": "Vorbelichtung",
+    "label": "Stärke",
+    "help": "Eine kurze, gleichmäßige Belichtung vor dem Abzug. Sie bändigt helle Lichter. Bei 100 % zeigt weißes Papier gerade den ersten Ton."
+  },
+  "local": {
+    "title": "Abwedeln und Nachbelichten",
+    "about": "Abwedeln hält Licht zurück und macht eine Stelle heller. Nachbelichten gibt mehr Licht und macht sie dunkler.",
+    "shape": "Form",
+    "circle": "Kreis",
+    "gradient": "Verlauf",
+    "dodge": "Abwedeln",
+    "burn": "Nachbelichten",
+    "dodgeName": "Abwedeln {number}",
+    "burnName": "Nachbelichten {number}",
+    "remove": "Bereich entfernen",
+    "removeName": "{name} entfernen",
+    "stops": "Belichtung",
+    "radius": "Radius",
+    "length": "Länge des Verlaufs",
+    "softness": "Weiche Kante",
+    "angle": "Winkel",
+    "outlines": "Umrisse im Bild",
+    "moveDodge": "Abwedeln {number}, {stops} Blenden. Pfeiltasten verschieben.",
+    "moveBurn": "Nachbelichten {number}, {stops} Blenden. Pfeiltasten verschieben.",
+    "resize": "Radius von Bereich {number}. Pfeiltasten ändern ihn.",
+    "turn": "Verlauf von Bereich {number}. Links und rechts drehen, hoch und runter ändern die Länge."
+  },
+  "strip": {
+    "title": "Probestreifen",
+    "make": "Probestreifen machen",
+    "makeFilter": "Filterstreifen",
+    "makeGrade": "Gradationsstreifen",
+    "vary": "Variieren",
+    "kind": {
+      "exposure": "Zeit",
+      "yellow": "Gelb",
+      "magenta": "Magenta",
+      "cyan": "Cyan",
+      "grade": "Gradation"
+    },
+    "step": {
+      "stops": "Blenden je Streifen",
+      "filter": "Filterwerte zwischen den Streifen",
+      "grade": "Je Streifen"
+    },
+    "halfGrade": "Halbe Gradation",
+    "fullGrade": "Ganze Gradation",
+    "ends": {
+      "exposure": {
+        "from": "Heller",
+        "to": "Dunkler"
+      },
+      "yellow": {
+        "from": "Gelber",
+        "to": "Blauer"
+      },
+      "magenta": {
+        "from": "Mehr Magenta",
+        "to": "Grüner"
+      },
+      "cyan": {
+        "from": "Mehr Cyan",
+        "to": "Röter"
+      },
+      "grade": {
+        "from": "Weicher",
+        "to": "Härter"
+      }
+    },
+    "use": "{value} übernehmen",
+    "keep": "{value}, die jetzige Einstellung. Beibehalten.",
+    "developing": "Entwickle {done} von {total}",
+    "tap": "Tippe auf den Streifen, der stimmt.",
+    "failed": "Der Probestreifen ließ sich nicht machen.",
+    "retry": "Noch einmal"
+  },
+  "ring": {
+    "title": "Ringtest",
+    "make": "Ringtest",
+    "now": "Jetzt",
+    "keep": "Der jetzige Abzug. Beibehalten.",
+    "use": "{look}: {filter}",
+    "short": {
+      "yellow": "Y",
+      "magenta": "M",
+      "cyan": "C"
+    },
+    "tap": "Tippe auf den Abzug mit der besten Farbe.",
+    "failed": "Der Ringtest ließ sich nicht machen.",
+    "step": "Filterwerte je Schritt"
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "datasheet/1",
+ "id": "fuji-superia-reala",
+ "name": "Fuji Superia Reala",
+ "manufacturer": "Fujifilm",
+ "kind": "color-negative",
+ "process": "C-41",
+ "iso": 100,
+ "years": [null, 2013],
+ "balanceKelvin": 5500,
+ "densitometry": "status-M",
+ "curves": {
+  "red": [[-3.6414,0.2802],[-3.4845,0.2886],[-3.3276,0.2966],[-3.1719,0.3054],[-3.0166,0.3172],[-2.8598,0.3347],[-2.7056,0.3579],[-2.5491,0.3826],[-2.3921,0.4078],[-2.2377,0.4403],[-2.0812,0.4869],[-1.9254,0.5494],[-1.7688,0.6275],[-1.6124,0.7191],[-1.4582,0.8178],[-1.3024,0.9203],[-1.144,1.0265],[-0.9885,1.132],[-0.833,1.238],[-0.6776,1.3438],[-0.5221,1.449],[-0.3669,1.5528],[-0.211,1.6558],[-0.0544,1.7583],[0.1017,1.8601],[0.2581,1.9616],[0.4124,2.0614]],
+  "green": [[-3.6232,0.4915],[-3.4645,0.4936],[-3.3079,0.5029],[-3.1514,0.5191],[-2.9948,0.5423],[-2.8362,0.5728],[-2.6806,0.6072],[-2.5223,0.6418],[-2.365,0.684],[-2.2078,0.7397],[-2.0515,0.812],[-1.8953,0.8914],[-1.7377,0.9803],[-1.5803,1.0843],[-1.4239,1.1916],[-1.2656,1.2963],[-1.1091,1.4013],[-0.9514,1.5082],[-0.7962,1.6129],[-0.6378,1.7169],[-0.4808,1.8171],[-0.325,1.9191],[-0.1653,2.025],[-0.0092,2.1291],[0.1462,2.2334],[0.3032,2.3392]],
+  "blue": [[-3.6414,0.9685],[-3.4771,0.9685],[-3.3207,0.9699],[-3.1673,0.9728],[-3.0092,0.9781],[-2.8498,0.9869],[-2.695,1.0003],[-2.5386,1.0226],[-2.3802,1.0626],[-2.223,1.1287],[-2.0648,1.2001],[-1.9072,1.2755],[-1.75,1.3582],[-1.5926,1.4504],[-1.4351,1.5519],[-1.2766,1.6592],[-1.1187,1.7643],[-0.9616,1.8677],[-0.8037,1.9716],[-0.647,2.0764],[-0.4888,2.1865],[-0.3326,2.2956],[-0.1729,2.4066],[-0.0167,2.5149],[0.141,2.6239],[0.2971,2.7316]]
+ },
+ "curvesNote": "Exposure axis absolute as printed in Fujifilm data sheet AF3-967E, processing CN-16 ('log H (lux-seconds)', daylight exposure 1/125 s, Status M). Vector Bezier paths of the PDF, calibrated on the grid lines; not shifted. Check: the ISO 5800 speed point (base+fog+0.15, base+fog = lowest drawn density) of these curves gives ISO 340 against the rated 100; the difference is left as published. Plausibility of the axis: at log H = log10(8/ISO) = -1.10 the red curve reads 1.06; the sheet itself gives 1.02 to 1.20 as the red Status M density of an 18 % grey card.",
+ "spectralSensitivity": {
+  "red": [[555.3,1.01],[564.2,1.267],[572.9,1.509],[581.7,1.745],[590.5,1.96],[595.5,2.068],[599.3,2.134],[608.0,2.251],[616.8,2.326],[625.6,2.364],[630.1,2.368],[634.5,2.351],[638.9,2.312],[643.2,2.251],[647.8,2.15],[652.0,2.021],[654.2,1.928],[656.2,1.829],[660.8,1.523],[662.8,1.402],[665.1,1.29],[667.4,1.19],[669.5,1.113]],
+  "green": [[462.6,0.656],[471.1,1.009],[479.6,1.336],[488.1,1.645],[496.5,1.94],[505.0,2.181],[509.0,2.27],[513.5,2.334],[522.0,2.394],[530.5,2.408],[539.0,2.373],[547.4,2.301],[555.9,2.192],[564.4,2.039],[569.1,1.918],[572.9,1.785],[576.7,1.618],[581.3,1.399],[586.2,1.16],[587.8,1.112],[589.8,1.069]],
+  "blue": [[388.5,2.265],[392.3,2.358],[396.9,2.44],[405.4,2.536],[413.7,2.579],[422.2,2.571],[430.6,2.551],[439.0,2.556],[447.4,2.594],[455.9,2.646],[464.3,2.659],[468.7,2.651],[472.7,2.624],[477.2,2.556],[481.1,2.451],[484.6,2.308],[489.5,2.052],[493.9,1.835],[498.0,1.672],[506.4,1.369],[514.8,1.081]],
+  "cyanLayer": [[462.9,0.665],[471.3,0.857],[479.6,1.06],[488.0,1.258],[496.3,1.432],[500.3,1.492],[504.6,1.535],[513.0,1.573],[521.3,1.565],[525.5,1.54],[529.7,1.501],[533.9,1.448],[538.0,1.381],[546.3,1.211],[554.6,1.0]]
+ },
+ "dyeDensity": {
+  "midscale": [[399.2,1.541],[402.4,1.513],[405.0,1.506],[407.8,1.516],[410.9,1.546],[417.6,1.648],[422.5,1.755],[428.1,1.872],[434.1,1.947],[439.5,1.983],[445.7,2.002],[451.7,2.003],[457.3,1.983],[462.9,1.943],[468.9,1.885],[474.9,1.812],[480.5,1.729],[492.1,1.558],[498.0,1.487],[503.7,1.463],[509.7,1.462],[515.3,1.484],[527.0,1.572],[532.7,1.609],[538.6,1.634],[550.2,1.652],[556.2,1.647],[561.8,1.631],[568.0,1.593],[573.4,1.539],[576.8,1.489],[579.9,1.428],[582.5,1.359],[584.9,1.276],[586.7,1.2],[589.5,1.052],[590.9,0.997],[593.3,0.94],[596.5,0.903],[601.6,0.879],[608.2,0.874],[613.4,0.889],[619.8,0.922],[631.3,1.001],[643.0,1.086],[654.6,1.166],[666.2,1.246],[677.9,1.314],[689.5,1.355],[701.0,1.363],[706.9,1.351],[712.6,1.326],[718.9,1.283],[724.2,1.229]],
+  "dmin": [[401.0,0.861],[406.4,0.82],[412.7,0.801],[417.3,0.804],[424.3,0.84],[436.0,0.895],[447.6,0.91],[459.2,0.888],[470.9,0.853],[482.5,0.812],[494.1,0.767],[505.7,0.722],[517.3,0.686],[529.2,0.653],[540.7,0.622],[552.2,0.594],[563.8,0.578],[575.4,0.552],[587.1,0.476],[598.7,0.397],[610.3,0.33],[621.9,0.287],[633.6,0.27],[645.2,0.276],[656.8,0.284],[668.4,0.299],[680.0,0.314],[691.7,0.32],[703.3,0.32],[714.9,0.314]]
+ },
+ "mtf": {
+  "visual": [[2.73,118.8],[3.35,120.1],[4.12,119.8],[5.06,118.7],[6.21,117.5],[7.64,116.6],[9.37,115.2],[11.5,112.8],[14.12,109.6],[17.37,105.3],[21.29,99.0],[26.2,90.8],[32.18,80.5],[39.45,69.7],[48.49,59.3],[54.67,53.1],[57.74,50.0],[59.48,48.0],[66.85,40.5],[73.05,34.8],[78.88,30.0],[89.72,24.5],[93.49,22.7],[98.83,20.0],[110.18,14.4]]
+ },
+ "granularity": {"rms": 4, "printGrainIndex": null, "note": "Diffuse RMS granularity, 48 um aperture, 12x, at density 1.0 above minimum density (datasheet). Visual value only; no curve against exposure published."},
+ "reciprocity": [{"seconds": 1, "stops": 0, "filter": null}, {"seconds": 4, "stops": 0.33, "filter": null}, {"seconds": 16, "stops": 1, "filter": null}],
+ "physical": {"baseMaterial": "cellulose triacetate", "antihalation": "undercoat", "emulsionThicknessUm": null, "resolvingPower": {"tocLow": 63, "tocHigh": 125}},
+ "character": "Fine-grained, sharp ISO 100 daylight colour negative film with a fourth (cyan-sensitive) layer; faithful, natural colour (also under fluorescent light), soft gradation and generous underexposure latitude, used for portraits, travel and general photography.",
+ "sources": [{"title": "Fujifilm Data Sheet: FUJICOLOR SUPERIA REALA [CS], Ref. AF3-967E (2000-12)", "url": "https://125px.com/docs/film/fuji/superia_reala_datasheet.pdf", "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "mtf", "granularity", "reciprocity", "physical"]}, {"title": "Wikipedia: Fujifilm Superia (discontinuation of Reala 100)", "url": "https://en.wikipedia.org/wiki/Fujifilm_Superia", "usedFor": ["years"]}],
+ "quality": {"curves": "vector", "spectralSensitivity": "vector", "dyeDensity": "vector", "mtf": "vector", "granularity": "datasheet", "notes": "Spectral sensitivity is published only as RELATIVE log sensitivity (reciprocal of J/cm2 for density 1.0 above Dmin, scale bar 1.0): the lower of the two horizontal grid lines is set to 1.0 here, so only differences are meaningful; the sheet does not give an absolute level. The dashed curve of the fourth (cyan-sensitive) layer is stored as spectralSensitivity.cyanLayer. Dye density: only mid-scale (neutral subject) and minimum density are published, no separate cyan/magenta/yellow. MTF: a single visual curve. Reciprocity at 64 s is 'not recommended' by Fujifilm. Base thickness, push processing and introduction year are not published in the sheet and are left out. Years: 135 ended about 2012, 120 about 2013 (secondary sources). The earlier conversion from the MIT dataset had the characteristic curves shifted by about +0.06 log H against the datasheet grid; replaced by the vector data."}
+}

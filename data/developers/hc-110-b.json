@@ -1,0 +1,26 @@
+{
+  "schema": "developer/1",
+  "id": "hc-110-b",
+  "name": "Kodak HC-110 dilution B (1+31)",
+  "description": "Syrup concentrate with short times and a long shelf life; crisp grain, speed close to D-76.",
+  "activity": 1.22,
+  "thresholdShift": 0.2,
+  "solvent": 0.2,
+  "exhaustion": 1.2,
+  "acutance": 1.1,
+  "fog": 0.9,
+  "times": {
+    "adox-chs-100-ii": 5.5,
+    "ilford-delta-100": 6,
+    "ilford-delta-400": 7.5,
+    "ilford-fp4-plus": 9,
+    "ilford-hp5-plus": 5,
+    "ilford-pan-f-plus": 4,
+    "ilford-sfx-200": 9,
+    "kodak-5222": 6,
+    "kodak-t-max-100": 6,
+    "kodak-t-max-p3200": 8.5,
+    "kodak-tri-x-400": 3.75,
+    "rollei-retro-80s": 8
+  }
+}

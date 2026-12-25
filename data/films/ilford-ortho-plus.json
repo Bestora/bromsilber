@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "ilford-ortho-plus",
+  "name": "Ilford Ortho Plus 80",
+  "maker": "Ilford",
+  "description": "Orthochromatic black and white film sensitive to blue and green only (to about 565 nm), so reds and oranges render very dark and blue skies pale. A fine, high-resolution copy film that is also used for portraits and landscapes, rated ISO 80 in daylight and ISO 40 in tungsten light, with contrast adjustable over a wide range by the developer.",
+  "kind": "bw-negative",
+  "iso": 80,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.07355],[390,0.07355],[400,0.07355],[410,0.07355],[420,0.07355],[430,0.07355],[440,0.07355],[450,0.07355],[460,0.07355],[470,0.07355],[480,0.07355],[490,0.07355],[500,0.07355],[510,0.07355],[520,0.07355],[530,0.07355],[540,0.07355],[550,0.07355],[560,0.07355],[570,0.07355],[580,0.07355],[590,0.07355],[600,0.07355],[610,0.07355],[620,0.07355],[630,0.07355],[640,0.07355],[650,0.07355],[660,0.07355],[670,0.07355],[680,0.07355],[690,0.07355],[700,0.07355],[710,0.07355],[720,0.07355],[730,0.07355]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[355,-0.422],[360,-0.345],[365,-0.254],[370,-0.177],[375,-0.109],[380,-0.061],[385,-0.028],[390,-0.008],[395,0],[400,-0.004],[410,-0.033],[420,-0.09],[430,-0.16],[440,-0.229],[450,-0.292],[460,-0.354],[470,-0.422],[480,-0.499],[485,-0.542],[490,-0.589],[495,-0.642],[500,-0.692],[505,-0.732],[510,-0.759],[515,-0.765],[520,-0.755],[525,-0.735],[530,-0.713],[535,-0.7],[540,-0.701],[545,-0.722],[550,-0.772],[553,-0.822],[556,-0.893],[558,-0.959],[560,-1.049],[561,-1.112],[562,-1.186],[563,-1.299],[564,-1.486],[564.7,-1.711]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 12.81,
+          "diameterUm": 0.3842,
+          "sizeSpread": 0.241,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3939,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.666,
+          "densityPerCrystal": 0.08827
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 28.64,
+          "diameterUm": 0.2479,
+          "sizeSpread": 0.261,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.07951,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.167,
+          "densityPerCrystal": 0.05602
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 33.92,
+          "diameterUm": 0.1599,
+          "sizeSpread": 0.292,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0416,
+          "densityPerCrystal": 0.01296
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.75,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 0,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.16
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0256,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8e6e1","#22262c"],
+    "edgeText": "ILFORD ORTHO PLUS 80"
+  },
+  "provenance": {
+    "datasheets": ["ilford-ortho-plus"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00435
+  }
+}

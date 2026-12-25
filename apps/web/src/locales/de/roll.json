@@ -1,0 +1,206 @@
+{
+  "title": "Leuchttisch",
+  "toolbar": {
+    "label": "Werkzeuge am Leuchttisch"
+  },
+  "table": {
+    "label": "Bilder auf dem Leuchttisch"
+  },
+  "count": "{n} Bild | {n} Bilder",
+  "selected": "{n} ausgewählt",
+  "view": {
+    "label": "Ansicht",
+    "strips": "Filmstreifen",
+    "prints": "Bilder"
+  },
+  "storage": {
+    "used": "{size} auf diesem Gerät",
+    "full": "Speicher fast voll: {used} von {quota}"
+  },
+  "action": {
+    "add": "Fotos hinzufügen",
+    "folder": "Ordner",
+    "folderLong": "Ganzen Ordner hinzufügen",
+    "select": "Bilder auswählen",
+    "clear": "Auswahl beenden",
+    "all": "Alle auswählen",
+    "group": "Ausgewählte Bilder",
+    "open": "Öffnen",
+    "copy": "Rezept kopieren",
+    "copyShort": "Kopieren",
+    "copyHelp": "Rezept eines Bildes kopieren: Film, Belichtung, Entwicklung, Abzug (Umschalt+C)",
+    "paste": "Rezept einfügen",
+    "pasteShort": "Einfügen",
+    "pasteHelp": "Kopiertes Rezept auf die ausgewählten Bilder übertragen (Umschalt+V)",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "develop": "In voller Größe entwickeln",
+    "developShort": "Entwickeln",
+    "cancel": "Abbrechen",
+    "ok": "OK",
+    "none": "Auswahl aufheben",
+    "close": "Schließen"
+  },
+  "frame": {
+    "name": "Bild {frame}, {file}",
+    "select": "Bild {frame} auswählen",
+    "notes": "Zur Datei von Bild {frame}"
+  },
+  "status": {
+    "decoding": "Wird gelesen…",
+    "queued": "Wartet",
+    "developing": "Wird entwickelt, {percent}",
+    "new": "Unentwickelt",
+    "error": "Nicht lesbar",
+    "failed": "Fehlgeschlagen",
+    "missing": "Datei fehlt"
+  },
+  "empty": {
+    "headline": "Deine Fotos, auf Film belichtet und Kristall für Kristall entwickelt, direkt auf deinem Gerät.",
+    "next": "Leg Fotos auf oder probier das Beispielmotiv. Dann öffne ein Bild, wähle seinen Film, entwickle und drucke es.",
+    "sample": "Beispielmotiv ausprobieren",
+    "sampleFailed": "Das Beispielmotiv ließ sich nicht laden. Prüf die Verbindung und versuch es noch einmal.",
+    "raw": "Fotografiere in RAW, damit der Film alles Licht bekommt, das die Kamera gesehen hat",
+    "pixel": {
+      "name": "Pixel",
+      "how": "RAW in den Kameraeinstellungen einschalten"
+    },
+    "samsung": {
+      "name": "Samsung",
+      "how": "Mit der App Expert RAW fotografieren"
+    },
+    "iphone": {
+      "name": "iPhone Pro",
+      "how": "In den Einstellungen unter Kamera, Formate Apple ProRAW einschalten"
+    },
+    "camera": {
+      "name": "Kamera",
+      "how": "Bildqualität auf RAW stellen"
+    },
+    "drop": "Du kannst Fotos und Ordner auch auf diesen Tisch ziehen oder einfügen."
+  },
+  "drop": "Loslassen, um sie auf den Leuchttisch zu legen",
+  "import": {
+    "rejected": "{n} Datei wurde nicht aufgenommen | {n} Dateien wurden nicht aufgenommen",
+    "more": "Und {n} weitere.",
+    "emptyFolder": "In diesem Ordner sind keine Bilder.",
+    "filmAdded": "„{name}“ steht jetzt in deinem Filmregal.",
+    "twins": "{n} JPEG weggelassen, weil die RAW-Datei dabei ist. | {n} JPEGs weggelassen, weil die RAW-Dateien dabei sind.",
+    "twinsAdd": "Auch laden",
+    "folderFailed": "Der Ordner ließ sich nicht lesen. Füge die Bilder stattdessen als Dateien hinzu."
+  },
+  "reason": {
+    "unsupported": "Kein Foto. Möglich sind RAW, DNG, JPEG und TIFF.",
+    "video": "Das ist ein Video. Belichten lassen sich nur Standbilder.",
+    "heic": "Dieser Browser kann HEIC nicht lesen. Stell die Kamera auf JPEG (iPhone: Kamera, Formate, Maximale Kompatibilität) oder fotografiere in RAW.",
+    "empty": "Die Datei ist leer. Kopier sie noch einmal von Kamera oder Handy.",
+    "damaged": "Die Datei ist beschädigt. Kopier sie noch einmal von Kamera oder Handy."
+  },
+  "recipe": {
+    "one": "Wähle ein einzelnes Bild, um sein Rezept zu kopieren.",
+    "copied": "Rezept von Bild {frame} kopiert.",
+    "pasted": "Rezept auf {n} Bild übertragen. | Rezept auf {n} Bilder übertragen.",
+    "same": "Diese Bilder haben das Rezept schon.",
+    "none": "Noch kein Rezept kopiert. Wähle ein Bild und dann „Rezept kopieren“."
+  },
+  "duplicated": "{n} Bild dupliziert. | {n} Bilder dupliziert.",
+  "delete": {
+    "title": "{n} Bild löschen? | {n} Bilder löschen?",
+    "text": "Das Bild und sein Rezept werden aus der App entfernt. Anderswo gespeicherte Dateien bleiben. | Die Bilder und ihre Rezepte werden aus der App entfernt. Anderswo gespeicherte Dateien bleiben.",
+    "confirm": "Bild löschen | {n} Bilder löschen"
+  },
+  "trouble": {
+    "title": "{file} ist nicht lesbar",
+    "remove": "Von der Rolle löschen",
+    "failed": "{file} ließ sich nicht entwickeln",
+    "again": "Neu entwickeln",
+    "missing": "Das Original von {file} fehlt",
+    "choose": "Datei neu wählen"
+  },
+  "develop": {
+    "title": "{n} Bild entwickeln | {n} Bilder entwickeln",
+    "start": "{n} Bild entwickeln | {n} Bilder entwickeln",
+    "format": "Dateiformat",
+    "quality": "JPEG-Qualität",
+    "depth": "Farbtiefe je Kanal",
+    "bits": "{n} Bit",
+    "size": "Größe",
+    "full": "Volle Größe",
+    "side": "Lange Seite {n} px",
+    "space": "Farbraum",
+    "spaces": {
+      "srgb": "sRGB (Web und Handy)",
+      "display-p3": "Display P3 (Bildschirme mit großem Farbraum)",
+      "adobe-rgb": "Adobe RGB (Druck)",
+      "prophoto": "ProPhoto (Weiterbearbeitung)",
+      "rec2020": "Rec. 2020"
+    },
+    "saveTo": "Speichern in",
+    "folder": "Ordner",
+    "downloads": "Downloads",
+    "folderChoose": "Ordner wählen",
+    "folderChange": "Anderen Ordner",
+    "folderLater": "Den Ordner wählst du, bevor es losgeht.",
+    "folderRefused": "Der Ordner ließ sich nicht öffnen. Wähle einen anderen oder speichere in Downloads.",
+    "byShare": "Fertige Bilder warten hier. Mit „Teilen“ speicherst du sie in Fotos, Dateien oder einer anderen App.",
+    "byDownload": "Jedes fertige Bild landet in deinen Downloads.",
+    "noEstimate": "Wie lange es dauert, zeigt sich nach dem ersten Bild.",
+    "estimate": {
+      "seconds": "Etwa {n} Sekunden auf diesem Gerät",
+      "minutes": "Etwa {n} Minuten auf diesem Gerät",
+      "hours": "Etwa {n} Stunden auf diesem Gerät"
+    }
+  },
+  "queue": {
+    "label": "Entwicklung",
+    "current": "Entwickle {n} von {total}: {file}",
+    "waiting": "{done} von {total} entwickelt",
+    "measuring": "Das erste Bild wird gestoppt…",
+    "paused": "Angehalten",
+    "left": {
+      "seconds": "noch etwa {n} s",
+      "minutes": "noch etwa {n} min",
+      "hours": "noch etwa {n} h"
+    },
+    "pause": "Anhalten",
+    "resume": "Weiter",
+    "done": "{n} Bild entwickelt | {n} Bilder entwickelt",
+    "inFolder": "Im Ordner „{folder}“ gespeichert",
+    "inDownloads": "In deinen Downloads gespeichert",
+    "folderFailed": "In den Ordner ließ sich nicht schreiben, die Dateien liegen in den Downloads",
+    "toShare": "{n} Bild zum Teilen bereit | {n} Bilder zum Teilen bereit",
+    "share": "{n} Bild teilen | {n} Bilder teilen",
+    "shareSome": "{n} von {total} teilen",
+    "failed": "{n} fehlgeschlagen",
+    "dismiss": "Schließen",
+    "started": "{n} Bild wird entwickelt | {n} Bilder werden entwickelt",
+    "nothing": "Kein Bild entwickelt",
+    "shared": "Geteilt",
+    "saving": "Wird gespeichert…",
+    "downloadInstead": "Stattdessen herunterladen",
+    "skip": "Dieses Bild auslassen",
+    "cancelAll": "Alle abbrechen"
+  },
+  "notes": {
+    "title": "Zu {file}"
+  },
+  "unsaved": {
+    "export": "Bilder exportieren",
+    "unavailable": {
+      "title": "Auf diesem Gerät wird nichts gespeichert",
+      "text": "Dieser Browser lässt die App nichts speichern, wie in einem privaten Fenster. Exportiere, was du behalten willst, bevor du die Seite schließt."
+    },
+    "blocked": {
+      "title": "Schließe die anderen Tabs von bromsilber",
+      "text": "Ein anderer Tab benutzt die Rolle noch mit einer älteren Version der App. Schließe ihn oder lade ihn neu."
+    },
+    "full": {
+      "title": "Der Speicher dieses Geräts ist voll",
+      "text": "Neue Bilder und Änderungen bleiben nur, bis du die Seite schließt. Lösche Bilder, um Platz zu schaffen, oder exportiere, was du behalten willst."
+    },
+    "failed": {
+      "title": "Die Rolle ließ sich nicht speichern",
+      "text": "Die letzten Änderungen können weg sein, wenn du die Seite schließt. Exportiere, was du behalten willst."
+    }
+  }
+}

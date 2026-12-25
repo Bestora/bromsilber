@@ -1,0 +1,15 @@
+{
+  "name": "@bromsilber/raw",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Camera RAW files (CR3, DNG, NEF, ARW, RAF …) to linear sensor data, in WebAssembly.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@bromsilber/engine": "*",
+    "jxl-oxide-wasm": "^0.12.6"
+  }
+}

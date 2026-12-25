@@ -1,0 +1,60 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-portable-photo-printer-1s",
+  "name": "Xiaomi Portable Photo Printer 1S (ZINK, MJKDDYJ02HT)",
+  "technology": "zink",
+  "inks": [],
+  "media": [
+    {
+      "id": "zink-2x3-sticker",
+      "name": "ZINK 2x3 in sticker paper (head 313 dpi, feed up to 512 dpi)",
+      "widthMm": 50,
+      "heightMm": 76,
+      "printWidthMm": 50,
+      "printHeightMm": 76,
+      "dpi": 313,
+      "pxWidth": 616,
+      "pxHeight": 937,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. ZINK: yellow, magenta and cyan layers inside the paper; no black. Expect a clearly smaller gamut and lower maximum density than sRGB or dye sublimation (estimate). Calibration with the orange Smart Sheet of each paper pack. Native raster up to 313x512 dpi (about 616x1532); the listed pixel size is the square-pixel raster. Xiaomi asks for more than 960x640 and the app compresses large files, so export 1232x1874 (twice the listed raster, same aspect); how the app resamples it is not documented."
+  },
+  "howToPrint": {
+    "android": "Save the image to the gallery, then Share > Xiaomi Home (or open Xiaomi Home > printer). Turn on Bluetooth, add the printer with '+', print. Sharing from the gallery is documented by Xiaomi for the Pro and Printer 2 only; if it is missing, pick the image inside the app.",
+    "windows": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "macos": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "linux": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "ios": "Same as Android: Photos > Share > Xiaomi Home, or pick the image inside the printer page. Sharing from the gallery is documented by Xiaomi for the Pro and Printer 2 only; if it is missing, pick the image inside the app."
+  },
+  "disableEnhancements": "In Xiaomi Home: Adjust > border 'no border' (or 'no crop' to keep the whole image), Filters > none, Enhance > leave brightness, sharpen, contrast, saturation and vignette at zero, Watermark > none.",
+  "sources": [
+    {
+      "title": "Xiaomi Global specs, Portable Photo Printer 1S",
+      "url": "https://www.mi.com/global/product/xiaomi-portable-photo-printer-1s/specs/"
+    },
+    {
+      "title": "Xiaomi Taiwan specs (model MJKDDYJ02HT)",
+      "url": "https://www.mi.com/tw/product/xiaomi-portable-photo-printer-1s/specs/"
+    },
+    {
+      "title": "Xiaomi UK FAQ KA-561578",
+      "url": "https://www.mi.com/uk/support/faq/details/KA-561578/"
+    }
+  ],
+  "unverified": [
+    "overscanMm (estimate)",
+    "pxWidth/pxHeight (derived from dpi and paper size)",
+    "gamut statement (estimate)"
+  ]
+}

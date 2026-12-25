@@ -1,0 +1,30 @@
+name: Film, paper or printer
+description: Ask for one, offer measurements, or report that a simulation or a number is off.
+labels: [data]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about
+      options: [Film, Paper or print film, Developer, Printer, Scanner]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Exact name
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: What you want or what is off
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: >
+        Links to datasheets or articles, or your own measurements and how you took them. Please link, do not upload other
+        people's documents, and nothing taken from GPL projects.

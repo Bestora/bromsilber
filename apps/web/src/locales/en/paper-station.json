@@ -1,0 +1,366 @@
+{
+  "close": "Close",
+  "cancel": "Cancel",
+  "retry": "Try again",
+  "mode": {
+    "label": "Output",
+    "print": "Print",
+    "file": "Save file"
+  },
+  "printer": {
+    "title": "Printer and paper",
+    "printer": "Printer",
+    "paper": "Paper in the printer",
+    "other": "Another printer or lab",
+    "otherGroup": "Other",
+    "codes": "Paper packs: {codes}",
+    "estimates": "Some figures for this printer are estimates, for example how much borderless printing cuts off. Print one test first.",
+    "widthMm": "Width in mm",
+    "heightMm": "Height in mm",
+    "marginMm": "Margin it cannot print, mm",
+    "dpi": "Resolution in dpi"
+  },
+  "surface": {
+    "glossy": "glossy",
+    "luster": "lustre",
+    "matte": "matt",
+    "fine-art": "fine art"
+  },
+  "paperKind": {
+    "borderless": "borderless",
+    "margin": "with margin",
+    "thick": "thick board",
+    "label": "label",
+    "sticker": "sticker",
+    "duo": "half sheet"
+  },
+  "layout": {
+    "title": "Layout",
+    "what": "On the sheet",
+    "single": "One picture",
+    "grid": "Several",
+    "contact": "Contact sheet",
+    "contactTitle": "Title above the strips",
+    "cropMarks": "Cutting marks",
+    "allowTrim": "Keep clear of the trimmed edges",
+    "allowTrimHelp": "Borderless printing enlarges the file a little and cuts the edges off. On: the layout is shrunk so that nothing important is lost. Off: the picture runs as large as possible and loses its edges.",
+    "rollFrames": "{n} frame on this roll | {n} frames on this roll",
+    "noTitle": "No title"
+  },
+  "border": {
+    "label": "Border",
+    "none": "To the edge, no border",
+    "white": "White border",
+    "wide-bottom": "Wide bottom border",
+    "passepartout": "Passepartout",
+    "film": "Film strip with edge print",
+    "width": "Border width",
+    "sprockets": "Show the perforation"
+  },
+  "line": {
+    "label": "Line around the picture",
+    "none": "None",
+    "keyline": "Fine black line",
+    "carrier": "Filed negative carrier"
+  },
+  "fit": {
+    "label": "Picture",
+    "fit": "Show all",
+    "fill": "Fill and crop"
+  },
+  "cell": {
+    "label": "Size of each print",
+    "passport": "passport",
+    "tooSmall": "This paper is too small for several prints."
+  },
+  "gridSource": {
+    "label": "Which pictures",
+    "current": "This one",
+    "roll": "Whole roll"
+  },
+  "contactScale": {
+    "label": "Size of the frames",
+    "roll": "Whole roll",
+    "actual": "True size"
+  },
+  "orientation": {
+    "label": "Orientation",
+    "auto": "Auto",
+    "portrait": "Portrait",
+    "landscape": "Landscape"
+  },
+  "colour": {
+    "title": "Colour",
+    "source": "Colours converted by",
+    "printer": "The printer itself (sRGB)",
+    "profiles": "Paper profiles",
+    "calibrations": "My calibrations",
+    "printerHint": "To preview how the print will look, load a paper profile or calibrate.",
+    "elsewhere": "This calibration was measured on another printer or kind of paper.",
+    "quality": "Predicted difference to the screen: {after} with the correction, {before} without (ΔE2000, lower is better).",
+    "intent": {
+      "label": "Colours the paper cannot hold",
+      "relative": "Clip them",
+      "perceptual": "Squeeze all"
+    },
+    "softProof": "Show how it prints",
+    "paperSim": "Include paper white and black",
+    "gamut": "Stripe colours it cannot print",
+    "calibrate": "Calibrate",
+    "load": "Load ICC profile",
+    "remove": "Remove",
+    "confirmRemove": "Remove “{name}” from this device? It cannot be brought back.",
+    "notProfile": "{name} is not an ICC profile. Choose the .icc or .icm file from the paper maker.",
+    "notRgb": "{name} is not an RGB profile. Home photo printers need the RGB profile for your printer and paper.",
+    "notRgbShort": "This profile is not an RGB printer profile. Choose another one.",
+    "where": "Where to get profiles for this printer",
+    "whereHint": "Made by others, not part of bromsilber. Download, unzip, then load the file here.",
+    "removeTitle": "Remove colour data"
+  },
+  "output": {
+    "format": "File format",
+    "print": "Print",
+    "saveFile": "Save {format}",
+    "savePdf": "Save PDF",
+    "share": "Share",
+    "guide": "How to print on this device",
+    "developing": "Developing",
+    "making": "Making the file",
+    "saved": "Saved {name}",
+    "failed": "The file could not be made: {reason}",
+    "printFailed": "No print dialog appeared. Save the print file or PDF and print it from another app.",
+    "profiled": "The print dialog cannot use a paper profile, so Print sends plain sRGB. To print through the profile, save the file and print it with colour management off.",
+    "title": "For the printer",
+    "shareFailed": "Sharing did not work. Save the file instead.",
+    "ready": "{name} is ready.",
+    "shareNow": "Share it",
+    "saveInstead": "Save instead",
+    "sheets": "Print and picture file take the sheet shown. The PDF takes all {pages}.",
+    "developingFrame": "Developing frame {frame} of {frames}"
+  },
+  "file": {
+    "title": "Picture file",
+    "format": "Format",
+    "depth": "Bits per channel",
+    "bit": "{bits} bit",
+    "float": "32 bit float",
+    "quality": "JPEG quality",
+    "size": "Size",
+    "full": "Full size",
+    "fullPx": "Full, {width} × {height} px",
+    "longSide": "{px} px on the long side",
+    "space": "Colour space",
+    "dpi": "Print resolution written into the file",
+    "printSize": "{width} × {height} cm at {dpi} dpi",
+    "about": "About {bytes}",
+    "save": "Save as {format}",
+    "noPhoto": "Open a photo on the roll to save it.",
+    "grain": "Grain",
+    "grains": {
+      "crystals": "Every crystal",
+      "fast": "Fast"
+    },
+    "grainHelp": {
+      "crystals": "Simulates each crystal of the negative. Takes longer, above all on phones.",
+      "fast": "Same amount of grain, calculated statistically. Ready in seconds."
+    }
+  },
+  "space": {
+    "srgb": "sRGB",
+    "display-p3": "Display P3",
+    "adobe-rgb": "Adobe RGB",
+    "prophoto": "ProPhoto RGB",
+    "rec2020": "Rec. 2020",
+    "linear-rec2020": "Rec. 2020, linear",
+    "xyz-d50": "CIE XYZ (D50)"
+  },
+  "spaceHelp": {
+    "srgb": "Right for phones, the web and most printers.",
+    "display-p3": "Stronger colours on newer phones and screens.",
+    "adobe-rgb": "For print shops that ask for it.",
+    "prophoto": "Very wide, for further editing in 16 bit.",
+    "rec2020": "Wide, for further editing and HDR work.",
+    "linear-rec2020": "Scene-like linear light for compositing.",
+    "xyz-d50": "Device-independent measurement values."
+  },
+  "stage": {
+    "noPhoto": "Open a photo on the roll to lay it out on paper.",
+    "noFrames": "There are no pictures on the roll to show yet.",
+    "noFit": "That does not fit on this paper. Choose a smaller border or print size, or larger paper.",
+    "loadError": "The picture could not be developed for the preview.",
+    "renderError": "The preview could not be drawn. Change a setting or reload the page.",
+    "preparing": "Laying out the sheet",
+    "updating": "Updating",
+    "proofed": "Simulated print",
+    "preview": "Preview of the print. {facts}",
+    "facts": "{width} × {height} mm, file {pxw} × {pxh} px at {dpi} dpi",
+    "cut": "Hatched parts are cut off: {sides} mm at the sides, {ends} mm at top and bottom.",
+    "margin": "The white edge stays: the printer cannot print there.",
+    "lost": "{share} of the picture is cropped to fill the space.",
+    "soft": "Only {ppi} pixels per inch: this will look soft up close.",
+    "undeveloped": "{n} frame is not developed yet and shows the camera's preview. It is developed for printing. | {n} frames are not developed yet and show the camera's preview. They are developed for printing.",
+    "inGamut": "The printer can reach every colour in this picture.",
+    "outOfGamut": "Striped: {share} % of the picture is outside what this printer can print.",
+    "noMarks": "No room for cutting marks without losing a print.",
+    "page": "Sheet {page} of {pages}",
+    "previousPage": "Previous sheet",
+    "nextPage": "Next sheet",
+    "reading": "Reading the photo",
+    "reduced": "True size does not fit on this paper: the frames are printed at {share}."
+  },
+  "guide": {
+    "title": "How to print",
+    "system": "This device runs",
+    "unsupported": "This system cannot drive the printer directly. The steps go through a phone.",
+    "other": "No guide for this printer. Print the file at 100 % with every automatic enhancement switched off."
+  },
+  "wizard": {
+    "title": "Calibrate printer",
+    "step": {
+      "chart": "Print the chart",
+      "load": "Read it back",
+      "check": "Check the reading",
+      "save": "Save"
+    },
+    "rule": {
+      "off": "Switch off every enhancement on the printer and in the print dialog. Print at 100 %.",
+      "same": "Print the chart the same way you will print your pictures: same paper, same app, same settings.",
+      "dry": "Let the print dry. Inkjet prints need at least an hour."
+    },
+    "pagesLabel": "Chart pages",
+    "chartPages": "1 page | {n} pages, more exact",
+    "patches": "{patches} colour patches",
+    "chartImage": "Calibration chart with {patches} colour patches and four corner marks",
+    "print": "Print chart",
+    "printPage": "Print page {page}",
+    "savePng": "Save PNG",
+    "chartFailed": "The chart file could not be made. Try again.",
+    "tooSmall": "This paper is too small for a chart. Choose postcard size or larger for the calibration.",
+    "printed": "I have printed it",
+    "method": {
+      "label": "Read with",
+      "scanner": "Flatbed scanner",
+      "camera": "Camera (RAW)"
+    },
+    "scanner": {
+      "1": "Lay the print face down on the glass, straight enough to see all four corner squares.",
+      "2": "Scan at 300 dpi or more. Switch off every automatic correction, sharpening and colour restoration.",
+      "3": "Save the scan as TIFF, PNG or JPEG. A 16 bit TIFF keeps the most detail."
+    },
+    "camera": {
+      "1": "Lay the print flat in even daylight, in the shade. No window or lamp may reflect in it.",
+      "2": "Fill the frame, hold the camera parallel and shoot RAW at low ISO.",
+      "3": "White paper must not clip: if in doubt, expose a little darker."
+    },
+    "choose": {
+      "scanner": "Load the scan",
+      "camera": "Load the photo"
+    },
+    "loadOne": "Drop the picture of the printed chart here",
+    "loadPage": "Now chart page {page} of {pages}",
+    "reading": "Looking for the chart",
+    "unreadable": "{name} cannot be read. Save it as TIFF, PNG or JPEG, or try another photo.",
+    "failed": "That did not work: {reason}",
+    "problem": {
+      "not-found": "No chart found. Show the whole page with all four corner squares, lit evenly, with nothing lying on it.",
+      "cut-off": "Part of the chart is outside the picture. Move back or lay the page straighter.",
+      "mismatch": "This does not match the chart for this paper. Check that it was printed unscaled and lies flat.",
+      "too-small": "The chart is too small in the picture. Fill more of the frame, or scan at 300 dpi or more.",
+      "blurred": "The picture is not sharp enough. Focus on the page, hold still, and clean the scanner glass.",
+      "clipped": "The white paper is clipped. Expose less; on a scanner switch off automatic exposure.",
+      "glare": "Reflections or shadows lie on the page. Light it from the sides, or use the flatbed scanner."
+    },
+    "found": "{patches} patches read",
+    "foundImage": "The loaded picture with the {patches} patches that were read marked on it",
+    "foundCaption": "Each small square shows the colour that was read, at the spot it was read from.",
+    "unevenness": "Unevenness of the light after correction: {percent} %.",
+    "warning": {
+      "marker": "One corner square was not readable. Check that nothing covers it.",
+      "bent": "The page looks slightly bent or the lens distorts. Lay it flat.",
+      "dark": "The picture is dark. More light would reduce noise.",
+      "patchy": "The light on the page is patchy, which lowers accuracy.",
+      "falloff": "One side of the page gets much less light.",
+      "noisy": "The picture is noisy. Use a lower ISO and more light.",
+      "few": "Few patches. A second chart page makes the correction more reliable.",
+      "inconsistent": "The measurements contradict each other. Retake the picture under even light.",
+      "lightBlack": "The printed black is very light. Check the paper setting, or whether glare was on the page.",
+      "ramp": "The grey steps do not get steadily darker. Repeat the measurement.",
+      "clippedParts": "Small parts of the white paper are clipped. Expose a little less for a better result.",
+      "crushed": "The black patches are pure black in the file. Switch off every automatic enhancement and read the chart again.",
+      "noGain": "This correction is not expected to improve your prints. Check that the picture shows this chart from this printer."
+    },
+    "calculate": "Calculate correction",
+    "nextPage": "Load page {page}",
+    "showReading": "Show the reading",
+    "back": "Back",
+    "fitting": "Calculating the correction. This takes a few seconds.",
+    "difference": "Expected difference between screen and print",
+    "uncorrected": "without correction",
+    "corrected": "with this correction",
+    "scale": "In ΔE2000: about 1 is barely visible, 5 is clearly visible.",
+    "honest": "These are predictions for colours the printer can make, which is {gamut} % of sRGB. The model matches patches it has not seen to {fit} on average, {worst} in the worst twentieth.",
+    "limit": {
+      "scanner": "Not included: a scanner does not see colour like your eye, so strong colours can be off by a few ΔE more. Print one test picture.",
+      "camera": "Not included: a camera does not see colour quite like your eye, so strong colours can be off by a few ΔE more. Print one test picture."
+    },
+    "name": "Name of this calibration",
+    "save": "Save calibration",
+    "discard": "What was read from the chart is lost.",
+    "tooBig": "This sheet is larger than a flatbed scanner. Choose A4 or postcard of the same paper for the calibration, or photograph the print.",
+    "discardTitle": "Close the calibration?",
+    "keepGoing": "Keep going",
+    "discardNow": "Close and discard"
+  },
+  "quick": {
+    "title": "Quick setup",
+    "family": {
+      "selphy": {
+        "name": "SELPHY",
+        "size": "from Android"
+      },
+      "pocket": {
+        "name": "Xiaomi pocket",
+        "size": "5 × 7.6 cm"
+      },
+      "six": {
+        "name": "Xiaomi 6 inch",
+        "size": "10 × 14.8 cm"
+      }
+    },
+    "selphy": {
+      "set": "Set: postcard without border, the picture fills it, the printer handles the colours.",
+      "print": "Print on the SELPHY",
+      "share": "Send to another app",
+      "once": "Once before the first print: switch on the Mopria Print Service and put phone and printer in the same Wi-Fi. In the print window choose SELPHY CP1500, postcard, borderless.",
+      "app": "“Send to another app” is for Canon’s SELPHY Photo Layout."
+    },
+    "pocket": "Small enough for a jacket pocket. Which paper pack do you load?",
+    "six": "A box that stands on the table. Which paper does it take?",
+    "model": {
+      "xiaomi-portable-photo-printer": "No ink ribbon: sticker paper with an orange card in each pack.",
+      "xiaomi-portable-photo-printer-1s": "Same paper as the one above; only the model number tells them apart.",
+      "xiaomi-portable-photo-printer-pro": "With an ink ribbon. Photo or sticker paper.",
+      "xiaomi-instant-photo-printer-1s": "Wi-Fi. Also takes square stickers.",
+      "xiaomi-mijia-instant-photo-printer-2": "Bluetooth only. Long paper whose ends tear off.",
+      "xiaomi-mijia-photo-printer": "The first one, sold in China. Postcard paper only."
+    },
+    "number": "Model {number}"
+  },
+  "test": {
+    "open": "Print a test page",
+    "title": "Test page",
+    "image": "Test page with trim gauges on all four edges, two rulers, grey steps, colour patches and fine lines",
+    "intro": "Print it on this paper the way you print your pictures. No profile or calibration is applied.",
+    "size": "Size",
+    "sizeHow": "Lay a ruler on the print. The one across should measure {across} mm, the one down {down} mm. If they are longer, the printer enlarges.",
+    "trim": "Trimming",
+    "trimHow": "On each edge, find the lowest number whose bar is still there. If 1 and 2 are gone and 3 is left, 2 to 3 mm are cut off.",
+    "expected": "Expected here: about {sides} mm at the sides, {ends} mm at top and bottom.",
+    "tones": "Greys and colours",
+    "tonesHow": "Each grey step should differ from the next, and the faint squares on black and on white should show.",
+    "lines": "Sharpness",
+    "linesHow": "The fields are lines of 1 and 2 pixels. Flat grey or wavy bands mean the printer rescales or softens the picture.",
+    "print": "Print test page",
+    "save": "Save PNG"
+  }
+}

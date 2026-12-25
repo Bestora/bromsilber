@@ -1,0 +1,12 @@
+{
+  "schema": "developer/1",
+  "id": "two-bath",
+  "name": "Two-bath speed developer (Diafine type)",
+  "description": "The film soaks up developer in bath A and works with only that in bath B: highlights stop early, shadows get all they can, with about two thirds of a stop more speed.",
+  "activity": 1.25,
+  "thresholdShift": -1.2,
+  "solvent": 0.35,
+  "exhaustion": 3.5,
+  "acutance": 1.2,
+  "fog": 1.2
+}

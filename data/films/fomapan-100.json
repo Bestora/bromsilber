@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "fomapan-100",
+  "name": "Fomapan 100 Classic",
+  "maker": "Foma",
+  "description": "Inexpensive traditional panchromatic black-and-white film with a classic, clearly visible but moderate grain and a wide range of halftones; Foma states that it tolerates one stop of over- and two stops of underexposure without changing development. Used as a low-cost general-purpose film.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1526],[390,0.1526],[400,0.1526],[410,0.1526],[420,0.1526],[430,0.1526],[440,0.1526],[450,0.1526],[460,0.1526],[470,0.1526],[480,0.1526],[490,0.1526],[500,0.1526],[510,0.1526],[520,0.1526],[530,0.1526],[540,0.1526],[550,0.1526],[560,0.1526],[570,0.1526],[580,0.1526],[590,0.1526],[600,0.1526],[610,0.1526],[620,0.1526],[630,0.1526],[640,0.1526],[650,0.1526],[660,0.1526],[670,0.1526],[680,0.1526],[690,0.1526],[700,0.1526],[710,0.1526],[720,0.1526],[730,0.1526]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0],[401,0],[405,-0.016],[410,-0.025],[415,-0.027],[420,-0.029],[425,-0.041],[430,-0.063],[435,-0.088],[440,-0.11],[445,-0.125],[450,-0.136],[455,-0.146],[460,-0.162],[465,-0.189],[470,-0.224],[475,-0.257],[480,-0.286],[485,-0.31],[490,-0.331],[495,-0.347],[500,-0.356],[505,-0.357],[510,-0.348],[515,-0.323],[520,-0.279],[525,-0.256],[530,-0.251],[535,-0.261],[540,-0.282],[545,-0.307],[550,-0.325],[555,-0.332],[560,-0.328],[565,-0.313],[570,-0.292],[575,-0.29],[580,-0.306],[585,-0.34],[590,-0.388],[595,-0.402],[600,-0.395],[605,-0.385],[610,-0.372],[615,-0.357],[620,-0.341],[625,-0.323],[630,-0.302],[635,-0.282],[640,-0.281],[643,-0.295],[646,-0.361],[649,-0.508],[652,-0.669],[655,-0.829],[658,-0.988],[661,-1.146],[664,-1.302],[666,-1.39]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.066,
+          "diameterUm": 0.4254,
+          "sizeSpread": 0.188,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2033,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.028,
+          "densityPerCrystal": 0.2912
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 9.089,
+          "diameterUm": 0.2745,
+          "sizeSpread": 0.229,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04468,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.112,
+          "densityPerCrystal": 0.1105
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 10.76,
+          "diameterUm": 0.1771,
+          "sizeSpread": 0.22,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.448,
+          "densityPerCrystal": 0.1034
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.95,
+        "wideUm": 9.38,
+        "wideWeight": 0.438
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "microphen",
+    "minutes": 5,
+    "celsius": 20,
+    "completion": [1.4,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0325,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#c8d0d8","#203a5c"],
+    "edgeText": "FOMAPAN 100 CLASSIC"
+  },
+  "provenance": {
+    "datasheets": ["fomapan-100"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "low",
+    "fitError": 0.0171
+  }
+}

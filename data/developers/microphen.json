@@ -1,0 +1,22 @@
+{
+  "schema": "developer/1",
+  "id": "microphen",
+  "name": "Ilford Microphen (stock)",
+  "description": "Phenidone-hydroquinone developer that finds more of the latent image: about a third of a stop more speed.",
+  "activity": 1.18,
+  "thresholdShift": -0.6,
+  "solvent": 0.35,
+  "exhaustion": 1.0,
+  "acutance": 0.95,
+  "fog": 1.2,
+  "times": {
+    "ilford-delta-100": 6.5,
+    "ilford-delta-400": 6.5,
+    "ilford-fp4-plus": 8,
+    "ilford-hp5-plus": 6.5,
+    "ilford-pan-f-plus": 4.5,
+    "ilford-sfx-200": 8.5,
+    "kentmere-400": 8,
+    "rollei-retro-80s": 10
+  }
+}

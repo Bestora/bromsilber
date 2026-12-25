@@ -1,0 +1,439 @@
+{
+  "title": "Emulsion lab",
+  "back": "Darkroom",
+  "undo": "Undo",
+  "redo": "Redo",
+  "more": "More numbers",
+  "results": "What this film does",
+  "inspect": "What this film is made of",
+  "curves": "Characteristic curves of this film",
+  "phone": {
+    "label": "Show",
+    "section": "Film",
+    "adjust": "Adjust",
+    "measure": "Measure"
+  },
+  "scope": {
+    "label": "Adjust",
+    "layer": "Layer",
+    "film": "Whole film"
+  },
+  "view": {
+    "label": "Look at",
+    "crystals": "Crystals",
+    "exposed": "Exposure",
+    "developed": "Developed",
+    "exposure": "Light, in stops",
+    "midGrey": "mid grey",
+    "crystalsHint": "The unexposed emulsion, as it is coated: silver bromide crystals in gelatin."
+  },
+  "section": {
+    "layers": "Layers, top to bottom",
+    "picture": {
+      "crystals": "Cross-section of the film with its silver halide crystals",
+      "exposed": "Cross-section of the film with light falling in from above; crystals that caught enough photons are bright",
+      "developed": "Cross-section of the developed film on a light table: dye clouds and silver"
+    },
+    "layerLabel": "{name} layer, {um} thick, most sensitive at {nm} nm, {makes}. {share} of its crystals are exposed. Alt and arrow keys move it.",
+    "dragName": "Drag up or down to move the layer",
+    "thickness": "Thickness of the {name} layer",
+    "supercoat": "Supercoat",
+    "undercoat": "Antihalation undercoat",
+    "remjet": "Remjet backing",
+    "base": "Base, {um}",
+    "shortened": "drawn shortened",
+    "dyedBase": "dyed against halos",
+    "light": "Light. Bright crystals are exposed.",
+    "slice": "A slice {depth} deep and {width} wide, as a microtome would cut it: {count} crystals, to scale.",
+    "sliceShort": "{width} wide, {depth} deep: {count} crystals.",
+    "caught": "{share} of the crystals are exposed"
+  },
+  "sees": {
+    "ultraviolet": "Ultraviolet",
+    "blue": "Blue-sensitive",
+    "cyan": "Blue-green",
+    "green": "Green-sensitive",
+    "red": "Red-sensitive",
+    "deepRed": "Infrared",
+    "panchromatic": "Panchromatic",
+    "orthochromatic": "Orthochromatic"
+  },
+  "makes": {
+    "silver": "forms silver",
+    "own": "forms a dye of your own",
+    "dye": "forms {colour} dye"
+  },
+  "colour": {
+    "cyan": "cyan",
+    "magenta": "magenta",
+    "yellow": "yellow"
+  },
+  "stock": {
+    "vision3": "Vision3",
+    "ektachrome": "Ektachrome",
+    "velvia": "Velvia",
+    "kodachrome": "Kodachrome",
+    "aerochrome": "Aerochrome"
+  },
+  "dye": {
+    "family": {
+      "invented": "Dyes that never were",
+      "measured": "Dyes of real films",
+      "silver": "Silver"
+    },
+    "measured": "{stock} {colour}",
+    "vermilion": "vermilion",
+    "teal": "teal",
+    "emerald": "emerald",
+    "cobalt": "cobalt",
+    "rose": "rose",
+    "amber": "amber",
+    "silver": "Neutral silver",
+    "silver-warm": "Warm silver",
+    "silver-cold": "Blue-black silver",
+    "own": "Your own dye",
+    "curve": "Dye",
+    "draw": "Spectral density of the dye, point by point",
+    "drawHelp": "Drag the points to draw a dye. High means it swallows that colour.",
+    "cloud": "Dye cloud size",
+    "cloudHelp": "The dye spreads around its crystal: large clouds give soft, blotchy grain, small ones sharp grain.",
+    "coupler": "Coupler shortage",
+    "couplerNone": "none",
+    "couplerValue": "{n} ×",
+    "couplerHelp": "Coupler is what the developer turns into dye: the shorter it is, the smaller and paler the clouds where much is exposed, for finer grain and less density."
+  },
+  "layer": {
+    "name": "Name of the layer",
+    "number": "Layer {n}",
+    "up": "Move layer up",
+    "down": "Move layer down",
+    "add": "Add a layer below",
+    "remove": "Remove layer",
+    "thickness": "Thickness",
+    "packed": "Thicker holds more crystals",
+    "packedHelp": "On: the emulsion keeps the same crystals per volume, so a thicker layer makes more density. Off: the same crystals are spread out.",
+    "part": "Inside this layer",
+    "crystals": "Crystals",
+    "sees": "Sees",
+    "makes": "Makes"
+  },
+  "crystal": {
+    "sizes": "Crystal sizes in this layer",
+    "add": "Add a smaller crystal size",
+    "remove": "Remove this size",
+    "size": "Diameter",
+    "coverage": "How many",
+    "spread": "Size spread",
+    "spreadHelp": "How unequal the crystals are. Narrow: hard contrast. Wide: long, soft latitude.",
+    "shape": "Shape",
+    "aspect": "Flatness (diameter : thickness)",
+    "aspectHelp": "Tabular grains catch more light for the same amount of silver.",
+    "efficiency": "Photons that count",
+    "efficiencyHelp": "Quantum efficiency. Real emulsions use a few percent to about 20 percent of the photons that hit a crystal.",
+    "threshold": "Photons needed",
+    "thresholdHelp": "How many useful photons make a crystal developable. Real film needs about 3 to 5.",
+    "density": "Density each makes",
+    "lifetime": "Memory of one photon",
+    "lifetimeHelp": "A single silver atom falls apart if the next photon is too slow. Short memory makes long exposures lose speed (reciprocity failure).",
+    "graph": "Sizes of the crystals in this layer",
+    "sizeNumber": "Crystal size {n}: {um}"
+  },
+  "habit": {
+    "cubic": "Cube",
+    "octahedral": "Octahedron",
+    "tabular": "Flat",
+    "irregular": "Lumpy"
+  },
+  "sense": {
+    "presets": "Colours the layer can see",
+    "blue": "Blue",
+    "green": "Green",
+    "red": "Red",
+    "panchromatic": "Everything",
+    "orthochromatic": "No red",
+    "deep-red": "Infrared",
+    "ultraviolet": "Ultraviolet",
+    "cyan": "Blue-green",
+    "graph": "Spectral sensitivity of the layer",
+    "help": "Drag the peak to choose the colour, drag the sides to make the layer see more or less of its neighbours.",
+    "scatter": "Light spread in the layer",
+    "core": "Sharp part",
+    "wide": "Wide glow",
+    "wideShare": "Share of wide glow"
+  },
+  "film": {
+    "title": "Whole film",
+    "part": "Part of the film",
+    "tabFilm": "Film",
+    "tabHalo": "Halos",
+    "tabChemistry": "Chemistry",
+    "tabBox": "Box",
+    "name": "Name of the film",
+    "iso": "Box speed",
+    "isoHelp": "The meter trusts this number. Print a higher one than the film has and your pictures come out underexposed.",
+    "useMeasured": "Print ISO {iso} on the box",
+    "balance": "Made for",
+    "daylight": "Daylight",
+    "tungsten": "Tungsten light",
+    "kelvin": "Colour temperature",
+    "description": "Description"
+  },
+  "base": {
+    "colour": "Colour of base and mask",
+    "clear": "Clear",
+    "orange": "Orange mask",
+    "grey": "Grey",
+    "lavender": "Lavender",
+    "blue": "Blue",
+    "more": "Base and mask in detail",
+    "curve": "Density of the clear film",
+    "material": "Base material",
+    "thickness": "Base thickness"
+  },
+  "material": {
+    "acetate": "Acetate",
+    "pet": "Polyester",
+    "glass": "Glass plate",
+    "paper": "Paper"
+  },
+  "halo": {
+    "layer": "Against halos",
+    "kind": {
+      "remjet": "Remjet",
+      "undercoat": "Undercoat",
+      "dyed-base": "Dyed base",
+      "none": "Nothing"
+    },
+    "lamp": "A street lamp at night on this film.",
+    "ring": "Light bounces off the back of the base and returns as a ring {um} out.",
+    "quiet": "Almost no light comes back.",
+    "picture": "A bright lamp on black film with the halo around it; the ring lies {um} from the lamp",
+    "passes": "Light that gets through",
+    "passesHelp": "Share of the light the antihalation layer lets pass, once. It has to pass twice to come back.",
+    "gains": "Light returned to each layer"
+  },
+  "matrix": {
+    "title": "Layers holding each other back",
+    "help": "While a layer develops it releases inhibitor that brakes the others. More braking between layers means richer colour and crisper edges.",
+    "corner": "Slowed layer, released by",
+    "self": "{name} brakes itself",
+    "pair": "{from} brakes {to}",
+    "none": "None",
+    "normal": "Normal",
+    "strong": "Strong"
+  },
+  "process": {
+    "title": "Process",
+    "C-41": "C-41, colour negative",
+    "ECN-2": "ECN-2, cinema negative",
+    "E-6": "E-6, slide",
+    "BW": "Black and white negative",
+    "BW-reversal": "Black and white slide",
+    "diffusion": "How far the brake reaches",
+    "diffusionHelp": "Distance the inhibitor travels sideways. It decides how wide the edge effects are.",
+    "fog": "Fog",
+    "fogHelp": "Share of unexposed crystals that develop anyway: milky blacks, like old film.",
+    "completion": "Development completion",
+    "completionHelp": "3 means 95 % of the exposed crystals are developed when the time is up.",
+    "minutes": "Time",
+    "celsius": "Temperature",
+    "q10": "Faster per 10 °C",
+    "gain": "Speed gained by pushing",
+    "exhaustion": "Developer exhaustion",
+    "lifetime": "Inhibitor lifetime",
+    "more": "More chemistry",
+    "development": "How crystals develop",
+    "partial": "All partway",
+    "granular": "One by one",
+    "partialHelp": "Every exposed crystal develops at once and part of the way, as in colour film.",
+    "granularHelp": "One exposed crystal after the other develops completely, as in black and white.",
+    "induction": "Wait at the start",
+    "inductionHelp": "Minutes in which nothing develops yet; standard development looks the same, but pushing and pulling count for more.",
+    "pushReach": "Push one stop: development {with} × as far, without the wait {without} ×.",
+    "exposureGain": "Bright parts first",
+    "exposureGainHelp": "Strongly exposed crystals develop faster than weakly exposed ones, which clears the highlights of a slide and steepens a negative."
+  },
+  "box": {
+    "colours": "Box colours",
+    "colour": "Box colour {number}",
+    "addColour": "Add a colour",
+    "removeColour": "Remove a colour",
+    "edge": "Edge print",
+    "edgeHelp": "Printed along the edge of the film, between the perforations.",
+    "maker": "Maker"
+  },
+  "kind": {
+    "color-negative": "Colour negative",
+    "color-reversal": "Colour slide",
+    "bw-negative": "Black and white negative",
+    "bw-reversal": "Black and white slide"
+  },
+  "numbers": {
+    "iso": "Measured speed",
+    "isoHelp": "ISO speed measured on the simulated characteristic curve, not the number on the box.",
+    "grain": "Grain",
+    "grainHelp": "RMS granularity through a 48 µm aperture. Under 10 is fine-grained, over 20 is coarse.",
+    "contrast": "Contrast",
+    "contrastHelp": "Average slope of the characteristic curve. Around 0.6 is a normal negative, around 1.8 a slide.",
+    "crystals": "Crystals per frame",
+    "crystalsHelp": "Silver halide crystals on one 36 × 24 mm frame.",
+    "billion": "billion",
+    "silver": "Silver coated",
+    "silverHelp": "Weight of the silver on one square metre of film.",
+    "thickness": "Emulsion",
+    "thicknessHelp": "Thickness of all sensitive layers together.",
+    "none": "none",
+    "measuredOff": "Measures ISO {iso}",
+    "failed": "Cannot measure this film: {reason}"
+  },
+  "picture": {
+    "alt": "{scene}, photographed on {film}",
+    "scene": "Test picture",
+    "developing": "Developing",
+    "failed": "No test picture: {reason}"
+  },
+  "scene": {
+    "portrait": "Skin tones",
+    "night": "Night",
+    "landscape": "Landscape",
+    "chart": "Chart",
+    "current": "My photo"
+  },
+  "moves": {
+    "title": "Big changes",
+    "bigger": "Bigger crystals",
+    "finer": "Finer crystals",
+    "halo": {
+      "remove": "Remove the remjet",
+      "add": "Add a remjet",
+      "strip": "Remove halo protection"
+    },
+    "swap": "Swap red and blue",
+    "infrared": {
+      "on": "See infrared",
+      "off": "Back to visible red"
+    },
+    "vivid": "Richer colour",
+    "expire": "Let it expire",
+    "why": {
+      "bigger": "Doubles the speed and coarsens the grain",
+      "finer": "Half the speed, finer grain",
+      "halo": "The layer against halos behind the emulsion",
+      "swap": "Exchanges the dyes of the red and the blue layer",
+      "infrared": "Moves the red layer past what eyes can see",
+      "vivid": "Stronger brakes between the layers",
+      "expire": "More fog, less speed",
+      "starve": "More crystals share less coupler: finer grain",
+      "slow": "A long, gentle bath: softer contrast"
+    },
+    "done": {
+      "bigger": "Bigger crystals: ISO {iso} now, with more grain.",
+      "finer": "Finer crystals: ISO {iso}, smoother and slower.",
+      "halo": {
+        "remove": "Remjet gone. Look at bright lamps at night.",
+        "add": "Remjet on. Halos are gone.",
+        "strip": "Halo protection gone. Look at bright lamps at night."
+      },
+      "swap": "Red and blue dyes swapped.",
+      "infrared": {
+        "on": "The red layer now sees infrared.",
+        "off": "The red layer sees red again."
+      },
+      "vivid": "The layers brake each other harder.",
+      "expire": "Years in a warm drawer: foggy and slow.",
+      "starve": {
+        "on": "Coupler starved: each crystal leaves only a small, pale cloud.",
+        "off": "Coupler to spare again: each crystal leaves a full cloud."
+      },
+      "slow": {
+        "on": "Slow development: the bright parts build up more gently.",
+        "off": "Back to normal development."
+      }
+    },
+    "starve": {
+      "on": "Starve the coupler",
+      "off": "Feed the coupler"
+    },
+    "slow": {
+      "on": "Slow development",
+      "off": "Normal development"
+    },
+    "effect": {
+      "grain": "Grain {from} → {to}.",
+      "contrast": "Contrast {from} → {to}."
+    }
+  },
+  "start": {
+    "button": "New film",
+    "title": "Start a new film",
+    "shelf": "Or take a film from the shelf",
+    "choose": "Choose a film",
+    "file": "Open a film file"
+  },
+  "template": {
+    "colour-negative": {
+      "title": "Colour negative",
+      "text": "Three layers and an orange mask, the everyday film.",
+      "film": "Colour 400"
+    },
+    "bw": {
+      "title": "Black and white from scratch",
+      "text": "One layer of silver. The place to learn.",
+      "film": "Silver 200"
+    },
+    "night": {
+      "title": "Night film without remjet",
+      "text": "Fast, balanced for lamps, with glowing halos.",
+      "film": "Night 800"
+    },
+    "swapped": {
+      "title": "Swapped colours",
+      "text": "A slide film whose red layer makes yellow and blue layer makes cyan.",
+      "film": "Cross 200"
+    },
+    "two-colour": {
+      "title": "Two-colour film",
+      "text": "Two layers, teal and vermilion, like early colour cinema.",
+      "film": "Duo 100"
+    }
+  },
+  "file": {
+    "open": "Open a film file",
+    "share": "Share this film",
+    "save": "Save film",
+    "use": "Use on my photo",
+    "saved": "{name} is on your film shelf.",
+    "saveFailed": "The film was not saved: {reason}",
+    "downloaded": "Film file downloaded.",
+    "failed": "Could not open {file}: {reason}",
+    "saveShort": "Save",
+    "useShort": "Use it",
+    "myVersion": "{name}, my version",
+    "savedBroken": "{name} is on your film shelf, but it cannot be used yet. {reason}",
+    "blocked": "Fix this first. {reason}"
+  },
+  "bench": "The film, cut open",
+  "hint": "Try a change above, or tap a layer to look inside.",
+  "issue": {
+    "spread": "A size spread of {a} is wider than any real emulsion. Use two or three crystal sizes instead.",
+    "compact": "Cubes and octahedra are compact. Flat crystals need the shape \"Flat\".",
+    "efficiency": "{a} % of the photons counting is far beyond real emulsions, which reach about 20 %.",
+    "tooThick": "A crystal {a} µm thick does not fit into a layer of {b} µm. Make the layer thicker or the crystals smaller.",
+    "full": "The crystals do not fit: they would fill {a} % of the layer. Use fewer, smaller or flatter crystals, or make the layer thicker.",
+    "crowded": "The crystals fill {a} % of the layer. Real films stay below about 40 %, the rest is gelatin.",
+    "dyePeak": "The dye curve should reach 1 at its highest point (it reaches {a}).",
+    "silverCloud": "Silver does not spread into dye clouds. Set the cloud size to 0.",
+    "fog": "{a} % of the unexposed crystals develop: the film will be veiled.",
+    "tooSlow": "Far slower than ISO {a}: at mid grey even the largest crystals catch only {b} photons.",
+    "tooFast": "Far faster than ISO {a}: at mid grey even the smallest crystals catch {b} photons.",
+    "density": "With every crystal developed this layer reaches density {a}. Films lie between 0.5 and 5.",
+    "blind": "This layer sees no visible light, so nothing reaches it.",
+    "outside": "Most of what this layer sees lies outside 380 to 730 nm, the only light the simulator has.",
+    "needsSilver": "A black and white film normally forms silver in this layer, not dye.",
+    "needsDye": "A colour film normally forms dye in this layer, not silver.",
+    "oneLayer": "Black and white film has one layer. More layers are shown as colours.",
+    "couplerScarce": "With a shortage this large almost no developer finds coupler to make dye from.",
+    "couplerSilver": "Silver needs no coupler, so the shortage is ignored.",
+    "induction": "The wait must stay below 80 % of the development time."
+  }
+}

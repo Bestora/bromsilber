@@ -1,0 +1,439 @@
+{
+  "title": "Emulsionslabor",
+  "back": "Dunkelkammer",
+  "undo": "Rückgängig",
+  "redo": "Wiederholen",
+  "more": "Weitere Werte",
+  "results": "Was dieser Film macht",
+  "inspect": "Woraus dieser Film besteht",
+  "curves": "Schwärzungskurven dieses Films",
+  "phone": {
+    "label": "Ansicht",
+    "section": "Film",
+    "adjust": "Ändern",
+    "measure": "Messen"
+  },
+  "scope": {
+    "label": "Ändern",
+    "layer": "Schicht",
+    "film": "Ganzer Film"
+  },
+  "view": {
+    "label": "Ansehen",
+    "crystals": "Kristalle",
+    "exposed": "Belichtung",
+    "developed": "Entwickelt",
+    "exposure": "Licht in Blenden",
+    "midGrey": "Mittelgrau",
+    "crystalsHint": "Die unbelichtete Emulsion, so wie sie gegossen wird: Silberbromidkristalle in Gelatine."
+  },
+  "section": {
+    "layers": "Schichten von oben nach unten",
+    "picture": {
+      "crystals": "Schnitt durch den Film mit seinen Silberhalogenidkristallen",
+      "exposed": "Schnitt durch den Film, Licht fällt von oben ein; Kristalle mit genug Photonen leuchten hell",
+      "developed": "Schnitt durch den entwickelten Film auf dem Leuchttisch: Farbstoffwolken und Silber"
+    },
+    "layerLabel": "Schicht {name}, {um} dick, am empfindlichsten bei {nm} nm, {makes}. {share} der Kristalle sind belichtet. Alt und Pfeiltasten verschieben sie.",
+    "dragName": "Zum Verschieben nach oben oder unten ziehen",
+    "thickness": "Dicke der Schicht {name}",
+    "supercoat": "Schutzschicht",
+    "undercoat": "Lichthof­schutz­schicht",
+    "remjet": "Remjet-Rückschicht",
+    "base": "Träger, {um}",
+    "shortened": "verkürzt gezeichnet",
+    "dyedBase": "gegen Lichthöfe eingefärbt",
+    "light": "Licht. Helle Kristalle sind belichtet.",
+    "slice": "Ein Schnitt, {depth} tief und {width} breit, wie vom Mikrotom: {count} Kristalle, maßstäblich.",
+    "sliceShort": "{width} breit, {depth} tief: {count} Kristalle.",
+    "caught": "{share} der Kristalle sind belichtet"
+  },
+  "sees": {
+    "ultraviolet": "Ultraviolett",
+    "blue": "Blauempfindlich",
+    "cyan": "Blaugrün",
+    "green": "Grünempfindlich",
+    "red": "Rotempfindlich",
+    "deepRed": "Infrarot",
+    "panchromatic": "Panchromatisch",
+    "orthochromatic": "Orthochromatisch"
+  },
+  "makes": {
+    "silver": "bildet Silber",
+    "own": "bildet einen eigenen Farbstoff",
+    "dye": "bildet Farbstoff {colour}"
+  },
+  "colour": {
+    "cyan": "Cyan",
+    "magenta": "Magenta",
+    "yellow": "Gelb"
+  },
+  "stock": {
+    "vision3": "Vision3",
+    "ektachrome": "Ektachrome",
+    "velvia": "Velvia",
+    "kodachrome": "Kodachrome",
+    "aerochrome": "Aerochrome"
+  },
+  "dye": {
+    "family": {
+      "invented": "Farbstoffe, die es nie gab",
+      "measured": "Farbstoffe echter Filme",
+      "silver": "Silber"
+    },
+    "measured": "{stock} {colour}",
+    "vermilion": "Zinnober",
+    "teal": "Petrol",
+    "emerald": "Smaragd",
+    "cobalt": "Kobalt",
+    "rose": "Rosé",
+    "amber": "Bernstein",
+    "silver": "Neutrales Silber",
+    "silver-warm": "Warmtonsilber",
+    "silver-cold": "Blauschwarzes Silber",
+    "own": "Eigener Farbstoff",
+    "curve": "Farbstoff",
+    "draw": "Spektrale Dichte des Farbstoffs, Punkt für Punkt",
+    "drawHelp": "Zieh die Punkte und zeichne deinen Farbstoff. Hoch heißt: Er schluckt diese Farbe.",
+    "cloud": "Größe der Farbstoffwolke",
+    "cloudHelp": "Der Farbstoff verteilt sich um seinen Kristall. Große Wolken geben weiches, fleckiges Korn, kleine scharfes.",
+    "coupler": "Kupplerknappheit",
+    "couplerNone": "keine",
+    "couplerValue": "{n} ×",
+    "couplerHelp": "Aus dem Kuppler macht der Entwickler den Farbstoff: Je knapper er ist, desto kleiner und blasser die Wolken, wo viel belichtet ist, das Korn wird feiner und die Dichte geringer."
+  },
+  "layer": {
+    "name": "Name der Schicht",
+    "number": "Schicht {n}",
+    "up": "Schicht nach oben",
+    "down": "Schicht nach unten",
+    "add": "Schicht darunter einfügen",
+    "remove": "Schicht entfernen",
+    "thickness": "Dicke",
+    "packed": "Dicker heißt mehr Kristalle",
+    "packedHelp": "An: Die Kristalle bleiben gleich dicht gepackt, eine dickere Schicht gibt mehr Schwärzung. Aus: Dieselben Kristalle verteilen sich.",
+    "part": "In dieser Schicht",
+    "crystals": "Kristalle",
+    "sees": "Sieht",
+    "makes": "Bildet"
+  },
+  "crystal": {
+    "sizes": "Kristallgrößen in dieser Schicht",
+    "add": "Kleinere Kristallgröße hinzufügen",
+    "remove": "Diese Größe entfernen",
+    "size": "Durchmesser",
+    "coverage": "Anzahl",
+    "spread": "Größenstreuung",
+    "spreadHelp": "Wie ungleich die Kristalle sind. Eng: harter Kontrast. Breit: großer, weicher Belichtungsspielraum.",
+    "shape": "Form",
+    "aspect": "Flachheit (Durchmesser : Dicke)",
+    "aspectHelp": "Flachkristalle fangen mit derselben Silbermenge mehr Licht.",
+    "efficiency": "Photonen, die zählen",
+    "efficiencyHelp": "Quantenausbeute. Echte Emulsionen nutzen wenige Prozent bis etwa 20 Prozent der Photonen, die einen Kristall treffen.",
+    "threshold": "Nötige Photonen",
+    "thresholdHelp": "So viele nutzbare Photonen machen einen Kristall entwickelbar. Echter Film braucht etwa 3 bis 5.",
+    "density": "Schwärzung je Kristall",
+    "lifetime": "Gedächtnis für ein Photon",
+    "lifetimeHelp": "Ein einzelnes Silberatom zerfällt, wenn das nächste Photon zu lange braucht. Kurzes Gedächtnis: Lange Belichtungen verlieren Empfindlichkeit (Schwarzschildeffekt).",
+    "graph": "Kristallgrößen in dieser Schicht",
+    "sizeNumber": "Kristallgröße {n}: {um}"
+  },
+  "habit": {
+    "cubic": "Würfel",
+    "octahedral": "Oktaeder",
+    "tabular": "Flach",
+    "irregular": "Knollig"
+  },
+  "sense": {
+    "presets": "Was die Schicht sieht",
+    "blue": "Blau",
+    "green": "Grün",
+    "red": "Rot",
+    "panchromatic": "Alles",
+    "orthochromatic": "Kein Rot",
+    "deep-red": "Infrarot",
+    "ultraviolet": "Ultraviolett",
+    "cyan": "Blaugrün",
+    "graph": "Spektrale Empfindlichkeit der Schicht",
+    "help": "Zieh am Gipfel, um die Farbe zu wählen, und an den Flanken, damit die Schicht mehr oder weniger von ihren Nachbarn sieht.",
+    "scatter": "Lichtstreuung in der Schicht",
+    "core": "Scharfer Anteil",
+    "wide": "Weiter Schein",
+    "wideShare": "Anteil weiter Schein"
+  },
+  "film": {
+    "title": "Ganzer Film",
+    "part": "Teil des Films",
+    "tabFilm": "Film",
+    "tabHalo": "Lichthof",
+    "tabChemistry": "Chemie",
+    "tabBox": "Schachtel",
+    "name": "Name des Films",
+    "iso": "Nennempfindlichkeit",
+    "isoHelp": "Auf diese Zahl verlässt sich die Belichtungsmessung. Druckst du mehr auf, als der Film kann, sind deine Bilder unterbelichtet.",
+    "useMeasured": "ISO {iso} auf die Schachtel drucken",
+    "balance": "Abgestimmt auf",
+    "daylight": "Tageslicht",
+    "tungsten": "Kunstlicht",
+    "kelvin": "Farbtemperatur",
+    "description": "Beschreibung"
+  },
+  "base": {
+    "colour": "Farbe von Träger und Maske",
+    "clear": "Klar",
+    "orange": "Orange Maske",
+    "grey": "Grau",
+    "lavender": "Lavendel",
+    "blue": "Blau",
+    "more": "Träger und Maske im Detail",
+    "curve": "Dichte des klaren Films",
+    "material": "Trägermaterial",
+    "thickness": "Trägerdicke"
+  },
+  "material": {
+    "acetate": "Acetat",
+    "pet": "Polyester",
+    "glass": "Glasplatte",
+    "paper": "Papier"
+  },
+  "halo": {
+    "layer": "Lichthofschutz",
+    "kind": {
+      "remjet": "Remjet",
+      "undercoat": "Unterschicht",
+      "dyed-base": "Gefärbter Träger",
+      "none": "Keiner"
+    },
+    "lamp": "Eine Straßenlaterne bei Nacht auf diesem Film.",
+    "ring": "Licht wird an der Rückseite des Trägers gespiegelt und kommt als Ring in {um} Abstand zurück.",
+    "quiet": "Fast kein Licht kommt zurück.",
+    "picture": "Helle Lampe auf schwarzem Film mit ihrem Lichthof; der Ring liegt {um} von der Lampe entfernt",
+    "passes": "Licht, das durchkommt",
+    "passesHelp": "Anteil des Lichts, den die Lichthofschutzschicht durchlässt, je Durchgang. Um zurückzukommen, muss es zweimal hindurch.",
+    "gains": "Zurückgeworfenes Licht je Schicht"
+  },
+  "matrix": {
+    "title": "Schichten bremsen sich gegenseitig",
+    "help": "Beim Entwickeln setzt eine Schicht Hemmstoff frei, der die anderen bremst. Mehr Bremsen zwischen den Schichten heißt sattere Farben und knackigere Kanten.",
+    "corner": "Gebremste Schicht, gebremst von",
+    "self": "{name} bremst sich selbst",
+    "pair": "{from} bremst {to}",
+    "none": "Keine",
+    "normal": "Normal",
+    "strong": "Stark"
+  },
+  "process": {
+    "title": "Prozess",
+    "C-41": "C-41, Farbnegativ",
+    "ECN-2": "ECN-2, Kinonegativ",
+    "E-6": "E-6, Dia",
+    "BW": "Schwarzweißnegativ",
+    "BW-reversal": "Schwarzweißdia",
+    "diffusion": "Reichweite der Bremse",
+    "diffusionHelp": "So weit wandert der Hemmstoff zur Seite. Das bestimmt, wie breit die Kanteneffekte sind.",
+    "fog": "Schleier",
+    "fogHelp": "Anteil unbelichteter Kristalle, die trotzdem entwickelt werden: milchige Schwärzen wie bei altem Film.",
+    "completion": "Ausentwicklung",
+    "completionHelp": "3 heißt: Nach der Zeit sind 95 % der belichteten Kristalle entwickelt.",
+    "minutes": "Zeit",
+    "celsius": "Temperatur",
+    "q10": "Schneller je 10 °C",
+    "gain": "Empfindlichkeitsgewinn beim Pushen",
+    "exhaustion": "Erschöpfung des Entwicklers",
+    "lifetime": "Lebensdauer des Hemmstoffs",
+    "more": "Mehr Chemie",
+    "development": "Wie Kristalle entwickeln",
+    "partial": "Alle ein Stück",
+    "granular": "Nacheinander",
+    "partialHelp": "Alle belichteten Kristalle entwickeln gleichzeitig und nur ein Stück weit, wie beim Farbfilm.",
+    "granularHelp": "Ein belichteter Kristall nach dem anderen entwickelt ganz, wie beim Schwarzweißfilm.",
+    "induction": "Wartezeit am Anfang",
+    "inductionHelp": "Minuten, in denen noch nichts entwickelt; normal entwickelt sieht gleich aus, aber Pushen und Pullen wirken stärker.",
+    "pushReach": "Eine Blende gepusht: Entwicklung {with} × so weit, ohne Wartezeit {without} ×.",
+    "exposureGain": "Helles zuerst",
+    "exposureGainHelp": "Stark belichtete Kristalle entwickeln schneller als schwach belichtete: Das klärt die Lichter eines Dias und macht ein Negativ steiler."
+  },
+  "box": {
+    "colours": "Schachtelfarben",
+    "colour": "Schachtelfarbe {number}",
+    "addColour": "Farbe hinzufügen",
+    "removeColour": "Farbe entfernen",
+    "edge": "Randbeschriftung",
+    "edgeHelp": "Steht am Filmrand zwischen den Perforationslöchern.",
+    "maker": "Hersteller"
+  },
+  "kind": {
+    "color-negative": "Farbnegativ",
+    "color-reversal": "Farbdia",
+    "bw-negative": "Schwarzweißnegativ",
+    "bw-reversal": "Schwarzweißdia"
+  },
+  "numbers": {
+    "iso": "Gemessen",
+    "isoHelp": "ISO-Empfindlichkeit, an der simulierten Schwärzungskurve gemessen, nicht die Zahl auf der Schachtel.",
+    "grain": "Korn",
+    "grainHelp": "RMS-Körnigkeit mit 48-µm-Blende. Unter 10 ist feinkörnig, über 20 grob.",
+    "contrast": "Kontrast",
+    "contrastHelp": "Mittlere Steigung der Schwärzungskurve. Um 0,6 ist ein normales Negativ, um 1,8 ein Dia.",
+    "crystals": "Kristalle je Bild",
+    "crystalsHelp": "Silberhalogenidkristalle auf einem Bild 36 × 24 mm.",
+    "billion": "Mrd.",
+    "silver": "Silberauftrag",
+    "silverHelp": "Gewicht des Silbers auf einem Quadratmeter Film.",
+    "thickness": "Emulsion",
+    "thicknessHelp": "Dicke aller lichtempfindlichen Schichten zusammen.",
+    "none": "keine",
+    "measuredOff": "Gemessen ISO {iso}",
+    "failed": "Dieser Film lässt sich nicht messen: {reason}"
+  },
+  "picture": {
+    "alt": "{scene}, fotografiert auf {film}",
+    "scene": "Testbild",
+    "developing": "Entwickelt",
+    "failed": "Kein Testbild: {reason}"
+  },
+  "scene": {
+    "portrait": "Hauttöne",
+    "night": "Nacht",
+    "landscape": "Landschaft",
+    "chart": "Farbtafel",
+    "current": "Mein Foto"
+  },
+  "moves": {
+    "title": "Große Eingriffe",
+    "bigger": "Größere Kristalle",
+    "finer": "Feinere Kristalle",
+    "halo": {
+      "remove": "Remjet entfernen",
+      "add": "Remjet auftragen",
+      "strip": "Lichthofschutz entfernen"
+    },
+    "swap": "Rot und Blau tauschen",
+    "infrared": {
+      "on": "Infrarot sehen",
+      "off": "Zurück zu Rot"
+    },
+    "vivid": "Sattere Farben",
+    "expire": "Ablaufen lassen",
+    "why": {
+      "bigger": "Doppelte Empfindlichkeit, gröberes Korn",
+      "finer": "Halbe Empfindlichkeit, feineres Korn",
+      "halo": "Die Lichthofschutzschicht hinter der Emulsion",
+      "swap": "Vertauscht die Farbstoffe der roten und der blauen Schicht",
+      "infrared": "Schiebt die rote Schicht hinter das Sichtbare",
+      "vivid": "Stärkere Bremsen zwischen den Schichten",
+      "expire": "Mehr Schleier, weniger Empfindlichkeit",
+      "starve": "Mehr Kristalle teilen sich weniger Kuppler: feineres Korn",
+      "slow": "Ein langes, sanftes Bad: weicherer Kontrast"
+    },
+    "done": {
+      "bigger": "Größere Kristalle: jetzt ISO {iso}, mit mehr Korn.",
+      "finer": "Feinere Kristalle: ISO {iso}, glatter und langsamer.",
+      "halo": {
+        "remove": "Remjet ist ab. Schau auf helle Lampen bei Nacht.",
+        "add": "Remjet ist drauf. Die Lichthöfe sind weg.",
+        "strip": "Kein Lichthofschutz mehr. Sieh dir helle Lampen bei Nacht an."
+      },
+      "swap": "Farbstoffe von Rot und Blau getauscht.",
+      "infrared": {
+        "on": "Die rote Schicht sieht jetzt Infrarot.",
+        "off": "Die rote Schicht sieht wieder Rot."
+      },
+      "vivid": "Die Schichten bremsen sich stärker.",
+      "expire": "Jahre in der warmen Schublade: verschleiert und träge.",
+      "starve": {
+        "on": "Kuppler knapp: Jeder Kristall hinterlässt nur eine kleine, blasse Wolke.",
+        "off": "Wieder reichlich Kuppler: Jeder Kristall hinterlässt eine volle Wolke."
+      },
+      "slow": {
+        "on": "Langsam entwickelt: Die hellen Stellen bauen sich sanfter auf.",
+        "off": "Wieder normal entwickelt."
+      }
+    },
+    "starve": {
+      "on": "Kuppler knapp halten",
+      "off": "Kuppler reichlich"
+    },
+    "slow": {
+      "on": "Langsam entwickeln",
+      "off": "Normal entwickeln"
+    },
+    "effect": {
+      "grain": "Korn {from} → {to}.",
+      "contrast": "Kontrast {from} → {to}."
+    }
+  },
+  "start": {
+    "button": "Neuer Film",
+    "title": "Einen neuen Film anfangen",
+    "shelf": "Oder einen Film aus dem Regal nehmen",
+    "choose": "Film wählen",
+    "file": "Filmdatei öffnen"
+  },
+  "template": {
+    "colour-negative": {
+      "title": "Farbnegativ",
+      "text": "Drei Schichten und orange Maske, der Alltagsfilm.",
+      "film": "Color 400"
+    },
+    "bw": {
+      "title": "Schwarzweiß von Grund auf",
+      "text": "Eine Schicht Silber. Zum Lernen.",
+      "film": "Silber 200"
+    },
+    "night": {
+      "title": "Nachtfilm ohne Remjet",
+      "text": "Empfindlich, auf Lampen abgestimmt, mit glühenden Lichthöfen.",
+      "film": "Nacht 800"
+    },
+    "swapped": {
+      "title": "Vertauschte Farben",
+      "text": "Ein Diafilm, dessen rote Schicht Gelb bildet und die blaue Cyan.",
+      "film": "Cross 200"
+    },
+    "two-colour": {
+      "title": "Zweifarbenfilm",
+      "text": "Zwei Schichten, Petrol und Zinnober, wie im frühen Farbkino.",
+      "film": "Duo 100"
+    }
+  },
+  "file": {
+    "open": "Filmdatei öffnen",
+    "share": "Film weitergeben",
+    "save": "Film speichern",
+    "use": "Auf mein Foto",
+    "saved": "{name} steht in deinem Filmregal.",
+    "saveFailed": "Der Film wurde nicht gespeichert: {reason}",
+    "downloaded": "Filmdatei heruntergeladen.",
+    "failed": "{file} lässt sich nicht öffnen: {reason}",
+    "saveShort": "Speichern",
+    "useShort": "Aufs Foto",
+    "myVersion": "{name}, meine Version",
+    "savedBroken": "{name} liegt in deinem Filmregal, lässt sich aber noch nicht verwenden. {reason}",
+    "blocked": "Erst das beheben: {reason}"
+  },
+  "bench": "Der Film im Schnitt",
+  "hint": "Probier oben eine Änderung oder tippe eine Schicht an.",
+  "issue": {
+    "spread": "Eine Größenstreuung von {a} ist breiter als bei jeder echten Emulsion. Nimm lieber zwei oder drei Kristallgrößen.",
+    "compact": "Würfel und Oktaeder sind kompakt. Flache Kristalle brauchen die Form „Flach“.",
+    "efficiency": "Dass {a} % der Photonen zählen, liegt weit über echten Emulsionen (etwa 20 %).",
+    "tooThick": "Ein {a} µm dicker Kristall passt nicht in eine Schicht von {b} µm. Mach die Schicht dicker oder die Kristalle kleiner.",
+    "full": "Die Kristalle passen nicht: Sie würden {a} % der Schicht füllen. Nimm weniger, kleinere oder flachere Kristalle oder eine dickere Schicht.",
+    "crowded": "Die Kristalle füllen {a} % der Schicht. Echte Filme bleiben unter etwa 40 %, der Rest ist Gelatine.",
+    "dyePeak": "Die Farbstoffkurve sollte an ihrem höchsten Punkt 1 erreichen (sie erreicht {a}).",
+    "silverCloud": "Silber bildet keine Farbstoffwolken. Stell die Wolkengröße auf 0.",
+    "fog": "{a} % der unbelichteten Kristalle werden mit entwickelt: Der Film wird schleierig.",
+    "tooSlow": "Viel unempfindlicher als ISO {a}: Bei Mittelgrau fangen selbst die größten Kristalle nur {b} Photonen.",
+    "tooFast": "Viel empfindlicher als ISO {a}: Bei Mittelgrau fangen schon die kleinsten Kristalle {b} Photonen.",
+    "density": "Voll entwickelt erreicht diese Schicht die Dichte {a}. Filme liegen zwischen 0,5 und 5.",
+    "blind": "Diese Schicht sieht kein sichtbares Licht, bei ihr kommt nichts an.",
+    "outside": "Das meiste, was diese Schicht sieht, liegt außerhalb von 380 bis 730 nm, mehr Licht kennt die Simulation nicht.",
+    "needsSilver": "Schwarzweißfilm bildet hier normalerweise Silber, keinen Farbstoff.",
+    "needsDye": "Farbfilm bildet hier normalerweise Farbstoff, kein Silber.",
+    "oneLayer": "Schwarzweißfilm hat eine Schicht. Weitere Schichten werden als Farben gezeigt.",
+    "couplerScarce": "Bei so großer Knappheit findet fast kein Entwickler Kuppler, um Farbstoff zu bilden.",
+    "couplerSilver": "Silber braucht keinen Kuppler, die Knappheit wird ignoriert.",
+    "induction": "Die Wartezeit muss unter 80 % der Entwicklungszeit bleiben."
+  }
+}

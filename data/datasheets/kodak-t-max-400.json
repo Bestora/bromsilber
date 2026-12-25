@@ -1,0 +1,175 @@
+{
+ "schema": "datasheet/1",
+ "id": "kodak-t-max-400",
+ "name": "Kodak T-Max 400 (TMY-2)",
+ "manufacturer": "Kodak",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 400,
+ "years": [2007, null],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [[-3.5014, 0.223], [-3.3009, 0.2274], [-3.1021, 0.2353], [-3.0107, 0.2439], [-2.9022, 0.2596], [-2.8572, 0.2688], [-2.7001, 0.3133], [-2.5999, 0.3486], [-2.4997, 0.3879], [-2.3037, 0.4664], [-2.1022, 0.5622], [-1.9015, 0.6646], [-1.6993, 0.7791], [-1.5973, 0.8406], [-1.5016, 0.9019], [-1.303, 1.0352], [-1.1009, 1.1814], [-0.9006, 1.3267], [-0.7004, 1.4667], [-0.6563, 1.4987], [-0.5018, 1.6194], [-0.3787, 1.7094], [-0.3003, 1.7634], [-0.2464, 1.801], [-0.0999, 1.8958], [0.0976, 2.0187], [0.2961, 2.1433], [0.3344, 2.1673]]
+ },
+ "curvesNote": "Absolute exposure as printed (log10 lux-seconds, daylight exposure, diffuse visual densitometry); no shift applied. Main curve is D-76 stock, small tank, 20 C, 8 min, the published curve closest to the recommended 7.5 min (contrast index about 0.57 at 7.5 min, 0.61 at 8 min). curveFamily holds all nine published characteristic curves (D-76, T-MAX Developer, T-MAX RS). The source curves end at log H 0.33, before any shoulder.",
+ "curveFamily": [
+  {
+   "label": "D-76, small tank, 6 min",
+   "process": "BW",
+   "minutes": 6,
+   "celsius": 20,
+   "curves": {
+    "visual": [[-3.5014, 0.2178], [-3.3009, 0.2217], [-3.1021, 0.2219], [-2.9022, 0.2328], [-2.8572, 0.2374], [-2.7001, 0.2622], [-2.4997, 0.3093], [-2.3037, 0.3612], [-2.1022, 0.4242], [-1.9015, 0.4929], [-1.6993, 0.575], [-1.5016, 0.6559], [-1.4457, 0.6823], [-1.303, 0.7562], [-1.1009, 0.857], [-0.9006, 0.9678], [-0.7004, 1.0784], [-0.6315, 1.1193], [-0.5018, 1.2032], [-0.4605, 1.2266], [-0.3003, 1.3098], [-0.2215, 1.3548], [-0.0999, 1.4299], [0.0256, 1.4974], [0.0976, 1.5316], [0.1818, 1.5694], [0.2965, 1.6152], [0.3344, 1.6309]]
+   }
+  },
+  {
+   "label": "D-76, small tank, 8 min",
+   "process": "BW",
+   "minutes": 8,
+   "celsius": 20,
+   "curves": {
+    "visual": [[-3.5014, 0.223], [-3.3009, 0.2274], [-3.1021, 0.2353], [-3.0107, 0.2439], [-2.9022, 0.2596], [-2.8572, 0.2688], [-2.7001, 0.3133], [-2.5999, 0.3486], [-2.4997, 0.3879], [-2.3037, 0.4664], [-2.1022, 0.5622], [-1.9015, 0.6646], [-1.6993, 0.7791], [-1.5973, 0.8406], [-1.5016, 0.9019], [-1.303, 1.0352], [-1.1009, 1.1814], [-0.9006, 1.3267], [-0.7004, 1.4667], [-0.6563, 1.4987], [-0.5018, 1.6194], [-0.3787, 1.7094], [-0.3003, 1.7634], [-0.2464, 1.801], [-0.0999, 1.8958], [0.0976, 2.0187], [0.2961, 2.1433], [0.3344, 2.1673]]
+   }
+  },
+  {
+   "label": "D-76, small tank, 11 min",
+   "process": "BW",
+   "minutes": 11,
+   "celsius": 20,
+   "curves": {
+    "visual": [[-3.5014, 0.2465], [-3.2988, 0.2542], [-3.1055, 0.2654], [-2.9898, 0.2806], [-2.8977, 0.3012], [-2.799, 0.3353], [-2.7001, 0.3839], [-2.6316, 0.4266], [-2.5072, 0.5148], [-2.4137, 0.586], [-2.2962, 0.68], [-2.1034, 0.8393], [-1.895, 1.0068], [-1.8454, 1.0499], [-1.6993, 1.1847], [-1.6096, 1.2683], [-1.5042, 1.3706], [-1.2984, 1.5801], [-1.0956, 1.7925], [-0.9085, 1.9862], [-0.6989, 2.1924], [-0.5955, 2.2918], [-0.4966, 2.3824], [-0.3029, 2.5507], [-0.1044, 2.7171], [0.1048, 2.8927], [0.2961, 3.0484], [0.3344, 3.0793]]
+   }
+  },
+  {
+   "label": "T-MAX Developer, small tank, 5 min",
+   "process": "BW",
+   "minutes": 5,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.4995, 0.2635], [-3.2991, 0.2706], [-3.1513, 0.2767], [-3.1003, 0.2812], [-2.9584, 0.2976], [-2.9005, 0.3081], [-2.7498, 0.3434], [-2.6983, 0.3591], [-2.6478, 0.3761], [-2.498, 0.4364], [-2.3021, 0.5213], [-2.1006, 0.6185], [-1.8999, 0.7171], [-1.6977, 0.829], [-1.5001, 0.9417], [-1.3015, 1.0634], [-1.0994, 1.185], [-0.8991, 1.3157], [-0.699, 1.4311], [-0.6301, 1.4756], [-0.5004, 1.5684], [-0.4591, 1.596], [-0.2989, 1.6933], [-0.2202, 1.7426], [-0.0986, 1.8244], [0.0989, 1.9503], [0.2974, 2.0822], [0.3356, 2.1077]]
+   }
+  },
+  {
+   "label": "T-MAX Developer, small tank, 7 min",
+   "process": "BW",
+   "minutes": 7,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.4995, 0.3068], [-3.2991, 0.3177], [-3.1513, 0.3251], [-3.1003, 0.3311], [-3.0089, 0.3434], [-2.9005, 0.3676], [-2.803, 0.3984], [-2.6983, 0.4416], [-2.5982, 0.494], [-2.498, 0.5528], [-2.396, 0.6157], [-2.3021, 0.6783], [-2.1006, 0.8167], [-1.8999, 0.9566], [-1.6977, 1.1104], [-1.5001, 1.2624], [-1.3015, 1.4286], [-1.0994, 1.5845], [-0.8991, 1.744], [-0.699, 1.898], [-0.5004, 2.0452], [-0.2989, 2.2007], [-0.2202, 2.2661], [-0.0986, 2.3736], [0.0989, 2.5438], [0.1831, 2.6195], [0.2974, 2.7306], [0.3356, 2.7674]]
+   }
+  },
+  {
+   "label": "T-MAX Developer, small tank, 9 min",
+   "process": "BW",
+   "minutes": 9,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.4995, 0.3421], [-3.2962, 0.3556], [-3.0964, 0.3731], [-2.989, 0.3915], [-2.8944, 0.4175], [-2.7985, 0.4559], [-2.6983, 0.5096], [-2.6478, 0.5423], [-2.4983, 0.6569], [-2.4021, 0.7387], [-2.3026, 0.8292], [-2.1005, 1.0245], [-1.9002, 1.2092], [-1.6977, 1.4075], [-1.5001, 1.5899], [-1.4514, 1.6406], [-1.2982, 1.81], [-1.0983, 1.9998], [-0.8998, 2.1978], [-0.7959, 2.2946], [-0.699, 2.3764], [-0.504, 2.5483], [-0.3063, 2.7196], [-0.0966, 2.9046], [0.1055, 3.0948], [0.1831, 3.1731], [0.2978, 3.2968], [0.3356, 3.338]]
+   }
+  },
+  {
+   "label": "T-MAX RS, large tank, 5 min",
+   "process": "BW",
+   "minutes": 5,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.498, 0.2684], [-3.2977, 0.2728], [-3.099, 0.2819], [-3.0076, 0.2906], [-2.8992, 0.3063], [-2.8019, 0.3272], [-2.6972, 0.356], [-2.6466, 0.3717], [-2.497, 0.428], [-2.3011, 0.5052], [-2.0965, 0.5984], [-1.8991, 0.6969], [-1.8431, 0.7263], [-1.697, 0.8101], [-1.5951, 0.8729], [-1.4994, 0.9367], [-1.3009, 1.0827], [-1.0927, 1.2419], [-0.8988, 1.3978], [-0.6987, 1.5556], [-0.4971, 1.7123], [-0.459, 1.7418], [-0.2988, 1.8557], [-0.2202, 1.9132], [-0.0986, 2.0069], [0.0988, 2.1348], [0.2972, 2.2629], [0.3354, 2.2874]]
+   }
+  },
+  {
+   "label": "T-MAX RS, large tank, 7 min",
+   "process": "BW",
+   "minutes": 7,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.498, 0.3115], [-3.2977, 0.3225], [-3.1499, 0.3299], [-3.099, 0.3359], [-2.957, 0.3587], [-2.8992, 0.3722], [-2.7486, 0.4214], [-2.6972, 0.4424], [-2.5971, 0.4882], [-2.497, 0.5392], [-2.3011, 0.6481], [-2.0965, 0.779], [-1.8991, 0.9076], [-1.7944, 0.9854], [-1.697, 1.0652], [-1.5951, 1.1542], [-1.4994, 1.2426], [-1.3009, 1.4372], [-1.0927, 1.6436], [-0.8988, 1.8464], [-0.8401, 1.9066], [-0.6987, 2.0437], [-0.4971, 2.2318], [-0.2988, 2.4024], [-0.0986, 2.5779], [0.0988, 2.7419], [0.2972, 2.9085], [0.3354, 2.9403]]
+   }
+  },
+  {
+   "label": "T-MAX RS, large tank, 9 min",
+   "process": "BW",
+   "minutes": 9,
+   "celsius": 24,
+   "curves": {
+    "visual": [[-3.498, 0.3469], [-3.2933, 0.36], [-3.1017, 0.3762], [-2.9996, 0.3923], [-2.899, 0.4171], [-2.8089, 0.449], [-2.6972, 0.5013], [-2.6466, 0.5287], [-2.4987, 0.6256], [-2.3961, 0.6982], [-2.2969, 0.7734], [-2.099, 0.9376], [-1.8969, 1.1047], [-1.7943, 1.2013], [-1.697, 1.3021], [-1.4981, 1.5229], [-1.3014, 1.7521], [-1.0927, 2.0008], [-0.9725, 2.1522], [-0.8953, 2.245], [-0.8035, 2.3485], [-0.6987, 2.4591], [-0.5024, 2.6704], [-0.3016, 2.879], [-0.0954, 3.084], [0.0988, 3.2691], [0.31, 3.4719], [0.3355, 3.4965]]
+   }
+  }
+ ],
+ "spectralSensitivity": {
+  "pan": [[360.03, 2.8091], [370.03, 2.8386], [380.02, 2.9088], [400.0, 2.8888], [410.0, 2.8583], [419.95, 2.8486], [429.4, 2.8392], [440.01, 2.8104], [460.11, 2.7784], [479.91, 2.6887], [489.65, 2.6876], [500.1, 2.7294], [510.03, 2.7783], [520.03, 2.8695], [525.87, 2.908], [529.95, 2.9186], [540.02, 2.8582], [550.02, 2.9186], [560.06, 2.9286], [567.53, 3.0351], [570.0, 3.059], [573.76, 3.0631], [580.34, 3.0259], [587.72, 2.9497], [599.85, 2.7795], [605.46, 2.7194], [609.97, 2.6885], [614.91, 2.6828], [620.1, 2.6989], [626.99, 2.7754], [628.59, 2.7789], [630.13, 2.7662], [632.97, 2.7109], [635.4, 2.6373], [638.03, 2.5359], [640.11, 2.4302], [641.54, 2.3371], [642.92, 2.227], [646.08, 1.9161], [649.95, 1.5686]]
+ },
+ "mtf": {
+  "visual": [[2.501, 106.98], [3.322, 108.46], [4.342, 109.87], [5.756, 112.68], [7.557, 117.37], [9.951, 120.42], [13.086, 123.0], [15.008, 123.96], [17.3, 123.48], [19.785, 121.48], [22.708, 116.86], [26.126, 110.35], [30.195, 102.2], [32.737, 97.04], [39.606, 84.81], [46.742, 76.42], [52.256, 71.75], [56.254, 69.25], [59.401, 66.98], [62.708, 64.29], [68.9, 59.34], [80.011, 51.96]]
+ },
+ "granularity": {
+  "rms": 10,
+  "printGrainIndex": null,
+  "note": "Diffuse rms granularity 10, read at net diffuse density 1.00 with a 48 um aperture, D-76 at 20 C. No granularity-versus-exposure curve and no Print Grain Index published in F-4043."
+ },
+ "reciprocity": [
+  {"seconds": 0.0001, "stops": 0, "filter": null},
+  {"seconds": 0.001, "stops": 0, "filter": null},
+  {"seconds": 0.01, "stops": 0, "filter": null},
+  {"seconds": 0.1, "stops": 0, "filter": null},
+  {"seconds": 1, "stops": 0, "filter": null},
+  {"seconds": 10, "stops": 0.33, "filter": null},
+  {"seconds": 100, "stops": 1.5, "filter": null}
+ ],
+ "developers": [
+  {"name": "D-76", "dilution": "stock", "celsius": 20, "minutes": 7.5, "iso": 400, "contrastIndex": 0.57},
+  {"name": "D-76", "dilution": "1:1", "celsius": 20, "minutes": 10.25, "iso": 400, "contrastIndex": 0.56},
+  {"name": "XTOL", "dilution": "stock", "celsius": 20, "minutes": 6.5, "iso": 400, "contrastIndex": 0.56},
+  {"name": "XTOL", "dilution": "1:1", "celsius": 20, "minutes": 9.25, "iso": 400, "contrastIndex": 0.55},
+  {"name": "HC-110", "dilution": "B", "celsius": 20, "minutes": 5.5, "iso": 320, "contrastIndex": 0.55},
+  {"name": "T-MAX Developer", "dilution": "1:4", "celsius": 20, "minutes": 6.75, "iso": 400},
+  {"name": "T-MAX Developer", "dilution": "1:4", "celsius": 24, "minutes": 5.5, "iso": 400, "contrastIndex": 0.57},
+  {"name": "T-MAX RS", "dilution": "1:4", "celsius": 20, "minutes": 5.75, "iso": 400},
+  {"name": "T-MAX RS", "dilution": "1:4", "celsius": 24, "minutes": 4.5, "iso": 400, "contrastIndex": 0.57},
+  {"name": "T-MAX Developer", "dilution": "1:4", "celsius": 20, "minutes": 8.5, "iso": 1600},
+  {"name": "T-MAX Developer", "dilution": "1:4", "celsius": 24, "minutes": 7.25, "iso": 1600},
+  {"name": "T-MAX Developer", "dilution": "1:4", "celsius": 24, "minutes": 8.25, "iso": 3200},
+  {"name": "T-MAX RS", "dilution": "1:4", "celsius": 20, "minutes": 8.5, "iso": 1600},
+  {"name": "T-MAX RS", "dilution": "1:4", "celsius": 24, "minutes": 6.25, "iso": 1600},
+  {"name": "T-MAX RS", "dilution": "1:4", "celsius": 24, "minutes": 7.25, "iso": 3200},
+  {"name": "XTOL", "dilution": "stock", "celsius": 20, "minutes": 8.5, "iso": 1600},
+  {"name": "XTOL", "dilution": "stock", "celsius": 24, "minutes": 6.5, "iso": 1600},
+  {"name": "XTOL", "dilution": "stock", "celsius": 24, "minutes": 7.25, "iso": 3200},
+  {"name": "XTOL", "dilution": "1:1", "celsius": 20, "minutes": 12.25, "iso": 1600},
+  {"name": "XTOL", "dilution": "1:1", "celsius": 24, "minutes": 9, "iso": 1600},
+  {"name": "XTOL", "dilution": "1:1", "celsius": 24, "minutes": 10, "iso": 3200},
+  {"name": "D-76", "dilution": "stock", "celsius": 20, "minutes": 9.25, "iso": 1600},
+  {"name": "D-76", "dilution": "stock", "celsius": 24, "minutes": 7, "iso": 1600},
+  {"name": "HC-110", "dilution": "B", "celsius": 20, "minutes": 7.5, "iso": 1600},
+  {"name": "HC-110", "dilution": "B", "celsius": 24, "minutes": 6, "iso": 1600}
+ ],
+ "physical": {"baseMaterial": "acetate", "baseThicknessUm": 127, "antihalation": "dyed-base", "emulsionThicknessUm": null, "resolvingPower": {"tocLow": 50, "tocHigh": 200}},
+ "character": "Very fine-grained, very sharp T-Grain black-and-white film with a long, nearly straight tone scale and slightly lower blue sensitivity than classic panchromatic films, so blue skies render a little darker. Used for available light, action and large enlargements, and pushes to EI 1600-3200.",
+ "sources": [
+  {
+   "title": "Kodak Professional T-MAX 400 Film, Technical Data F-4043, February 2016 (Kodak Alaris)",
+   "url": "https://imaging.kodakalaris.com/sites/default/files/files/resources/f4043_TMax_400.pdf",
+   "usedFor": ["curves", "curveFamily", "spectralSensitivity", "mtf", "granularity", "reciprocity", "developers", "resolvingPower", "character"]
+  },
+  {
+   "title": "Kodak Professional T-MAX Films, Technical Data F-4016, January 2002 (Eastman Kodak): roll base of the predecessor T-MAX 400 (TMY), 135 5-mil gray acetate",
+   "url": "https://125px.com/docs/unsorted/kodak/f4016.pdf",
+   "usedFor": ["physical"]
+  },
+  {
+   "title": "Kodak Professional T-MAX 400 Film, Technical Data F-4043, October 2007 (Eastman Kodak): first issue for the revised emulsion (400TMY-2)",
+   "url": "https://www.freestylephoto.com/pdf/product_pdfs/kodak/Kodak_Tmax400.pdf",
+   "usedFor": ["years"]
+  }
+ ],
+ "quality": {
+  "curves": "vector",
+  "curveFamily": "vector",
+  "spectralSensitivity": "vector",
+  "dyeDensity": "missing",
+  "mtf": "vector",
+  "granularity": "datasheet",
+  "physical": "estimated",
+  "notes": "Curves, spectral sensitivity and MTF are the vector paths of F-4043 (2016), checked by overlay. Spectral sensitivity is the D = 0.3 above D-min curve (D-76, 20 C); the sheet also plots a D = 1.0 curve (380-640 nm, about 1 log unit lower) that is not stored. MTF was measured with tungsten exposure, D-76 at 20 C. Developer times are the small-tank roll-film tables; contrastIndex is read from the sheet's contrast-index curves at that time and omitted where the sheet has no curve for that temperature or the time lies outside it (push times). Iso 1600 and 3200 entries are exposure indexes for push processing (EI 800 uses normal times), not ISO speeds. Physical block is an estimate: F-4043 gives no base data, so the roll base of the first-generation T-MAX 400 from F-4016 is assumed for TMY-2 (135: 5-mil gray acetate, taken as antihalation dyed-base; 120 is 4.7 mil, sheets 7-mil Estar). Dye density does not apply to a silver image and is not published; emulsion thickness is not published. The small-tank times for the dilute T-MAX and T-MAX RS developers (1:7 and 1:9, 24 C) are published but not listed, because the sheet gives no exposure index for them. The 2007 introduction year is taken from the first F-4043 issue (October 2007)."
+ }
+}

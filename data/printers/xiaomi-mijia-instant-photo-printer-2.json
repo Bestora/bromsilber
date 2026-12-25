@@ -1,0 +1,108 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-mijia-instant-photo-printer-2",
+  "name": "Mijia Instant Photo Printer 2 (China: Mijia Desktop Photo Printer 2)",
+  "technology": "dye-sublimation",
+  "inks": [
+    "yellow",
+    "magenta",
+    "cyan",
+    "black (4-colour ribbon only)",
+    "protective overcoat"
+  ],
+  "media": [
+    {
+      "id": "dye-6in",
+      "name": "6 in paper, 100x180 mm with tear-off ends (3- or 4-colour ribbon)",
+      "widthMm": 100,
+      "heightMm": 180,
+      "printWidthMm": 100,
+      "printHeightMm": 148,
+      "dpi": 300,
+      "pxWidth": 1181,
+      "pxHeight": 1748,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "dye-4in-duo-half",
+      "name": "4 in duo: one half (two 74x100 mm prints per 100x180 sheet)",
+      "widthMm": 74,
+      "heightMm": 100,
+      "printWidthMm": 74,
+      "printHeightMm": 100,
+      "dpi": 300,
+      "pxWidth": 874,
+      "pxHeight": 1181,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "dye-square-sticker",
+      "name": "Square peel-and-stick 86x102 mm",
+      "widthMm": 86,
+      "heightMm": 102,
+      "printWidthMm": 86,
+      "printHeightMm": 86,
+      "dpi": 300,
+      "pxWidth": 1016,
+      "pxHeight": 1016,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. YMC, or YMCK with the '6 inch 4-colour professional' pack (maximum black optical density 2.34, manufacturer figure). Laminate finish selectable in the app (glossy, matte, textures)."
+  },
+  "howToPrint": {
+    "android": "Xiaomi Home 10.9+, Bluetooth 5.2, Android 7.0+. Save to gallery, then share to Xiaomi Home or pick inside the printer page.",
+    "windows": "No documented desktop support for the global model; use a phone.",
+    "macos": "No documented desktop support for the global model; use a phone.",
+    "linux": "Not supported as far as documented; use a phone.",
+    "ios": "Xiaomi Home 10.9+, iOS 11.0+, Bluetooth. No AirPrint documented."
+  },
+  "disableEnhancements": "In Xiaomi Home: no LUT filter, no template or frame, no watermark format, no hidden-message texture; choose the plain glossy laminate.",
+  "sources": [
+    {
+      "title": "Xiaomi Global specs, Mijia Instant Photo Printer 2",
+      "url": "https://www.mi.com/global/product/mijia-instant-photo-printer-2/specs/"
+    },
+    {
+      "title": "Xiaomi Global overview",
+      "url": "https://www.mi.com/global/product/mijia-instant-photo-printer-2/"
+    },
+    {
+      "title": "Xiaomi Indonesia FAQ KA-746055",
+      "url": "https://www.mi.co.id/id/support/faq/details/KA-746055/"
+    },
+    {
+      "title": "IT之家: China launch of Mijia Desktop Photo Printer 2",
+      "url": "https://www.ithome.com/0/981/832.htm"
+    }
+  ],
+  "unverified": [
+    "model code",
+    "overscanMm (estimate)",
+    "desktop printing (Chinese press mentions PCs, Xiaomi FAQ says Bluetooth to phones only; function of the USB-C data port unknown)"
+  ]
+}

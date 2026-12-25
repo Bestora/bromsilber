@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "fuji-neopan-acros-100-ii",
+  "name": "Fujifilm Neopan 100 Acros II",
+  "maker": "Fujifilm",
+  "description": "Very fine-grained, sharp orthopanchromatic ISO 100 black-and-white film with rich gradation, somewhat reduced red reach (sensitivity cuts off sharply near 650 nm) and almost no reciprocity failure up to two minutes. Used for landscape, architecture, portraits, copy work and long night or astronomical exposures.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 134,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1198],[390,0.1198],[400,0.1198],[410,0.1198],[420,0.1198],[430,0.1198],[440,0.1198],[450,0.1198],[460,0.1198],[470,0.1198],[480,0.1198],[490,0.1198],[500,0.1198],[510,0.1198],[520,0.1198],[530,0.1198],[540,0.1198],[550,0.1198],[560,0.1198],[570,0.1198],[580,0.1198],[590,0.1198],[600,0.1198],[610,0.1198],[620,0.1198],[630,0.1198],[640,0.1198],[650,0.1198],[660,0.1198],[670,0.1198],[680,0.1198],[690,0.1198],[700,0.1198],[710,0.1198],[720,0.1198],[730,0.1198]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[380,-0.151],[400,-0.151],[411.82,-0.199],[417.97,-0.198],[424.11,-0.168],[431.68,-0.145],[435.93,-0.179],[444.44,-0.239],[448.23,-0.263],[460.05,-0.294],[471.87,-0.316],[479.43,-0.356],[484.16,-0.377],[490.78,-0.408],[495.98,-0.43],[498.82,-0.433],[501.65,-0.424],[507.8,-0.382],[520.09,-0.282],[531.91,-0.221],[544.21,-0.151],[549.88,-0.131],[556.03,-0.118],[567.85,-0.042],[576.83,-0.003],[580.14,-0.002],[581.56,0],[585.34,-0.008],[591.96,-0.043],[599.53,-0.111],[603.78,-0.139],[608.04,-0.161],[610.4,-0.168],[616.08,-0.159],[618.91,-0.141],[622.22,-0.098],[624.11,-0.078],[626,-0.069],[627.9,-0.068],[630.26,-0.089],[634.04,-0.168],[635.46,-0.188],[636.41,-0.192],[637.35,-0.187],[640.19,-0.147],[642.55,-0.12],[645.86,-0.112],[647.75,-0.116],[649.74,-0.155],[650.09,-0.188],[650.64,-0.368],[651.12,-0.455],[651.99,-0.552],[652.55,-0.601],[652.95,-0.616],[653.13,-0.655],[655.23,-0.767],[658.46,-0.91],[661.48,-1.025]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 6.437,
+          "diameterUm": 0.784,
+          "sizeSpread": 0.261,
+          "aspectRatio": 7.13,
+          "habit": "tabular",
+          "quantumEfficiency": 0.05829,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 22.1,
+          "densityPerCrystal": 0.05827
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 14.39,
+          "diameterUm": 0.5058,
+          "sizeSpread": 0.203,
+          "aspectRatio": 4.6,
+          "habit": "tabular",
+          "quantumEfficiency": 0.06109,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 22.1,
+          "densityPerCrystal": 0.05291
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 17.04,
+          "diameterUm": 0.3263,
+          "sizeSpread": 0.163,
+          "aspectRatio": 2.97,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 22.1,
+          "densityPerCrystal": 0.08975
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "microfine",
+    "minutes": 10,
+    "celsius": 20,
+    "completion": [1,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 0,
+    "exhaustion": 0.2,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0365,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#1f7a5c","#eef0ea"],
+    "edgeText": "FUJIFILM NEOPAN 100 ACROS II"
+  },
+  "provenance": {
+    "datasheets": ["fuji-neopan-acros-100-ii"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0225
+  }
+}

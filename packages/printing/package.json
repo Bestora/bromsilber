@@ -1,0 +1,16 @@
+{
+  "name": "@bromsilber/printing",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Print photos at the right size and colour: printer database, layout, ICC, calibration charts.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "lcms-wasm": "^1.0.5",
+    "pdf-lib": "^1.17.1",
+    "@bromsilber/engine": "*"
+  }
+}

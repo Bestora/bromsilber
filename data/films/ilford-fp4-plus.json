@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "ilford-fp4-plus",
+  "name": "Ilford FP4 Plus",
+  "maker": "Ilford",
+  "description": "Exceptionally fine-grained, medium-speed panchromatic black-and-white negative film with a long toe-to-shoulder scale and wide exposure latitude (usable from two stops under to six stops over). Used for studio, portrait, landscape, architecture and copy work, especially when large prints are wanted.",
+  "kind": "bw-negative",
+  "iso": 125,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.09173],[390,0.09173],[400,0.09173],[410,0.09173],[420,0.09173],[430,0.09173],[440,0.09173],[450,0.09173],[460,0.09173],[470,0.09173],[480,0.09173],[490,0.09173],[500,0.09173],[510,0.09173],[520,0.09173],[530,0.09173],[540,0.09173],[550,0.09173],[560,0.09173],[570,0.09173],[580,0.09173],[590,0.09173],[600,0.09173],[610,0.09173],[620,0.09173],[630,0.09173],[640,0.09173],[650,0.09173],[660,0.09173],[670,0.09173],[680,0.09173],[690,0.09173],[700,0.09173],[710,0.09173],[720,0.09173],[730,0.09173]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[364.93,-0.1848],[366.4,-0.114],[368.47,-0.074],[371.98,-0.0407],[376.53,-0.0236],[380.08,-0.0216],[384.59,-0.0289],[388.15,-0.0246],[395.56,-0.0027],[399.79,-0.0006],[405.34,-0.013],[411.38,-0.0412],[417.22,-0.0761],[422.96,-0.097],[428.68,-0.108],[434.61,-0.1112],[446.21,-0.1005],[451.58,-0.1086],[457.8,-0.1268],[469.48,-0.1759],[480.98,-0.2358],[492.67,-0.3045],[504.29,-0.3778],[510.31,-0.4015],[515.92,-0.4048],[522.52,-0.3875],[527.52,-0.3847],[533.31,-0.3928],[539.13,-0.4118],[545.41,-0.4387],[550.72,-0.4478],[562.32,-0.4304],[573.94,-0.4029],[585.56,-0.3711],[597.12,-0.3645],[603.17,-0.3728],[608.79,-0.3894],[620.42,-0.4519],[628.67,-0.469],[632.01,-0.4813],[633.54,-0.5061],[635.82,-0.5632],[639.64,-0.6658],[643.64,-0.7809],[649.46,-0.9621],[655.26,-1.158],[661.21,-1.375],[666.86,-1.599]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 12.01,
+          "diameterUm": 0.4639,
+          "sizeSpread": 0.286,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1633,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.424,
+          "densityPerCrystal": 0.1003
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 26.84,
+          "diameterUm": 0.2993,
+          "sizeSpread": 0.286,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2787,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.7,
+          "densityPerCrystal": 0.02075
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 31.79,
+          "diameterUm": 0.1931,
+          "sizeSpread": 0.286,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.06315,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 6.79,
+          "densityPerCrystal": 0.07932
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "hc-110-b",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0312,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8e6e1","#22262c"],
+    "edgeText": "ILFORD FP4 PLUS"
+  },
+  "provenance": {
+    "datasheets": ["ilford-fp4-plus"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00811
+  }
+}

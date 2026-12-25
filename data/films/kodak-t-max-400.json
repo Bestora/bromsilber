@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-t-max-400",
+  "name": "Kodak T-Max 400 (TMY-2)",
+  "maker": "Kodak",
+  "description": "Very fine-grained, very sharp T-Grain black-and-white film with a long, nearly straight tone scale and slightly lower blue sensitivity than classic panchromatic films, so blue skies render a little darker. Used for available light, action and large enlargements, and pushes to EI 1600-3200.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2261],[390,0.2261],[400,0.2261],[410,0.2261],[420,0.2261],[430,0.2261],[440,0.2261],[450,0.2261],[460,0.2261],[470,0.2261],[480,0.2261],[490,0.2261],[500,0.2261],[510,0.2261],[520,0.2261],[530,0.2261],[540,0.2261],[550,0.2261],[560,0.2261],[570,0.2261],[580,0.2261],[590,0.2261],[600,0.2261],[610,0.2261],[620,0.2261],[630,0.2261],[640,0.2261],[650,0.2261],[660,0.2261],[670,0.2261],[680,0.2261],[690,0.2261],[700,0.2261],[710,0.2261],[720,0.2261],[730,0.2261]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 8.81,
+      "sensitivity": [[360.03,2.809],[370.03,2.839],[380.02,2.909],[400,2.889],[410,2.858],[419.95,2.849],[429.4,2.839],[440.01,2.81],[460.11,2.778],[479.91,2.689],[489.65,2.688],[500.1,2.729],[510.03,2.778],[520.03,2.869],[525.87,2.908],[529.95,2.919],[540.02,2.858],[550.02,2.919],[560.06,2.929],[567.53,3.035],[570,3.059],[573.76,3.063],[580.34,3.026],[587.72,2.95],[599.85,2.78],[605.46,2.719],[609.97,2.688],[614.91,2.683],[620.1,2.699],[626.99,2.775],[628.59,2.779],[630.13,2.766],[632.97,2.711],[635.4,2.637],[638.03,2.536],[640.11,2.43],[641.54,2.337],[642.92,2.227],[646.08,1.916],[649.95,1.569]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 5.61,
+          "diameterUm": 1.344,
+          "sizeSpread": 0.12,
+          "aspectRatio": 9.96,
+          "habit": "tabular",
+          "quantumEfficiency": 0.1224,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 1.08,
+          "densityPerCrystal": 0.2253
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 12.54,
+          "diameterUm": 0.8671,
+          "sizeSpread": 0.122,
+          "aspectRatio": 6.42,
+          "habit": "tabular",
+          "quantumEfficiency": 0.04827,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 1.08,
+          "densityPerCrystal": 0.1963
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 14.85,
+          "diameterUm": 0.5594,
+          "sizeSpread": 0.116,
+          "aspectRatio": 4.14,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 1.08,
+          "densityPerCrystal": 0.3161
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 2.44,
+        "wideUm": 2.44,
+        "wideWeight": 0
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.3,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 1.6
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0353,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#3a3f46","#e0a526"],
+    "edgeText": "KODAK T-MAX 400 (TMY-2)"
+  },
+  "provenance": {
+    "datasheets": ["kodak-t-max-400"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0301
+  }
+}

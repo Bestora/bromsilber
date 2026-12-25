@@ -1,0 +1,22 @@
+{
+  "schema": "developer/1",
+  "id": "rodinal-1-25",
+  "name": "Rodinal 1+25",
+  "description": "The old p-aminophenol developer: hardly dissolves silver, so grain stays coarse and sharp. Loses a little speed.",
+  "activity": 1.1,
+  "thresholdShift": 0.8,
+  "solvent": 0.05,
+  "exhaustion": 1.4,
+  "acutance": 1.4,
+  "fog": 1.2,
+  "times": {
+    "adox-chs-100-ii": 5.75,
+    "ilford-delta-100": 9,
+    "ilford-delta-400": 9,
+    "ilford-fp4-plus": 9,
+    "ilford-hp5-plus": 6,
+    "ilford-pan-f-plus": 6,
+    "kodak-5222": 5.75,
+    "rollei-retro-80s": 8
+  }
+}

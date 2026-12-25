@@ -1,0 +1,107 @@
+{
+  "schema": "film/1",
+  "id": "schwarzhimmel-200",
+  "name": "Schwarzhimmel 200",
+  "maker": "Bromsilber",
+  "description": "Infrared mood: dark skies, pale skin and a glow around bright things. Leaves stay dark, camera files hold no infrared.",
+  "kind": "bw-negative",
+  "iso": 200,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 100,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.2542],[390,0.2542],[400,0.2542],[410,0.2542],[420,0.2542],[430,0.2542],[440,0.2542],[450,0.2542],[460,0.2542],[470,0.2542],[480,0.2542],[490,0.2542],[500,0.2542],[510,0.2542],[520,0.2542],[530,0.2542],[540,0.2542],[550,0.2542],[560,0.2542],[570,0.2542],[580,0.2542],[590,0.2542],[600,0.2542],[610,0.2542],[620,0.2542],[630,0.2542],[640,0.2542],[650,0.2542],[660,0.2542],[670,0.2542],[680,0.2542],[690,0.2542],[700,0.2542],[710,0.2542],[720,0.2542],[730,0.2542]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[540,-3],[560,-1],[580,-0.2],[600,0],[640,-0.3],[670,-1.5],[700,-3]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 6.585,
+          "diameterUm": 0.5389,
+          "sizeSpread": 0.23,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3248,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.2851
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 14.72,
+          "diameterUm": 0.3477,
+          "sizeSpread": 0.292,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.07183,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.09552
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 17.43,
+          "diameterUm": 0.2243,
+          "sizeSpread": 0.29,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01672,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.05318
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "none",
+    "transmittance": 1,
+    "gain": [0.397,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#7d1022","#f3eeee"],
+    "edgeText": "SCHWARZHIMMEL 200"
+  },
+  "provenance": {
+    "origin": "designed",
+    "notes": "Invented: the emulsion was solved for a drawn characteristic curve and granularity."
+  }
+}

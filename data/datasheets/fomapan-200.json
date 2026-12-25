@@ -1,0 +1,514 @@
+{
+ "schema": "datasheet/1",
+ "id": "fomapan-200",
+ "name": "Fomapan 200 Creative",
+ "manufacturer": "Foma",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 200,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [-2.5862, 0.1578],
+   [-2.5543, 0.1631],
+   [-2.5083, 0.1835],
+   [-2.3836, 0.2681],
+   [-2.2598, 0.3581],
+   [-2.136, 0.4494],
+   [-2.0122, 0.5419],
+   [-1.8894, 0.6336],
+   [-1.7656, 0.7259],
+   [-1.6427, 0.8171],
+   [-1.5189, 0.9092],
+   [-1.3961, 1.0002],
+   [-1.292, 1.0792],
+   [-1.1879, 1.1579],
+   [-1.0838, 1.2373],
+   [-0.9797, 1.3182],
+   [-0.8934, 1.3822],
+   [-0.8081, 1.4435],
+   [-0.7246, 1.5016],
+   [-0.6412, 1.5586],
+   [-0.5577, 1.6148],
+   [-0.4752, 1.6701],
+   [-0.3917, 1.7256],
+   [-0.3092, 1.7802],
+   [-0.2257, 1.8354],
+   [-0.1441, 1.8894],
+   [-0.0607, 1.9445],
+   [0.0219, 1.9989],
+   [0.1044, 2.0534],
+   [0.1869, 2.1078]
+  ]
+ },
+ "curvesNote": "Ilford Microphen (stock), 20 C, 4 min, exposure daylight 5500 K for 1/20 s, visual density including base+fog. The sheet's exposure axis is relative ('Log rel. exposure'); shifted by +0.584 so that density 0.158 (curve minimum) + 0.10 falls at H = 0.8/200 lux s (ISO speed definition with the box speed). Foma's own speed chart gives only about ISO 154 for this development; to anchor at that instead, add +0.113 to every x. The 6 and 8 min curves in curveFamily use the same shift (shared relative axis). CAUTION: Foma prints the identical curve artwork on the Fomapan 100, 200 and 400 sheets, so the shape is probably not a film-specific measurement (see quality.notes).",
+ "curveFamily": [
+  {
+   "label": "Microphen 6 min, 20 C",
+   "process": "BW",
+   "minutes": 6,
+   "celsius": 20,
+   "curves": {
+    "visual": [
+     [-2.6012, 0.2734],
+     [-2.5252, 0.3103],
+     [-2.4849, 0.3346],
+     [-2.4371, 0.3711],
+     [-2.3845, 0.4181],
+     [-2.317, 0.4842],
+     [-2.2504, 0.5521],
+     [-2.1754, 0.6305],
+     [-2.1013, 0.7086],
+     [-2.0263, 0.7881],
+     [-1.9522, 0.865],
+     [-1.8706, 0.9455],
+     [-1.789, 1.0241],
+     [-1.7074, 1.1031],
+     [-1.6268, 1.1817],
+     [-1.5143, 1.2946],
+     [-1.4017, 1.4064],
+     [-1.307, 1.4977],
+     [-1.2123, 1.5876],
+     [-1.1176, 1.6768],
+     [-1.0238, 1.7645],
+     [-0.9178, 1.8595],
+     [-0.8118, 1.9504],
+     [-0.6956, 2.0457],
+     [-0.5802, 2.1363],
+     [-0.4799, 2.2113],
+     [-0.3805, 2.2855],
+     [-0.2698, 2.3629],
+     [-0.146, 2.4428],
+     [-0.0241, 2.5159],
+     [0.1016, 2.5845],
+     [0.1869, 2.6238]
+    ]
+   }
+  },
+  {
+   "label": "Microphen 8 min, 20 C",
+   "process": "BW",
+   "minutes": 8,
+   "celsius": 20,
+   "curves": {
+    "visual": [
+     [-2.6059, 0.3468],
+     [-2.5477, 0.379],
+     [-2.4943, 0.4223],
+     [-2.4014, 0.5259],
+     [-2.3105, 0.6247],
+     [-2.2354, 0.7118],
+     [-2.1604, 0.8036],
+     [-2.0601, 0.9324],
+     [-1.9616, 1.0629],
+     [-1.8622, 1.1952],
+     [-1.7637, 1.3229],
+     [-1.6587, 1.4535],
+     [-1.5536, 1.579],
+     [-1.4739, 1.671],
+     [-1.3952, 1.7605],
+     [-1.3154, 1.8487],
+     [-1.2357, 1.9348],
+     [-1.1682, 2.0057],
+     [-1.1016, 2.0738],
+     [-1.0275, 2.1471],
+     [-0.9535, 2.2183],
+     [-0.8869, 2.2799],
+     [-0.8203, 2.3394],
+     [-0.7434, 2.4054],
+     [-0.6665, 2.4685],
+     [-0.5971, 2.5228],
+     [-0.5286, 2.5743],
+     [-0.447, 2.6322],
+     [-0.3655, 2.687],
+     [-0.2914, 2.7335],
+     [-0.2182, 2.7767],
+     [-0.0926, 2.8441],
+     [-0.0213, 2.8786],
+     [0.049, 2.9101],
+     [0.1184, 2.9384],
+     [0.1869, 2.9636]
+    ]
+   }
+  }
+ ],
+ "spectralSensitivity": {
+  "pan": [
+   [400.98, 0.0],
+   [410.25, -0.0093],
+   [419.52, -0.0257],
+   [428.35, -0.0548],
+   [437.19, -0.0878],
+   [446.02, -0.1183],
+   [454.85, -0.1491],
+   [464.56, -0.1987],
+   [476.49, -0.2971],
+   [480.46, -0.3172],
+   [487.53, -0.3165],
+   [498.57, -0.2772],
+   [509.61, -0.2361],
+   [518.88, -0.2267],
+   [527.27, -0.2573],
+   [534.78, -0.3108],
+   [541.84, -0.3648],
+   [549.79, -0.4044],
+   [559.5, -0.3933],
+   [567.45, -0.36],
+   [575.4, -0.3276],
+   [580.26, -0.3386],
+   [589.09, -0.4026],
+   [593.07, -0.4084],
+   [601.46, -0.3965],
+   [609.85, -0.3805],
+   [618.24, -0.3641],
+   [626.18, -0.3482],
+   [634.57, -0.3316],
+   [642.96, -0.3161],
+   [651.35, -0.302],
+   [659.3, -0.2912],
+   [666.37, -0.285],
+   [672.99, -0.2835],
+   [679.62, -0.2883],
+   [686.24, -0.2996],
+   [689.33, -0.3326],
+   [691.92, -0.4111],
+   [703.59, -0.9607],
+   [715.05, -1.4975]
+  ]
+ },
+ "mtf": {
+  "visual": [
+   [1.1, 100.0],
+   [2, 100.0],
+   [3, 100.0],
+   [4, 100.0],
+   [5, 100.1],
+   [6, 100.2],
+   [7, 99.8],
+   [8, 98.1],
+   [9, 95.4],
+   [10, 92.1],
+   [12, 85.7],
+   [14, 79.1],
+   [16, 72.9],
+   [18, 67.2],
+   [20, 62.0],
+   [23, 55.1],
+   [26, 49.1],
+   [30, 42.3],
+   [35, 35.1],
+   [40, 29.1],
+   [45, 23.9],
+   [50, 19.2],
+   [54.0, 15.9]
+  ]
+ },
+ "granularity": {
+  "rms": 14.0,
+  "printGrainIndex": null,
+  "note": "Foma: RMS = 14.0 (Microphen at 20 C, developed to gamma = 0.6, measured at D = 1.0). Aperture diameter not stated."
+ },
+ "reciprocity": [
+  { "seconds": 0.001, "stops": 0, "filter": null },
+  { "seconds": 0.5, "stops": 0, "filter": null },
+  { "seconds": 1, "stops": 1.5, "filter": null, "note": "table: exposure time x3" },
+  { "seconds": 10, "stops": 3, "filter": null, "note": "table: exposure time x9" },
+  { "seconds": 100, "stops": 4, "filter": null, "note": "table: exposure time x18" }
+ ],
+ "developers": [
+  {
+   "name": "Fomadon LQN",
+   "dilution": "1+10",
+   "celsius": 20,
+   "minutes": 5.5,
+   "minutesRange": [5, 6],
+   "iso": 168,
+   "contrastIndex": 0.68
+  },
+  {
+   "name": "Fomadon R09",
+   "dilution": "1+50",
+   "celsius": 20,
+   "minutes": 9.5,
+   "minutesRange": [9, 10]
+  },
+  {
+   "name": "Fomadon P",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 5.5,
+   "minutesRange": [5, 6]
+  },
+  {
+   "name": "Fomadon Excel",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "minutesRange": [6, 7],
+   "iso": 162,
+   "contrastIndex": 0.62
+  },
+  {
+   "name": "Kodak Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "minutesRange": [6, 7],
+   "iso": 162,
+   "contrastIndex": 0.62
+  },
+  {
+   "name": "Ilford Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 5.5,
+   "minutesRange": [5, 6],
+   "iso": 173,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Ilford Perceptol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.0
+  },
+  {
+   "name": "Ilford ID-11 / Kodak D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 5.5,
+   "minutesRange": [5, 6],
+   "iso": 165,
+   "contrastIndex": 0.89
+  },
+  {
+   "name": "Tetenal Ultrafin T-Plus",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 4.75,
+   "minutesRange": [4.5, 5]
+  },
+  {
+   "name": "Fomadon LQN",
+   "dilution": "1+10",
+   "celsius": 30,
+   "minutes": 3.0,
+   "iso": 178,
+   "contrastIndex": 0.69
+  },
+  {
+   "name": "Fomadon P",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 3.0
+  },
+  {
+   "name": "Fomadon Excel",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 2.0,
+   "iso": 124,
+   "contrastIndex": 0.73
+  },
+  {
+   "name": "Kodak Xtol",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 2.0,
+   "iso": 124,
+   "contrastIndex": 0.73
+  },
+  {
+   "name": "Ilford Microphen",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 2.0,
+   "iso": 203,
+   "contrastIndex": 0.72
+  },
+  {
+   "name": "Ilford Perceptol",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 2.5
+  },
+  {
+   "name": "Ilford ID-11 / Kodak D-76",
+   "dilution": "stock",
+   "celsius": 30,
+   "minutes": 2.5,
+   "iso": 151,
+   "contrastIndex": 0.77
+  }
+ ],
+ "developmentCurves": [
+  {
+   "developer": "Ilford Microphen",
+   "dilution": "stock",
+   "celsius": 20,
+   "points": [
+    { "minutes": 4.0, "iso": 154, "gamma": 0.536, "dmin": 0.225 },
+    { "minutes": 5.0, "iso": 167, "gamma": 0.617, "dmin": 0.238 },
+    { "minutes": 6.0, "iso": 178, "gamma": 0.678, "dmin": 0.25 },
+    { "minutes": 7.0, "iso": 185, "gamma": 0.726, "dmin": 0.262 },
+    { "minutes": 8.0, "iso": 191, "gamma": 0.765, "dmin": 0.275 },
+    { "minutes": 9.0, "iso": 196, "gamma": 0.795, "dmin": 0.287 }
+   ]
+  },
+  {
+   "developer": "Ilford ID-11 / Kodak D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "points": [
+    { "minutes": 4.0, "iso": 150, "gamma": 0.733, "dmin": 0.254 },
+    { "minutes": 5.0, "iso": 160, "gamma": 0.839, "dmin": 0.255 },
+    { "minutes": 6.0, "iso": 169, "gamma": 0.944, "dmin": 0.257 },
+    { "minutes": 7.0, "iso": 176, "gamma": 1.049, "dmin": 0.259 },
+    { "minutes": 8.0, "iso": 181, "gamma": 1.156, "dmin": 0.26 },
+    { "minutes": 9.0, "iso": 187, "gamma": 1.265, "dmin": 0.262 }
+   ]
+  },
+  {
+   "developer": "Fomadon Excel / Kodak Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "points": [
+    { "minutes": 3.0, "iso": 83, "gamma": 0.433 },
+    { "minutes": 4.0, "iso": 115, "gamma": 0.473 },
+    { "minutes": 5.0, "iso": 141, "gamma": 0.524 },
+    { "minutes": 6.0, "iso": 157, "gamma": 0.587 },
+    { "minutes": 7.0, "iso": 167, "gamma": 0.66 },
+    { "minutes": 8.0, "iso": 174, "gamma": 0.735 }
+   ]
+  },
+  {
+   "developer": "Fomadon LQN",
+   "dilution": "1+10",
+   "celsius": 20,
+   "points": [
+    { "minutes": 4.0, "iso": 149, "gamma": 0.566, "dmin": 0.224 },
+    { "minutes": 5.0, "iso": 163, "gamma": 0.651, "dmin": 0.238 },
+    { "minutes": 6.0, "iso": 173, "gamma": 0.709, "dmin": 0.251 },
+    { "minutes": 7.0, "iso": 182, "gamma": 0.745, "dmin": 0.264 },
+    { "minutes": 8.0, "iso": 188, "gamma": 0.766, "dmin": 0.278 },
+    { "minutes": 9.0, "iso": 194, "gamma": 0.779, "dmin": 0.291 }
+   ]
+  },
+  {
+   "developer": "Ilford Microphen",
+   "dilution": "stock",
+   "celsius": 30,
+   "points": [
+    { "minutes": 1.5, "iso": 180, "gamma": 0.632, "dmin": 0.24 },
+    { "minutes": 2.0, "iso": 203, "gamma": 0.716, "dmin": 0.249 },
+    { "minutes": 2.5, "iso": 218, "gamma": 0.796, "dmin": 0.256 },
+    { "minutes": 3.0, "iso": 226, "gamma": 0.872, "dmin": 0.263 },
+    { "minutes": 3.5, "iso": 230, "gamma": 0.94, "dmin": 0.27 },
+    { "minutes": 4.0, "iso": 233, "gamma": 1.002, "dmin": 0.276 },
+    { "minutes": 4.5, "iso": 235, "gamma": 1.058, "dmin": 0.282 },
+    { "minutes": 5.0, "iso": 237, "gamma": 1.108, "dmin": 0.288 },
+    { "minutes": 5.5, "iso": 239, "gamma": 1.155, "dmin": 0.293 }
+   ]
+  },
+  {
+   "developer": "Ilford ID-11 / Kodak D-76",
+   "dilution": "stock",
+   "celsius": 30,
+   "points": [
+    { "minutes": 1.0, "iso": 88, "gamma": 0.404, "dmin": 0.217 },
+    { "minutes": 1.5, "iso": 109, "gamma": 0.529, "dmin": 0.226 },
+    { "minutes": 2.0, "iso": 132, "gamma": 0.652, "dmin": 0.234 },
+    { "minutes": 2.5, "iso": 151, "gamma": 0.769, "dmin": 0.242 },
+    { "minutes": 3.0, "iso": 166, "gamma": 0.877, "dmin": 0.249 },
+    { "minutes": 3.5, "iso": 177, "gamma": 0.973, "dmin": 0.256 },
+    { "minutes": 4.0, "iso": 185, "gamma": 1.056, "dmin": 0.262 },
+    { "minutes": 4.5, "iso": 191, "gamma": 1.127, "dmin": 0.268 },
+    { "minutes": 5.0, "iso": 196, "gamma": 1.187, "dmin": 0.273 },
+    { "minutes": 5.5, "iso": 200, "gamma": 1.237, "dmin": 0.279 }
+   ]
+  },
+  {
+   "developer": "Fomadon Excel / Kodak Xtol",
+   "dilution": "stock",
+   "celsius": 30,
+   "points": [
+    { "minutes": 1.5, "iso": 108, "gamma": 0.635 },
+    { "minutes": 2.0, "iso": 124, "gamma": 0.732 },
+    { "minutes": 2.5, "iso": 134, "gamma": 0.822 },
+    { "minutes": 3.0, "iso": 141, "gamma": 0.901 },
+    { "minutes": 3.5, "iso": 145, "gamma": 0.966 },
+    { "minutes": 4.0, "iso": 148, "gamma": 1.018 },
+    { "minutes": 4.5, "iso": 150, "gamma": 1.058 },
+    { "minutes": 5.0, "iso": 152, "gamma": 1.09 }
+   ]
+  },
+  {
+   "developer": "Fomadon LQN",
+   "dilution": "1+10",
+   "celsius": 30,
+   "points": [
+    { "minutes": 1.0, "iso": 106, "gamma": 0.363, "dmin": 0.234 },
+    { "minutes": 1.5, "iso": 129, "gamma": 0.448, "dmin": 0.247 },
+    { "minutes": 2.0, "iso": 152, "gamma": 0.533, "dmin": 0.26 },
+    { "minutes": 2.5, "iso": 168, "gamma": 0.616, "dmin": 0.272 },
+    { "minutes": 3.0, "iso": 178, "gamma": 0.693, "dmin": 0.284 },
+    { "minutes": 3.5, "iso": 184, "gamma": 0.764, "dmin": 0.296 },
+    { "minutes": 4.0, "iso": 188, "gamma": 0.827, "dmin": 0.308 },
+    { "minutes": 4.5, "iso": 191, "gamma": 0.883, "dmin": 0.321 },
+    { "minutes": 5.0, "iso": 193, "gamma": 0.933, "dmin": 0.335 },
+    { "minutes": 5.5, "iso": 194, "gamma": 0.979, "dmin": 0.35 }
+   ]
+  }
+ ],
+ "physical": {
+  "baseMaterial": "acetate",
+  "baseThicknessUm": 125,
+  "antihalation": "dyed-base",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null,
+   "unspecifiedContrast": 110
+  },
+  "note": "35 mm: grey or grey-blue cellulose triacetate, 0.125 mm. 120: clear polyester 0.1 mm with an antihalation backing that decolourises in processing. Sheet film: clear polyester 0.175 mm with the same kind of backing."
+ },
+ "character": "Medium-speed panchromatic black-and-white negative film containing T-crystals, with fine grain (RMS 14), high resolution and sharp contours and wide exposure latitude; a general-purpose film.",
+ "sources": [
+  {
+   "title": "FOMA Bohemia, Fomapan 200 Creative black-and-white negative film, technical data sheet (FOMA 05/22, English)",
+   "url": "https://www.foma.cz/en/fomapan-200",
+   "usedFor": [
+    "curves",
+    "curveFamily",
+    "spectralSensitivity",
+    "granularity",
+    "reciprocity",
+    "developers",
+    "developmentCurves",
+    "physical",
+    "character",
+    "iso"
+   ]
+  },
+  {
+   "title": "FOMA Bohemia, Fomapan 200 Creative technical data sheet, older edition FOMA 12/16 (distributor copy)",
+   "url": "https://firstcall-photographic.co.uk/cdn/shop/files/Fomapan_200_Classic_B_W_Film.pdf",
+   "usedFor": [
+    "mtf"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "vector",
+  "spectralSensitivity": "estimated",
+  "dyeDensity": "missing",
+  "mtf": "vector",
+  "granularity": "datasheet",
+  "notes": "CHARACTERISTIC CURVES: vector paths (stroke outlines, centre line taken) of the current Foma sheet, FOMA 05/22. The three curves are geometrically identical (within 0.0001 of the frame size) on the Fomapan 100 Classic, 200 Creative and 400 Action sheets although speeds and development times differ: treat shape, fog and contrast as generic/illustrative, not as a measurement of Fomapan 200 Creative. They also disagree with the sheet's own page-2 chart for Microphen 20 C at 4/6/8 min: gamma 0.54/0.68/0.77 and Dmin 0.23/0.25/0.28 there, versus straight-line slope about 0.75/0.99/1.28 and curve minimum 0.16/0.27/0.35 on page 1. For fitting contrast, speed and fog, prefer developmentCurves (page 2), which differ between films. The toe is cut off by the plot frame about 0.2 log H below the speed point and the traces stop at the right before any shoulder maximum; a small artefact hook left of the curve minimum was dropped. DEVELOPMENT CURVES: speed S (ISO), gamma and Dmin against time, vector paths of the page-2 charts, sampled per minute (20 C) or half minute (30 C); reading accuracy about 0.01 log H in S, 0.01 in gamma and 0.02 in Dmin. developers[].iso and contrastIndex are read from those charts at the middle of the table's time range (Foma calls the slope gamma); developers without a chart have no iso. Excel/Xtol Dmin is omitted: the labels of that Dmin scale do not line up with its reference lines (a reading would be roughly 0.05 to 0.1 and is not reliable). The Excel/Xtol 30 C speed axis is labelled one third of a stop lower (160 at the line where the other charts say 200); values are as printed, which may be a drafting error. SPECTRAL SENSITIVITY is ESTIMATED in its vertical scale. The sheet shows a wedge spectrogram without any y-axis numbers (its shape is vector data, wavelength from the gridlines, taken as 400 to 750 nm in 50 nm steps). The sheet states 'wedge spectrogram at 2850 K'. The newest edition is used here, but CONFLICT: the older FOMA 12/16 edition prints a clearly different spectrogram for Fomapan 200 (the drawing that the current Fomapan 100 sheet shows: red cut-off near 665 nm, peak near 640 nm, broad dip near 480 to 500 nm), so which one describes the film is uncertain. The full frame height was ASSUMED to span 1.5 log10 units (chosen so that the result has the usual moderately higher blue than red sensitivity of panchromatic films; anything from 1 to 2 is defensible), then log10 of the 2850 K Planck spectral power was subtracted and the peak set to 0. To use another span k: frame_height_fraction h = (logS + c + log10 P2850(nm))/1.5, logS' = k*h - log10 P2850(nm), renormalise. No absolute erg/cm2 level or density criterion is published. The lowest points are where the trace leaves the frame. The spectrogram drawings of the 200 and 400 sheets coincide from 400 to 680 nm and differ only in the red cut-off, so they too may be partly generic artwork. Wavelength assignment: the axis numbers start at the gridlines instead of being centred on them; the gridlines were taken as round 50 nm steps (frame = exactly 7 steps, 400 to 750 nm). Had the numbers been meant as centred, all wavelengths would be about 11 nm lower. RECIPROCITY: stops are the published aperture corrections; the sheet's time factors are given in the note of each row. MTF: not on the current sheet; taken from the older FOMA 12/16 edition (vector paths, log-log graph, printed as a factor 0.1 to 1.0 against lines/mm; stored as percent against cycles/mm). Reading accuracy about 2 percentage points (the flat part of the drawn line can sit slightly above 100). Developer, contrast and measuring method are not stated, and whether the emulsion changed since that edition is unknown. Dye density and emulsion thickness are not published. Resolving power is a single figure with no test contrast, so tocLow/tocHigh stay null. Years of introduction/discontinuation not sourced."
+ }
+}

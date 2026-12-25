@@ -1,0 +1,102 @@
+/* All design tokens (docs/DESIGN.md). Components use these and nothing else. */
+:root {
+  color-scheme: light;
+
+  /* Greys are strictly neutral. Colour belongs to pictures and film boxes. */
+  --card: #777777;
+  --panel: #8f8f8f;
+  --panel-raised: #b4b4b4;
+  --groove: #5e5e5e;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --paper: #f7f7f7;
+  /* Text on an --ink background (primary buttons, selected segments). */
+  --ink-inverse: var(--panel-raised);
+  /* Colour of the loaded film's box; the app sets both on <html> at run time. */
+  --film: #b4b4b4;
+  --film-ink: #000000;
+  --focus: #000000;
+  --focus-ring: #ffffff;
+  --scrim: rgb(0 0 0 / 0.55);
+  /* Only for things lying on the light table. */
+  --print-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.25);
+
+  /* Where the two themes need different roles, not only different values. */
+  --on-groove: var(--paper); /* text lying on --groove */
+  --mark: var(--panel-raised); /* the chosen step on a dial */
+  --mark-ink: var(--ink);
+  --knob-off: var(--panel-raised);
+  --toast: var(--ink);
+  --toast-ink: var(--paper);
+  --overlay-line: transparent; /* edge of dialogs and toasts over a black room */
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --wide: 125%;
+  --normal: 100%;
+  --condensed: 80%;
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-28: 1.75rem;
+  --text-44: 2.75rem;
+
+  /* 4 px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+
+  --radius: 2px;
+  /* Perforation shape: radius is 25 % of the height of the thing. Set --h and use this. */
+  --radius-perf: calc(var(--h, 24px) * 0.25);
+  /* Height of a control: finger first, smaller with a mouse (see below). */
+  --target: 44px;
+  --panel-width: 340px;
+
+  --dur: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root { --target: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}
+
+[data-theme='safelight'] {
+  color-scheme: dark;
+
+  --card: #000000;
+  --panel: #140200;
+  --panel-raised: #260500;
+  --groove: #3a0800;
+  --ink: #ff4a26;
+  --ink-soft: #e53e1f;
+  --paper: #ff4a26;
+  --focus: #ff9a80;
+  --focus-ring: #000000;
+  --scrim: rgb(0 0 0 / 0.75);
+  --print-shadow: none;
+  --on-groove: var(--ink);
+  --mark: var(--ink);
+  --mark-ink: #000000;
+  --knob-off: var(--ink-soft);
+  --toast: var(--panel-raised);
+  --toast-ink: var(--ink);
+  --overlay-line: var(--ink-soft);
+}
+
+/* The film colour is set from a script; under the safelight it must not light up the room. */
+[data-theme='safelight'],
+[data-theme='safelight'] * {
+  --film: #ff4a26 !important;
+  --film-ink: #000000 !important;
+}

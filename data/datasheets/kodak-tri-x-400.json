@@ -1,0 +1,607 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-tri-x-400",
+  "name": "Kodak Tri-X 400",
+  "manufacturer": "Kodak",
+  "kind": "bw-negative",
+  "process": "BW",
+  "iso": 400,
+  "years": [2002,null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-3.45,0.288],[-3.2264,0.2974],[-3.1075,0.305],[-3.0124,0.3135],[-2.9458,0.3216],[-2.8888,0.3304],[-2.8317,0.3413],[-2.7794,0.3532],[-2.7176,0.3697],[-2.6605,0.3874],[-2.5987,0.4092],[-2.5226,0.4395],[-2.4465,0.4737],[-2.3466,0.5232],[-2.1944,0.6048],[-2.0375,0.6921],[-1.871,0.7879],[-1.7141,0.8798],[-1.5666,0.9691],[-1.4239,1.0593],[-1.2622,1.1652],[-1.091,1.2761],[-0.9198,1.3881],[-0.7724,1.4827],[-0.6345,1.5682],[-0.5013,1.6494],[-0.3539,1.7374],[-0.2159,1.8156],[-0.059,1.8988],[0.0789,1.9684],[0.1931,2.021],[0.35,2.088]]
+  },
+  "curvesNote": "exposure axis absolute (log10 lux seconds, as printed). Density includes base+fog. Primary curve: 135 format, D-76 stock, large tank, 8 min at 20 C (F-4017 page 9).",
+  "curvesProcess": {
+    "developer": "D-76",
+    "dilution": "stock",
+    "agitation": "large tank, agitation every 60 s",
+    "format": "135",
+    "minutes": 8,
+    "celsius": 20
+  },
+  "curveFamily": [
+    {
+      "label": "D-76 6 min 20 C (135)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "135",
+      "minutes": 6,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.27],[-3.3025,0.2717],[-3.2169,0.2722],[-3.1266,0.2748],[-3.041,0.2792],[-2.9554,0.2859],[-2.8793,0.2938],[-2.8032,0.3037],[-2.7271,0.3157],[-2.651,0.3299],[-2.5701,0.3475],[-2.4893,0.3678],[-2.4037,0.3921],[-2.3086,0.4226],[-2.2039,0.4599],[-2.0898,0.5046],[-1.9566,0.5611],[-1.7902,0.6363],[-1.6047,0.7232],[-1.5191,0.7662],[-1.3764,0.8441],[-1.2004,0.9435],[-1.0102,1.0516],[-0.8532,1.1385],[-0.7058,1.2169],[-0.5156,1.3175],[-0.3206,1.4201],[-0.1494,1.5078],[0.0028,1.5824],[0.136,1.644],[0.2121,1.676],[0.35,1.728]]
+      }
+    },
+    {
+      "label": "D-76 10 min 20 C (135)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "135",
+      "minutes": 10,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.304],[-3.236,0.3175],[-3.1218,0.3277],[-3.041,0.3375],[-2.9744,0.3479],[-2.9221,0.3583],[-2.8745,0.3697],[-2.8269,0.3833],[-2.7746,0.4009],[-2.7176,0.4231],[-2.6652,0.4463],[-2.5987,0.4796],[-2.5226,0.5221],[-2.4227,0.5841],[-2.2895,0.6736],[-2.1278,0.7844],[-1.9709,0.8952],[-1.8234,1.0011],[-1.6665,1.1126],[-1.481,1.2451],[-1.3241,1.3591],[-1.1529,1.4863],[-0.9864,1.6083],[-0.8009,1.7415],[-0.6154,1.8756],[-0.487,1.9647],[-0.3681,2.0424],[-0.254,2.1111],[-0.1256,2.1819],[0.0456,2.2735],[0.1836,2.3435],[0.35,2.4219]]
+      }
+    },
+    {
+      "label": "D-76 12 min 20 C (135)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "135",
+      "minutes": 12,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.324],[-3.2597,0.3395],[-3.1504,0.3519],[-3.0695,0.3644],[-3.0029,0.3776],[-2.9506,0.3904],[-2.903,0.4048],[-2.8602,0.4202],[-2.8127,0.4402],[-2.7604,0.4656],[-2.7033,0.4973],[-2.6367,0.5394],[-2.5559,0.5964],[-2.4512,0.6781],[-2.3086,0.798],[-2.1421,0.9429],[-1.9614,1.1008],[-1.8092,1.2298],[-1.638,1.3695],[-1.4668,1.5101],[-1.2908,1.6553],[-1.1291,1.7876],[-0.9674,1.9158],[-0.7724,2.0652],[-0.5584,2.2284],[-0.4537,2.3076],[-0.3967,2.3451],[-0.2635,2.4282],[-0.1398,2.5002],[0.0219,2.5884],[0.1598,2.6585],[0.35,2.7481]]
+      }
+    },
+    {
+      "label": "T-Max 6 min 20 C (135)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "135",
+      "minutes": 6,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.3136],[-3.255,0.3248],[-3.1646,0.3311],[-3.0885,0.3382],[-3.0267,0.3456],[-2.9696,0.3538],[-2.9173,0.3628],[-2.8698,0.3724],[-2.8175,0.3845],[-2.7699,0.3972],[-2.7223,0.4113],[-2.67,0.4288],[-2.6129,0.4499],[-2.5511,0.4753],[-2.4798,0.5075],[-2.3799,0.5564],[-2.223,0.6381],[-2.0422,0.7347],[-1.8568,0.8365],[-1.6713,0.9409],[-1.5381,1.0179],[-1.3907,1.1084],[-1.1862,1.2356],[-0.9817,1.3629],[-0.7914,1.48],[-0.6155,1.5862],[-0.4442,1.6869],[-0.2825,1.7789],[-0.1256,1.8648],[0.0266,1.9446],[0.174,2.0183],[0.35,2.1019]]
+      }
+    },
+    {
+      "label": "T-Max 7 min 20 C (135)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "135",
+      "minutes": 7,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.3294],[-3.2407,0.3448],[-3.1266,0.3558],[-3.0505,0.3654],[-2.9839,0.3759],[-2.9316,0.3861],[-2.884,0.3971],[-2.8365,0.4102],[-2.7842,0.4267],[-2.7318,0.4455],[-2.67,0.4708],[-2.5987,0.5035],[-2.5178,0.5447],[-2.3989,0.6108],[-2.2515,0.698],[-2.0946,0.7934],[-1.9424,0.8875],[-1.814,0.9673],[-1.6427,1.0747],[-1.4953,1.1697],[-1.3526,1.2663],[-1.2004,1.3708],[-1.0387,1.4784],[-0.8913,1.5752],[-0.7201,1.6855],[-0.5536,1.7896],[-0.4014,1.8807],[-0.2683,1.9568],[-0.1256,2.0369],[0.0266,2.1199],[0.1693,2.1929],[0.35,2.2803]]
+      }
+    },
+    {
+      "label": "T-Max 9 min 20 C (135)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "135",
+      "minutes": 9,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.3552],[-3.2407,0.3768],[-3.1456,0.3891],[-3.0695,0.4015],[-3.0124,0.4131],[-2.9601,0.4258],[-2.9173,0.4383],[-2.8698,0.4542],[-2.827,0.4709],[-2.7699,0.4959],[-2.7128,0.5243],[-2.651,0.5585],[-2.5749,0.6052],[-2.4845,0.6664],[-2.3656,0.7538],[-2.2039,0.8783],[-2.0422,1.0026],[-1.8996,1.1116],[-1.7474,1.2282],[-1.5476,1.3817],[-1.3859,1.5085],[-1.229,1.6329],[-1.0768,1.7495],[-0.9103,1.8721],[-0.7819,1.9631],[-0.644,2.0562],[-0.5013,2.1478],[-0.3491,2.2434],[-0.1779,2.35],[-0.04,2.4322],[0.1217,2.5228],[0.35,2.6464]]
+      }
+    },
+    {
+      "label": "T-Max 11 min 20 C (135)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "135",
+      "minutes": 11,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.3798],[-3.2455,0.4085],[-3.1456,0.4256],[-3.0743,0.4408],[-3.0172,0.4558],[-2.9696,0.4705],[-2.9221,0.4878],[-2.8793,0.5059],[-2.827,0.5312],[-2.7699,0.5625],[-2.7081,0.6007],[-2.6415,0.6465],[-2.5654,0.7047],[-2.4845,0.7727],[-2.3752,0.8733],[-2.2325,1.0106],[-2.085,1.1492],[-1.9233,1.298],[-1.7521,1.4549],[-1.5857,1.6059],[-1.4049,1.7684],[-1.2528,1.9054],[-1.1148,2.0262],[-0.9864,2.1331],[-0.858,2.233],[-0.7296,2.326],[-0.5774,2.4298],[-0.3967,2.5485],[-0.2397,2.6514],[-0.0733,2.76],[0.1122,2.8764],[0.35,3.0215]]
+      }
+    },
+    {
+      "label": "D-76 6 min 20 C (120)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "120",
+      "minutes": 6,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.1621],[-3.2122,0.1639],[-3.0647,0.1669],[-2.9649,0.1706],[-2.884,0.1753],[-2.8127,0.1809],[-2.7509,0.1871],[-2.689,0.1948],[-2.632,0.2033],[-2.5749,0.2132],[-2.5178,0.2247],[-2.4655,0.2368],[-2.4037,0.2526],[-2.3276,0.2741],[-2.2229,0.3062],[-2.1136,0.3427],[-1.9994,0.3841],[-1.8805,0.4305],[-1.7616,0.4804],[-1.638,0.5358],[-1.5238,0.59],[-1.4144,0.6462],[-1.2385,0.7395],[-1.0625,0.8348],[-0.8865,0.932],[-0.7343,1.0172],[-0.5869,1.0958],[-0.4062,1.19],[-0.2112,1.2899],[-0.0162,1.3885],[0.1788,1.4863],[0.35,1.5695]]
+      }
+    },
+    {
+      "label": "D-76 8 min 20 C (120)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "120",
+      "minutes": 8,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.181],[-3.2264,0.187],[-3.0933,0.193],[-2.9934,0.2005],[-2.9268,0.2074],[-2.865,0.216],[-2.8127,0.2251],[-2.7509,0.2379],[-2.689,0.2532],[-2.6224,0.2724],[-2.5511,0.2958],[-2.4845,0.3208],[-2.4037,0.3552],[-2.3038,0.4022],[-2.1516,0.4795],[-1.9804,0.5704],[-1.8092,0.6644],[-1.657,0.7511],[-1.5333,0.8237],[-1.3811,0.9165],[-1.2385,1.0067],[-1.1148,1.0875],[-0.9531,1.1928],[-0.8009,1.289],[-0.6345,1.3923],[-0.487,1.4858],[-0.3348,1.5803],[-0.2017,1.6582],[-0.0305,1.7541],[0.0932,1.8223],[0.2073,1.8798],[0.35,1.9455]]
+      }
+    },
+    {
+      "label": "D-76 10 min 20 C (120)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "120",
+      "minutes": 10,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.1953],[-3.2502,0.2019],[-3.1408,0.2084],[-3.0505,0.2167],[-2.9839,0.2251],[-2.9221,0.2352],[-2.8698,0.246],[-2.8174,0.2589],[-2.7604,0.2756],[-2.708,0.2932],[-2.651,0.3152],[-2.5844,0.3447],[-2.5131,0.3803],[-2.4322,0.4253],[-2.3228,0.4923],[-2.1801,0.5855],[-2.0137,0.6955],[-1.852,0.802],[-1.6855,0.9138],[-1.5476,1.0094],[-1.3811,1.1274],[-1.2052,1.2546],[-1.0482,1.3701],[-0.9008,1.4776],[-0.7058,1.6184],[-0.5441,1.733],[-0.3824,1.8444],[-0.235,1.9423],[-0.097,2.029],[0.0314,2.1047],[0.1645,2.1775],[0.35,2.273]]
+      }
+    },
+    {
+      "label": "D-76 12 min 20 C (120)",
+      "process": "BW",
+      "developer": "D-76",
+      "dilution": "stock",
+      "agitation": "large tank, agitation every 60 s",
+      "format": "120",
+      "minutes": 12,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.2091],[-3.2835,0.2148],[-3.1836,0.2216],[-3.1075,0.2297],[-3.0362,0.2401],[-2.9791,0.251],[-2.9268,0.2633],[-2.8793,0.2769],[-2.8317,0.2931],[-2.7746,0.3157],[-2.7223,0.3396],[-2.67,0.3667],[-2.6034,0.4059],[-2.5273,0.4561],[-2.4322,0.5255],[-2.2943,0.6339],[-2.1231,0.7729],[-1.9614,0.9016],[-1.7902,1.0347],[-1.6189,1.1692],[-1.4668,1.2919],[-1.3051,1.4224],[-1.1291,1.5665],[-0.9626,1.7017],[-0.7771,1.849],[-0.5917,1.9942],[-0.4204,2.1251],[-0.2825,2.2264],[-0.1636,2.3072],[-0.0019,2.4109],[0.155,2.5078],[0.35,2.6214]]
+      }
+    },
+    {
+      "label": "T-Max 6 min 20 C (120)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "120",
+      "minutes": 6,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.2032],[-3.255,0.2129],[-3.1741,0.2179],[-3.1028,0.2239],[-3.0457,0.23],[-2.9887,0.2376],[-2.9364,0.2459],[-2.884,0.2556],[-2.8365,0.2658],[-2.7842,0.2786],[-2.7366,0.2917],[-2.6843,0.3078],[-2.632,0.3257],[-2.5749,0.3472],[-2.5083,0.3748],[-2.437,0.4073],[-2.3656,0.4422],[-2.1944,0.5323],[-2.0042,0.6343],[-1.814,0.7388],[-1.638,0.8381],[-1.5334,0.8993],[-1.3907,0.9897],[-1.1814,1.1227],[-0.9722,1.2551],[-0.7676,1.3838],[-0.5631,1.5114],[-0.3634,1.6348],[-0.1684,1.7537],[0.0266,1.871],[0.2026,1.9752],[0.35,2.0583]]
+      }
+    },
+    {
+      "label": "T-Max 7 min 20 C (120)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "120",
+      "minutes": 7,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.22],[-3.255,0.2329],[-3.1456,0.2426],[-3.0648,0.2522],[-2.9982,0.2623],[-2.9459,0.2718],[-2.8888,0.2846],[-2.8365,0.2982],[-2.7794,0.3152],[-2.7223,0.3346],[-2.6653,0.3567],[-2.5987,0.3857],[-2.5273,0.4203],[-2.437,0.4686],[-2.3276,0.5315],[-2.1706,0.6277],[-2.0232,0.7189],[-1.852,0.8227],[-1.7093,0.9117],[-1.5381,1.0215],[-1.4049,1.1112],[-1.2385,1.2287],[-1.0815,1.3386],[-0.9579,1.4226],[-0.82,1.5156],[-0.6488,1.6318],[-0.4585,1.7585],[-0.3016,1.8614],[-0.1636,1.9492],[0.0028,2.0536],[0.1645,2.1529],[0.35,2.2621]]
+      }
+    },
+    {
+      "label": "T-Max 9 min 20 C (120)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "120",
+      "minutes": 9,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.249],[-3.255,0.2692],[-3.1504,0.2829],[-3.0743,0.2955],[-3.0172,0.307],[-2.9649,0.3198],[-2.9173,0.3335],[-2.8698,0.3494],[-2.8222,0.3677],[-2.7699,0.3905],[-2.7128,0.4183],[-2.6462,0.4544],[-2.5701,0.5005],[-2.4845,0.5572],[-2.3752,0.6359],[-2.2277,0.7486],[-2.066,0.8739],[-1.9091,0.9921],[-1.7236,1.1309],[-1.5571,1.2579],[-1.4002,1.3811],[-1.2575,1.4962],[-1.0768,1.6427],[-0.9056,1.7788],[-0.7439,1.9038],[-0.6107,2.0014],[-0.4442,2.118],[-0.3016,2.2204],[-0.1636,2.3206],[-0.0257,2.4171],[0.1312,2.5212],[0.35,2.6615]]
+      }
+    },
+    {
+      "label": "T-Max 11 min 20 C (120)",
+      "process": "BW",
+      "developer": "T-Max",
+      "dilution": "working solution",
+      "agitation": "small tank, agitation every 30 s",
+      "format": "120",
+      "minutes": 11,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-3.45,0.2741],[-3.2455,0.3034],[-3.1409,0.3217],[-3.0695,0.3371],[-3.0077,0.3537],[-2.9554,0.3704],[-2.9126,0.3866],[-2.865,0.4074],[-2.8175,0.4311],[-2.7604,0.4636],[-2.7033,0.4998],[-2.632,0.5505],[-2.5464,0.618],[-2.437,0.7118],[-2.28,0.8543],[-2.1278,0.9957],[-1.9947,1.1151],[-1.8092,1.2736],[-1.638,1.4219],[-1.481,1.5629],[-1.3288,1.7019],[-1.1624,1.8555],[-1.0102,1.9937],[-0.8818,2.1041],[-0.7724,2.1914],[-0.6059,2.3173],[-0.4395,2.4454],[-0.2873,2.5686],[-0.1304,2.701],[-0.021,2.7882],[0.117,2.8894],[0.35,3.0548]]
+      }
+    }
+  ],
+  "contrastIndexCurves": {
+    "note": "contrast index against development time, small tank, 20 C, same graph for 135 and 120 (F-4017 page 9). x = minutes, y = contrast index.",
+    "curves": {
+      "HC-110 (B)": [[3.25,0.53],[3.792,0.558],[4.27,0.587],[4.617,0.611],[5.192,0.658],[5.702,0.699],[6.364,0.746],[7.21,0.804],[7.861,0.853],[8.48,0.9],[8.99,0.935],[9.402,0.959],[9.793,0.98],[10.368,1.006],[11.052,1.032],[11.92,1.06]],
+      "T-Max RS": [[3.25,0.51],[4.092,0.551],[4.873,0.586],[5.446,0.61],[6.154,0.637],[6.52,0.652],[6.74,0.663],[7.021,0.678],[7.399,0.7],[8.192,0.75],[8.802,0.787],[9.424,0.822],[10.01,0.852],[10.877,0.894],[11.816,0.937],[13.0,0.99]],
+      "T-Max": [[5.42,0.52],[6.165,0.564],[6.727,0.598],[7.465,0.641],[8.081,0.678],[8.095,0.679],[8.108,0.68],[8.122,0.68],[8.135,0.681],[8.149,0.682],[8.162,0.683],[8.176,0.684],[8.717,0.719],[9.422,0.765],[10.126,0.81],[10.83,0.856]],
+      "D-76": [[5.42,0.476],[6.145,0.522],[6.456,0.541],[6.856,0.565],[7.357,0.593],[8.027,0.631],[8.602,0.664],[9.043,0.689],[9.408,0.711],[9.713,0.731],[9.984,0.748],[10.214,0.764],[10.397,0.778],[10.437,0.781],[10.478,0.784],[10.83,0.816]],
+      "XTOL": [[3.25,0.34],[4.646,0.424],[5.961,0.502],[7.045,0.567],[7.912,0.617],[8.604,0.656],[9.241,0.69],[10.013,0.731],[10.732,0.768],[11.166,0.791],[11.613,0.817],[12.087,0.845],[12.331,0.861],[12.792,0.89],[13.362,0.929],[14.08,0.98]],
+      "XTOL 1:1": [[4.33,0.37],[6.055,0.442],[7.763,0.512],[8.593,0.547],[8.674,0.55],[8.755,0.553],[9.715,0.589],[11.294,0.647],[12.888,0.706],[12.937,0.708],[12.986,0.709],[13.051,0.712],[13.1,0.714],[13.994,0.754],[15.67,0.827],[17.33,0.9]],
+      "D-76 1:1": [[5.42,0.37],[6.705,0.429],[7.763,0.476],[8.706,0.516],[9.91,0.567],[10.838,0.606],[11.505,0.635],[12.253,0.67],[12.855,0.698],[13.327,0.718],[13.897,0.742],[14.531,0.766],[14.987,0.783],[15.816,0.813],[16.955,0.852],[18.42,0.9]]
+    }
+  },
+  "spectralSensitivity": {
+    "pan": [[300.0,2.488],[320.2,2.568],[336.8,2.644],[348.3,2.681],[361.2,2.699],[378.2,2.711],[396.2,2.702],[415.5,2.679],[430.7,2.644],[447.7,2.585],[458.8,2.529],[471.2,2.436],[486.8,2.305],[495.6,2.248],[500.2,2.23],[504.3,2.224],[508.9,2.229],[516.3,2.253],[531.9,2.326],[549.0,2.398],[564.1,2.442],[572.4,2.453],[577.9,2.45],[584.4,2.43],[593.6,2.387],[598.2,2.374],[602.3,2.372],[606.9,2.381],[612.9,2.403],[617.5,2.413],[620.3,2.414],[622.6,2.407],[624.9,2.393],[628.1,2.357],[632.2,2.271],[636.4,2.122],[640.1,1.924],[642.8,1.718],[645.1,1.501],[647.4,1.27],[649.7,1.059],[652.5,0.836],[655.7,0.611],[658.9,0.413],[663.1,0.201],[667.7,-0.0]]
+  },
+  "spectralSensitivityNote": "criterion density 1.0 above gross fog, effective exposure 0.5 s, sensitivity = reciprocal of erg/cm2",
+  "spectralSensitivityAlt": {
+    "note": "second curve of the same graph: criterion density 0.3 above gross fog",
+    "pan": [[300.0,1.208],[311.6,1.237],[320.9,1.286],[330.7,1.372],[339.6,1.456],[346.8,1.492],[357.9,1.52],[370.8,1.565],[378.4,1.584],[384.6,1.585],[398.4,1.568],[416.2,1.551],[429.6,1.524],[445.6,1.489],[455.0,1.467],[462.5,1.427],[474.1,1.327],[485.7,1.233],[493.3,1.193],[497.7,1.182],[501.3,1.181],[505.7,1.19],[513.8,1.229],[528.0,1.307],[544.9,1.371],[558.3,1.405],[568.5,1.415],[577.9,1.408],[591.2,1.381],[597.9,1.374],[602.8,1.379],[610.4,1.401],[614.0,1.405],[617.1,1.402],[621.1,1.387],[626.4,1.344],[632.7,1.251],[637.6,1.126],[641.1,0.993],[644.2,0.843],[646.9,0.696],[649.1,0.548],[650.9,0.425],[652.7,0.274],[654.5,0.123],[655.8,-0.0]]
+  },
+  "mtf": {
+    "visual": [[2.45,106.2],[3.57,107.63],[5.04,109.16],[6.72,110.36],[8.34,110.82],[9.97,110.71],[11.66,110.12],[13.47,109.1],[15.49,107.63],[17.66,105.79],[20.93,103.11],[22.11,102.16],[23.36,100.92],[24.69,99.41],[26.2,97.46],[27.8,95.17],[29.62,92.35],[31.7,88.93],[34.07,84.83],[36.77,79.99],[39.69,74.66],[42.83,68.89],[46.03,63.07],[49.68,56.59],[53.17,50.59],[56.66,44.82],[60.12,39.32],[64.34,33.6],[67.99,29.05],[72.45,24.43]]
+  },
+  "granularity": {
+    "rms": 17,
+    "printGrainIndex": null,
+    "note": "diffuse rms granularity at net density 1.0, 48 um aperture, 12x; HC-110 dilution B, 20 C. The 2002 edition states it was measured on the former emulsion (TRI-X Pan / TX) and should also be valid for the new one."
+  },
+  "reciprocity": [
+    {"seconds": 1e-05, "stops": 1, "filter": null, "developmentPercent": 20},
+    {"seconds": 0.0001, "stops": 0.5, "filter": null, "developmentPercent": 15},
+    {"seconds": 0.001, "stops": 0, "filter": null, "developmentPercent": 10},
+    {"seconds": 0.01, "stops": 0, "filter": null, "developmentPercent": 0},
+    {"seconds": 0.1, "stops": 0, "filter": null, "developmentPercent": 0},
+    {"seconds": 1, "stops": 1, "filter": null, "developmentPercent": -10, "adjustedSeconds": 2},
+    {"seconds": 10, "stops": 2, "filter": null, "developmentPercent": -20, "adjustedSeconds": 50},
+    {"seconds": 100, "stops": 3, "filter": null, "developmentPercent": -30, "adjustedSeconds": 1200}
+  ],
+  "reciprocityTimeCurve": {
+    "note": "[metered seconds, adjusted exposure time in seconds]. 1, 10, 100 s from the table; the others read from the vector graph on F-4017 page 2. \"stops\" in reciprocity is the table's aperture correction, which is equal to or smaller than log2(adjusted/metered).",
+    "points": [[1,2],[2,5.5],[4,14.7],[5,19.8],[10,50],[20,124],[40,300],[50,416],[100,1200]]
+  },
+  "developers": [
+    {
+      "name": "T-Max",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 6,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "T-Max RS",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 4.5,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "HC-110",
+      "dilution": "B",
+      "celsius": 20,
+      "minutes": 3.75,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "D-76",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 6.75,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "D-76",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 9.75,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 7,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 9,
+      "iso": 400,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "T-Max",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 8.75,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "T-Max RS",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 7.75,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "HC-110",
+      "dilution": "B",
+      "celsius": 20,
+      "minutes": 6,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "D-76",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 9.5,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "D-76",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 13.25,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.71,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 9.75,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 13.25,
+      "iso": 1600,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.72,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "T-Max RS",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 9.5,
+      "iso": 3200,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.83,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {"name": "D-76", "dilution": "stock", "celsius": 20, "minutes": 11, "iso": 3200, "agitation": "small tank, every 30 s"},
+    {
+      "name": "D-76",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 16,
+      "iso": 3200,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.82,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 11.5,
+      "iso": 3200,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.81,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 15.5,
+      "iso": 3200,
+      "agitation": "small tank, every 30 s",
+      "contrastIndex": 0.82,
+      "contrastIndexSource": "read from the F-4017 contrast index graph"
+    },
+    {
+      "name": "T-Max RS",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 5,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "HC-110",
+      "dilution": "B",
+      "celsius": 20,
+      "minutes": 4.5,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "D-76",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 7.75,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "D-76",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 11,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 8,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "XTOL",
+      "dilution": "1:1",
+      "celsius": 20,
+      "minutes": 10.5,
+      "iso": 400,
+      "agitation": "large tank, every 60 s",
+      "contrastIndex": 0.56,
+      "contrastIndexSource": "datasheet aim value"
+    },
+    {
+      "name": "T-Max RS",
+      "dilution": "working solution",
+      "celsius": 20,
+      "minutes": 8.75,
+      "iso": 1600,
+      "agitation": "large tank, every 60 s"
+    },
+    {"name": "HC-110", "dilution": "B", "celsius": 20, "minutes": 6.75, "iso": 1600, "agitation": "large tank, every 60 s"},
+    {
+      "name": "D-76",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 10.75,
+      "iso": 1600,
+      "agitation": "large tank, every 60 s"
+    },
+    {"name": "XTOL", "dilution": "stock", "celsius": 20, "minutes": 11, "iso": 1600, "agitation": "large tank, every 60 s"},
+    {"name": "XTOL", "dilution": "stock", "celsius": 20, "minutes": 13, "iso": 3200, "agitation": "large tank, every 60 s"}
+  ],
+  "developmentTimes": {
+    "note": "F-4017 manual processing tables, minutes; null = not recommended or not given. Columns follow temperaturesC. Keys: exposure index, then developer.",
+    "temperaturesC": [18,20,21,22,24],
+    "smallTank": {
+      "400": {
+        "T-Max": [6.75,6,5.75,5.5,4.75],
+        "T-Max RS": [4.75,4.5,4.25,4,3.5],
+        "HC-110 (B)": [4.5,3.75,3.5,3,2.5],
+        "D-76": [8,6.75,6.25,5.5,4.75],
+        "D-76 1:1": [10.75,9.75,9,8.5,7.75],
+        "XTOL": [8,7,6.25,5.75,4.75],
+        "XTOL 1:1": [10,9,8.5,8,7.25]
+      },
+      "1600": {
+        "T-Max": [9.5,8.75,8.25,7.75,7],
+        "T-Max RS": [8.5,7.75,7.25,6.75,6],
+        "HC-110 (B)": [7,6,5.5,5,4.25],
+        "D-76": [11.25,9.5,8.75,7.75,6.5],
+        "D-76 1:1": [14.75,13.25,12.5,11.75,10.75],
+        "XTOL": [11.25,9.75,8.75,8,6.75],
+        "XTOL 1:1": [14.5,13.25,12.25,11.5,10.5]
+      },
+      "3200": {
+        "T-Max": [null,null,null,null,8.25],
+        "T-Max RS": [null,9.5,9,8.25,7.5],
+        "D-76": [12.75,11,9.75,9,7.5],
+        "D-76 1:1": [17.5,16,15,14.25,12.75],
+        "XTOL": [null,11.5,10.5,9.5,8],
+        "XTOL 1:1": [null,15.5,14.5,13.75,12.25]
+      }
+    },
+    "largeTank": {
+      "400": {
+        "T-Max RS": [5.5,5,4.75,4.5,4],
+        "HC-110 (B)": [5,4.5,4,3.5,3],
+        "D-76": [9.25,7.75,7,6.5,5.5],
+        "D-76 1:1": [12.25,11,10.5,9.75,8.75],
+        "XTOL": [9.25,8,7.25,6.5,5.5],
+        "XTOL 1:1": [11.5,10.5,9.75,9.25,8.25]
+      },
+      "1600": {
+        "T-Max RS": [null,8.75,8,7.5,7],
+        "HC-110 (B)": [8,6.75,6.25,5.5,4.75],
+        "D-76": [12.5,10.75,9.75,8.75,7.5],
+        "XTOL": [12.75,11,9.75,9,7.5]
+      },
+      "3200": {"XTOL": [15.25, 13, 11.75, 10.5, 9]}
+    }
+  },
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "dyed-base",
+    "emulsionThicknessUm": null,
+    "baseNote": "135: 5-mil gray acetate (127 um); 120: 3.9-mil gray acetate (99 um). From the 2002 edition of F-4017.",
+    "resolvingPower": {"tocLow": null, "tocHigh": null}
+  },
+  "character": "Classic high-speed panchromatic black-and-white film with crisp visible grain, high acutance, wide exposure latitude and a long smooth tonal scale. A standard for reportage, street and documentary work that pushes well to EI 1600 and 3200.",
+  "sources": [
+    {
+      "title": "Kodak Alaris, KODAK PROFESSIONAL TRI-X 320 and 400 Films, Publication F-4017, October 2021",
+      "url": "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf",
+      "usedFor": ["curves","curveFamily","contrastIndexCurves","spectralSensitivity","mtf","granularity","reciprocity","developers","developmentTimes"]
+    },
+    {
+      "title": "Eastman Kodak, Publication F-4017, September 2002 (mirror)",
+      "url": "https://125px.com/docs/unsorted/kodak/f4017.pdf",
+      "usedFor": ["years","physical","quality notes"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "curveFamily": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "physical": "datasheet",
+    "notes": "All graphs digitised from the vector paths of F-4017 (10-2021); axis calibration residuals on the characteristic curves are zero. Check: the contrast index graph gives 0.554 to 0.569 at all seven tabulated small-tank EI 400 times at 20 C (aim 0.56). According to the 2002 edition the MTF and spectral sensitivity graphs (identical in shape in 2021) and the rms value were measured on the former emulsion, TRI-X Pan 5063, and Kodak expected them to apply to 400TX. MTF frequency axis: the printed grid is slightly uneven, frequencies are good to about 1-2 percent. 120 curves in curveFamily have a lower base+fog (about 0.10 less) than 135. Not published: dye or image-silver spectral density, resolving power in lp/mm, emulsion thickness, print grain index. years: 2002 is the introduction of the current 400TX formulation as documented by the September 2002 edition of F-4017 (new packaging and publication replacing F-9, comparison with the former TRI-X Pan). English Wikipedia ('Kodak Tri-X') dates the re-engineering to 2007, which the 2002 edition contradicts; Tri-X roll film itself dates from 1954 (same article). physical.antihalation 'dyed-base' is inferred from the gray acetate base; F-4017 does not name the antihalation system."
+  }
+}

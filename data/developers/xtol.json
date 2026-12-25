@@ -1,0 +1,26 @@
+{
+  "schema": "developer/1",
+  "id": "xtol",
+  "name": "Kodak Xtol (stock)",
+  "description": "Ascorbate developer: slightly more speed than D-76 with slightly finer grain.",
+  "activity": 1.0,
+  "thresholdShift": -0.4,
+  "solvent": 0.55,
+  "exhaustion": 1.0,
+  "acutance": 1.1,
+  "fog": 0.9,
+  "times": {
+    "ilford-delta-100": 7.5,
+    "ilford-delta-400": 7.5,
+    "ilford-fp4-plus": 8.5,
+    "ilford-hp5-plus": 8,
+    "ilford-pan-f-plus": 6.75,
+    "ilford-sfx-200": 7,
+    "kodak-5222": 7,
+    "kodak-t-max-100": 7.5,
+    "kodak-t-max-400": 6.5,
+    "kodak-t-max-p3200": 10.5,
+    "kodak-tri-x-400": 7,
+    "rollei-retro-80s": 9
+  }
+}

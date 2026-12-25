@@ -1,0 +1,27 @@
+{
+  "schema": "developer/1",
+  "id": "d-76-1-1",
+  "name": "D-76 / ID-11 1+1",
+  "description": "Diluted D-76, used once. A little sharper and grainier, and it holds back dense highlights.",
+  "activity": 0.69,
+  "thresholdShift": -0.1,
+  "solvent": 0.3,
+  "exhaustion": 1.5,
+  "acutance": 1.25,
+  "fog": 1.0,
+  "times": {
+    "adox-chs-100-ii": 9,
+    "fuji-neopan-acros-100-ii": 10.5,
+    "ilford-delta-100": 12,
+    "ilford-delta-400": 14,
+    "ilford-fp4-plus": 11,
+    "ilford-hp5-plus": 11,
+    "ilford-pan-f-plus": 8.5,
+    "ilford-sfx-200": 14.5,
+    "kentmere-400": 14,
+    "kodak-5222": 10,
+    "kodak-t-max-100": 9.5,
+    "kodak-t-max-400": 10.25,
+    "kodak-tri-x-400": 9.75
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "developer/1",
+  "id": "rodinal-1-50",
+  "name": "Rodinal 1+50",
+  "description": "Rodinal at higher dilution: strong edge effects and compensation, pronounced grain.",
+  "activity": 0.62,
+  "thresholdShift": 0.7,
+  "solvent": 0.02,
+  "exhaustion": 2.2,
+  "acutance": 1.7,
+  "fog": 1.2,
+  "times": {
+    "adox-chs-100-ii": 13,
+    "ilford-delta-100": 14,
+    "ilford-delta-400": 20,
+    "ilford-fp4-plus": 15,
+    "ilford-hp5-plus": 11,
+    "ilford-pan-f-plus": 11,
+    "kodak-5222": 9,
+    "rollei-retro-80s": 14
+  }
+}

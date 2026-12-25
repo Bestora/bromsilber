@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-tri-x-400",
+  "name": "Kodak Tri-X 400",
+  "maker": "Kodak",
+  "description": "Classic high-speed panchromatic black-and-white film with crisp visible grain, high acutance, wide exposure latitude and a long smooth tonal scale. A standard for reportage, street and documentary work that pushes well to EI 1600 and 3200.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2863],[390,0.2863],[400,0.2863],[410,0.2863],[420,0.2863],[430,0.2863],[440,0.2863],[450,0.2863],[460,0.2863],[470,0.2863],[480,0.2863],[490,0.2863],[500,0.2863],[510,0.2863],[520,0.2863],[530,0.2863],[540,0.2863],[550,0.2863],[560,0.2863],[570,0.2863],[580,0.2863],[590,0.2863],[600,0.2863],[610,0.2863],[620,0.2863],[630,0.2863],[640,0.2863],[650,0.2863],[660,0.2863],[670,0.2863],[680,0.2863],[690,0.2863],[700,0.2863],[710,0.2863],[720,0.2863],[730,0.2863]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[300,2.488],[320.2,2.568],[336.8,2.644],[348.3,2.681],[361.2,2.699],[378.2,2.711],[396.2,2.702],[415.5,2.679],[430.7,2.644],[447.7,2.585],[458.8,2.529],[471.2,2.436],[486.8,2.305],[495.6,2.248],[500.2,2.23],[504.3,2.224],[508.9,2.229],[516.3,2.253],[531.9,2.326],[549,2.398],[564.1,2.442],[572.4,2.453],[577.9,2.45],[584.4,2.43],[593.6,2.387],[598.2,2.374],[602.3,2.372],[606.9,2.381],[612.9,2.403],[617.5,2.413],[620.3,2.414],[622.6,2.407],[624.9,2.393],[628.1,2.357],[632.2,2.271],[636.4,2.122],[640.1,1.924],[642.8,1.718],[645.1,1.501],[647.4,1.27],[649.7,1.059],[652.5,0.836],[655.7,0.611],[658.9,0.413],[663.1,0.201],[667.7,0]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 3.122,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.271,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2734,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.068,
+          "densityPerCrystal": 0.3648
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 6.978,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.295,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04942,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.272,
+          "densityPerCrystal": 0.2063
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 8.264,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.274,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.09,
+          "densityPerCrystal": 0.1559
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.42,
+        "wideUm": 3.42,
+        "wideWeight": 0
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.75,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.16
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.032,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e6b422","#1b1b1b"],
+    "edgeText": "KODAK TRI-X 400"
+  },
+  "provenance": {
+    "datasheets": ["kodak-tri-x-400"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0034
+  }
+}

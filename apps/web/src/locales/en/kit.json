@@ -1,0 +1,10 @@
+{
+  "kit": {
+    "close": "Close",
+    "dismiss": "Dismiss message",
+    "reset": "Reset {name}",
+    "explain": "{name}: explanation",
+    "previous": "{name}: one step down",
+    "next": "{name}: one step up"
+  }
+}

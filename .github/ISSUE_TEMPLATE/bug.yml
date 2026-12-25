@@ -1,0 +1,43 @@
+name: Something does not work
+description: A crash, a wrong picture, a file that will not open, a print that comes out wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it again
+      placeholder: |
+        1. Open a CR3 file
+        2. Choose Portra 400
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, system and browser
+      placeholder: Pixel 9, Android 16, Chrome 141 / Windows 11, desktop app 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Camera and file type, film or printer
+      description: As far as it matters here.
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message
+      render: text
+  - type: markdown
+    attributes:
+      value: >
+        Issues are public. Attach a photo or RAW file only if you may share it, and remember that it can carry your
+        location, your name and your camera's serial number.

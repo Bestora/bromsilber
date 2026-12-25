@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "ilford-sfx-200",
+  "name": "Ilford SFX 200",
+  "maker": "Ilford",
+  "description": "Medium-speed panchromatic black and white film with sensitivity extended to about 740 nm (peak red sensitivity 720 nm), on a grey acetate base. Behind a deep red filter it turns blue skies nearly black and green foliage nearly white, an infrared-like look used for landscape, architecture and creative portraits.",
+  "kind": "bw-negative",
+  "iso": 200,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2815],[390,0.2815],[400,0.2815],[410,0.2815],[420,0.2815],[430,0.2815],[440,0.2815],[450,0.2815],[460,0.2815],[470,0.2815],[480,0.2815],[490,0.2815],[500,0.2815],[510,0.2815],[520,0.2815],[530,0.2815],[540,0.2815],[550,0.2815],[560,0.2815],[570,0.2815],[580,0.2815],[590,0.2815],[600,0.2815],[610,0.2815],[620,0.2815],[630,0.2815],[640,0.2815],[650,0.2815],[660,0.2815],[670,0.2815],[680,0.2815],[690,0.2815],[700,0.2815],[710,0.2815],[720,0.2815],[730,0.2815]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[360,-0.149],[365,-0.118],[370,-0.089],[375,-0.068],[380,-0.045],[385,-0.029],[390,-0.014],[395,-0.003],[400,0],[410,-0.014],[420,-0.044],[430,-0.066],[440,-0.114],[450,-0.167],[460,-0.215],[470,-0.271],[480,-0.341],[490,-0.42],[500,-0.516],[505,-0.56],[510,-0.591],[525,-0.657],[540,-0.704],[560,-0.751],[575,-0.782],[590,-0.776],[600,-0.795],[610,-0.827],[620,-0.864],[635,-0.905],[650,-0.927],[665,-0.939],[680,-0.932],[690,-0.92],[700,-0.907],[710,-0.898],[718,-0.893],[725,-0.922],[730,-0.999],[732.5,-1.117],[735,-1.175],[740,-1.339],[745,-1.502],[750,-1.62],[755,-1.71],[760,-1.763],[767,-1.825],[774,-1.851]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 6.213,
+          "diameterUm": 0.5389,
+          "sizeSpread": 0.257,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2694,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.167,
+          "densityPerCrystal": 0.2517
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 13.89,
+          "diameterUm": 0.3477,
+          "sizeSpread": 0.297,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.0636,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.167,
+          "densityPerCrystal": 0.1295
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 16.45,
+          "diameterUm": 0.2243,
+          "sizeSpread": 0.257,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01552,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.167,
+          "densityPerCrystal": 0.102
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 10,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0294,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8e6e1","#22262c"],
+    "edgeText": "ILFORD SFX 200"
+  },
+  "provenance": {
+    "datasheets": ["ilford-sfx-200"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00538
+  }
+}

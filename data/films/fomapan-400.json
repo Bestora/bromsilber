@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "fomapan-400",
+  "name": "Fomapan 400 Action",
+  "maker": "Foma",
+  "description": "Fast panchromatic black-and-white negative film with pronounced, classic grain (RMS 17.5), moderate sharpness and wide exposure latitude, for low light and short exposure times. Foma's own speed charts reach about ISO 340 at most in the four developers tested, so it is often exposed below box speed.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1614],[390,0.1614],[400,0.1614],[410,0.1614],[420,0.1614],[430,0.1614],[440,0.1614],[450,0.1614],[460,0.1614],[470,0.1614],[480,0.1614],[490,0.1614],[500,0.1614],[510,0.1614],[520,0.1614],[530,0.1614],[540,0.1614],[550,0.1614],[560,0.1614],[570,0.1614],[580,0.1614],[590,0.1614],[600,0.1614],[610,0.1614],[620,0.1614],[630,0.1614],[640,0.1614],[650,0.1614],[660,0.1614],[670,0.1614],[680,0.1614],[690,0.1614],[700,0.1614],[710,0.1614],[720,0.1614],[730,0.1614]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0],[401.32,0],[410.71,-0.0094],[419.58,-0.0251],[428.45,-0.0546],[437.32,-0.0877],[446.19,-0.1184],[454.53,-0.1472],[464.97,-0.2006],[476.44,-0.2963],[480.62,-0.317],[487.92,-0.3149],[498.88,-0.2754],[509.83,-0.2347],[518.7,-0.2259],[527.05,-0.2556],[535.39,-0.3151],[543.22,-0.3732],[550,-0.4039],[559.91,-0.3915],[567.74,-0.3577],[575.04,-0.3273],[579.74,-0.3352],[588.09,-0.3965],[592.26,-0.4082],[600.61,-0.3974],[608.43,-0.3823],[616.78,-0.3648],[624.6,-0.3474],[632.95,-0.3287],[640.78,-0.3115],[649.12,-0.2948],[656.43,-0.2831],[667.9,-0.2745],[679.38,-0.2861],[681.99,-0.3199],[684.3,-0.4158],[689.36,-0.798],[691.64,-0.9887],[694.29,-1.242],[696.32,-1.471]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.08,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.128,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2986,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0584,
+          "densityPerCrystal": 0.8932
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 9.12,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.128,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1884,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.234,
+          "densityPerCrystal": 0.08577
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 10.8,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.127,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.08613,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.935,
+          "densityPerCrystal": 0.3908
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 0.248,
+        "wideUm": 6.88,
+        "wideWeight": 0.915
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "microphen",
+    "minutes": 7,
+    "celsius": 20,
+    "completion": [0.3,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.7
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 44,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0336,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#c8d0d8","#203a5c"],
+    "edgeText": "FOMAPAN 400 ACTION"
+  },
+  "provenance": {
+    "datasheets": ["fomapan-400"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "low",
+    "fitError": 0.0295
+  }
+}

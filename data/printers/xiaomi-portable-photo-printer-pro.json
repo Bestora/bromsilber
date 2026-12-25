@@ -1,0 +1,89 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-portable-photo-printer-pro",
+  "name": "Xiaomi Portable Photo Printer Pro (dye sublimation, KDRSHDY03HT)",
+  "technology": "dye-sublimation",
+  "inks": [
+    "yellow",
+    "magenta",
+    "cyan",
+    "protective overcoat"
+  ],
+  "media": [
+    {
+      "id": "dye-2x3-paper",
+      "name": "2x3 in photo paper with ribbon (10 prints)",
+      "widthMm": 50,
+      "heightMm": 76,
+      "printWidthMm": 50,
+      "printHeightMm": 76,
+      "dpi": 313,
+      "pxWidth": 616,
+      "pxHeight": 937,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "dye-2x3-sticker",
+      "name": "2x3 in sticker paper with ribbon (5 sheets per load)",
+      "widthMm": 50,
+      "heightMm": 76,
+      "printWidthMm": 50,
+      "printHeightMm": 76,
+      "dpi": 313,
+      "pxWidth": 616,
+      "pxHeight": 937,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. Three-colour (YMC) dye sublimation with automatic lamination, 256 levels per colour, no black dye. Xiaomi recommends source images of at least 1040x1560 px; the device raster is about 616x937 (derived), so export 1232x1874 (twice the raster, same aspect)."
+  },
+  "howToPrint": {
+    "android": "Save the image to the gallery, then Share > Xiaomi Home (or open Xiaomi Home > printer). Turn on Bluetooth, add the printer with '+', print. Needs Android 8.0+ and Xiaomi Home 10.5+.",
+    "windows": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "macos": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "linux": "Not supported: Bluetooth only, printing goes through the Xiaomi Home app on a phone or tablet. Transfer the file to a phone.",
+    "ios": "Same as Android: Photos > Share > Xiaomi Home, or pick the image inside the printer page. Needs iOS 13.0+."
+  },
+  "disableEnhancements": "In Xiaomi Home: no filter, no border or template, and remove the watermark (phone photos get a camera-data watermark by default, other images a Xiaomi Home one). No AR/live extras.",
+  "sources": [
+    {
+      "title": "Xiaomi Global specs, Portable Photo Printer Pro",
+      "url": "https://www.mi.com/global/product/xiaomi-portable-photo-printer-pro/specs/"
+    },
+    {
+      "title": "Xiaomi Global overview (watermarks, filters)",
+      "url": "https://www.mi.com/global/product/xiaomi-portable-photo-printer-pro/"
+    },
+    {
+      "title": "Xiaomi FAQ KA-587780",
+      "url": "https://www.mi.com/global/support/faq/details/KA-587780/"
+    },
+    {
+      "title": "Xiaomi Taiwan specs (model KDRSHDY03HT)",
+      "url": "https://www.mi.com/tw/product/xiaomi-portable-photo-printer-pro/specs/"
+    }
+  ],
+  "unverified": [
+    "overscanMm (estimate)",
+    "pxWidth/pxHeight (derived from dpi and paper size)",
+    "borderless after removing the perforated part of the sheet (inferred)",
+    "gamut"
+  ]
+}

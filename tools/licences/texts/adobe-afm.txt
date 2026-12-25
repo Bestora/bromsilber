@@ -1,0 +1,13 @@
+Metrics of the 14 standard PDF fonts (Adobe Core 14 AFM files), inside @pdf-lib/standard-fonts. Each file keeps Adobe's
+copyright notice. Adobe's terms for them:
+
+This file and the 14 PostScript(R) AFM files it accompanies may be used, copied, and distributed for any 
+purpose and without charge, with or without modification, provided that all copyright notices are retained; 
+that the AFM files are not distributed without this file; that all modifications to this file or any of the 
+AFM files are prominently noted in the modified file(s); and that this paragraph is not modified. Adobe 
+Systems has no responsibility or obligation to support the use of the AFM files.
+
+Helvetica and Times are trademarks of Linotype-Hell AG and/or its subsidiaries; ITC Zapf Dingbats is a registered trademark
+of International Typeface Corporation.
+
+The parser these packages come from: afm, Copyright 2015-2018 Christopher Brown, MIT licence.

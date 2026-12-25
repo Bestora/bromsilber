@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "roll": "Roll",
+    "lab": "Emulsion lab",
+    "stations": "Stations",
+    "skip": "Skip to the content"
+  },
+  "station": {
+    "film": "Film",
+    "expose": "Expose",
+    "develop": "Develop",
+    "print": "Print",
+    "paper": "Paper"
+  },
+  "region": {
+    "picture": "Picture",
+    "controls": "Controls"
+  },
+  "action": {
+    "undo": "Undo",
+    "redo": "Redo",
+    "export": "Export",
+    "done": "Done"
+  },
+  "strip": {
+    "label": "Frames on this roll",
+    "add": "Add photos",
+    "toggle": "Film strip, frame {frame}",
+    "frame": "Frame {frame}, {file}, {state}",
+    "state": {
+      "developed": "developed",
+      "latent": "not developed yet",
+      "decoding": "reading the file",
+      "queued": "waiting to be developed",
+      "developing": "in the developer",
+      "failed": "could not be opened"
+    }
+  },
+  "film": {
+    "change": "{name} is loaded. Choose another film",
+    "kind": {
+      "color-negative": "Colour negative",
+      "color-reversal": "Slide film",
+      "bw-negative": "Black and white",
+      "bw-reversal": "Black and white slide"
+    }
+  },
+  "toast": {
+    "recipeCopied": "Recipe copied"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Room light",
+    "greyCard": "Grey card",
+    "safelight": "Safelight",
+    "auto": "Auto",
+    "themeHint": "Safelight is red and dark, for working at night. Pictures keep their colours. Auto follows your system.",
+    "drag": "While you drag a control",
+    "fast": "Fast preview",
+    "full": "Full preview",
+    "dragHint": "Fast draws a smaller picture until you let go. Use it on phones.",
+    "colorSpace": "Screen colours",
+    "colorSpaceHint": "Display P3 shows richer reds and greens on screens that can. Export has its own choice.",
+    "defaultFilm": "Film loaded for new photos",
+    "everydayFilm": "An everyday colour negative"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "group": {
+      "move": "Moving around",
+      "edit": "Working on a picture",
+      "app": "App",
+      "picture": "On the picture (select it first)"
+    },
+    "to": "to",
+    "shift": "Shift",
+    "stations": "Film, Expose, Develop, Print, Paper",
+    "frames": "Previous or next frame",
+    "roll": "Roll",
+    "darkroom": "Darkroom",
+    "lab": "Emulsion lab",
+    "undo": "Undo",
+    "redo": "Redo",
+    "copyRecipe": "Copy the recipe",
+    "pasteRecipe": "Paste the recipe on this frame",
+    "addFiles": "Add photos",
+    "safelight": "Safelight on or off",
+    "settings": "Settings",
+    "shortcuts": "This list",
+    "or": "or",
+    "zoom": "Zoom in or out",
+    "fit": "Fit the whole frame",
+    "actual": "Fit or 100 %",
+    "compare": "Hold to see it without film",
+    "split": "Split view",
+    "grain": "Look at the grain",
+    "histogram": "Histogram"
+  },
+  "about": {
+    "title": "About bromsilber",
+    "what": "bromsilber develops your RAW photos on film that is simulated from its physics: layers, silver halide crystals and dyes.",
+    "private": "Everything runs on this device. Your photos are never uploaded.",
+    "licence": "Open source under the MIT licence.",
+    "builtWith": "Built with",
+    "trademarks": "Film and product names are trademarks of their owners and only say which measurements a film was fitted to. bromsilber is not affiliated with them.",
+    "credit": {
+      "libraw": "Reading camera files",
+      "archivo": "Typeface",
+      "cie": "Observer and daylight tables",
+      "datasheets": "Film and paper measurements, from published datasheets",
+      "spectral": "Part of the digitised curves",
+      "interface": "Interface",
+      "jpeg": "Compressed data inside camera files",
+      "jxl": "JPEG XL inside DNG files",
+      "print": "Colour profiles and PDF"
+    },
+    "jpegGroup": "This software is based in part on the work of the Independent JPEG Group."
+  },
+  "gpu": {
+    "title": "This browser can’t develop film yet",
+    "why": "bromsilber works out millions of silver crystals on your graphics processor. That takes WebGPU, and this browser does not offer it.",
+    "do": "What to do",
+    "retry": "Try again",
+    "advice": {
+      "insecure": "The page was opened without encryption, so the browser hides WebGPU. Open the address with https:// instead of http://.",
+      "inApp": "You are inside the browser of another app. Open the menu (usually ⋯) and choose “Open in browser”.",
+      "ios": "Update to iOS or iPadOS 26 or newer: Settings, General, Software Update. On iOS 18 you can switch WebGPU on under Settings, Apps, Safari, Advanced, Feature Flags.",
+      "safariMac": "Update to Safari 26 on macOS Tahoe or newer. On an older Safari: in Settings, Advanced, show the features for web developers; then under Feature Flags switch on WebGPU. A current Chrome or Edge also works.",
+      "firefoxWindows": "Update Firefox to version 141 or newer: menu, Help, About Firefox. Keep hardware acceleration switched on in the settings.",
+      "firefoxMac": "On Apple silicon, update macOS and Firefox to the newest version. Otherwise use a current Chrome or Edge.",
+      "firefoxOther": "Firefox does not offer WebGPU on this system by default yet. Use a current Chrome, or switch on dom.webgpu.enabled under about:config in Firefox Nightly.",
+      "chromeAndroid": "Update Chrome in the Play Store. WebGPU needs Android 12 or newer and a recent graphics chip; older phones cannot run it.",
+      "chromeLinux": "Open chrome://flags, switch on “Unsafe WebGPU” and “Vulkan”, then restart the browser. Also check chrome://settings/system: hardware acceleration must be on.",
+      "chrome": "Open chrome://settings/system (edge://settings/system in Edge), switch on hardware acceleration and restart. If it is already on, update the browser and your graphics driver.",
+      "other": "Use a current version of Chrome, Edge, Safari or Firefox."
+    }
+  },
+  "error": {
+    "title": "This view stopped working",
+    "safe": "Your photos and settings are saved on this device and are not affected.",
+    "reload": "Reload",
+    "toRoll": "Go to the roll",
+    "details": "Technical details",
+    "copy": "Copy details",
+    "copied": "Details copied",
+    "action": "That did not work: {detail}",
+    "part": "This part of bromsilber could not be loaded. Check your connection, then reload."
+  },
+  "stationHint": {
+    "film": "Which film is in the camera",
+    "expose": "How much light reaches the film",
+    "develop": "Time, temperature, push and pull",
+    "print": "Scan the film or print it in the darkroom",
+    "paper": "Send it to your printer or save it as a file"
+  }
+}

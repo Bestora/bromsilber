@@ -1,0 +1,18 @@
+{
+  "platform.update.ready": "A new version of bromsilber is ready.",
+  "platform.update.readyBusy": "A new version is ready. If you reload now, the picture being developed starts over.",
+  "platform.update.reload": "Reload",
+  "platform.update.later": "Later",
+  "platform.notice": "Notice",
+  "platform.install.offer": "Install bromsilber to open photos in it straight from your files and other apps.",
+  "platform.install.accept": "Install",
+  "platform.install.later": "Not now",
+  "platform.install.ios": "To install, tap Share, then “Add to Home Screen”. The installed app starts with its own, empty roll.",
+  "platform.install.iosDone": "Got it",
+  "platform.offlineReady": "bromsilber now works offline.",
+  "platform.incoming.filmAdded": "{name} is on the film shelf.",
+  "platform.incoming.unsupported": "{name} is not a photo or a film file.",
+  "platform.incoming.unsupportedMany": "{count} files are neither photos nor film files.",
+  "platform.incoming.emptyShare": "Nothing to open: the shared item had no file. Share the photo itself, not a link to it.",
+  "platform.incoming.failedShare": "The shared files could not be stored. Free some space on this device and share them again."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "ilford-xp2-super",
+  "name": "Ilford XP2 Super",
+  "maker": "Ilford (HARMAN technology)",
+  "description": "Chromogenic black and white film developed in C-41: very wide exposure latitude with a soft, long shoulder, fine grain that gets finer with more exposure, and sharp negatives with a pink to red-brown cast. A general-purpose film for high-contrast scenes, lab processing and scanning.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 125,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2659],[390,0.2659],[400,0.2659],[410,0.2659],[420,0.2659],[430,0.2659],[440,0.2659],[450,0.2659],[460,0.2659],[470,0.2659],[480,0.2659],[490,0.2659],[500,0.2659],[510,0.2659],[520,0.2659],[530,0.2659],[540,0.2659],[550,0.2659],[560,0.2659],[570,0.2659],[580,0.2659],[590,0.2659],[600,0.2659],[610,0.2659],[620,0.2659],[630,0.2659],[640,0.2659],[650,0.2659],[660,0.2659],[670,0.2659],[680,0.2659],[690,0.2659],[700,0.2659],[710,0.2659],[720,0.2659],[730,0.2659]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[353.2,-0.224],[356,-0.219],[364.2,-0.163],[371.4,-0.118],[379.1,-0.075],[386.4,-0.034],[393.9,-0.003],[400.5,-0.002],[409.7,-0.027],[417.7,-0.057],[424.4,-0.088],[430.4,-0.116],[442.3,-0.17],[452.8,-0.224],[462.4,-0.278],[472,-0.333],[481.6,-0.388],[490.2,-0.447],[498,-0.498],[505.9,-0.533],[512.8,-0.546],[519.5,-0.552],[530.8,-0.551],[541.4,-0.548],[552.8,-0.543],[562.8,-0.547],[569.2,-0.561],[575.4,-0.575],[582.8,-0.606],[589.2,-0.648],[595,-0.687],[603.8,-0.723],[610.1,-0.738],[616.1,-0.742],[626.7,-0.754],[631.4,-0.795],[633.5,-0.861],[636.5,-0.995],[639.8,-1.15],[643.1,-1.291],[650.2,-1.562],[656.1,-1.74]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 2.069,
+          "diameterUm": 1.344,
+          "sizeSpread": 0.234,
+          "aspectRatio": 9.96,
+          "habit": "tabular",
+          "quantumEfficiency": 0.07168,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 0.257,
+          "densityPerCrystal": 2.165
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 4.624,
+          "diameterUm": 0.8671,
+          "sizeSpread": 0.213,
+          "aspectRatio": 6.42,
+          "habit": "tabular",
+          "quantumEfficiency": 0.03604,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 0.257,
+          "densityPerCrystal": 0.8232
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 5.476,
+          "diameterUm": 0.5594,
+          "sizeSpread": 0.176,
+          "aspectRatio": 4.14,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 4,
+          "stateLifetimeS": 0.257,
+          "densityPerCrystal": 0.5818
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "neutral dye",
+        "density": [[380,0.8],[390,0.8286],[400,0.8571],[410,0.8857],[420,0.9143],[430,0.9429],[440,0.9714],[450,1],[460,0.995],[470,0.99],[480,0.985],[490,0.98],[500,0.975],[510,0.97],[520,0.965],[530,0.96],[540,0.955],[550,0.95],[560,0.94],[570,0.93],[580,0.92],[590,0.91],[600,0.9],[610,0.89],[620,0.88],[630,0.87],[640,0.86],[650,0.85],[660,0.8337],[670,0.8175],[680,0.8013],[690,0.785],[700,0.7687],[710,0.7525],[720,0.7362],[730,0.72]],
+        "cloudUm": 1.2,
+        "couplerRatio": 5.5
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "C-41",
+    "minutes": 3.25,
+    "celsius": 37.8,
+    "completion": [0.56,0,0,0],
+    "q10": 2.6,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.034,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.1789,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0293,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#d8d8d4","#2e5e4e"],
+    "edgeText": "ILFORD XP2 SUPER"
+  },
+  "provenance": {
+    "datasheets": ["ilford-xp2-super"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0108
+  }
+}

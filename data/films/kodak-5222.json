@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-5222",
+  "name": "Eastman Double-X 5222",
+  "maker": "Kodak",
+  "description": "Classic high-speed panchromatic cine negative (EI 250 daylight, 200 tungsten) with clearly visible grain, high edge sharpness and a long straight tone scale whose contrast follows development time closely. Used for black-and-white motion pictures and widely respooled for still photography.",
+  "kind": "bw-negative",
+  "iso": 250,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2168],[390,0.2168],[400,0.2168],[410,0.2168],[420,0.2168],[430,0.2168],[440,0.2168],[450,0.2168],[460,0.2168],[470,0.2168],[480,0.2168],[490,0.2168],[500,0.2168],[510,0.2168],[520,0.2168],[530,0.2168],[540,0.2168],[550,0.2168],[560,0.2168],[570,0.2168],[580,0.2168],[590,0.2168],[600,0.2168],[610,0.2168],[620,0.2168],[630,0.2168],[640,0.2168],[650,0.2168],[660,0.2168],[670,0.2168],[680,0.2168],[690,0.2168],[700,0.2168],[710,0.2168],[720,0.2168],[730,0.2168]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,2.001],[400,2.001],[406.6,2.035],[413.2,2.062],[418.1,2.076],[422.9,2.086],[431.7,2.083],[436.4,2.071],[441.3,2.053],[446.2,2.029],[450.9,2],[456,1.964],[461.1,1.924],[469.1,1.853],[476.9,1.778],[484.9,1.7],[492.7,1.625],[500.7,1.558],[505.8,1.528],[510.8,1.513],[517.7,1.51],[524.8,1.523],[531.5,1.546],[538.4,1.574],[545.3,1.603],[552,1.629],[559.1,1.65],[566.1,1.668],[573.1,1.678],[577.7,1.676],[582.1,1.667],[589.8,1.636],[597.5,1.604],[605.2,1.583],[610,1.579],[616.4,1.589],[622.9,1.597],[628.6,1.57],[632.4,1.509],[635.3,1.425],[638.9,1.288],[643.7,1.059],[649,0.781],[655.3,0.422],[662.5,-0.013],[669.9,-0.499]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 3.901,
+          "diameterUm": 0.5786,
+          "sizeSpread": 0.226,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3429,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.2784
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 8.719,
+          "diameterUm": 0.3733,
+          "sizeSpread": 0.3,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.06252,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.1377
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 10.33,
+          "diameterUm": 0.2408,
+          "sizeSpread": 0.318,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01529,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.06399
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 0.247,
+        "wideUm": 4.86,
+        "wideWeight": 0.856
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-96",
+    "minutes": 6.5,
+    "celsius": 21,
+    "completion": [1,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.65
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0303,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e3a92b","#40302a"],
+    "edgeText": "EASTMAN DOUBLE-X 5222"
+  },
+  "provenance": {
+    "datasheets": ["kodak-5222"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00799
+  }
+}

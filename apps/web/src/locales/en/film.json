@@ -1,0 +1,246 @@
+{
+  "film": {
+    "box": {
+      "load": "Load {name}, ISO {iso}",
+      "loaded": "{name}, ISO {iso}, loaded",
+      "tag": "Loaded",
+      "favourite": "Favourite: {name}",
+      "details": "About {name}"
+    },
+    "shelf": {
+      "title": "Film shelf",
+      "close": "Close",
+      "search": "Search films",
+      "searchHint": "Name, maker or speed",
+      "character": "Character",
+      "favourites": "Favourites",
+      "count": "No films | 1 film | {n} films",
+      "showAll": "Show all films",
+      "keys": "Arrow keys move between films, Enter loads, F marks a favourite, I shows details.",
+      "noMatch": "No film matches this search and these filters.",
+      "noFavourites": "No favourites yet. Tap the star under a box to keep it here.",
+      "noFilms": "There are no films on this device yet. Import a film file below.",
+      "importHint": "Films made by other people come as .film.json files.",
+      "import": "Import a film file"
+    },
+    "speed": {
+      "label": "Speed",
+      "all": "Any ISO",
+      "slow": "≤ 100",
+      "medium": "125–400",
+      "fast": "≥ 500"
+    },
+    "trait": {
+      "fine": "Fine grain",
+      "coarse": "Coarse grain",
+      "tungsten": "Tungsten light",
+      "glow": "Halation",
+      "infrared": "Infrared"
+    },
+    "traitHint": {
+      "fine": "Finer grain than most films here: smooth, detailed pictures",
+      "coarse": "Coarser grain than most films here: grain you can see",
+      "tungsten": "Balanced for lamp light, blue in daylight",
+      "glow": "Bright lights get a glow around them",
+      "infrared": "Records light the eye cannot see"
+    },
+    "shelfName": {
+      "negative": "Colour negative",
+      "slide": "Slide",
+      "bw": "Black and white",
+      "cinema": "Cinema",
+      "special": "Special",
+      "own": "Your films"
+    },
+    "kind": {
+      "color-negative": "Colour negative",
+      "color-reversal": "Colour slide",
+      "bw-negative": "Black and white negative",
+      "bw-reversal": "Black and white slide"
+    },
+    "undo": "Load {name}",
+    "toast": {
+      "loaded": "{name} loaded",
+      "undo": "Undo",
+      "nextPhotos": "{name} is loaded for your next photos",
+      "imported": "{name} is on your shelf",
+      "deleted": "{name} deleted",
+      "deletedLoaded": "{name} deleted. {other} is loaded instead."
+    },
+    "variationName": "{name}, my version",
+    "try": {
+      "title": "Try another film",
+      "yours": "Your photo on other films. Tap one to load it; the film you had moves into its place.",
+      "sample": "A test picture on other films. Tap one to load it; the film you had moves into its place.",
+      "rendering": "Developing…",
+      "failed": "No preview"
+    },
+    "panel": {
+      "loaded": "In the camera",
+      "missing": "The film of this photo is no longer on this device. Choose another one.",
+      "allFilms": "All films",
+      "about": "About this film",
+      "forNewPhotos": "Loaded for your next photos",
+      "format": "Film size",
+      "formatLabel": "Format",
+      "formatNeedsPhoto": "Open a photo to choose the film size.",
+      "onFilm": {
+        "billion": "{width} × {height} mm, {count} billion crystals",
+        "million": "{width} × {height} mm, {count} million crystals"
+      },
+      "finer": "Larger film, finer grain: {times}× finer than 35 mm in a print of the same size.",
+      "coarser": "Smaller film, coarser grain: {times}× coarser than 35 mm in a print of the same size.",
+      "sameGrain": "The classic small format. Larger film gives finer grain.",
+      "recent": "Loaded before",
+      "lab": "Emulsion lab",
+      "labHint": "Change crystals, layers and dyes of a copy of this film."
+    },
+    "formatGroup": {
+      "small": "Small format",
+      "medium": "Medium format",
+      "large": "Large format",
+      "cine": "Cinema",
+      "instant": "Instant"
+    },
+    "format": {
+      "35mm": "35 mm",
+      "half-frame": "35 mm half frame",
+      "110": "110 cartridge",
+      "645": "6×4.5 cm",
+      "6x6": "6×6 cm",
+      "6x7": "6×7 cm",
+      "6x9": "6×9 cm",
+      "4x5": "4×5 inch",
+      "8x10": "8×10 inch",
+      "super-35": "Super 35",
+      "super-16": "Super 16",
+      "super-8": "Super 8",
+      "instax-mini": "Instax mini"
+    },
+    "details": {
+      "title": "About the film",
+      "kindAt": "{kind}, ISO {iso}",
+      "by": "Made by {maker}",
+      "load": "Load this film",
+      "isLoaded": "Loaded",
+      "vary": "Make a variation",
+      "edit": "Open in the lab",
+      "saveFile": "Save as file",
+      "delete": "Delete",
+      "speed": "Speed",
+      "onBox": "ISO {iso} on the box",
+      "measured": "ISO {iso} measured on the simulated film",
+      "balance": "Made for",
+      "daylight": "Daylight, {kelvin} K",
+      "tungsten": "Tungsten light, {kelvin} K",
+      "crystals": "Crystals",
+      "billion": "{count} billion",
+      "million": "{count} million",
+      "onFrame": "on one {format} frame",
+      "grain": "Grain",
+      "rms": "RMS granularity {value}, smaller is finer",
+      "published": "datasheet: {value}",
+      "measuring": "Measuring…",
+      "contrast": "Contrast",
+      "gamma": "Gamma {value}",
+      "process": "Development",
+      "processAt": "{process}, {minutes} min at {celsius} °C",
+      "glow": "Halation",
+      "base": "Base",
+      "curves": "Characteristic curves",
+      "curvesHint": "How dense the film gets for how much light. A steep curve means hard contrast.",
+      "measureFailed": "The curves could not be measured: {reason}",
+      "sensitivity": "What each layer sees",
+      "sensitivityHint": "Sensitivity to the colours of light, each curve relative to its own peak.",
+      "dyes": "Dyes",
+      "silver": "Silver",
+      "layersHint": "Layers from the lens down to the base, and the density each can reach.",
+      "layerDye": "{dye} dye, {thickness} µm thick, density up to {density}",
+      "layerSilver": "Silver, {thickness} µm thick, density up to {density}",
+      "layerCrystals": "Crystal sizes {sizes} µm",
+      "clearFilm": "Clear film",
+      "sizes": "Crystal sizes",
+      "sizesHint": "Large crystals catch faint light, small ones make fine detail.",
+      "truth": "How close to the real film",
+      "sources": "Sources",
+      "publishedCurves": "the manufacturer’s datasheet"
+    },
+    "glow": {
+      "none": "Hardly any glow around bright lights",
+      "some": "A soft glow around bright lights",
+      "strong": "Strong, coloured glow around bright lights"
+    },
+    "base": {
+      "acetate": "Acetate, {um} µm",
+      "pet": "Polyester, {um} µm",
+      "glass": "Glass, {um} µm",
+      "paper": "Paper, {um} µm"
+    },
+    "layer": {
+      "blue": "Blue-sensitive",
+      "green": "Green-sensitive",
+      "red": "Red-sensitive",
+      "pan": "Light-sensitive"
+    },
+    "light": {
+      "blue": "Blue",
+      "green": "Green",
+      "red": "Red",
+      "pan": "All colours"
+    },
+    "dye": {
+      "yellow": "Yellow",
+      "magenta": "Magenta",
+      "cyan": "Cyan",
+      "silver": "Silver",
+      "neutral": "Neutral",
+      "orange-red": "Orange-red"
+    },
+    "fit": {
+      "veryClose": "Very close: the simulated curves follow the datasheet almost exactly.",
+      "close": "Close: small differences from the datasheet curves.",
+      "rough": "Roughly: the character is there, the curves differ visibly.",
+      "loose": "Loose: take this film as a sketch of the original.",
+      "number": "Average difference from the published curves: {error} density.",
+      "designed": "An invented film. There is no real one to compare it with.",
+      "derived": "Built from another film. It is not compared with a datasheet.",
+      "unknown": "Not compared with a datasheet."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "text": "The film is removed from this device. Other photos developed on it will ask for a new film. Save it as a file first if you want to keep it.",
+      "keep": "Keep",
+      "confirm": "Delete film"
+    },
+    "grain": {
+      "fine": "Finer than most films here",
+      "medium": "About average",
+      "coarse": "Coarser than most films here"
+    },
+    "trust": {
+      "high": {
+        "title": "Good data.",
+        "text": "The manufacturer publishes what matters for this film, and it could be read off precisely."
+      },
+      "medium": {
+        "title": "Fair data.",
+        "text": "Part of what matters is read from coarse graphs or is not published."
+      },
+      "low": {
+        "title": "Thin data.",
+        "text": "The measurements behind this film are sparse or partly estimated. Take it with care."
+      }
+    },
+    "estimated": {
+      "title": "Filled in, not from the datasheet",
+      "curves": "The characteristic curves are estimated.",
+      "sensitivity": "The colour sensitivity is estimated.",
+      "sensitivityBorrowed": "The colour sensitivity is taken from a related film.",
+      "dyes": "The colours of the single dyes are taken from a related film.",
+      "grainIndex": "The grain is converted from Kodak’s print grain index.",
+      "grain": "The grain is estimated.",
+      "crystals": "Crystal sizes, development behaviour and edge effects are typical values for this kind of film.",
+      "axis": "The published curves are moved by {stops} stops along the exposure axis so that they give the box speed."
+    }
+  }
+}

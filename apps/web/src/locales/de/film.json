@@ -1,0 +1,246 @@
+{
+  "film": {
+    "box": {
+      "load": "{name} einlegen, ISO {iso}",
+      "loaded": "{name}, ISO {iso}, eingelegt",
+      "tag": "Eingelegt",
+      "favourite": "Favorit: {name}",
+      "details": "Über {name}"
+    },
+    "shelf": {
+      "title": "Filmregal",
+      "close": "Schließen",
+      "search": "Filme suchen",
+      "searchHint": "Name, Hersteller oder Empfindlichkeit",
+      "character": "Charakter",
+      "favourites": "Favoriten",
+      "count": "Keine Filme | 1 Film | {n} Filme",
+      "showAll": "Alle Filme zeigen",
+      "keys": "Pfeiltasten wechseln zwischen Filmen, Enter legt ein, F merkt als Favorit, I zeigt Details.",
+      "noMatch": "Kein Film passt zu dieser Suche und diesen Filtern.",
+      "noFavourites": "Noch keine Favoriten. Tippe auf den Stern unter einer Schachtel, um sie hier zu sammeln.",
+      "noFilms": "Auf diesem Gerät sind noch keine Filme. Importiere unten eine Filmdatei.",
+      "importHint": "Filme von anderen kommen als .film.json-Datei.",
+      "import": "Filmdatei importieren"
+    },
+    "speed": {
+      "label": "Empfindlichkeit",
+      "all": "Jede ISO",
+      "slow": "≤ 100",
+      "medium": "125–400",
+      "fast": "≥ 500"
+    },
+    "trait": {
+      "fine": "Feines Korn",
+      "coarse": "Grobes Korn",
+      "tungsten": "Kunstlicht",
+      "glow": "Lichthof",
+      "infrared": "Infrarot"
+    },
+    "traitHint": {
+      "fine": "Feineres Korn als die meisten Filme hier: glatte, detailreiche Bilder",
+      "coarse": "Gröberes Korn als die meisten Filme hier: Korn, das man sieht",
+      "tungsten": "Auf Lampenlicht abgestimmt, bei Tageslicht blau",
+      "glow": "Helle Lichter bekommen einen Schein",
+      "infrared": "Zeichnet Licht auf, das das Auge nicht sieht"
+    },
+    "shelfName": {
+      "negative": "Farbnegativ",
+      "slide": "Dia",
+      "bw": "Schwarzweiß",
+      "cinema": "Kino",
+      "special": "Besonderes",
+      "own": "Deine Filme"
+    },
+    "kind": {
+      "color-negative": "Farbnegativfilm",
+      "color-reversal": "Farbdiafilm",
+      "bw-negative": "Schwarzweiß-Negativfilm",
+      "bw-reversal": "Schwarzweiß-Diafilm"
+    },
+    "undo": "{name} einlegen",
+    "toast": {
+      "loaded": "{name} eingelegt",
+      "undo": "Zurück",
+      "nextPhotos": "{name} ist für deine nächsten Fotos eingelegt",
+      "imported": "{name} steht in deinem Regal",
+      "deleted": "{name} gelöscht",
+      "deletedLoaded": "{name} gelöscht. Stattdessen ist {other} eingelegt."
+    },
+    "variationName": "{name}, meine Version",
+    "try": {
+      "title": "Anderen Film probieren",
+      "yours": "Dein Foto auf anderen Filmen. Antippen legt den Film ein; der bisherige rückt an seine Stelle.",
+      "sample": "Ein Testbild auf anderen Filmen. Antippen legt den Film ein; der bisherige rückt an seine Stelle.",
+      "rendering": "Entwickelt…",
+      "failed": "Keine Vorschau"
+    },
+    "panel": {
+      "loaded": "In der Kamera",
+      "missing": "Der Film dieses Fotos ist nicht mehr auf diesem Gerät. Wähle einen anderen.",
+      "allFilms": "Alle Filme",
+      "about": "Über diesen Film",
+      "forNewPhotos": "Für deine nächsten Fotos eingelegt",
+      "format": "Filmformat",
+      "formatLabel": "Format",
+      "formatNeedsPhoto": "Öffne ein Foto, um das Format zu wählen.",
+      "onFilm": {
+        "billion": "{width} × {height} mm, {count} Milliarden Kristalle",
+        "million": "{width} × {height} mm, {count} Millionen Kristalle"
+      },
+      "finer": "Größerer Film, feineres Korn: bei gleich großem Abzug {times}× feiner als Kleinbild.",
+      "coarser": "Kleinerer Film, gröberes Korn: bei gleich großem Abzug {times}× gröber als Kleinbild.",
+      "sameGrain": "Das klassische Kleinbild. Größerer Film gibt feineres Korn.",
+      "recent": "Zuletzt eingelegt",
+      "lab": "Emulsionslabor",
+      "labHint": "Kristalle, Schichten und Farbstoffe einer Kopie dieses Films ändern."
+    },
+    "formatGroup": {
+      "small": "Kleinbild und kleiner",
+      "medium": "Mittelformat",
+      "large": "Großformat",
+      "cine": "Kino",
+      "instant": "Sofortbild"
+    },
+    "format": {
+      "35mm": "Kleinbild 35 mm",
+      "half-frame": "Halbformat 35 mm",
+      "110": "Pocketfilm 110",
+      "645": "6×4,5 cm",
+      "6x6": "6×6 cm",
+      "6x7": "6×7 cm",
+      "6x9": "6×9 cm",
+      "4x5": "4×5 Zoll",
+      "8x10": "8×10 Zoll",
+      "super-35": "Super 35",
+      "super-16": "Super 16",
+      "super-8": "Super 8",
+      "instax-mini": "Instax Mini"
+    },
+    "details": {
+      "title": "Über den Film",
+      "kindAt": "{kind}, ISO {iso}",
+      "by": "Von {maker}",
+      "load": "Diesen Film einlegen",
+      "isLoaded": "Eingelegt",
+      "vary": "Variante anlegen",
+      "edit": "Im Labor öffnen",
+      "saveFile": "Als Datei speichern",
+      "delete": "Löschen",
+      "speed": "Empfindlichkeit",
+      "onBox": "ISO {iso} auf der Schachtel",
+      "measured": "ISO {iso} am simulierten Film gemessen",
+      "balance": "Abgestimmt auf",
+      "daylight": "Tageslicht, {kelvin} K",
+      "tungsten": "Kunstlicht, {kelvin} K",
+      "crystals": "Kristalle",
+      "billion": "{count} Milliarden",
+      "million": "{count} Millionen",
+      "onFrame": "je Aufnahme ({format})",
+      "grain": "Körnigkeit",
+      "rms": "RMS-Körnigkeit {value}, kleiner ist feiner",
+      "published": "Datenblatt: {value}",
+      "measuring": "Wird gemessen…",
+      "contrast": "Kontrast",
+      "gamma": "Gamma {value}",
+      "process": "Entwicklung",
+      "processAt": "{process}, {minutes} min bei {celsius} °C",
+      "glow": "Lichthof",
+      "base": "Träger",
+      "curves": "Schwärzungskurven",
+      "curvesHint": "Wie dicht der Film bei wie viel Licht wird. Eine steile Kurve heißt harter Kontrast.",
+      "measureFailed": "Die Kurven ließen sich nicht messen: {reason}",
+      "sensitivity": "Was jede Schicht sieht",
+      "sensitivityHint": "Empfindlichkeit für die Farben des Lichts, jede Kurve bezogen auf ihr eigenes Maximum.",
+      "dyes": "Farbstoffe",
+      "silver": "Silber",
+      "layersHint": "Die Schichten vom Objektiv zum Träger und wie dicht jede werden kann.",
+      "layerDye": "Farbstoff {dye}, {thickness} µm dick, Dichte bis {density}",
+      "layerSilver": "Silber, {thickness} µm dick, Dichte bis {density}",
+      "layerCrystals": "Kristallgrößen {sizes} µm",
+      "clearFilm": "Blankfilm",
+      "sizes": "Kristallgrößen",
+      "sizesHint": "Große Kristalle fangen schwaches Licht, kleine zeichnen feine Details.",
+      "truth": "Wie nah am echten Film",
+      "sources": "Quellen",
+      "publishedCurves": "Datenblatt des Herstellers"
+    },
+    "glow": {
+      "none": "Kaum Schein um helle Lichter",
+      "some": "Ein weicher Schein um helle Lichter",
+      "strong": "Kräftiger, farbiger Schein um helle Lichter"
+    },
+    "base": {
+      "acetate": "Acetat, {um} µm",
+      "pet": "Polyester, {um} µm",
+      "glass": "Glas, {um} µm",
+      "paper": "Papier, {um} µm"
+    },
+    "layer": {
+      "blue": "Blauempfindlich",
+      "green": "Grünempfindlich",
+      "red": "Rotempfindlich",
+      "pan": "Lichtempfindlich"
+    },
+    "light": {
+      "blue": "Blau",
+      "green": "Grün",
+      "red": "Rot",
+      "pan": "Alle Farben"
+    },
+    "dye": {
+      "yellow": "Gelb",
+      "magenta": "Magenta",
+      "cyan": "Cyan",
+      "silver": "Silber",
+      "neutral": "Neutralgrau",
+      "orange-red": "Orangerot"
+    },
+    "fit": {
+      "veryClose": "Sehr nah: Die simulierten Kurven folgen dem Datenblatt fast genau.",
+      "close": "Nah: kleine Abweichungen von den Kurven im Datenblatt.",
+      "rough": "Ungefähr: Der Charakter stimmt, die Kurven weichen sichtbar ab.",
+      "loose": "Grob: Nimm diesen Film als Skizze des Originals.",
+      "number": "Mittlere Abweichung von den veröffentlichten Kurven: {error} Dichte.",
+      "designed": "Ein erfundener Film. Es gibt keinen echten zum Vergleichen.",
+      "derived": "Aus einem anderen Film gebaut. Er wird nicht mit einem Datenblatt verglichen.",
+      "unknown": "Nicht mit einem Datenblatt verglichen."
+    },
+    "delete": {
+      "title": "{name} löschen?",
+      "text": "Der Film wird von diesem Gerät entfernt. Andere Fotos, die darauf entwickelt sind, verlangen dann einen neuen Film. Speichere ihn vorher als Datei, wenn du ihn behalten willst.",
+      "keep": "Behalten",
+      "confirm": "Film löschen"
+    },
+    "grain": {
+      "fine": "Feiner als die meisten Filme hier",
+      "medium": "Durchschnittlich",
+      "coarse": "Gröber als die meisten Filme hier"
+    },
+    "trust": {
+      "high": {
+        "title": "Gute Datenlage.",
+        "text": "Der Hersteller veröffentlicht, worauf es bei diesem Film ankommt, und es ließ sich genau ablesen."
+      },
+      "medium": {
+        "title": "Brauchbare Datenlage.",
+        "text": "Manches Wichtige ist aus groben Grafiken abgelesen oder nicht veröffentlicht."
+      },
+      "low": {
+        "title": "Dünne Datenlage.",
+        "text": "Die Messwerte zu diesem Film sind spärlich oder teils geschätzt. Mit Vorsicht genießen."
+      }
+    },
+    "estimated": {
+      "title": "Ergänzt, nicht aus dem Datenblatt",
+      "curves": "Die Schwärzungskurven sind geschätzt.",
+      "sensitivity": "Die Farbempfindlichkeit ist geschätzt.",
+      "sensitivityBorrowed": "Die Farbempfindlichkeit stammt von einem verwandten Film.",
+      "dyes": "Die Farben der einzelnen Farbstoffe stammen von einem verwandten Film.",
+      "grainIndex": "Das Korn ist aus Kodaks Print Grain Index umgerechnet.",
+      "grain": "Das Korn ist geschätzt.",
+      "crystals": "Kristallgrößen, Entwicklungsverhalten und Kanteneffekte sind typische Werte für diese Art Film.",
+      "axis": "Die veröffentlichten Kurven sind auf der Belichtungsachse um {stops} Blenden verschoben, damit sie die Nennempfindlichkeit ergeben."
+    }
+  }
+}

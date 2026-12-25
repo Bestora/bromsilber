@@ -1,0 +1,46 @@
+{
+  "state": {
+    "error": {
+      "noWebgpu": "Dieser Browser kann die Filmsimulation nicht ausführen, weil WebGPU fehlt. Nimm ein aktuelles Chrome, Edge, Safari oder Firefox und prüfe, ob die Hardwarebeschleunigung eingeschaltet ist.",
+      "noAdapter": "Kein nutzbarer Grafikprozessor gefunden. Schalte in den Browser-Einstellungen die Hardwarebeschleunigung ein und lade die Seite neu.",
+      "unsupportedFile": "{name} ist kein Bild, das sich öffnen lässt. Nimm eine RAW-Datei, JPEG, PNG oder WebP.",
+      "memory": "Dafür reicht der Grafikspeicher nicht. Schließe andere Tabs und Apps oder exportiere kleiner.",
+      "lost": "Der Grafikprozessor hat ausgesetzt und wurde neu gestartet. Versuch es noch einmal.",
+      "lostForGood": "Der Grafikprozessor setzt immer wieder aus. Lade die Seite neu oder starte den Browser neu.",
+      "noPhoto": "Kein Foto geöffnet.",
+      "film": "Dieser Film lässt sich nicht simulieren. Nimm einen anderen Film oder korrigiere ihn im Emulsionslabor. ({detail})",
+      "unknown": "Das Bild ließ sich nicht entwickeln. Versuch es noch einmal und lade die Seite neu, wenn es wieder passiert. ({detail})",
+      "missingFile": "Die Originaldatei von {name} ist nicht mehr auf diesem Gerät. Wähle die Datei neu.",
+      "filmFile": "{name} ist keine Filmdatei. Wähle eine Datei, die auf .film.json endet.",
+      "filmShape": "{name} ist keine vollständige Filmdatei: Der Eintrag „{detail}“ fehlt oder ist falsch. Exportiere den Film noch einmal und importiere diese Datei.",
+      "filmInvalid": "{name} beschreibt einen Film, der so nicht funktionieren kann: {detail}",
+      "unknownFilm": "Der Film dieses Bildes steht nicht mehr im Regal. Wähle einen anderen Film.",
+      "damaged": "{name} ist beschädigt und lässt sich nicht öffnen. Kopiere die Datei noch einmal von der Kamera oder Karte.",
+      "unsupportedCamera": "{name} stammt von einer Kamera, die noch nicht unterstützt wird. Wandle die Datei in DNG um und füge diese hinzu."
+    },
+    "warning": {
+      "noProfile": "Für diese Kamera gibt es noch kein Farbprofil, die Farben sind deshalb nur ungefähr.",
+      "brokenProfile": "Das Farbprofil in dieser Datei ist beschädigt, die Farben sind deshalb nur ungefähr.",
+      "pictureProfile": "Das Farbprofil dieses Bildes lässt sich nicht lesen. Es wird als sRGB behandelt.",
+      "incomplete": "Die Datei ist unvollständig. Teile des Bildes fehlen; kopiere sie noch einmal von der Kamera oder Karte.",
+      "irregular": "Die Datei enthält fehlerhafte Daten. Teile des Bildes können falsch sein.",
+      "shading": "Die Randabschattungs-Korrektur dieser Datei ließ sich nicht anwenden. Die Ecken können dunkler sein.",
+      "correction": "Eine in der Datei gespeicherte Objektiv- oder Sensorkorrektur wird nicht angewendet.",
+      "crop": "Der in der Datei gespeicherte Beschnitt ist fehlerhaft und wurde ignoriert.",
+      "other": "Der Decoder konnte nicht alles aus dieser Datei verwenden.",
+      "distortion": "Die in der Datei gespeicherte Objektivkorrektur wird nicht angewendet; gerade Linien am Rand können leicht gebogen sein."
+    },
+    "notice": {
+      "twinOne": "{name} wurde weggelassen, weil die RAW-Datei dabei ist.",
+      "twinMany": "{count} JPEGs wurden weggelassen, weil ihre RAW-Dateien dabei sind.",
+      "twinAdd": "Auch hinzufügen",
+      "heic": "{name} wurde nicht hinzugefügt: Dieser Browser kann HEIC nicht lesen. Stell die Kamera auf JPEG (iPhone: Kamera, Formate, Maximale Kompatibilität) oder fotografiere in RAW.",
+      "heicMany": "{count} HEIC-Bilder wurden nicht hinzugefügt: Dieser Browser kann sie nicht lesen. Stell die Kamera auf JPEG (iPhone: Kamera, Formate, Maximale Kompatibilität) oder fotografiere in RAW.",
+      "unsaved": "Deine Arbeit lässt sich auf diesem Gerät gerade nicht speichern.",
+      "show": "Ansehen",
+      "chooseAgain": "Datei neu wählen",
+      "warned": "{name}: {text}",
+      "missing": "Das Original von {name} fehlt."
+    }
+  }
+}

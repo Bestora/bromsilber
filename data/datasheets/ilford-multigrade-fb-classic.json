@@ -1,0 +1,129 @@
+{
+  "schema": "datasheet/1",
+  "id": "ilford-multigrade-fb-classic",
+  "name": "Ilford Multigrade FB Classic",
+  "manufacturer": "Ilford",
+  "kind": "bw-paper",
+  "process": "BW",
+  "iso": null,
+  "years": [2013, null],
+  "balanceKelvin": 2856,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-0.092, 0.0], [-0.043, 0.0], [0.069, 0.012], [0.126, 0.023], [0.231, 0.08], [0.343, 0.185], [0.504, 0.407], [0.54, 0.453], [0.652, 0.64], [0.757, 0.872], [0.869, 1.174], [0.89, 1.267], [1.045, 1.745], [1.101, 1.872], [1.129, 1.918], [1.171, 1.966], [1.199, 1.989], [1.332, 2.047], [1.36, 2.047], [1.473, 2.059], [2.343, 2.07], [2.371, 2.082]]
+  },
+  "curvesNote": "curves.visual is filter grade 2. Glossy surface, MULTIGRADE developer 1+9, 2 min at 20 C. Densities are reflection densities as plotted (toe 0.00-0.02, i.e. practically no base density in the published graph; maximum about 2.08). The sheet's x axis is relative log E. All seven grades are shifted by the same -0.107 so that the point base+fog+0.60 of grades 00-3 (mean of the five, which the graph draws nearly speed matched) falls at H = 1000/P lux s with the published ISO paper speed P230 for filters 00-3 (ISO 6846 definition), log10 H = 0.638. For filtered speeds H refers to the lamp exposure before the filter. Grades 4 and 5 keep their position relative to the others as drawn (about 0.17 and 0.19 log E slower than the 00-3 mean, in line with the sheet's 'x1.5 to double' exposure advice); their published P210 would imply only 0.04. Published per filter 00/0/1/2/3/4/5: ISO speed P230/230/230/230/230/210/210, ISO range R170/140/110/95/80/60/50; unfiltered P500, R95 (no unfiltered curve published). The digitised curves give about R178/145/114/94/75/58/52.",
+  "curveFamily": [
+    {
+      "label": "Grade 00",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.099, 0.023], [-0.05, 0.023], [0.006, 0.035], [0.139, 0.093], [0.223, 0.151], [0.238, 0.173], [0.308, 0.232], [0.322, 0.255], [0.364, 0.291], [0.413, 0.36], [0.532, 0.476], [0.54, 0.501], [0.694, 0.651], [0.722, 0.674], [0.743, 0.71], [0.799, 0.779], [0.827, 0.801], [0.912, 0.908], [0.94, 0.931], [1.108, 1.14], [1.136, 1.174], [1.164, 1.197], [1.29, 1.349], [1.36, 1.406], [1.374, 1.431], [1.41, 1.465], [1.578, 1.604], [1.718, 1.72], [1.732, 1.745], [1.803, 1.802], [1.851, 1.872], [1.936, 1.943], [1.992, 1.989], [2.105, 2.047], [2.16, 2.047], [2.266, 2.059], [2.392, 2.082]]
+      }
+    },
+    {
+      "label": "Grade 0",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.106, 0.0], [-0.05, 0.0], [0.027, 0.012], [0.167, 0.069], [0.28, 0.162], [0.294, 0.185], [0.364, 0.255], [0.385, 0.291], [0.469, 0.371], [0.526, 0.442], [0.554, 0.465], [0.603, 0.535], [0.659, 0.592], [0.827, 0.801], [0.883, 0.872], [0.904, 0.919], [1.045, 1.117], [1.101, 1.186], [1.234, 1.384], [1.403, 1.652], [1.487, 1.791], [1.571, 1.907], [1.627, 1.954], [1.711, 2.011], [1.74, 2.023], [1.768, 2.023], [1.824, 2.047], [2.02, 2.053], [2.077, 2.059], [2.154, 2.07], [2.371, 2.078]]
+      }
+    },
+    {
+      "label": "Grade 1",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.106, 0.0], [-0.05, 0.0], [0.034, 0.012], [0.09, 0.023], [0.146, 0.046], [0.175, 0.069], [0.203, 0.08], [0.259, 0.128], [0.273, 0.151], [0.315, 0.185], [0.329, 0.209], [0.371, 0.244], [0.532, 0.453], [0.645, 0.592], [0.813, 0.86], [0.897, 1.012], [1.037, 1.313], [1.171, 1.663], [1.255, 1.838], [1.332, 1.954], [1.417, 2.011], [1.445, 2.023], [1.473, 2.023], [1.529, 2.034], [1.585, 2.047], [1.774, 2.059], [2.378, 2.07]]
+      }
+    },
+    {
+      "label": "Grade 2",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.092, 0.0], [-0.043, 0.0], [0.069, 0.012], [0.126, 0.023], [0.231, 0.08], [0.343, 0.185], [0.504, 0.407], [0.54, 0.453], [0.652, 0.64], [0.757, 0.872], [0.869, 1.174], [0.89, 1.267], [1.045, 1.745], [1.101, 1.872], [1.129, 1.918], [1.171, 1.966], [1.199, 1.989], [1.332, 2.047], [1.36, 2.047], [1.473, 2.059], [2.343, 2.07], [2.371, 2.082]]
+      }
+    },
+    {
+      "label": "Grade 3",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.106, 0.023], [0.084, 0.023], [0.139, 0.035], [0.223, 0.069], [0.308, 0.139], [0.392, 0.244], [0.448, 0.337], [0.526, 0.487], [0.638, 0.779], [0.722, 1.058], [0.855, 1.593], [0.912, 1.768], [0.954, 1.872], [0.982, 1.918], [1.023, 1.966], [1.052, 1.989], [1.164, 2.034], [1.22, 2.034], [1.36, 2.047], [1.473, 2.059], [1.732, 2.07], [2.238, 2.082], [2.378, 2.093]]
+      }
+    },
+    {
+      "label": "Grade 4",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.084, 0.023], [0.419, 0.023], [0.475, 0.035], [0.531, 0.057], [0.587, 0.102], [0.615, 0.136], [0.643, 0.182], [0.72, 0.363], [0.776, 0.533], [0.86, 0.864], [0.972, 1.387], [1.041, 1.671], [1.126, 1.899], [1.154, 1.943], [1.195, 1.989], [1.223, 2.011], [1.328, 2.057], [1.357, 2.057], [1.468, 2.069], [1.755, 2.08], [2.37, 2.088]]
+      }
+    },
+    {
+      "label": "Grade 5",
+      "process": "BW",
+      "minutes": 2,
+      "celsius": 20,
+      "curves": {
+        "visual": [[-0.098, 0.023], [0.531, 0.023], [0.601, 0.046], [0.664, 0.124], [0.692, 0.17], [0.72, 0.239], [0.776, 0.409], [0.86, 0.762], [1.0, 1.455], [1.055, 1.683], [1.112, 1.841], [1.14, 1.899], [1.195, 1.977], [1.28, 2.034], [1.308, 2.034], [1.363, 2.046], [1.44, 2.057], [1.525, 2.069], [1.797, 2.08], [1.965, 2.092], [2.322, 2.096], [2.392, 2.096]]
+      }
+    }
+  ],
+  "spectralSensitivity": {
+    "pan": [[370, -0.3529], [375, -0.2905], [380, -0.2005], [385, -0.1625], [390, -0.1401], [395, -0.1031], [400, -0.0724], [405, -0.064], [410, -0.0578], [415, -0.0446], [420, -0.0297], [425, -0.0108], [430, 0.0], [435, -0.0095], [440, -0.0362], [445, -0.0733], [450, -0.1255], [455, -0.1964], [460, -0.2796], [465, -0.3591], [470, -0.4376], [475, -0.5252], [478, -0.5724], [480, -0.5888], [485, -0.5827], [490, -0.5447], [495, -0.4802], [500, -0.3917], [505, -0.3118], [510, -0.2329], [515, -0.124], [520, -0.0683], [522, -0.0862], [525, -0.1388], [530, -0.3053], [533, -0.5123], [535, -0.7233], [537, -0.902], [540, -1.105], [543, -1.2313], [545, -1.2839], [550, -1.3716], [555, -1.4507]]
+  },
+  "granularity": {"rms": null, "printGrainIndex": null, "note": "Ilford publishes no granularity figure for this paper."},
+  "developers": [
+    {"name": "Ilford Multigrade", "dilution": "1+9", "celsius": 20, "minutes": 2},
+    {"name": "Ilford Multigrade", "dilution": "1+14", "celsius": 20, "minutes": 3},
+    {"name": "Ilford PQ Universal", "dilution": "1+9", "celsius": 20, "minutes": 2},
+    {"name": "Ilford Bromophen", "dilution": "1+3", "celsius": 20, "minutes": 2}
+  ],
+  "physical": {
+    "baseMaterial": "baryta-coated fibre paper, 255 g/m2",
+    "baseThicknessUm": null,
+    "antihalation": "unknown",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {"tocLow": null, "tocHigh": null}
+  },
+  "character": "Neutral-toned variable contrast paper on a white baryta fibre base with deep blacks and a long, smooth tonal scale; grades 00 to 5 by filtration. A standard paper for exhibition-quality darkroom prints, made in glossy (1K) and matt (5K).",
+  "sources": [
+    {
+      "title": "ILFORD / HARMAN Technical Information: Multigrade FB Classic, Oct 2013",
+      "url": "https://www.ilfordphoto.com/amfile/file/download/file/1748/product/734/",
+      "usedFor": ["curves", "curveFamily", "spectralSensitivity", "developers", "physical", "character"]
+    },
+    {
+      "title": "ILFORD / HARMAN Technical Information: B&W Paper Developers, July 2010",
+      "url": "https://www.ilfordphoto.com/amfile/file/download/file/1828/product/734/",
+      "usedFor": ["developers"]
+    },
+    {
+      "title": "ISO 6846:1992, determination of ISO speed and ISO range for black-and-white papers (public preview)",
+      "url": "https://cdn.standards.iteh.ai/samples/13355/5b11c8fb17f843aab03de56691b4b353/ISO-6846-1992.pdf",
+      "usedFor": ["curves"]
+    },
+    {
+      "title": "ILFORD PHOTO: New Multigrade FB papers (December 2013 announcement)",
+      "url": "https://ilfordphoto.com/new-multigrade-fb-papers",
+      "usedFor": ["years"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "estimated",
+    "dyeDensity": "missing",
+    "mtf": "missing",
+    "granularity": "missing",
+    "notes": "Characteristic curves are the vector paths of the Oct 2013 sheet (grades 00, 0, 1, 2, 3 on one graph, 4 and 5 on a second with the same axes), thinned to at most 58 points per grade; made monotonic to remove line-quantisation steps of up to 0.02 D, checked by overlay on the rendered page and against the published ISO range table (within 8 R units). Half grades and the unfiltered curve are not published. The absolute exposure axis rests on the rounded ISO paper speeds (see curvesNote). Spectral sensitivity: the trace is the vector path of the tungsten 2856 K wedge spectrogram, but the sheet gives NO vertical scale; it was ESTIMATED that one gridline interval is 0.5 log10 units (full plot height 2.0). It was converted to equal energy by subtracting log10 of the 2856 K Planck spectral power; values are RELATIVE (peak = 0), the whole log scale stretches with the estimated gridline value, and the ends are the threshold of the spectrogram, not zero sensitivity (a point at 367 nm, below the resolution of the printed line, was dropped because the tungsten correction turned it into a spurious rise) (the fall-off below about 390 nm is partly the tungsten source and spectrograph optics). No reciprocity, MTF, granularity, image dye/base spectrum or base thickness is published."
+  }
+}

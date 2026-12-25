@@ -1,0 +1,59 @@
+import { defineStore } from 'pinia'
+import { ref, watch } from 'vue'
+import type { SettingsStore } from '../contracts.ts'
+import { local, parse, services } from './services.ts'
+import { setLanguage, type Language } from './text.ts'
+
+/** The theme has a key of its own, so that the page can set it before anything else is loaded. */
+const THEME_KEY = 'theme'
+const KEY = 'bromsilber.settings'
+const DRAG_MAX_SIDE = 960
+
+type Theme = SettingsStore['theme']['value']
+interface Saved {
+  language?: Language
+  dragQuality?: 'fast' | 'full'
+  displayP3?: boolean
+  defaultFilmId?: string
+}
+
+const matches = (query: string): boolean => globalThis.matchMedia?.(query).matches ?? false
+
+export const useSettings = defineStore('settings', () => {
+  const saved = parse<Saved>(local.get(KEY), {})
+  const savedTheme = local.get(THEME_KEY) as Theme | undefined
+
+  const language = ref<Language>(saved.language ?? (globalThis.navigator?.language.startsWith('de') ? 'de' : 'en'))
+  const theme = ref<Theme>(savedTheme && ['grey-card', 'safelight', 'auto'].includes(savedTheme) ? savedTheme : 'grey-card')
+  const dragQuality = ref<'fast' | 'full'>(saved.dragQuality ?? 'fast')
+  // Where the screen shows more than sRGB, film colours should too.
+  const displayP3 = ref(saved.displayP3 ?? matches('(color-gamut: p3)'))
+  const defaultFilmId = ref(saved.defaultFilmId ?? 'kodak-portra-400')
+
+  const dark = globalThis.matchMedia?.('(prefers-color-scheme: dark)')
+  const applyTheme = () => {
+    if (typeof document === 'undefined') return
+    document.documentElement.dataset.theme = theme.value === 'auto' ? (dark?.matches ? 'safelight' : 'grey-card') : theme.value
+  }
+  dark?.addEventListener('change', applyTheme)
+
+  watch(theme, value => {
+    local.set(THEME_KEY, value)
+    applyTheme()
+  }, { immediate: true, flush: 'sync' })
+
+  watch(language, value => {
+    setLanguage(value)
+    if (typeof document !== 'undefined') document.documentElement.lang = value
+  }, { immediate: true, flush: 'sync' })
+
+  watch([displayP3, dragQuality], () => {
+    services.engine.setDisplay({ colorSpace: displayP3.value ? 'display-p3' : 'srgb', dragMaxSide: dragQuality.value === 'fast' ? DRAG_MAX_SIDE : 0 })
+  }, { immediate: true, flush: 'sync' })
+
+  watch([language, dragQuality, displayP3, defaultFilmId], () => {
+    local.set(KEY, JSON.stringify({ language: language.value, dragQuality: dragQuality.value, displayP3: displayP3.value, defaultFilmId: defaultFilmId.value } satisfies Saved))
+  }, { flush: 'sync' })
+
+  return { language, theme, dragQuality, displayP3, defaultFilmId }
+})

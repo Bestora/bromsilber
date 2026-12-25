@@ -1,0 +1,118 @@
+/* What the test strip and the ring-around share: a sheet of paper on the grey card, notes in pencil. */
+.strip,
+.ring-around {
+  --pencil: var(--ink);
+  display: grid;
+  grid-template:
+    'controls' auto
+    'stage' minmax(0, 1fr)
+    'status' auto
+    / minmax(0, 1fr);
+  gap: var(--s3);
+  height: 100%;
+  min-height: 0;
+}
+/* Under the safelight paper is red and ink is red: pencil has to be black there. */
+:global([data-theme='safelight'] .strip),
+:global([data-theme='safelight'] .ring-around) {
+  --pencil: var(--card);
+}
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s3) var(--s6);
+}
+.stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.sheet {
+  padding: 12px 12px 0;
+  background: var(--paper);
+  box-shadow: var(--print-shadow);
+}
+.main {
+  font-stretch: var(--condensed);
+  font-weight: 700;
+  font-size: var(--text-14);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sub {
+  font-size: var(--text-12);
+  font-stretch: var(--condensed);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The setting in use is marked the way frames are selected: in the shape of a perforation. */
+.note .ring {
+  --h: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: var(--h);
+  padding-inline: 3px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-perf);
+  line-height: 1.1;
+}
+.current .note .ring {
+  border-color: var(--pencil);
+}
+.direction {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  height: 24px;
+  max-width: none;
+  white-space: nowrap;
+  color: var(--pencil, var(--ink));
+  font-size: var(--text-12);
+  font-stretch: var(--condensed);
+}
+.status {
+  grid-area: status;
+  max-width: none;
+  text-align: center;
+  font-weight: 600;
+}
+.failure {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s3);
+}
+/* A phone held sideways has no height to spare: the switches stand beside the paper instead of above it. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .strip,
+  .ring-around {
+    grid-template:
+      'controls stage' minmax(0, 1fr)
+      'status stage' auto
+      / 188px minmax(0, 1fr);
+  }
+  .controls {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    min-height: 0;
+    padding: var(--s1);
+    overflow-y: auto;
+  }
+  .status {
+    padding-inline: var(--s1);
+    font-size: var(--text-12);
+    text-align: left;
+  }
+}

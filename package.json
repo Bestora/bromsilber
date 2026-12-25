@@ -1,0 +1,35 @@
+{
+  "name": "bromsilber",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Physics-based analogue film: expose, develop, scan and print your RAW photos crystal by crystal.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @bromsilber/web",
+    "build": "npm run build -w @bromsilber/web",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @bromsilber/web",
+    "datasheets": "node tools/datasheets/validate.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@vue/test-utils": "^2.6.0",
+    "@webgpu/types": "^0.1.74",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "webgpu": "^0.6.2"
+  }
+}

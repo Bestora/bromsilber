@@ -1,0 +1,56 @@
+/* Shared by the two inspectors of the lab. */
+.inspector,
+.part,
+.more[open],
+.family {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+.family {
+  gap: 0;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.issues li {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2);
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+  border-left: 4px solid var(--ink);
+}
+.issues li.warning {
+  border-left-style: dashed;
+}
+.issues svg {
+  flex: none;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-12);
+}
+.more summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  cursor: pointer;
+  font-weight: 700;
+}
+.more summary::before {
+  content: '+';
+  width: var(--s4);
+}
+.more[open] summary::before {
+  content: '−';
+}

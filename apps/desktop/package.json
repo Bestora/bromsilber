@@ -1,0 +1,23 @@
+{
+  "name": "@bromsilber/desktop",
+  "productName": "bromsilber",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "bromsilber for Windows, macOS and Linux: the web app in a window of its own.",
+  "author": {
+    "name": "bromsilber contributors",
+    "email": "noreply@bromsilber.invalid"
+  },
+  "main": "src/main.js",
+  "scripts": {
+    "start": "npm run build -w @bromsilber/web && electron .",
+    "dist": "npm run build -w @bromsilber/web && electron-builder --publish never",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,514 @@
+<script setup lang="ts">
+/**
+ * The film shelf: boxes standing on boards, one board per kind of film. A tap loads the film into the open photo.
+ * Keyboard: arrows move between boxes, Enter loads, F marks a favourite, I opens the data sheet.
+ */
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import type { FilmStock } from '@bromsilber/engine/types/film'
+import { useDataText } from '../../data-text.ts'
+import { useLibrary } from '../../stores/library.ts'
+import UiButton from '../ui/UiButton.vue'
+import UiIcon from '../ui/UiIcon.vue'
+import UiSegments from '../ui/UiSegments.vue'
+import UiSheet from '../ui/UiSheet.vue'
+import { useToasts } from '../ui/useToasts.ts'
+import FilmBox from './FilmBox.vue'
+import FilmDetails from './FilmDetails.vue'
+import { arrange, emptyFilter, firstBoxes, isFiltered, move, type ShelfFilter, type SpeedRange } from './shelf.ts'
+import { TRAITS, type Trait } from './traits.ts'
+import { useFilmChoice } from './useFilmChoice.ts'
+
+const emit = defineEmits<{
+  /** A film was chosen: a parent that covers the picture can get out of the way. */
+  loaded: [id: string]
+  /** The person left for the emulsion lab. */
+  leave: []
+}>()
+
+const { t } = useI18n()
+const library = useLibrary()
+const toasts = useToasts()
+const choice = useFilmChoice()
+const { describe } = useDataText()
+const id = useId()
+
+const filter = ref<ShelfFilter>(emptyFilter())
+const groups = computed(() => arrange(library.films, filter.value, library.isOwn, library.favourites, film => describe('films', film)))
+const flat = computed(() => groups.value.flatMap(g => g.films))
+const sizes = computed(() => groups.value.map(g => g.films.length))
+
+/* A full shelf is a lot of drawing for a phone: the top of it comes at once, the rest in the frames after. */
+const PER_FRAME = 18
+const shown = ref(PER_FRAME)
+const visible = computed(() => firstBoxes(groups.value, shown.value))
+let frame = 0
+function showMore() {
+  if (shown.value >= flat.value.length) return void (shown.value = Infinity)
+  shown.value += PER_FRAME
+  frame = requestAnimationFrame(() => (frame = requestAnimationFrame(showMore)))
+}
+onMounted(() => (frame = requestAnimationFrame(() => (frame = requestAnimationFrame(showMore)))))
+onBeforeUnmount(() => cancelAnimationFrame(frame))
+
+const speedOptions = computed(() => (['all', 'slow', 'medium', 'fast'] as SpeedRange[]).map(value => ({ value, label: t(`film.speed.${value}`) })))
+/** Only the characters some film on this device actually has. */
+const traits = computed<Trait[]>(() =>
+  TRAITS.filter(trait => arrange(library.films, { ...emptyFilter(), traits: [trait] }, library.isOwn, []).length))
+
+function toggleTrait(trait: Trait) {
+  const has = filter.value.traits.includes(trait)
+  filter.value = { ...filter.value, traits: has ? filter.value.traits.filter(x => x !== trait) : [...filter.value.traits, trait] }
+}
+const clearFilter = () => (filter.value = emptyFilter())
+/** What the chosen characters mean, in words: tooltips do not exist on a touch screen. */
+const hint = computed(() => filter.value.traits.map(trait => t(`film.traitHint.${trait}`)).join('. '))
+
+/* ---------------------------------------------------------------- one box is in the tab order, arrows walk the rest */
+const root = ref<HTMLElement>()
+const active = ref<string>()
+const activeId = computed(() =>
+  flat.value.some(f => f.id === active.value) ? active.value
+    : flat.value.some(f => f.id === choice.loadedId.value) ? choice.loadedId.value
+      : flat.value[0]?.id)
+
+function focusBox(filmId: string) {
+  active.value = filmId
+  shown.value = Infinity
+  void nextTick(() => root.value?.querySelector<HTMLElement>(`[data-film="${CSS.escape(filmId)}"]`)?.focus())
+}
+
+function onKey(event: KeyboardEvent, film: FilmStock) {
+  if (event.altKey || event.metaKey) return
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+  if (key === 'f' || key === 'i') {
+    if (event.ctrlKey) return
+    event.preventDefault()
+    if (key === 'f') favourite(film)
+    else detailsId.value = film.id
+    return
+  }
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(key)) return
+  event.preventDefault()
+  const row = (event.currentTarget as HTMLElement).closest('ul')!
+  const columns = getComputedStyle(row).gridTemplateColumns.split(' ').length
+  const next = flat.value[move(key, flat.value.indexOf(film), sizes.value, columns, event.ctrlKey)]
+  if (next) focusBox(next.id)
+}
+
+function favourite(film: FilmStock) {
+  const index = flat.value.indexOf(film)
+  library.toggleFavourite(film.id)
+  // With "favourites only" the box leaves the shelf; the focus moves to its neighbour.
+  void nextTick(() => {
+    if (flat.value.includes(film)) return
+    const neighbour = flat.value[Math.min(index, flat.value.length - 1)]
+    if (neighbour) focusBox(neighbour.id)
+  })
+}
+
+function load(film: FilmStock) {
+  active.value = film.id
+  choice.load(film.id, { announce: true })
+  emit('loaded', film.id)
+}
+
+/* ---------------------------------------------------------------- data sheet */
+const detailsId = ref<string>()
+const detailsFilm = computed(() => (detailsId.value ? library.film(detailsId.value) : undefined))
+watch(detailsFilm, film => {
+  if (!film) detailsId.value = undefined
+})
+
+/* ---------------------------------------------------------------- films from other people */
+const picker = ref<HTMLInputElement>()
+const importError = ref<string>()
+async function importFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ''
+  if (!file) return
+  importError.value = undefined
+  try {
+    const filmId = await library.importFilm(file)
+    clearFilter()
+    toasts.show({ text: t('film.toast.imported', { name: library.film(filmId)?.name ?? file.name }) })
+    await nextTick()
+    focusBox(filmId)
+  } catch (error) {
+    importError.value = error instanceof Error ? error.message : String(error)
+  }
+}
+</script>
+
+<template>
+  <div ref="root" class="shelf">
+    <div class="tools">
+      <label class="search">
+        <span class="visually-hidden">{{ t('film.shelf.search') }}</span>
+        <input v-model="filter.query" :aria-describedby="`${id}-keys`" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" :placeholder="t('film.shelf.searchHint')" />
+      </label>
+      <UiSegments v-model="filter.speed" class="speed" :label="t('film.speed.label')" :options="speedOptions" />
+      <div class="chips" role="group" :aria-label="t('film.shelf.character')">
+        <button type="button" class="chip" :aria-pressed="filter.favouritesOnly" @click="filter.favouritesOnly = !filter.favouritesOnly">
+          <UiIcon :name="filter.favouritesOnly ? 'star-filled' : 'star'" />{{ t('film.shelf.favourites') }}
+        </button>
+        <button v-for="trait in traits" :key="trait" type="button" class="chip" :aria-pressed="filter.traits.includes(trait)" :title="t(`film.traitHint.${trait}`)" @click="toggleTrait(trait)">
+          {{ t(`film.trait.${trait}`) }}
+        </button>
+      </div>
+      <p class="count t-tight" role="status">
+        <span>{{ t('film.shelf.count', flat.length) }}</span>
+        <span v-if="hint">{{ hint }}.</span>
+        <UiButton v-if="isFiltered(filter) && flat.length" kind="quiet" @click="clearFilter">{{ t('film.shelf.showAll') }}</UiButton>
+      </p>
+    </div>
+
+    <p :id="`${id}-keys`" class="visually-hidden">{{ t('film.shelf.keys') }}</p>
+
+    <div v-if="!flat.length" class="empty">
+      <template v-if="library.films.length">
+        <p>{{ filter.favouritesOnly && !library.favourites.length ? t('film.shelf.noFavourites') : t('film.shelf.noMatch') }}</p>
+        <UiButton kind="primary" @click="clearFilter">{{ t('film.shelf.showAll') }}</UiButton>
+      </template>
+      <p v-else>{{ t('film.shelf.noFilms') }}</p>
+    </div>
+
+    <section v-for="group in visible" :key="group.id" class="group" :aria-labelledby="`${id}-${group.id}`">
+      <h3 :id="`${id}-${group.id}`">{{ t(`film.shelfName.${group.id}`) }}</h3>
+      <ul class="row" role="list" data-own-keys>
+        <li v-for="film in group.films" :key="film.id" class="slot" :class="{ loaded: film.id === choice.loadedId.value }">
+          <button
+            type="button"
+            class="pick"
+            :data-film="film.id"
+            :tabindex="film.id === activeId ? 0 : -1"
+            :aria-current="film.id === choice.loadedId.value || undefined"
+            :aria-label="t(film.id === choice.loadedId.value ? 'film.box.loaded' : 'film.box.load', { name: film.name, iso: film.iso })"
+            @click="load(film)"
+            @keydown="onKey($event, film)"
+            @focus="active = film.id"
+          >
+            <FilmBox :film="film" size="front" label="" />
+            <span v-if="film.id === choice.loadedId.value" class="tag" aria-hidden="true">{{ t('film.box.tag') }}</span>
+          </button>
+          <span class="board" aria-hidden="true" />
+          <span class="ledge">
+            <button
+              type="button"
+              class="mark"
+              :tabindex="film.id === activeId ? 0 : -1"
+              :aria-pressed="library.favourites.includes(film.id)"
+              :aria-label="t('film.box.favourite', { name: film.name })"
+              @click="active = film.id; favourite(film)"
+            >
+              <UiIcon :name="library.favourites.includes(film.id) ? 'star-filled' : 'star'" />
+            </button>
+            <button type="button" class="mark" :tabindex="film.id === activeId ? 0 : -1" :aria-label="t('film.box.details', { name: film.name })" @click="active = film.id; detailsId = film.id">
+              <UiIcon name="info" />
+            </button>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="bring">
+      <p>{{ t('film.shelf.importHint') }}</p>
+      <UiButton icon="upload" @click="picker?.click()">{{ t('film.shelf.import') }}</UiButton>
+      <input ref="picker" class="visually-hidden" type="file" accept=".json,application/json" tabindex="-1" aria-hidden="true" @change="importFile" />
+      <p v-if="importError" class="error" role="alert"><UiIcon name="warning" /><span>{{ importError }}</span></p>
+    </footer>
+
+    <UiSheet :open="!!detailsFilm" :title="t('film.details.title')" @close="detailsId = undefined">
+      <FilmDetails v-if="detailsFilm" :key="detailsFilm.id" :film-id="detailsFilm.id" @loaded="load(detailsFilm); detailsId = undefined" @leave="detailsId = undefined; emit('leave')" @deleted="detailsId = undefined" />
+    </UiSheet>
+  </div>
+</template>
+
+<style scoped>
+.shelf {
+  --gap: var(--s4);
+  container-type: inline-size;
+  padding: var(--s4);
+  background: var(--card);
+}
+
+/* ------------------------------------------------------------ search and filters */
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--s3);
+  margin-bottom: var(--s6);
+}
+
+.search input {
+  display: block;
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--s1) var(--s3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+  font-size: var(--text-16);
+}
+
+.search input::placeholder {
+  color: var(--ink-soft);
+}
+
+/* The browser's clear button is blue; there is no blue in this room. */
+.search input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0.4);
+}
+
+.speed :deep(legend) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* A toggle shaped like a perforation hole. */
+.chip {
+  --h: var(--target);
+  --icon-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--h);
+  padding: var(--s1) var(--s3);
+  border: 0;
+  border-radius: var(--radius-perf);
+  background: var(--panel);
+  font-stretch: var(--condensed);
+  font-weight: 500;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-weight: 700;
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s3);
+  max-width: none;
+}
+
+/* On a phone the characters stay in one row to swipe through, so that the boxes start higher up. */
+@container (max-width: 559px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--s4) * -1);
+    padding: var(--s1) var(--s4);
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: none;
+  }
+}
+
+@container (min-width: 720px) {
+  .tools {
+    grid-template-columns: minmax(200px, 1fr) minmax(360px, 1fr);
+  }
+
+  .chips,
+  .count {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------ boards and boxes */
+.group + .group {
+  margin-top: var(--s8);
+}
+
+h3 {
+  margin-bottom: var(--s5);
+  font-size: var(--text-20);
+  font-stretch: 112%;
+  font-weight: 750;
+}
+
+.row {
+  display: grid;
+  /* three boxes side by side even on the narrowest phone, each still large enough to print its name */
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--s6);
+  /* Cuts the plank at the end of the shelf and leaves room for focus rings and the frame of the loaded box. */
+  clip-path: inset(calc(var(--s6) * -1) calc(var(--gap) / -2));
+}
+
+@container (min-width: 560px) {
+  .row {
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  }
+
+  .row {
+    --gap: var(--s6);
+  }
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.pick {
+  position: relative;
+  display: block;
+  width: min(100%, 168px);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  scroll-margin: var(--s10);
+  transition: transform var(--dur) var(--ease);
+}
+
+/* Taken off the board a little, as a hand would. */
+@media (hover: hover) {
+  .pick:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* The frame of a selected picture on a contact sheet: rounded like a perforation. */
+.loaded .pick::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.pick:focus-visible {
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Outside the frame of the loaded box, so that both stay visible. */
+.loaded .pick:focus-visible {
+  outline-offset: 10px;
+  box-shadow: none;
+}
+
+.tag {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  z-index: 1;
+  padding: 1px var(--s2);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-size: var(--text-12);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* The board reaches into the gaps, so that a row of boxes stands on one plank, to the end of the shelf even when it is not full. */
+.board {
+  position: relative;
+  height: 6px;
+  margin: 7px calc(var(--gap) / -2) 0;
+  background: var(--groove);
+}
+
+.board::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: 100cqw;
+  background: var(--groove);
+}
+
+.ledge {
+  display: flex;
+  justify-content: center;
+}
+
+.mark {
+  --icon-size: 18px;
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.mark:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+/* A phone held sideways: the boxes matter more than the room around the tools. */
+@media (max-height: 500px) {
+  .shelf {
+    padding-block: var(--s2);
+  }
+
+  .tools {
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+
+  .row {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------ empty and import */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  padding-block: var(--s8);
+  font-size: var(--text-16);
+}
+
+.bring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s10);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--groove);
+}
+
+.bring p {
+  flex: 1 1 240px;
+}
+
+.bring .error {
+  --icon-size: 16px;
+  display: flex;
+  flex-basis: 100%;
+  gap: var(--s2);
+  font-weight: 700;
+}
+</style>

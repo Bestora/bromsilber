@@ -1,0 +1,206 @@
+{
+  "title": "Light table",
+  "toolbar": {
+    "label": "Light table tools"
+  },
+  "table": {
+    "label": "Pictures on the light table"
+  },
+  "count": "{n} picture | {n} pictures",
+  "selected": "{n} selected",
+  "view": {
+    "label": "Show as",
+    "strips": "Film strips",
+    "prints": "Pictures"
+  },
+  "storage": {
+    "used": "{size} on this device",
+    "full": "Storage nearly full: {used} of {quota}"
+  },
+  "action": {
+    "add": "Add photos",
+    "folder": "Folder",
+    "folderLong": "Add a whole folder",
+    "select": "Select pictures",
+    "clear": "End selection",
+    "all": "Select all",
+    "group": "Selected pictures",
+    "open": "Open",
+    "copy": "Copy recipe",
+    "copyShort": "Copy",
+    "copyHelp": "Copy the recipe of one picture: film, exposure, development, print (Shift+C)",
+    "paste": "Paste recipe",
+    "pasteShort": "Paste",
+    "pasteHelp": "Put the copied recipe on the selected pictures (Shift+V)",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "develop": "Develop full size",
+    "developShort": "Develop",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "none": "Select none",
+    "close": "Close"
+  },
+  "frame": {
+    "name": "Frame {frame}, {file}",
+    "select": "Select frame {frame}",
+    "notes": "About the file of frame {frame}"
+  },
+  "status": {
+    "decoding": "Reading…",
+    "queued": "Waiting",
+    "developing": "Developing, {percent}",
+    "new": "Undeveloped",
+    "error": "Cannot be read",
+    "failed": "Failed",
+    "missing": "File missing"
+  },
+  "empty": {
+    "headline": "Your photos, exposed on film and developed crystal by crystal, here on your device.",
+    "next": "Add photos or try the sample scene, then open one to choose its film, develop it and print it.",
+    "sample": "Try a sample scene",
+    "sampleFailed": "The sample scene could not be loaded. Check the connection and try again.",
+    "raw": "Shoot RAW so the film gets all the light your camera saw",
+    "pixel": {
+      "name": "Pixel",
+      "how": "Turn on RAW in the camera settings"
+    },
+    "samsung": {
+      "name": "Samsung",
+      "how": "Use the Expert RAW app"
+    },
+    "iphone": {
+      "name": "iPhone Pro",
+      "how": "In Settings, turn on Apple ProRAW under Camera, Formats"
+    },
+    "camera": {
+      "name": "Camera",
+      "how": "Set image quality to RAW"
+    },
+    "drop": "You can also drag photos and folders onto this table, or paste them."
+  },
+  "drop": "Drop to put them on the light table",
+  "import": {
+    "rejected": "{n} file was not added | {n} files were not added",
+    "more": "And {n} more.",
+    "emptyFolder": "There are no pictures in this folder.",
+    "filmAdded": "“{name}” is now on your film shelf.",
+    "twins": "{n} JPEG was left out because its RAW file is here. | {n} JPEGs were left out because their RAW files are here.",
+    "twinsAdd": "Add too",
+    "folderFailed": "The folder could not be read. Add the pictures as files instead."
+  },
+  "reason": {
+    "unsupported": "Not a photo. Add RAW, DNG, JPEG or TIFF files.",
+    "video": "This is a video. Only still pictures can be exposed.",
+    "heic": "This browser cannot read HEIC. Set the camera to JPEG (on an iPhone: Camera, Formats, Most Compatible) or shoot RAW.",
+    "empty": "The file is empty. Copy it from the camera or phone again.",
+    "damaged": "The file is damaged. Copy it from the camera or phone again."
+  },
+  "recipe": {
+    "one": "Select one picture to copy its recipe.",
+    "copied": "Recipe of frame {frame} copied.",
+    "pasted": "Recipe pasted onto {n} picture. | Recipe pasted onto {n} pictures.",
+    "same": "These pictures already have this recipe.",
+    "none": "No recipe copied yet. Select one picture and choose “Copy recipe”."
+  },
+  "duplicated": "{n} frame duplicated. | {n} frames duplicated.",
+  "delete": {
+    "title": "Delete {n} picture? | Delete {n} pictures?",
+    "text": "The picture and its recipe are removed from this app. Files you have saved elsewhere stay. | The pictures and their recipes are removed from this app. Files you have saved elsewhere stay.",
+    "confirm": "Delete picture | Delete {n} pictures"
+  },
+  "trouble": {
+    "title": "{file} cannot be read",
+    "remove": "Delete from roll",
+    "failed": "{file} could not be developed",
+    "again": "Develop again",
+    "missing": "The original of {file} is missing",
+    "choose": "Choose the file again"
+  },
+  "develop": {
+    "title": "Develop {n} picture | Develop {n} pictures",
+    "start": "Develop {n} picture | Develop {n} pictures",
+    "format": "File type",
+    "quality": "JPEG quality",
+    "depth": "Depth per channel",
+    "bits": "{n} bit",
+    "size": "Size",
+    "full": "Full size",
+    "side": "Long side {n} px",
+    "space": "Colour space",
+    "spaces": {
+      "srgb": "sRGB (web and phones)",
+      "display-p3": "Display P3 (wide screens)",
+      "adobe-rgb": "Adobe RGB (printing)",
+      "prophoto": "ProPhoto (further editing)",
+      "rec2020": "Rec. 2020"
+    },
+    "saveTo": "Save to",
+    "folder": "A folder",
+    "downloads": "Downloads",
+    "folderChoose": "Choose folder",
+    "folderChange": "Change folder",
+    "folderLater": "You choose the folder before developing starts.",
+    "folderRefused": "The folder could not be opened. Choose another one or save to Downloads.",
+    "byShare": "Finished pictures wait here. Tap “Share” to save them to Photos, Files or another app.",
+    "byDownload": "Each finished picture is saved to your downloads.",
+    "noEstimate": "How long it takes shows after the first picture.",
+    "estimate": {
+      "seconds": "About {n} seconds on this device",
+      "minutes": "About {n} minutes on this device",
+      "hours": "About {n} hours on this device"
+    }
+  },
+  "queue": {
+    "label": "Developing",
+    "current": "Developing {n} of {total}: {file}",
+    "waiting": "{done} of {total} developed",
+    "measuring": "Timing the first picture…",
+    "paused": "Paused",
+    "left": {
+      "seconds": "about {n} s left",
+      "minutes": "about {n} min left",
+      "hours": "about {n} h left"
+    },
+    "pause": "Pause",
+    "resume": "Continue",
+    "done": "{n} picture developed | {n} pictures developed",
+    "inFolder": "Saved in the folder “{folder}”",
+    "inDownloads": "Saved to your downloads",
+    "folderFailed": "The folder could not be written, so the files went to your downloads",
+    "toShare": "{n} picture ready to share | {n} pictures ready to share",
+    "share": "Share {n} picture | Share {n} pictures",
+    "shareSome": "Share {n} of {total}",
+    "failed": "{n} failed",
+    "dismiss": "Close",
+    "started": "Developing {n} picture | Developing {n} pictures",
+    "nothing": "No picture was developed",
+    "shared": "Shared",
+    "saving": "Saving…",
+    "downloadInstead": "Download instead",
+    "skip": "Skip this picture",
+    "cancelAll": "Cancel all"
+  },
+  "notes": {
+    "title": "About {file}"
+  },
+  "unsaved": {
+    "export": "Export pictures",
+    "unavailable": {
+      "title": "Nothing is saved on this device",
+      "text": "This browser lets the app store nothing, as in a private window. Export what you want to keep before you close this page."
+    },
+    "blocked": {
+      "title": "Close the other tabs of bromsilber",
+      "text": "Another tab still uses the roll with an older version of the app. Close or reload that tab."
+    },
+    "full": {
+      "title": "The storage of this device is full",
+      "text": "New pictures and changes last until you close this page. Delete pictures to make room, or export what you want to keep."
+    },
+    "failed": {
+      "title": "The roll could not be saved",
+      "text": "The latest changes may be gone when you close this page. Export what you want to keep."
+    }
+  }
+}

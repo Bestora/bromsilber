@@ -1,0 +1,89 @@
+{
+  "graphs": {
+    "density": "Dichte",
+    "midGrey": "Mittelgrau",
+    "stops": "Blenden",
+    "logUnit": "{value} log lx·s",
+    "compare": "Dünne Linie und Werte in Klammern: {name}",
+    "spark": "Schwärzungskurve, mittlerer Kontrast {gamma}",
+    "channel": {
+      "red": "Rot",
+      "green": "Grün",
+      "blue": "Blau",
+      "visual": "Dichte"
+    },
+    "curve": {
+      "title": "Schwärzungskurve",
+      "exposure": "log Belichtung, lx·s",
+      "exposureShort": "Belichtung",
+      "stopsAxis": "Blenden ab Mittelgrau",
+      "cursor": "Kurve bei einer Belichtung ablesen",
+      "point": "Punkt {number} von {count}",
+      "pointValue": "{exposure} log lx·s, Dichte {density}",
+      "points": "{count} Punkte lassen sich ziehen oder mit den Pfeiltasten verschieben.",
+      "range": "Dichte über der logarithmischen Belichtung, von {from} bis {to} log lx·s.",
+      "rises": "{name}: Die Dichte steigt von {min} auf {max}.",
+      "falls": "{name}: Die Dichte fällt von {max} auf {min}.",
+      "atMid": "Bei Mittelgrau {value}.",
+      "empty": "Noch keine Schwärzungskurve. Sie erscheint, sobald ein Film ausgemessen ist.",
+      "emptyShort": "Noch keine Kurve",
+      "blackAndWhite": "Schwarzweiß"
+    },
+    "spectrum": {
+      "titleSensitivity": "Spektrale Empfindlichkeit",
+      "titleDensity": "Spektrale Dichte",
+      "sensitivity": "log Empfindlichkeit",
+      "edited": "Diese Schicht",
+      "peak": "Maximum",
+      "width": "Breite",
+      "height": "Höhe",
+      "wavelength": "Wellenlänge",
+      "nm": "{value} nm",
+      "cursor": "Kurven bei einer Wellenlänge ablesen",
+      "centre": "{name}, Maximum",
+      "left": "{name}, kurzwellige Flanke auf halber Höhe",
+      "right": "{name}, langwellige Flanke auf halber Höhe",
+      "peakValue": "{nm} nm, Höhe {value}",
+      "pointAt": "{name} bei {nm} nm",
+      "describe": "{name}: Maximum {value} bei {peak} nm, mindestens halb so hoch von {from} bis {to} nm.",
+      "empty": "Noch kein Spektrum vorhanden.",
+      "emptyShort": "Noch kein Spektrum",
+      "speed": "Empfindlichkeit",
+      "stopsChange": "{value} Blenden",
+      "peakLog": "{nm} nm, log Empfindlichkeit {value}"
+    },
+    "histogram": {
+      "title": "Histogramm",
+      "axis": "Blenden, 0 ist Weiß",
+      "black": "Zugelaufen",
+      "white": "Ausgefressen",
+      "share": "Pixel in dieser Stufe",
+      "percent": "{value} %",
+      "tiny": "unter {value} %",
+      "cursor": "Histogramm bei einer Blendenstufe ablesen",
+      "describe": "Tonwerte des Bildes in Blenden, 0 ist Weiß. {below} der Pixel sind dunkler als Mittelgrau. Zugelaufen: {low}. Ausgefressen: {high}.",
+      "empty": "Noch kein Histogramm. Öffne ein Foto, um seine Tonwerte zu sehen.",
+      "emptyShort": "Foto öffnen, um Tonwerte zu sehen"
+    },
+    "grain": {
+      "title": "Kristallgrößen",
+      "axis": "Kristalldurchmesser, µm",
+      "um": "{value} µm",
+      "diameter": "Durchmesser",
+      "perArea": "{value} je µm²",
+      "covered": "Nebeneinander würden die Kristalle den Film {value}-mal bedecken.",
+      "cursor": "Größen bei einem Durchmesser ablesen",
+      "describe": "{name}: mittlerer Durchmesser {diameter} µm, {count} Kristalle je µm², genug, um den Film {share}-mal zu bedecken, {habit}, {ratio}-mal so breit wie dick.",
+      "empty": "In dieser Schicht liegen noch keine Kristalle.",
+      "habit": {
+        "cubic": "kubische Kristalle",
+        "octahedral": "oktaedrische Kristalle",
+        "tabular": "Flachkristalle",
+        "irregular": "unregelmäßige Kristalle"
+      },
+      "covers": "Bedeckte Filmfläche je Größe",
+      "views": "Umrisse: ein Kristall mittlerer Größe, von oben und von der Seite."
+    },
+    "atMidGrey": "Bei Mittelgrau"
+  }
+}

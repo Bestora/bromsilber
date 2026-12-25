@@ -1,0 +1,157 @@
+{
+  "nav": {
+    "roll": "Rolle",
+    "lab": "Emulsionslabor",
+    "stations": "Stationen",
+    "skip": "Zum Inhalt springen"
+  },
+  "station": {
+    "film": "Film",
+    "expose": "Belichtung",
+    "develop": "Entwicklung",
+    "print": "Abzug",
+    "paper": "Papier"
+  },
+  "region": {
+    "picture": "Bild",
+    "controls": "Regler"
+  },
+  "action": {
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "export": "Exportieren",
+    "done": "Fertig"
+  },
+  "strip": {
+    "label": "Bilder auf dieser Rolle",
+    "add": "Fotos hinzufügen",
+    "toggle": "Filmstreifen, Bild {frame}",
+    "frame": "Bild {frame}, {file}, {state}",
+    "state": {
+      "developed": "entwickelt",
+      "latent": "noch nicht entwickelt",
+      "decoding": "Datei wird gelesen",
+      "queued": "wartet auf den Entwickler",
+      "developing": "liegt im Entwickler",
+      "failed": "ließ sich nicht öffnen"
+    }
+  },
+  "film": {
+    "change": "{name} ist eingelegt. Anderen Film wählen",
+    "kind": {
+      "color-negative": "Farbnegativ",
+      "color-reversal": "Diafilm",
+      "bw-negative": "Schwarzweiß",
+      "bw-reversal": "Schwarzweiß-Dia"
+    }
+  },
+  "toast": {
+    "recipeCopied": "Rezept kopiert"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "theme": "Raumlicht",
+    "greyCard": "Graukarte",
+    "safelight": "Dunkelkammerlicht",
+    "auto": "Automatisch",
+    "themeHint": "Dunkelkammerlicht ist rot und dunkel, zum Arbeiten bei Nacht. Die Bilder behalten ihre Farben. Automatisch richtet sich nach dem System.",
+    "drag": "Während du an einem Regler ziehst",
+    "fast": "Schnelle Vorschau",
+    "full": "Volle Vorschau",
+    "dragHint": "Schnell zeigt ein kleineres Bild, bis du loslässt. Gut für Handys.",
+    "colorSpace": "Bildschirmfarben",
+    "colorSpaceHint": "Display P3 zeigt auf passenden Bildschirmen kräftigere Rot- und Grüntöne. Beim Export wählst du getrennt.",
+    "defaultFilm": "Film für neue Fotos",
+    "everydayFilm": "Ein Farbnegativ für jeden Tag"
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "group": {
+      "move": "Bewegen",
+      "edit": "Am Bild arbeiten",
+      "app": "Programm",
+      "picture": "Im Bild (erst anwählen)"
+    },
+    "to": "bis",
+    "shift": "Umschalt",
+    "stations": "Film, Belichtung, Entwicklung, Abzug, Papier",
+    "frames": "Voriges oder nächstes Bild",
+    "roll": "Rolle",
+    "darkroom": "Dunkelkammer",
+    "lab": "Emulsionslabor",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "copyRecipe": "Rezept kopieren",
+    "pasteRecipe": "Rezept auf dieses Bild anwenden",
+    "addFiles": "Fotos hinzufügen",
+    "safelight": "Dunkelkammerlicht an oder aus",
+    "settings": "Einstellungen",
+    "shortcuts": "Diese Liste",
+    "or": "oder",
+    "zoom": "Vergrößern oder verkleinern",
+    "fit": "Ganzes Bild zeigen",
+    "actual": "Ganzes Bild oder 100 %",
+    "compare": "Halten: Bild ohne Film",
+    "split": "Geteilte Ansicht",
+    "grain": "Das Korn ansehen",
+    "histogram": "Histogramm"
+  },
+  "about": {
+    "title": "Über bromsilber",
+    "what": "bromsilber entwickelt deine RAW-Fotos auf Film, der aus seiner Physik berechnet wird: Schichten, Silberhalogenid-Kristalle und Farbstoffe.",
+    "private": "Alles läuft auf diesem Gerät. Deine Fotos werden nie hochgeladen.",
+    "licence": "Freie Software unter der MIT-Lizenz.",
+    "builtWith": "Gebaut mit",
+    "trademarks": "Film- und Produktnamen sind Marken ihrer Inhaber und sagen nur, an welche Messwerte ein Film angepasst wurde. bromsilber steht mit ihnen in keiner Verbindung.",
+    "credit": {
+      "libraw": "Kameradateien lesen",
+      "archivo": "Schrift",
+      "cie": "Tabellen zu Normalbeobachter und Tageslicht",
+      "datasheets": "Messwerte zu Film und Papier aus veröffentlichten Datenblättern",
+      "spectral": "Ein Teil der digitalisierten Kurven",
+      "interface": "Oberfläche",
+      "jpeg": "Komprimierte Daten in Kameradateien",
+      "jxl": "JPEG XL in DNG-Dateien",
+      "print": "Farbprofile und PDF"
+    },
+    "jpegGroup": "Diese Software beruht in Teilen auf der Arbeit der Independent JPEG Group."
+  },
+  "gpu": {
+    "title": "Dieser Browser kann noch keinen Film entwickeln",
+    "why": "bromsilber berechnet Millionen Silberkristalle auf deinem Grafikprozessor. Dafür braucht es WebGPU, und das bietet dieser Browser nicht an.",
+    "do": "Was du tun kannst",
+    "retry": "Noch einmal versuchen",
+    "advice": {
+      "insecure": "Die Seite wurde unverschlüsselt geöffnet, deshalb hält der Browser WebGPU zurück. Öffne die Adresse mit https:// statt http://.",
+      "inApp": "Du bist im Browser einer anderen App. Öffne das Menü (meist ⋯) und wähle „Im Browser öffnen“.",
+      "ios": "Aktualisiere auf iOS oder iPadOS 26 oder neuer: Einstellungen, Allgemein, Softwareupdate. Unter iOS 18 lässt sich WebGPU einschalten: Einstellungen, Apps, Safari, Erweitert, Feature Flags.",
+      "safariMac": "Aktualisiere auf Safari 26 unter macOS Tahoe oder neuer. In älterem Safari: unter Einstellungen, Erweitert die Funktionen für Webentwickler einblenden, dann unter Feature Flags WebGPU einschalten. Ein aktuelles Chrome oder Edge geht auch.",
+      "firefoxWindows": "Aktualisiere Firefox auf Version 141 oder neuer: Menü, Hilfe, Über Firefox. Die Hardwarebeschleunigung in den Einstellungen muss an sein.",
+      "firefoxMac": "Auf Macs mit Apple-Chip: macOS und Firefox auf den neuesten Stand bringen. Sonst ein aktuelles Chrome oder Edge verwenden.",
+      "firefoxOther": "Firefox bietet WebGPU auf diesem System noch nicht von Haus aus an. Nimm ein aktuelles Chrome oder schalte in Firefox Nightly unter about:config den Wert dom.webgpu.enabled ein.",
+      "chromeAndroid": "Aktualisiere Chrome im Play Store. WebGPU braucht Android 12 oder neuer und einen neueren Grafikchip; ältere Handys schaffen es nicht.",
+      "chromeLinux": "Öffne chrome://flags, schalte „Unsafe WebGPU“ und „Vulkan“ ein und starte den Browser neu. Unter chrome://settings/system muss außerdem die Grafikbeschleunigung an sein.",
+      "chrome": "Öffne chrome://settings/system (in Edge edge://settings/system), schalte die Grafikbeschleunigung ein und starte neu. Ist sie schon an, aktualisiere Browser und Grafiktreiber.",
+      "other": "Verwende eine aktuelle Version von Chrome, Edge, Safari oder Firefox."
+    }
+  },
+  "error": {
+    "title": "Diese Ansicht funktioniert gerade nicht",
+    "safe": "Deine Fotos und Einstellungen sind auf diesem Gerät gespeichert und davon nicht betroffen.",
+    "reload": "Neu laden",
+    "toRoll": "Zur Rolle",
+    "details": "Technische Einzelheiten",
+    "copy": "Einzelheiten kopieren",
+    "copied": "Einzelheiten kopiert",
+    "action": "Das hat nicht geklappt: {detail}",
+    "part": "Dieser Teil von bromsilber konnte nicht geladen werden. Prüfe die Verbindung und lade neu."
+  },
+  "stationHint": {
+    "film": "Welcher Film in der Kamera liegt",
+    "expose": "Wie viel Licht auf den Film fällt",
+    "develop": "Zeit, Temperatur, Pushen und Pullen",
+    "print": "Den Film scannen oder in der Dunkelkammer abziehen",
+    "paper": "Auf dem Drucker ausgeben oder als Datei speichern"
+  }
+}

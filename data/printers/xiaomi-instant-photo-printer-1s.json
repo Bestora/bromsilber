@@ -1,0 +1,94 @@
+{
+  "schema": "printer/1",
+  "id": "xiaomi-instant-photo-printer-1s",
+  "name": "Xiaomi Instant Photo Printer 1S / 1S Set (6 inch and 3 inch, ZPDYJ03HT)",
+  "technology": "dye-sublimation",
+  "inks": [
+    "yellow",
+    "magenta",
+    "cyan",
+    "protective overcoat"
+  ],
+  "media": [
+    {
+      "id": "dye-6in",
+      "name": "6 in photo paper 100x148 mm",
+      "widthMm": 100,
+      "heightMm": 148,
+      "printWidthMm": 100,
+      "printHeightMm": 148,
+      "dpi": 300,
+      "pxWidth": 1181,
+      "pxHeight": 1748,
+      "borderless": true,
+      "overscanMm": {
+        "left": 0.8,
+        "right": 0.8,
+        "top": 2.2,
+        "bottom": 2.2
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "dye-3in-sticker",
+      "name": "3 in adhesive paper 86x102 mm (square print)",
+      "widthMm": 86,
+      "heightMm": 102,
+      "printWidthMm": 86,
+      "printHeightMm": 86,
+      "dpi": 300,
+      "pxWidth": 1016,
+      "pxHeight": 1016,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.0,
+        "right": 1.0,
+        "top": 1.0,
+        "bottom": 1.0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [],
+    "notes": "Xiaomi publishes no ICC profile and no measured gamut. Send sRGB; do not attach a wider space. Three-colour dye sublimation with automatic lamination, 256 levels per colour. The Windows driver offers only '4x6 inch' (1200x1800 px) and '3x3 inch' (900x900 px) pages at 300 dpi, color only."
+  },
+  "howToPrint": {
+    "android": "Xiaomi Home app (needed to set up Wi-Fi; 2.4 GHz only). Or system gallery > Print (Mopria Print Service), same Wi-Fi or the printer hotspot (hold the direct-connection button 3 s, password on the bottom label). 3 inch paper cannot be printed through the Android system dialog.",
+    "windows": "Set up Wi-Fi with the phone app first (or use direct connection), then add 'Xiaomi Instant Photo Printer 1S [XXXX] - Wi-Fi'. Driver: http://i01.appmifile.com/webfile/globalweb/drivers/Xiaomi_Photo_Printer_1S.zip (the manual lists Windows 7, 8 and 10; Windows 11 untested). 6 inch: choose '4x6 inch', print at actual size a 1200x1800 px file with the 1181x1748 picture centred (margins 10/9 px left/right, 26 px top/bottom); scaling a 1181x1748 file to fill would enlarge it by 3 % and resample it. 3 inch: page '3x3 inch', 900x900 px.",
+    "macos": "Same network or hotspot; AirPrint printer in the print dialog, paper 4x6 / 100x148 mm borderless (inferred from AirPrint support).",
+    "linux": "Likely CUPS driverless over IPP (AirPrint). Find it with 'lpstat -e', print with 'lp -d NAME -o media=<name from lpoptions -p NAME -l> -o print-scaling=fill image.jpg'. Unverified.",
+    "ios": "AirPrint: share sheet > Print > 'Xiaomi Instant Photo Printer 1S [XXXX]' (same Wi-Fi or hotspot). Or Xiaomi Home. Xiaomi recommends the app for 3 inch paper."
+  },
+  "disableEnhancements": "In Xiaomi Home apply no filter and do not crop or rotate unless wanted. No documented auto-enhancement. In OS dialogs switch off auto-enhance if offered.",
+  "sources": [
+    {
+      "title": "Xiaomi Global specs, Instant Photo Printer 1S Set",
+      "url": "https://www.mi.com/global/product/xiaomi-instant-photo-printer-1s-set/specs/"
+    },
+    {
+      "title": "Xiaomi Global overview (paper sizes, hotspot, app notes)",
+      "url": "https://www.mi.com/global/product/xiaomi-instant-photo-printer-1s-set/"
+    },
+    {
+      "title": "Xiaomi Instant Photo Printer 1S Set user manual (ZPDYJ03HT), AirPrint, Mopria, Windows, hotspot",
+      "url": "https://m.media-amazon.com/images/I/D1uBeSrlapL.pdf"
+    },
+    {
+      "title": "Xiaomi Windows driver (GPD read statically, not executed)",
+      "url": "http://i01.appmifile.com/webfile/globalweb/drivers/Xiaomi_Photo_Printer_1S.zip"
+    },
+    {
+      "title": "Xiaomi Taiwan specs (model ZPDYJ03HT)",
+      "url": "https://www.mi.com/tw/product/xiaomi-instant-photo-printer-1s-set/specs/"
+    }
+  ],
+  "unverified": [
+    "overscanMm (estimate, 6 in values inferred from the driver page size; app and AirPrint paths may differ)",
+    "3 in printable area (86x86 mm taken from the successor; driver page is 76.2x76.2 mm)",
+    "unseparated 6 in sheet length",
+    "IPP media names and margins",
+    "howToPrint macos/linux"
+  ]
+}

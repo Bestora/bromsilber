@@ -1,0 +1,46 @@
+{
+  "state": {
+    "error": {
+      "noWebgpu": "This browser cannot run the film simulation because WebGPU is not available. Use a current Chrome, Edge, Safari or Firefox and check that hardware acceleration is on.",
+      "noAdapter": "No usable graphics processor was found. Check that hardware acceleration is switched on in the browser settings, then reload.",
+      "unsupportedFile": "{name} is not a picture that can be opened. Use a RAW file, JPEG, PNG or WebP.",
+      "memory": "There is not enough graphics memory for this. Close other tabs and apps, or export a smaller size.",
+      "lost": "The graphics processor stopped responding. It was restarted; try again.",
+      "lostForGood": "The graphics processor keeps stopping. Reload the page or restart the browser.",
+      "noPhoto": "No photo is open.",
+      "film": "This film cannot be simulated. Choose another film or correct it in the emulsion lab. ({detail})",
+      "unknown": "The picture could not be developed. Try again, and reload the page if it happens a second time. ({detail})",
+      "missingFile": "The original file of {name} is no longer on this device. Choose the file again.",
+      "filmFile": "{name} is not a film file. Choose a file ending in .film.json.",
+      "filmShape": "{name} is not a complete film file: the entry “{detail}” is missing or wrong. Export the film again and import that file.",
+      "filmInvalid": "{name} describes a film that cannot work: {detail}",
+      "unknownFilm": "The film this picture was on is no longer on your shelf. Choose another film.",
+      "damaged": "{name} is damaged and cannot be opened. Copy it from the camera or card again.",
+      "unsupportedCamera": "{name} comes from a camera that is not supported yet. Convert it to DNG and add that."
+    },
+    "warning": {
+      "noProfile": "There is no colour profile for this camera yet, so colours are approximate.",
+      "brokenProfile": "The colour profile in this file is broken, so colours are approximate.",
+      "pictureProfile": "The colour profile of this picture cannot be read. It is treated as sRGB.",
+      "incomplete": "The file is incomplete. Parts of the picture are missing; copy it from the camera or card again.",
+      "irregular": "The file contains irregular data. Parts of the picture may be wrong.",
+      "shading": "The lens shading correction of this file could not be applied. The corners may be darker.",
+      "correction": "A lens or sensor correction stored in this file is not applied.",
+      "crop": "The crop stored in this file is wrong and was ignored.",
+      "other": "The decoder could not use everything in this file.",
+      "distortion": "The lens correction stored in this file is not applied, so straight lines near the edges may be slightly bent."
+    },
+    "notice": {
+      "twinOne": "{name} was left out because its RAW file is here.",
+      "twinMany": "{count} JPEGs were left out because their RAW files are here.",
+      "twinAdd": "Add too",
+      "heic": "{name} was not added: this browser cannot read HEIC. Set the camera to JPEG (on an iPhone: Camera, Formats, Most Compatible) or shoot RAW.",
+      "heicMany": "{count} HEIC pictures were not added: this browser cannot read them. Set the camera to JPEG (on an iPhone: Camera, Formats, Most Compatible) or shoot RAW.",
+      "unsaved": "Your work cannot be saved on this device right now.",
+      "show": "Show",
+      "chooseAgain": "Choose the file again",
+      "warned": "{name}: {text}",
+      "missing": "The original of {name} is missing."
+    }
+  }
+}

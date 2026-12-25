@@ -1,0 +1,13 @@
+{
+  "schema": "developer/1",
+  "id": "pyrocat-hd",
+  "name": "Pyrocat-HD 1+1+100",
+  "description": "Pyrocatechol staining developer: a brown image stain adds printing density where silver formed, with sharp edges and compensation.",
+  "activity": 0.55,
+  "thresholdShift": 0.4,
+  "solvent": 0.1,
+  "exhaustion": 2.5,
+  "acutance": 1.6,
+  "fog": 1.1,
+  "stain": [[380, 0.55], [420, 0.45], [460, 0.3], [500, 0.17], [550, 0.08], [600, 0.04], [730, 0.01]]
+}

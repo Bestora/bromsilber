@@ -1,0 +1,551 @@
+{
+ "schema": "datasheet/1",
+ "id": "adox-chs-100-ii",
+ "name": "Adox CHS 100 II",
+ "manufacturer": "Adox",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 100,
+ "years": [
+  2013,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -2.765,
+    0.06
+   ],
+   [
+    -2.614,
+    0.073
+   ],
+   [
+    -2.464,
+    0.09
+   ],
+   [
+    -2.365,
+    0.103
+   ],
+   [
+    -2.262,
+    0.119
+   ],
+   [
+    -2.163,
+    0.14
+   ],
+   [
+    -2.064,
+    0.173
+   ],
+   [
+    -1.961,
+    0.22
+   ],
+   [
+    -1.862,
+    0.27
+   ],
+   [
+    -1.711,
+    0.355
+   ],
+   [
+    -1.561,
+    0.45
+   ],
+   [
+    -1.41,
+    0.549
+   ],
+   [
+    -1.26,
+    0.65
+   ],
+   [
+    -1.109,
+    0.746
+   ],
+   [
+    -0.959,
+    0.84
+   ],
+   [
+    -0.808,
+    0.934
+   ],
+   [
+    -0.658,
+    1.02
+   ],
+   [
+    -0.507,
+    1.091
+   ],
+   [
+    -0.357,
+    1.15
+   ],
+   [
+    -0.206,
+    1.194
+   ],
+   [
+    -0.056,
+    1.23
+   ],
+   [
+    0.095,
+    1.262
+   ],
+   [
+    0.245,
+    1.29
+   ]
+  ]
+ },
+ "curvesNote": "Independent measurement (M. Anzinger, 23.10.2020), not a manufacturer curve: XTOL 1+1, 8 min, 20 C (the ADOX datasheet recipe; agitation in the test 60 s, then 1x every 30 s), 11 camera exposures at 1 stop spacing, density above base+fog, measured with an RHD analyser on the enlarger baseboard. Interpolated (monotone cubic) between the measured steps. Exposure axis relative: the source gives stops relative to the metered exposure; shifted so that net density 0.10 lies at H = 0.8/100 lux s. Base+fog 0.06 is an estimate added to the net values. The values are those of the source's table (meter set to ISO 100); its plotted line is the same data shifted by its -1 DIN speed correction, which was used to check the reading.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    401.1,
+    -0.005
+   ],
+   [
+    403.1,
+    0.0
+   ],
+   [
+    410.0,
+    -0.014
+   ],
+   [
+    417.8,
+    -0.034
+   ],
+   [
+    425.6,
+    -0.055
+   ],
+   [
+    433.4,
+    -0.073
+   ],
+   [
+    440.0,
+    -0.103
+   ],
+   [
+    447.7,
+    -0.148
+   ],
+   [
+    452.8,
+    -0.189
+   ],
+   [
+    453.3,
+    -0.189
+   ],
+   [
+    454.1,
+    -0.199
+   ],
+   [
+    454.6,
+    -0.199
+   ],
+   [
+    460.5,
+    -0.251
+   ],
+   [
+    468.6,
+    -0.342
+   ],
+   [
+    477.5,
+    -0.459
+   ],
+   [
+    483.6,
+    -0.518
+   ],
+   [
+    484.1,
+    -0.518
+   ],
+   [
+    485.6,
+    -0.532
+   ],
+   [
+    493.2,
+    -0.566
+   ],
+   [
+    498.9,
+    -0.562
+   ],
+   [
+    505.5,
+    -0.532
+   ],
+   [
+    508.9,
+    -0.5
+   ],
+   [
+    509.4,
+    -0.5
+   ],
+   [
+    514.7,
+    -0.447
+   ],
+   [
+    522.6,
+    -0.345
+   ],
+   [
+    528.9,
+    -0.295
+   ],
+   [
+    538.9,
+    -0.253
+   ],
+   [
+    545.4,
+    -0.242
+   ],
+   [
+    554.4,
+    -0.21
+   ],
+   [
+    563.5,
+    -0.178
+   ],
+   [
+    571.6,
+    -0.16
+   ],
+   [
+    577.6,
+    -0.16
+   ],
+   [
+    579.0,
+    -0.155
+   ],
+   [
+    588.5,
+    -0.155
+   ],
+   [
+    596.1,
+    -0.16
+   ],
+   [
+    603.6,
+    -0.164
+   ],
+   [
+    613.8,
+    -0.162
+   ],
+   [
+    624.0,
+    -0.16
+   ],
+   [
+    626.8,
+    -0.169
+   ],
+   [
+    630.0,
+    -0.169
+   ],
+   [
+    631.7,
+    -0.176
+   ],
+   [
+    635.6,
+    -0.208
+   ],
+   [
+    639.1,
+    -0.258
+   ],
+   [
+    642.1,
+    -0.336
+   ],
+   [
+    643.5,
+    -0.39
+   ],
+   [
+    647.4,
+    -0.596
+   ],
+   [
+    652.3,
+    -0.902
+   ],
+   [
+    655.3,
+    -1.11
+   ],
+   [
+    661.4,
+    -1.582
+   ],
+   [
+    662.8,
+    -1.637
+   ]
+  ]
+ },
+ "granularity": {
+  "rms": null,
+  "printGrainIndex": null,
+  "note": "ADOX publishes no granularity figure."
+ },
+ "reciprocity": [
+  {
+   "seconds": 1,
+   "stops": 0,
+   "filter": null
+  },
+  {
+   "seconds": 2,
+   "stops": 0.58,
+   "filter": null
+  },
+  {
+   "seconds": 4,
+   "stops": 1,
+   "filter": null
+  },
+  {
+   "seconds": 8,
+   "stops": 1.32,
+   "filter": null
+  },
+  {
+   "seconds": 15,
+   "stops": 1.58,
+   "filter": null
+  },
+  {
+   "seconds": 30,
+   "stops": 2,
+   "filter": null
+  },
+  {
+   "seconds": 60,
+   "stops": 2.7,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "Adox Adonal",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 5.75,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox Adonal",
+   "dilution": "1+50",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox ADX I+II",
+   "dilution": "1+24",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 125,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox Atomal",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox Atomal",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox FX-39",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 13,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox FX-39",
+   "dilution": "1+9",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox Silvermax",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 8.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Adox Silvermax",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 125,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "Ilford Ilfotec DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Ilford ID-11",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 7.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak D-76",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak HC-110 B",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 5.5,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak HC-110 D",
+   "dilution": "1+39",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak HC-110 E",
+   "dilution": "1+47",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 100,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak XTOL",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 100,
+   "contrastIndex": 0.65
+  }
+ ],
+ "physical": {
+  "baseMaterial": "polyester",
+  "baseThicknessUm": 100,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null
+  }
+ },
+ "character": "Classic-style orthopanchromatic ISO 100 film with traditional grain, two emulsions in one layer and reduced red sensitivity, giving darker lips and clearer skies than modern films. S-shaped curve with a distinct highlight shoulder, for a 1960s look; also usable for reversal.",
+ "sources": [
+  {
+   "title": "ADOX CHS 100 II, Technische Beschreibung (11 July 2024)",
+   "url": "https://www.fotoimpex.com/shop/images/products/media/44450_4_PDF-Datenblatt.pdf",
+   "usedFor": [
+    "developers",
+    "reciprocity",
+    "physical",
+    "character"
+   ]
+  },
+  {
+   "title": "ADOX CHS 100 II, Technical description (12 Oct 2015)",
+   "url": "https://www.digitaltruth.com/products/adox_tech/CHS100II_EN.pdf",
+   "usedFor": [
+    "reciprocity",
+    "developers",
+    "character"
+   ]
+  },
+  {
+   "title": "ADOX CHS 100 II, Technische Beschreibung (17 Oct 2013), archived copy",
+   "url": "https://web.archive.org/web/20131214193630/http://www.adox.de/Technical_Informations/TA_CHS100II_DE.pdf",
+   "usedFor": [
+    "spectralSensitivity",
+    "years"
+   ]
+  },
+  {
+   "title": "M. Anzinger, Schwarzweissfilm densitometrisch eintesten (graph and table filmtest800.png)",
+   "url": "https://www.anzinger-online.de/Foto/filmtest.html",
+   "usedFor": [
+    "curves"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "raster",
+  "spectralSensitivity": "estimated",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "missing",
+  "notes": "ADOX publishes no characteristic curve, MTF, granularity or resolving power for this film. The curve is a single private densitometry (values read from the table printed in the source's graph image) for 35mm/roll-type processing in XTOL 1+1; the measured densities include the Callier effect of the author's enlarger and are net of base+fog. The author measured an effective EI of 80 with his own criterion, while the axis here follows the rated ISO 100 (difference about 0.1 log H). Base+fog 0.06 is assumed (clear PET base); no published value. Spectral sensitivity: the ADOX graph is traced accurately in wavelength, but it has NO vertical scale; it is assumed here that the plot body spans 2 log units (this puts the blue-green dip about 0.55 below the blue end, similar to other orthopanchromatic films). Treat relative levels as estimated; values are relative to the maximum (0). The graph states neither the light source nor the density criterion. The sheet film version has no AHU layer, a 175 um base and about 10% shorter times. Reciprocity 30 s and 60 s come from the 2015 edition. Adonal times are the middle of the printed ranges (5:30-6:00, 12:30-13:30). ADOX advises against tanning developers (Finol, Tanol, PMK)."
+ }
+}

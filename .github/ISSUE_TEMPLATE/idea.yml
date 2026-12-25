@@ -1,0 +1,15 @@
+name: Idea
+description: Something bromsilber should be able to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do
+      description: The photograph or the job you have in mind, more than the button you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you manage it today

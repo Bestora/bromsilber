@@ -1,0 +1,89 @@
+{
+  "graphs": {
+    "density": "Density",
+    "midGrey": "Mid grey",
+    "stops": "Stops",
+    "logUnit": "{value} log lux·s",
+    "compare": "Thin line and values in brackets: {name}",
+    "spark": "Characteristic curve, average contrast {gamma}",
+    "channel": {
+      "red": "Red",
+      "green": "Green",
+      "blue": "Blue",
+      "visual": "Density"
+    },
+    "curve": {
+      "title": "Characteristic curve",
+      "exposure": "log exposure, lux·s",
+      "exposureShort": "Exposure",
+      "stopsAxis": "stops from mid grey",
+      "cursor": "Read the curve at an exposure",
+      "point": "Point {number} of {count}",
+      "pointValue": "{exposure} log lux·s, density {density}",
+      "points": "{count} points can be dragged, or moved with the arrow keys.",
+      "range": "Density over log exposure, from {from} to {to} log lux·s.",
+      "rises": "{name}: density rises from {min} to {max}.",
+      "falls": "{name}: density falls from {max} to {min}.",
+      "atMid": "At mid grey {value}.",
+      "empty": "No characteristic curve yet. It appears once a film has been measured.",
+      "emptyShort": "No curve yet",
+      "blackAndWhite": "Black and white"
+    },
+    "spectrum": {
+      "titleSensitivity": "Spectral sensitivity",
+      "titleDensity": "Spectral density",
+      "sensitivity": "log sensitivity",
+      "edited": "This layer",
+      "peak": "Peak",
+      "width": "Width",
+      "height": "Height",
+      "wavelength": "Wavelength",
+      "nm": "{value} nm",
+      "cursor": "Read the curves at a wavelength",
+      "centre": "{name}, peak",
+      "left": "{name}, short-wave edge at half height",
+      "right": "{name}, long-wave edge at half height",
+      "peakValue": "{nm} nm, height {value}",
+      "pointAt": "{name} at {nm} nm",
+      "describe": "{name}: peak {value} at {peak} nm, at least half of it from {from} to {to} nm.",
+      "empty": "No spectrum to show yet.",
+      "emptyShort": "No spectrum yet",
+      "speed": "Sensitivity",
+      "stopsChange": "{value} stops",
+      "peakLog": "{nm} nm, log sensitivity {value}"
+    },
+    "histogram": {
+      "title": "Histogram",
+      "axis": "stops, 0 is white",
+      "black": "Clipped to black",
+      "white": "Clipped to white",
+      "share": "Pixels in this stop",
+      "percent": "{value} %",
+      "tiny": "under {value} %",
+      "cursor": "Read the histogram at a stop",
+      "describe": "Tones of the picture in stops, 0 is white. {below} of the pixels are darker than mid grey. Clipped to black: {low}. Clipped to white: {high}.",
+      "empty": "No histogram yet. Open a photo to see its tones.",
+      "emptyShort": "Open a photo to see its tones"
+    },
+    "grain": {
+      "title": "Crystal sizes",
+      "axis": "crystal diameter, µm",
+      "um": "{value} µm",
+      "diameter": "Diameter",
+      "perArea": "{value} per µm²",
+      "covered": "Side by side the crystals would cover the film {value} times.",
+      "cursor": "Read the sizes at a diameter",
+      "describe": "{name}: median diameter {diameter} µm, {count} crystals per µm², enough to cover the film {share} times, {habit}, {ratio} times wider than thick.",
+      "empty": "No crystals in this layer yet.",
+      "habit": {
+        "cubic": "cubic crystals",
+        "octahedral": "octahedral crystals",
+        "tabular": "tabular crystals",
+        "irregular": "irregular crystals"
+      },
+      "covers": "Film area covered, by size",
+      "views": "Outlines: one crystal of median size, from above and from the side."
+    },
+    "atMidGrey": "At mid grey"
+  }
+}

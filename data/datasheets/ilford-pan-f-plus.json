@@ -1,0 +1,770 @@
+{
+ "schema": "datasheet/1",
+ "id": "ilford-pan-f-plus",
+ "name": "Ilford Pan F Plus 50",
+ "manufacturer": "Ilford",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 50,
+ "years": [
+  1992,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -3.739,
+    0.056
+   ],
+   [
+    -3.242,
+    0.056
+   ],
+   [
+    -2.841,
+    0.056
+   ],
+   [
+    -2.491,
+    0.056
+   ],
+   [
+    -2.394,
+    0.056
+   ],
+   [
+    -2.299,
+    0.058
+   ],
+   [
+    -2.202,
+    0.064
+   ],
+   [
+    -2.108,
+    0.075
+   ],
+   [
+    -2.011,
+    0.092
+   ],
+   [
+    -1.916,
+    0.116
+   ],
+   [
+    -1.726,
+    0.184
+   ],
+   [
+    -1.63,
+    0.229
+   ],
+   [
+    -1.533,
+    0.281
+   ],
+   [
+    -1.436,
+    0.338
+   ],
+   [
+    -1.343,
+    0.398
+   ],
+   [
+    -1.246,
+    0.463
+   ],
+   [
+    -1.153,
+    0.528
+   ],
+   [
+    -1.056,
+    0.599
+   ],
+   [
+    -0.963,
+    0.669
+   ],
+   [
+    -0.866,
+    0.743
+   ],
+   [
+    -0.77,
+    0.819
+   ],
+   [
+    -0.58,
+    0.975
+   ],
+   [
+    -0.483,
+    1.057
+   ],
+   [
+    -0.389,
+    1.139
+   ],
+   [
+    -0.294,
+    1.223
+   ],
+   [
+    -0.199,
+    1.306
+   ],
+   [
+    -0.101,
+    1.393
+   ],
+   [
+    -0.007,
+    1.475
+   ],
+   [
+    0.09,
+    1.558
+   ],
+   [
+    0.183,
+    1.637
+   ],
+   [
+    0.28,
+    1.716
+   ],
+   [
+    0.374,
+    1.79
+   ],
+   [
+    0.563,
+    1.923
+   ]
+  ]
+ },
+ "curvesNote": "Ilford plots relative log exposure (0 to 4.3). Shifted to absolute lux seconds with the B&W ISO definition: density base+fog+0.10 (base+fog 0.056) placed at H = 0.8/50 lux s, i.e. log10 H = relative log E -3.742. Roll film developed in ILFOTEC HC 1+31, 4 min, 20 C, intermittent agitation; Ilford says the curve also represents 35mm. ISO 50 was rated by Ilford with ID-11, so the anchor for this HC curve is an assumption.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    377.1,
+    -0.351
+   ],
+   [
+    385.6,
+    -0.238
+   ],
+   [
+    388.3,
+    -0.22
+   ],
+   [
+    394.1,
+    -0.206
+   ],
+   [
+    398.4,
+    -0.185
+   ],
+   [
+    402.6,
+    -0.147
+   ],
+   [
+    411.1,
+    -0.041
+   ],
+   [
+    414.8,
+    -0.017
+   ],
+   [
+    419.7,
+    -0.006
+   ],
+   [
+    428.2,
+    -0.002
+   ],
+   [
+    436.7,
+    -0.004
+   ],
+   [
+    440.6,
+    -0.029
+   ],
+   [
+    445.1,
+    -0.094
+   ],
+   [
+    449.2,
+    -0.154
+   ],
+   [
+    453.6,
+    -0.181
+   ],
+   [
+    462.1,
+    -0.181
+   ],
+   [
+    467.0,
+    -0.178
+   ],
+   [
+    470.7,
+    -0.19
+   ],
+   [
+    474.9,
+    -0.228
+   ],
+   [
+    479.2,
+    -0.296
+   ],
+   [
+    483.2,
+    -0.373
+   ],
+   [
+    487.7,
+    -0.432
+   ],
+   [
+    496.1,
+    -0.494
+   ],
+   [
+    500.6,
+    -0.509
+   ],
+   [
+    504.6,
+    -0.511
+   ],
+   [
+    513.0,
+    -0.468
+   ],
+   [
+    521.6,
+    -0.432
+   ],
+   [
+    524.8,
+    -0.437
+   ],
+   [
+    530.1,
+    -0.462
+   ],
+   [
+    538.6,
+    -0.499
+   ],
+   [
+    547.0,
+    -0.509
+   ],
+   [
+    555.6,
+    -0.506
+   ],
+   [
+    564.1,
+    -0.517
+   ],
+   [
+    572.6,
+    -0.528
+   ],
+   [
+    581.1,
+    -0.539
+   ],
+   [
+    584.7,
+    -0.543
+   ],
+   [
+    589.6,
+    -0.535
+   ],
+   [
+    593.7,
+    -0.533
+   ],
+   [
+    598.0,
+    -0.552
+   ],
+   [
+    606.6,
+    -0.646
+   ],
+   [
+    609.5,
+    -0.692
+   ],
+   [
+    613.0,
+    -0.781
+   ],
+   [
+    615.0,
+    -0.809
+   ],
+   [
+    618.2,
+    -0.821
+   ],
+   [
+    623.5,
+    -0.819
+   ],
+   [
+    628.3,
+    -0.824
+   ],
+   [
+    632.0,
+    -0.849
+   ],
+   [
+    635.6,
+    -0.906
+   ],
+   [
+    640.5,
+    -1.043
+   ],
+   [
+    643.1,
+    -1.146
+   ],
+   [
+    643.8,
+    -1.186
+   ],
+   [
+    644.4,
+    -1.243
+   ],
+   [
+    644.8,
+    -1.263
+   ],
+   [
+    647.8,
+    -1.37
+   ],
+   [
+    648.5,
+    -1.411
+   ],
+   [
+    649.0,
+    -1.46
+   ]
+  ]
+ },
+ "reciprocity": [
+  {
+   "seconds": 0.5,
+   "stops": 0,
+   "filter": null
+  },
+  {
+   "seconds": 1,
+   "stops": 0,
+   "filter": null
+  },
+  {
+   "seconds": 2,
+   "stops": 0.33,
+   "filter": null
+  },
+  {
+   "seconds": 4,
+   "stops": 0.66,
+   "filter": null
+  },
+  {
+   "seconds": 8,
+   "stops": 0.99,
+   "filter": null
+  },
+  {
+   "seconds": 15,
+   "stops": 1.29,
+   "filter": null
+  },
+  {
+   "seconds": 30,
+   "stops": 1.62,
+   "filter": null
+  },
+  {
+   "seconds": 60,
+   "stops": 1.95,
+   "filter": null
+  },
+  {
+   "seconds": 100,
+   "stops": 2.19,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "ILFOTEC DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 7,
+   "iso": 25
+  },
+  {
+   "name": "ILFOTEC DD-X",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 50
+  },
+  {
+   "name": "ILFOSOL 3",
+   "dilution": "1+14",
+   "celsius": 20,
+   "minutes": 4.5,
+   "iso": 50
+  },
+  {
+   "name": "ILFOTEC HC",
+   "dilution": "1+31",
+   "celsius": 20,
+   "minutes": 4,
+   "iso": 50
+  },
+  {
+   "name": "ILFOTEC LC29",
+   "dilution": "1+19",
+   "celsius": 20,
+   "minutes": 4,
+   "iso": 50
+  },
+  {
+   "name": "ILFOTEC LC29",
+   "dilution": "1+29",
+   "celsius": 20,
+   "minutes": 5.5,
+   "iso": 50
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 4.5,
+   "iso": 25
+  },
+  {
+   "name": "ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 50
+  },
+  {
+   "name": "ID-11",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 25
+  },
+  {
+   "name": "ID-11",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 8.5,
+   "iso": 50
+  },
+  {
+   "name": "ID-11",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 12.5,
+   "iso": 25
+  },
+  {
+   "name": "ID-11",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 15,
+   "iso": 50
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 4.5,
+   "iso": 50
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 64
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 50
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 64
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 50
+  },
+  {
+   "name": "MICROPHEN",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 14.5,
+   "iso": 64
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 25
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 14,
+   "iso": 50
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 10.5,
+   "iso": 25
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 15,
+   "iso": 50
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 15,
+   "iso": 25
+  },
+  {
+   "name": "PERCEPTOL",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 50
+  },
+  {
+   "name": "Acufine",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 3.5,
+   "iso": 50
+  },
+  {
+   "name": "Rodinal",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 50
+  },
+  {
+   "name": "Rodinal",
+   "dilution": "1+50",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 50
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 4.5,
+   "iso": 25
+  },
+  {
+   "name": "D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.5,
+   "iso": 50
+  },
+  {
+   "name": "D-76",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 6,
+   "iso": 25
+  },
+  {
+   "name": "D-76",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 8.5,
+   "iso": 50
+  },
+  {
+   "name": "D-76",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 12.5,
+   "iso": 25
+  },
+  {
+   "name": "D-76",
+   "dilution": "1+3",
+   "celsius": 20,
+   "minutes": 15,
+   "iso": 50
+  },
+  {
+   "name": "HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 4,
+   "iso": 50
+  },
+  {
+   "name": "T-Max Developer",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 4,
+   "iso": 50
+  },
+  {
+   "name": "Tetenal Ultrafin",
+   "dilution": "1+10",
+   "celsius": 20,
+   "minutes": 4,
+   "iso": 50
+  },
+  {
+   "name": "Tetenal Ultrafin",
+   "dilution": "1+20",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 50
+  },
+  {
+   "name": "Tetenal Ultrafin Plus",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 50
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 5.5,
+   "iso": 25
+  },
+  {
+   "name": "Xtol",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 6.75,
+   "iso": 50
+  }
+ ],
+ "physical": {
+  "baseMaterial": "acetate",
+  "baseThicknessUm": 125,
+  "antihalation": "unknown",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null
+  }
+ },
+ "granularity": {
+  "rms": null,
+  "printGrainIndex": null,
+  "note": "Ilford publishes no RMS granularity or print grain index for Pan F Plus. The datasheet only calls it extremely fine grain."
+ },
+ "character": "A slow panchromatic black-and-white negative film with extremely fine grain, high resolution and strong edge contrast. Used where fine detail and large enlargements matter more than speed.",
+ "sources": [
+  {
+   "title": "ILFORD (HARMAN) Technical Information: PAN F Plus, current edition from ilfordphoto.com",
+   "url": "https://www.ilfordphoto.com/amfile/file/download/file/1905/product/700",
+   "usedFor": [
+    "developers",
+    "reciprocity",
+    "physical",
+    "character"
+   ]
+  },
+  {
+   "title": "ILFORD (HARMAN) Technical Information: PAN F Plus, November 2018 (mirror; same developer table, reciprocity formula and figures as the current edition)",
+   "url": "https://125px.com/docs/film/ilford/Pan-F-Plus_201812.pdf",
+   "usedFor": [
+    "developers",
+    "reciprocity",
+    "physical",
+    "character"
+   ]
+  },
+  {
+   "title": "ILFORD Fact Sheet: PAN F Plus, July 2004 (vector artwork of the same characteristic curve and wedge spectrogram as in the current edition)",
+   "url": "https://125px.com/docs/film/ilford/PanF+-200407.pdf",
+   "usedFor": [
+    "curves",
+    "spectralSensitivity"
+   ]
+  },
+  {
+   "title": "ILFORD PHOTO company history (Pan F Plus introduced 1992)",
+   "url": "https://www.ilfordphoto.com/about-us/history/",
+   "usedFor": [
+    "years"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "vector",
+  "spectralSensitivity": "vector",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "missing",
+  "notes": "Curve: traced from the Bezier path of the 2004 PDF, visually identical to the raster figure in the 2018 and current editions. As read it rises 0.99 above base+fog at 1.3 log H beyond the speed point, i.e. it is contrastier than the ISO 6 speed-test condition (which asks for 0.80 density difference above the speed point; here 0.89). Only one development condition is published, so no curveFamily and no contrast index. Base+fog is that of the clear-base 120 film; 35mm base density is not published. Spectral sensitivity: from the wedge spectrogram to 2850 K tungsten light; the 0.5/1.0 scale is read as log10 units, a Planck 2850 K energy spectrum was subtracted to get equal-energy sensitivity, and the peak was set to 0. It is therefore RELATIVE, not absolute reciprocal erg/cm2; the spectrogram is clipped at its baseline near 377 and 650 nm, so the end points are upper limits of a plot spanning only about 1 log unit; the list stops at 649 nm, beyond which the curve drops vertically. The fall below about 400 nm may partly reflect the spectrograph optics and the weak UV output of the source. Reciprocity: computed from the current formula Ta = Tm^1.33 (no correction up to 1/2 s; 0.5 and 1 s give 0 stops); the older 2004 graph shows a markedly stronger correction and was not used. The current graph runs to 50 s measured; the 100 s point is the same formula extrapolated. Developer times: 35mm and roll film table, spiral/deep tank at 20 C. baseThicknessUm is the 35mm acetate base (120: 110 um acetate, sheet: 180 um polyester). antihalation: 120 and sheet film have a backing that clears in development; nothing is stated for 35mm. MTF, granularity, resolving power and emulsion thickness are not published."
+ }
+}

@@ -1,0 +1,67 @@
+# Installers for Windows, macOS and Linux: `npm run dist -w @bromsilber/desktop` (builds the web app first).
+appId: app.bromsilber.desktop
+productName: bromsilber
+copyright: bromsilber contributors, MIT licence
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - src/**
+  - package.json
+extraResources:
+  # The built web app; the shell serves it through its own protocol.
+  - from: ../web/dist
+    to: web
+npmRebuild: false
+asar: true
+
+# Switch off what a shipped Electron app does not need.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  # Nothing is loaded from file://, the app has its own protocol.
+  grantFileProtocolExtraPrivileges: false
+  enableEmbeddedAsarIntegrityValidation: true
+
+# Offered under "Open with"; the camera maker's program stays the default.
+fileAssociations:
+  - { ext: dng, name: DNG raw photo, role: Viewer, rank: Alternate, mimeType: image/x-adobe-dng }
+  - { ext: cr2, name: Canon raw photo, role: Viewer, rank: Alternate, mimeType: image/x-canon-cr2 }
+  - { ext: cr3, name: Canon raw photo, role: Viewer, rank: Alternate, mimeType: image/x-canon-cr3 }
+  - { ext: nef, name: Nikon raw photo, role: Viewer, rank: Alternate, mimeType: image/x-nikon-nef }
+  - { ext: arw, name: Sony raw photo, role: Viewer, rank: Alternate, mimeType: image/x-sony-arw }
+  - { ext: raf, name: Fujifilm raw photo, role: Viewer, rank: Alternate, mimeType: image/x-fuji-raf }
+  - { ext: orf, name: Olympus raw photo, role: Viewer, rank: Alternate, mimeType: image/x-olympus-orf }
+  - { ext: rw2, name: Panasonic raw photo, role: Viewer, rank: Alternate, mimeType: image/x-panasonic-rw2 }
+
+mac:
+  category: public.app-category.photography
+  target:
+    - { target: dmg, arch: [arm64, x64] }
+    - { target: zip, arch: [arm64, x64] }
+
+win:
+  target:
+    - { target: nsis, arch: [x64, arm64] }
+    - { target: portable, arch: [x64] }
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-${version}-setup-${arch}.${ext}
+portable:
+  artifactName: ${productName}-${version}-portable-${arch}.${ext}
+
+linux:
+  category: Graphics
+  target:
+    - { target: AppImage, arch: [x64] }
+    - { target: deb, arch: [x64] }
+  # Chromium draws WebGPU through Vulkan, which works over X11 (XWayland) but not yet natively on Wayland.
+  executableArgs:
+    - --ozone-platform=x11

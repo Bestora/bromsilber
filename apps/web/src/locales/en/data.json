@@ -1,0 +1,33 @@
+{
+  "about": {
+    "papers": {
+      "fuji-crystal-archive-dpii": "Saturated colour on very white paper, with deep blacks.",
+      "fuji-crystal-archive-pro-pdii": "For portraits and weddings: natural skin, detail in the highlights.",
+      "fuji-crystal-archive-super-type-c": "Clean, saturated colour on a very white base.",
+      "fujiflex-crystal-archive-new-version": "Mirror gloss on white polyester, for display prints.",
+      "kodak-portra-endura-paper": "Gentle contrast and soft skin tones, for portraits.",
+      "kodak-supra-endura-paper": "A little more contrast and colour than Portra Endura.",
+      "kodak-endura-premier-paper": "Neutral tones, deep blacks and clean whites.",
+      "kodak-duraflex-plus": "A material for display prints.",
+      "ilford-multigrade-fb-classic": "Fibre base, neutral, with deep blacks and a long, smooth scale.",
+      "ilford-multigrade-rc-deluxe": "The everyday resin-coated paper: neutral to slightly warm.",
+      "kodak-professional-polymax-fine-art-paper": "Black-and-white fibre paper.",
+      "kodak-vision-2383": "The standard cinema print film: high contrast, deep blacks.",
+      "kodak-vision-premier-2393": "Richer blacks and punchier colour than Vision 2383.",
+      "fuji-eterna-cp-type-3513di": "Cinema print film: fine grain, saturated but lifelike.",
+      "kodak-2302": "Black-and-white print film for projection.",
+      "kodak-5381": "Colour print film for cinema projection.",
+      "kodak-5384": "Colour print film for cinema projection.",
+      "kodak-exr-5386": "Colour print film for cinema projection.",
+      "ilfochrome-micrographic-m": "Silver dye bleach, like Cibachrome: direct positive, with brilliant, lasting colour.",
+      "kodak-ektachrome-radiance-iii-paper": "Reversal paper for prints straight from slides."
+    },
+    "scanners": {
+      "minilab": "As in a photo lab: coloured LEDs and soft, even light.",
+      "film-scanner": "For 35 mm and medium format: sharp, and grainy with silver film.",
+      "drum": "The film is mounted in fluid and read spot by spot: the sharpest of all.",
+      "flatbed": "Soft, with colours less cleanly separated.",
+      "camera-scan": "The film on an LED panel, photographed with a digital camera and a macro lens."
+    }
+  }
+}

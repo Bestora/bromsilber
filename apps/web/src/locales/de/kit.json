@@ -1,0 +1,10 @@
+{
+  "kit": {
+    "close": "Schließen",
+    "dismiss": "Meldung ausblenden",
+    "reset": "{name} zurücksetzen",
+    "explain": "{name}: Erklärung",
+    "previous": "{name}: eine Stufe zurück",
+    "next": "{name}: eine Stufe weiter"
+  }
+}

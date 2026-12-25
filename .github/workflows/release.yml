@@ -1,0 +1,62 @@
+# Desktop installers for a tag like v1.2.0, attached to a draft release for a human to check and publish.
+name: Desktop installers
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: --linux }
+          - { os: windows-latest, target: --win }
+          # There is no signing certificate: sign ad hoc, which Apple Silicon insists on at least.
+          - { os: macos-latest, target: '--mac -c.mac.identity=- -c.electronFuses.resetAdHocDarwinSignature=true' }
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Build installers
+        working-directory: apps/desktop
+        shell: bash
+        run: >
+          npx electron-builder ${{ matrix.target }} --publish never
+          -c.extraMetadata.version="${GITHUB_REF_NAME#v}"
+          -c.extraMetadata.homepage="https://github.com/${GITHUB_REPOSITORY}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: installers
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" installers/* --repo "$GITHUB_REPOSITORY" --draft --generate-notes

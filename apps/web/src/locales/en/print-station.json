@@ -1,0 +1,208 @@
+{
+  "empty": "Open a photo from the roll to print it.",
+  "close": "Close",
+  "stops": "stops",
+  "mode": {
+    "title": "From negative to picture",
+    "scan": "Scan",
+    "print": "Darkroom print",
+    "direct": "The film",
+    "scanAbout": "A scanner reads the film and turns it into a positive.",
+    "printAbout": "An enlarger shines through the film onto photographic paper.",
+    "directAbout": "Look at the developed film itself.",
+    "slide": "Slide film is already a positive, so there is no darkroom print."
+  },
+  "look": {
+    "red": "redder",
+    "green": "greener",
+    "blue": "bluer",
+    "cyan": "more cyan",
+    "magenta": "more magenta",
+    "magentier": "more magenta",
+    "yellow": "yellower",
+    "redder": "redder",
+    "greener": "greener",
+    "bluer": "bluer",
+    "cyaner": "more cyan",
+    "yellower": "yellower",
+    "direction": "Turning down makes the picture {left}, turning up {right}.",
+    "out": "filter out",
+    "directionUp": "At zero the filter is out of the light. Turning up makes the picture {right}."
+  },
+  "scan": {
+    "scanner": "Scanner",
+    "colour": "Colour balance",
+    "red": "Red",
+    "green": "Green",
+    "blue": "Blue",
+    "saturation": "Saturation",
+    "negative": {
+      "title": "Inversion",
+      "profiled": "Neutral greys",
+      "basic": "Film's own colours",
+      "profiledAbout": "The scanner knows this film, so greys stay grey from shadow to highlight.",
+      "basicAbout": "Only the orange mask is removed. Colour shifts and the character of the film stay."
+    },
+    "bw": {
+      "title": "Inversion",
+      "profiled": "Even tones",
+      "basic": "Film's own curve",
+      "profiledAbout": "The film's curve is straightened out before the tones are set.",
+      "basicAbout": "Toe and shoulder of the film stay visible in shadows and highlights."
+    },
+    "slide": {
+      "title": "Colour reading",
+      "profiled": "As on the light table",
+      "basic": "Scanner's own view",
+      "profiledAbout": "A profile made for this film: the colours match the slide.",
+      "basicAbout": "The scanner's colour filters without a profile."
+    }
+  },
+  "tone": {
+    "title": "Tone",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "black": "Black point",
+    "blackHelp": "Higher values turn more of the dark tones into pure black.",
+    "white": "White point",
+    "whiteHelp": "Lower values turn more of the light tones into pure white.",
+    "pureBlack": "Pure black",
+    "pureWhite": "Pure white"
+  },
+  "direct": {
+    "view": "Seen on",
+    "lightbox": "Light table",
+    "projection": "Projector",
+    "lightboxAbout": "Daylight from below, with the colour of the film base.",
+    "projectionAbout": "A halogen lamp in a dark room; the clear film is white.",
+    "negative": "A negative stays a negative here."
+  },
+  "paper": {
+    "title": "Paper",
+    "black": "Deepest black: density {density}.",
+    "none": "No paper prints this film. Scan it instead.",
+    "surface": {
+      "glossy": "Glossy",
+      "luster": "Lustre",
+      "matte": "Matte",
+      "film": "Print film, for projection"
+    },
+    "all": "All {count} papers",
+    "fewer": "Show fewer"
+  },
+  "exposure": {
+    "title": "Exposure",
+    "time": "Enlarger timer",
+    "neutral": "Mid grey prints neutral at {base} s",
+    "darker": "{stops} stop, darker | {stops} stops, darker",
+    "lighter": "{stops} stop, lighter | {stops} stops, lighter",
+    "shorter": "Shorter exposure, lighter print",
+    "longer": "Longer exposure, darker print",
+    "step": "Step in stops",
+    "back": "Back to {base} s"
+  },
+  "head": {
+    "title": "Colour head",
+    "about": "A filter holds back its colour of light, and the paper answers with the colour named at each end.",
+    "yellow": "Yellow filter",
+    "magenta": "Magenta filter",
+    "cyan": "Cyan filter"
+  },
+  "grade": {
+    "title": "Contrast",
+    "label": "Paper grade",
+    "about": "00 is the softest, 5 the hardest. Grade 2 is normal."
+  },
+  "preflash": {
+    "title": "Pre-flash",
+    "label": "Amount",
+    "help": "A short even exposure before printing. It softens bright highlights. 100 % is just enough to show a first tone on white paper."
+  },
+  "local": {
+    "title": "Dodge and burn",
+    "about": "Dodging holds light back and makes a place lighter. Burning gives it more and makes it darker.",
+    "shape": "Shape",
+    "circle": "Circle",
+    "gradient": "Gradient",
+    "dodge": "Dodge",
+    "burn": "Burn",
+    "dodgeName": "Dodge {number}",
+    "burnName": "Burn {number}",
+    "remove": "Remove area",
+    "removeName": "Remove {name}",
+    "stops": "Exposure",
+    "radius": "Radius",
+    "length": "Fade length",
+    "softness": "Softness",
+    "angle": "Angle",
+    "outlines": "Outlines on the picture",
+    "moveDodge": "Dodge {number}, {stops} stops. Arrow keys move it.",
+    "moveBurn": "Burn {number}, {stops} stops. Arrow keys move it.",
+    "resize": "Radius of area {number}. Arrow keys change it.",
+    "turn": "Fade of area {number}. Arrows left and right turn it, up and down change its length."
+  },
+  "strip": {
+    "title": "Test strip",
+    "make": "Make a test strip",
+    "makeFilter": "Filter test strip",
+    "makeGrade": "Test strip by grade",
+    "vary": "Change",
+    "kind": {
+      "exposure": "Time",
+      "yellow": "Yellow",
+      "magenta": "Magenta",
+      "cyan": "Cyan",
+      "grade": "Grade"
+    },
+    "step": {
+      "stops": "Stops between stripes",
+      "filter": "Filter units between stripes",
+      "grade": "Between stripes"
+    },
+    "halfGrade": "Half a grade",
+    "fullGrade": "One grade",
+    "ends": {
+      "exposure": {
+        "from": "Lighter",
+        "to": "Darker"
+      },
+      "yellow": {
+        "from": "Yellower",
+        "to": "Bluer"
+      },
+      "magenta": {
+        "from": "More magenta",
+        "to": "Greener"
+      },
+      "cyan": {
+        "from": "More cyan",
+        "to": "Redder"
+      },
+      "grade": {
+        "from": "Softer",
+        "to": "Harder"
+      }
+    },
+    "use": "Use {value}",
+    "keep": "{value}, the current setting. Keep it.",
+    "developing": "Developing {done} of {total}",
+    "tap": "Tap the stripe that looks right.",
+    "failed": "The test strip could not be made.",
+    "retry": "Try again"
+  },
+  "ring": {
+    "title": "Ring-around",
+    "make": "Ring-around",
+    "now": "Now",
+    "keep": "The current print. Keep it.",
+    "use": "Make it {look}: {filter}",
+    "short": {
+      "yellow": "Y",
+      "magenta": "M",
+      "cyan": "C"
+    },
+    "tap": "Tap the print with the best colour.",
+    "failed": "The ring-around could not be made.",
+    "step": "Filter units per step"
+  }
+}

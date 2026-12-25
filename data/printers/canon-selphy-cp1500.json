@@ -1,0 +1,265 @@
+{
+  "schema": "printer/1",
+  "id": "canon-selphy-cp1500",
+  "name": "Canon SELPHY CP1500",
+  "technology": "dye-sublimation",
+  "inks": [
+    "yellow dye",
+    "magenta dye",
+    "cyan dye",
+    "clear overcoat"
+  ],
+  "media": [
+    {
+      "id": "postcard",
+      "name": "Postcard 100 x 148 mm, borderless (KP-36IP, KP-108IN, RP-54, RP-108, RP-1080V)",
+      "widthMm": 100,
+      "heightMm": 148,
+      "printWidthMm": 100,
+      "printHeightMm": 148,
+      "dpi": 300,
+      "pxWidth": 1181,
+      "pxHeight": 1748,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.83,
+        "right": 2.83,
+        "top": 5.25,
+        "bottom": 5.25
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "postcard-bordered",
+      "name": "Postcard, bordered via AirPrint/Mopria/IPP margins",
+      "widthMm": 100,
+      "heightMm": 148,
+      "printWidthMm": 95.0,
+      "printHeightMm": 140.6,
+      "dpi": 300,
+      "pxWidth": 1122,
+      "pxHeight": 1661,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "l",
+      "name": "L 89 x 119 mm, borderless (KL-36IP)",
+      "widthMm": 89,
+      "heightMm": 119,
+      "printWidthMm": 89,
+      "printHeightMm": 119,
+      "dpi": 300,
+      "pxWidth": 1051,
+      "pxHeight": 1406,
+      "borderless": true,
+      "overscanMm": {
+        "left": 2.5,
+        "right": 2.5,
+        "top": 4.2,
+        "bottom": 4.2
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "l-bordered",
+      "name": "L 89 x 119 mm, bordered via AirPrint/Mopria/IPP margins",
+      "widthMm": 89,
+      "heightMm": 119,
+      "printWidthMm": 84.0,
+      "printHeightMm": 112.2,
+      "dpi": 300,
+      "pxWidth": 992,
+      "pxHeight": 1325,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "card",
+      "name": "Card 54 x 86 mm, borderless (KC-36IP, KC-18IF full-page label)",
+      "widthMm": 54,
+      "heightMm": 86,
+      "printWidthMm": 54,
+      "printHeightMm": 86,
+      "dpi": 300,
+      "pxWidth": 638,
+      "pxHeight": 1016,
+      "borderless": true,
+      "overscanMm": {
+        "left": 1.5,
+        "right": 1.5,
+        "top": 3.0,
+        "bottom": 3.0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "card-bordered",
+      "name": "Card 54 x 86 mm, bordered via AirPrint/Mopria/IPP margins",
+      "widthMm": 54,
+      "heightMm": 86,
+      "printWidthMm": 49.0,
+      "printHeightMm": 73.2,
+      "dpi": 300,
+      "pxWidth": 579,
+      "pxHeight": 865,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "card-square-label",
+      "name": "Square label 54 x 54 mm, printed 50 x 50 mm (KC-18IS)",
+      "widthMm": 54,
+      "heightMm": 54,
+      "printWidthMm": 50,
+      "printHeightMm": 50,
+      "dpi": 300,
+      "pxWidth": 591,
+      "pxHeight": 591,
+      "borderless": false,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    },
+    {
+      "id": "card-mini-label",
+      "name": "One of 8 mini labels 17.3 x 22 mm (KC-18IL, 8-up)",
+      "widthMm": 17.3,
+      "heightMm": 22.0,
+      "printWidthMm": 17.3,
+      "printHeightMm": 22.0,
+      "dpi": 300,
+      "pxWidth": 204,
+      "pxHeight": 260,
+      "borderless": true,
+      "overscanMm": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "surface": "glossy"
+    }
+  ],
+  "colour": {
+    "inputSpace": "sRGB",
+    "iccProfiles": [
+      {
+        "name": "farbenwerk ICC-Profile165-CP1500c (third party, 165 patches; free for own prints, redistribution or software integration only by agreement; for computer printing only)",
+        "url": "https://files.farbenwerk.com/dl/icc-dl-fw/ICC-Profile165-CP1500c.icc",
+        "medium": "postcard glossy (paper kit not stated)"
+      },
+      {
+        "name": "Zygomatic Color sample profile, measured on CP1200 (ZIP; third party, licence of the free sample unclear, do not redistribute; CP1500 not covered by the author)",
+        "url": "https://zm-color.com/post/2020/05/13/Canon_Selphy_CP1200.zip",
+        "medium": "SELPHY CP postcard glossy (paper kit not stated)"
+      }
+    ],
+    "notes": "Send 8-bit sRGB (over IPP the URF types are sRGB 8-bit and grey 8-bit; PWG raster is listed as rgb_8). No colour-management-off mode is documented; assume the printer applies its own colour tables. No Canon-published ICC profile was found. Estimates derived from the two third-party profiles, media-relative: paper white L* about 95 (absolute), darkest black L* 12-13.5 (visual density about 1.8-1.9), gamut volume about 0.6 x sRGB, about 56-58 % of the sRGB gamut reproducible. Borderless postcard: the Gutenprint USB driver sends a 1248 x 1872 px grid (105.7 x 158.5 mm); overscanMm describes that grid around the 100 x 148 mm card. pxWidth/pxHeight describe the visible printed area."
+  },
+  "howToPrint": {
+    "android": "Wi-Fi only. Option A: Canon SELPHY Photo Layout app; follow the QR code on the printer monitor to connect (Wi-Fi settings > Display Wi-Fi status), then choose the 'Photos' (unmodified original photo) layout. Option B: on the printer set Wi-Fi settings > Connection Settings > Other > Direct Connection (or connect both to the same router), enable Mopria Print Service, open the image, Print, select Canon SELPHY CP1500, paper size matching the cassette, switch Borderless on. Without a phone connection: copy an Exif JPEG to a USB-C flash drive (FAT/exFAT) or SD card and print from the printer. USB cable from a phone is not a documented path.",
+    "windows": "Wi-Fi (same router) or USB-C cable (Windows 10 22H2 or later). Settings > Printers and scanners > Add printer > Canon SELPHY CP1500. In the print dialog choose the paper size of the loaded cassette, borderless or bordered, scale to fill, no application colour adjustments.",
+    "macos": "Wi-Fi or USB-C. System Settings > Printers and Scanners > add Canon SELPHY CP1500. Choose Postcard (borderless), 89 x 119 mm or 54 x 86 mm.",
+    "linux": "Wi-Fi (untested by this project): lpadmin -p selphy -E -v 'ipps://Canon%20SELPHY%20CP1500._ipps._tcp.local/' -m everywhere, then pick the borderless page size (e.g. Postcard.Borderless). Borderless sizes need a CUPS/cups-filters version that copes with this printer's margin list (fixed in cups-filters in January 2023). USB: driverless IPP-over-USB fails on this model; use Gutenprint 5.3.5 or later.",
+    "ios": "Wi-Fi (direct or router). Share > Print (AirPrint), choose Canon SELPHY CP1500 and the number of copies. Alternative: SELPHY Photo Layout app."
+  },
+  "disableEnhancements": "On the printer: Setup > Print settings: Image Optimize OFF (default is On), Brightness 0, Color Adjustment all 0, Filter Off, Smooth Skin Off, Correct Red-Eye Off, Date Off, File Number Off, Page Layout 1-up, Borders as wanted. Then Setup > Printer Setup > Keep Print Settings ON (set per item), otherwise the settings reset at power off. Canon documents these settings for memory card and USB flash drive printing; whether they affect Wi-Fi or computer jobs is not documented by Canon (farbenwerk says to switch Image Optimize off for computer prints too). On the sending device, switch off auto-enhance filters in the print app.",
+  "sources": [
+    {
+      "title": "Canon CP1500 Advanced User Guide: Specifications",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-07_Reference_0070.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Ink and Paper",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-00_Before_0040.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Print Settings",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-06_Set-up_0020.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Printer Setup",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-06_Set-up_0030.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Compatible Cards and USB flash drives",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-02_Print_Card_0020.html"
+    },
+    {
+      "title": "Canon India specification (bordered print sizes)",
+      "url": "https://in.canon/en/consumer/selphy-cp1500/specification"
+    },
+    {
+      "title": "OpenPrinting cups-filters issue 492 (CP1500 IPP attribute dump, Mopria borderless toggle)",
+      "url": "https://github.com/OpenPrinting/cups-filters/issues/492"
+    },
+    {
+      "title": "awkent01/selphy-cp1500-pi (Gutenprint USB grid 1248 x 1872, overscan, USB behaviour)",
+      "url": "https://github.com/awkent01/selphy-cp1500-pi"
+    },
+    {
+      "title": "osrim/selphy CLI documentation (measured CP1500 borderless trims)",
+      "url": "https://github.com/osrim/selphy/blob/HEAD/docs/cli.md"
+    },
+    {
+      "title": "farbenwerk: CP1500 ICC profile",
+      "url": "https://www.farbenwerk.com/en/blogs/news/canon-selphy-cp1500-icc-profile"
+    },
+    {
+      "title": "Zygomatic Color: SELPHY CP series sample ICC profile",
+      "url": "https://zm-color.com/post/2020/05/13/for-canon-selphy-cp-series-sample-icc-profile/"
+    },
+    {
+      "title": "Canon SELPHY Photo Layout app page",
+      "url": "https://app.ssw.imaging-saas.canon/app/en/spl.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Using SELPHY Photo Layout",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-01_Preparations_0050.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: Mopria Print Service",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-03_Print_Wi-Fi_0040.html"
+    },
+    {
+      "title": "Canon CP1500 Advanced User Guide: USB connection",
+      "url": "https://cam.start.canon/en/P001/manual/html/UG-05_Print_USB_0010.html"
+    }
+  ],
+  "unverified": [
+    "media[].overscanMm: postcard values follow the 1248 x 1872 USB driver grid, averaged to be symmetric (measured trims on one unit are off-centre); L and card values are estimates scaled from postcard",
+    "media[postcard,l,card].pxWidth/pxHeight: computed from mm at 300 dpi; how the firmware rescales such a job in borderless mode is not documented",
+    "media[*-bordered]: IPP margins from firmware 1.0.1.0; printing from card/USB uses a different bordered area (91.3 x 121.7 mm postcard, 49.9 x 66.6 mm card)",
+    "media[card-square-label], media[card-mini-label]: position on the sheet, pixel rounding and the borderless flag of the mini label",
+    "media[].surface: semi-gloss and satin are overcoat textures selected on the printer, not different paper",
+    "colour.inputSpace: behaviour with embedded ICC profiles or Adobe RGB files from card/USB is not documented",
+    "colour.iccProfiles: third party, measurement print route and paper kit not stated, validity for Wi-Fi and phone jobs unknown (farbenwerk says computer only)",
+    "howToPrint.android: Mopria borderless toggle is from a 2022 user report",
+    "disableEnhancements: effect on Wi-Fi, AirPrint, Mopria and USB-host jobs",
+    "howToPrint.linux: the lpadmin command was not tested",
+    "card/USB route: whether the printer accepts a web-generated Exif JPEG (Canon warns that computer-edited images may not print correctly)"
+  ]
+}
