@@ -75,15 +75,20 @@ Problems found by `validateFilm` appear next to the layer they concern.
 
 ## Pictures for Instagram (`components/share`)
 
-Film has always carried its own watermark: the print along its edge. Ours is that print, exposed like the photo, so it glows a little; amber on
-colour film, white on black-and-white film. It names the app and the number of crystals the photo is made of. On by default, one switch turns it off.
+Film has always carried print along its edge. Everything we write on film is such print, exposed like the photo, so it glows a little: amber on
+colour film, white on black-and-white film, dark on the negative. The edge of the photo says what it is: title and film. The edge of the negative
+says where it was made. That is the watermark: the mark and the address, in full and in lower case, as it has to be typed. No claims, no numbers.
+On by default, one switch turns it off.
 
-- **Film strip**: 35 mm film to scale. Above the photo lies its own negative, below it the crystals it is made of. All three are real results of
-  the simulation, none is decoration. Upright photos run down the strip, with the print between the frames, where it can be read.
-- **Print**: white paper, a thin black edge as from a filed-out negative carrier, the signature below like a caption.
-- **Full picture**: the only look with print on the photo.
+- **Film strip**: 35 mm film to scale, the photo with its negative. The negative comes second, so that where it is cut off its upper part stays,
+  which is where the faces are. At least half of it can be seen, in a landscape story all of it. Upright photos in a post or square lie next to
+  their negative, on half-frame film, which is made for upright pictures.
+- **Print**: white paper, a thin black edge as from a filed-out negative carrier, title, film and address below like a caption.
+- **Full picture**: the only look with print on the photo, and only title and address.
+- Long titles are set narrower first, as Archivo can, and only then smaller. They are never changed or cut off.
 - A story keeps everything that has to be read out of the top 250 and the bottom 340 pixels, where Instagram puts its own controls.
-  `layout.test.ts` and `draw.test.ts` check that for every format, look and aspect ratio.
+
+`layout.test.ts` and `draw.test.ts` check all of this for every format, look and aspect ratio.
 
 ## Words
 

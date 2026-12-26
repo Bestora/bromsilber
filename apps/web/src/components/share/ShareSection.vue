@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { canShare, download, share } from '../print/platform.ts'
 import { usePrintSource } from '../print/source.ts'
-import { UiButton, UiPanel, UiProgress, UiSegments, UiToggle, useToasts } from '../ui/index.ts'
+import { UiButton, UiField, UiPanel, UiProgress, UiSegments, UiToggle, useToasts } from '../ui/index.ts'
 import { failed, picture, settings } from './state.ts'
 import { useSharePicture } from './useSharePicture.ts'
 
@@ -15,6 +15,7 @@ const { retry } = useSharePicture(source)
 
 const formats = computed(() => (['story', 'post', 'square'] as const).map(value => ({ value, label: t(`share.format.${value}`) })))
 const looks = computed(() => (['strip', 'print', 'full'] as const).map(value => ({ value, label: t(`share.look.${value}`) })))
+const title = computed({ get: () => source.photo.value?.title ?? '', set: value => source.setTitle?.(value) })
 const sharing = canShare()
 const ready = computed(() => picture.value?.complete ?? false)
 const refused = ref(false)
@@ -35,10 +36,13 @@ async function send() {
 
 <template>
   <div>
-    <UiPanel :title="t('share.title')">
+    <UiPanel :title="t('share.heading')">
       <UiSegments v-model="settings.format" :label="t('share.format.label')" :options="formats" />
       <UiSegments v-model="settings.look" :label="t('share.look.label')" :options="looks" />
       <p class="hint">{{ t(`share.lookHelp.${settings.look}`) }}</p>
+      <UiField v-slot="field" :label="t('share.title')">
+        <input v-bind="field" v-model="title" type="text" maxlength="60" :placeholder="t('share.noTitle')" :disabled="!source.photo.value" autocomplete="off" enterkeyhint="done" />
+      </UiField>
       <UiToggle v-model="settings.watermark" :label="t('share.watermark')" :help="t('share.watermarkHelp')" />
     </UiPanel>
     <div class="result">

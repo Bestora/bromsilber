@@ -27,6 +27,8 @@ export interface Photo {
   /** 1, 2, 3 … as printed on the film edge. */
   frame: number
   fileName: string
+  /** Given by the person. */
+  title?: string
   addedAt: number
   width?: number
   height?: number

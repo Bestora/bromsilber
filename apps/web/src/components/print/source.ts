@@ -20,6 +20,7 @@ import type { ExportOptions, Photo } from '../../contracts.ts'
 export interface SourcePhoto {
   id: string
   fileName: string
+  title?: string
   frame: number
   /** Full size of the developed picture, if already known. */
   width?: number
@@ -56,10 +57,8 @@ export interface PrintSource {
   /** For sharing: the film, the negative's size, and pictures of the open photo; undefined if a newer request replaced this one. */
   film?: ComputedRef<FilmStock | undefined>
   negative?: ComputedRef<Frame | undefined>
-  crystals?: ComputedRef<number | undefined>
+  setTitle?(title: string): void
   view?(content: 'final' | 'negative', width: number, height: number): Promise<ImageBitmap | undefined>
-  /** The processed film through the microscope, `widthUm` wide around a point of the picture (0..1). */
-  microscope?(at: { x: number; y: number }, widthUm: number, width: number, height: number): Promise<ImageBitmap | undefined>
   exportFile(options: ExportOptions, onProgress: (share: number) => void, signal: AbortSignal): Promise<Blob>
 }
 
@@ -82,8 +81,8 @@ function storeSource(): PrintSource {
   const photo = computed(() => {
     const current = roll.current as Photo | undefined
     if (!current) return undefined
-    const { id, fileName, frame, width, height, exif, status } = current
-    return { id, fileName, frame, width, height, exif, loading: status === 'new' || status === 'decoding' }
+    const { id, fileName, title, frame, width, height, exif, status } = current
+    return { id, fileName, title, frame, width, height, exif, loading: status === 'new' || status === 'decoding' }
   })
   const negative = computed(() => {
     const { width, height } = photo.value ?? {}
@@ -93,19 +92,13 @@ function storeSource(): PrintSource {
     photo,
     film: computed(() => darkroom.film as FilmStock | undefined),
     negative,
-    crystals: computed(() => darkroom.curves?.crystalsPerFrame),
+    setTitle(title) {
+      const current = roll.current as Photo | undefined
+      if (current) current.title = title || undefined
+    },
     async view(content, width, height) {
       await engine.ready
       const shown = await engine.preview({ maxWidth: width, maxHeight: height, ...(content === 'negative' ? { view: 'negative' as const } : {}) })
-      return shown?.bitmap
-    },
-    async microscope(at, widthUm, width, height) {
-      const frame = negative.value
-      if (!frame) return undefined
-      const shown = await engine.microscope({
-        centerXUm: at.x * frame.width * frame.umPerPixel, centerYUm: at.y * frame.height * frame.umPerPixel, widthUm,
-        outputWidth: width, outputHeight: height, seed: darkroom.recipe?.seed ?? 1, show: 'clouds', lanes: [true, true, true, true],
-      })
       return shown?.bitmap
     },
     frames: computed(() => [...(roll.photos as Photo[])].sort((a, b) => a.frame - b.frame)),

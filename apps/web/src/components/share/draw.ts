@@ -1,18 +1,18 @@
 /**
- * Paints a picture for Instagram. The watermark is what film has always carried: the print along its edge. It was exposed onto the
- * film like the photo, so it glows a little.
+ * Paints a picture for Instagram. Everything written on film is what film has always carried: the print along its edge. It was exposed
+ * onto the film like the photo, so it glows a little. The edge of the photo says what it is, the edge of the negative where it was made:
+ * that is the watermark, and all it says is where to find the app.
  */
-import { visible, type Content, type Piece, type Rect, type SharePlan } from './layout.ts'
+import { type Content, type Piece, type Rect, type SharePlan } from './layout.ts'
+
+/** Where to find the app, in full and as it has to be typed. */
+export const ADDRESS = { host: 'bestora.github.io/', name: 'bromsilber' }
 
 export interface ShareText {
+  /** Given by the person, may be empty. */
+  title: string
   /** Name of the film. */
   film: string
-  /** e.g. "24 billion crystals" */
-  crystals: string
-  negative: string
-  crystalsLabel: string
-  /** How much of the photo the crystals show, e.g. "0.07 mm of this photo". */
-  detail: string
   frame: number
 }
 
@@ -43,7 +43,7 @@ const SPECK = [[18, -97, 14], [38, -100, 13], [26, -80, 13], [45, -82, 11]] as c
 const CRYSTAL = { left: -176, top: -152, width: 358, height: 329 }
 
 function font(ctx: Ctx, { size, weight, stretch = 'normal', align = 'left', spacing = 0.04 }: Style): void {
-  ctx.font = `${weight} ${size}px ${FAMILY}`
+  ctx.font = `${weight} ${stretch} ${size}px ${FAMILY}`
   // Not every browser knows these two; the text is then only a little narrower.
   ctx.fontStretch = stretch
   ctx.letterSpacing = `${size * spacing}px`
@@ -69,14 +69,23 @@ function width(ctx: Ctx, text: string, style: Style): number {
   return ctx.measureText(text).width
 }
 
-/** Writes one line, vertically centred on `middle`, never wider than `room`. Returns its width. */
-function write(ctx: Ctx, text: string, x: number, middle: number, ink: Ink, style: Style, room = Infinity): number {
+/** The style in which `text` fits into `room`: first set narrower, as Archivo can, and only then smaller. */
+function fit(ctx: Ctx, text: string, style: Style, room: number): Style {
+  const widths: CanvasFontStretch[] = ['expanded', 'normal', 'condensed']
+  let fitted = style
+  for (const stretch of widths.slice(Math.max(0, widths.indexOf(style.stretch ?? 'normal')))) {
+    fitted = { ...style, stretch }
+    if (width(ctx, text, fitted) <= room) return fitted
+  }
+  return { ...fitted, size: (style.size * room) / width(ctx, text, fitted) }
+}
+
+/** Writes one line, vertically centred on `middle`. Returns its width. */
+function write(ctx: Ctx, text: string, x: number, middle: number, ink: Ink, style: Style): number {
   const wide = width(ctx, text, style)
-  const fitted = wide > room ? { ...style, size: (style.size * room) / wide } : style
-  font(ctx, fitted)
   // Capitals and figures of Archivo are 0.69 em tall.
-  expose(ctx, ink, fitted.size, () => ctx.fillText(text, x, middle + fitted.size * 0.345))
-  return Math.min(wide, room)
+  expose(ctx, ink, style.size, () => ctx.fillText(text, x, middle + style.size * 0.345))
+  return wide
 }
 
 function polygon(ctx: Ctx, points: readonly (readonly [number, number])[]): void {
@@ -107,26 +116,26 @@ function rounded(ctx: Ctx, { x, y, width, height }: Rect, radius: number): void 
   ctx.roundRect(x, y, width, height, radius)
 }
 
-/** Fills `to` with the middle of a picture, without distorting it. */
-function cover(ctx: Ctx, source: CanvasImageSource, to: Rect): void {
-  const { width, height } = source as ImageBitmap
-  if (!to.width || !to.height || !width) return
-  const k = Math.min(width / to.width, height / to.height)
-  const [w, h] = [to.width * k, to.height * k]
-  ctx.drawImage(source, (width - w) / 2, (height - h) / 2, w, h, to.x, to.y, to.width, to.height)
-}
-
-/** Name and mark on the left, number of crystals on the right. */
-function signature(ctx: Ctx, room: Rect, ink: Ink, ground: string, text: ShareText): void {
-  const crystals = text.crystals.toLocaleUpperCase()
-  // An upright picture is narrow, but has room for two lines.
-  const stacked = room.width < 860 && room.height > 80
-  const middle = room.y + room.height * (stacked ? 0.36 : 0.5)
-  const size = Math.min(46, room.height * 0.82)
-  const mark = crystal(ctx, room.x + 4, middle, size * 1.02, ink, ground)
-  const name = write(ctx, 'BROMSILBER', room.x + 4 + mark + size * 0.35, middle, ink, { size, weight: 800, stretch: 'expanded' })
-  if (stacked) write(ctx, crystals, room.x + 4, room.y + room.height * 0.79, ink, { size: size * 0.66, weight: 600 }, room.width - 8)
-  else write(ctx, crystals, room.x + room.width - 4, middle, ink, { size: size * 0.86, weight: 600, align: 'right' }, room.width - mark - name - size * 1.6)
+/** The watermark: mark and address in one line, the name in it stands out. Set narrower, then smaller, to fit into `room`. */
+function signature(ctx: Ctx, x: number, middle: number, room: number, size: number, ink: Ink, ground: string, align: 'left' | 'right' = 'left'): void {
+  const styles = (at: number, narrow: boolean): [Style, Style] => [
+    { size: at, weight: 500, stretch: narrow ? 'condensed' : 'normal', spacing: 0.02 },
+    { size: at, weight: 800, stretch: narrow ? 'normal' : 'expanded', spacing: 0.02 },
+  ]
+  const parts = (at: number, narrow: boolean) => {
+    const [host, name] = styles(at, narrow)
+    const mark = (at * 1.08 * CRYSTAL.width) / CRYSTAL.height + at * 0.36
+    const address = width(ctx, ADDRESS.host, host)
+    return { mark, address, total: mark + address + width(ctx, ADDRESS.name, name) }
+  }
+  const narrow = parts(size, false).total > room
+  const fitted = Math.min(size, (size * room) / parts(size, narrow).total)
+  const { mark, address, total } = parts(fitted, narrow)
+  const [host, name] = styles(fitted, narrow)
+  const left = align === 'right' ? x - total : x
+  crystal(ctx, left, middle, fitted * 1.08, ink, ground)
+  write(ctx, ADDRESS.host, left + mark, middle, ink, host)
+  write(ctx, ADDRESS.name, left + mark + address, middle, ink, name)
 }
 
 function piece(ctx: Ctx, plan: SharePlan, film: Piece, pictures: SharePictures, text: ShareText, style: ShareStyle): void {
@@ -146,44 +155,59 @@ function piece(ctx: Ctx, plan: SharePlan, film: Piece, pictures: SharePictures, 
   ctx.clip()
   ctx.fillStyle = '#000000'
   ctx.fillRect(image.x, image.y, image.width, image.height)
-  if (source) {
-    // The crystals are rendered only as large as they can be seen.
-    if (film.content === 'crystals') cover(ctx, source, visible(image, plan))
-    else ctx.drawImage(source, image.x, image.y, image.width, image.height)
-  }
+  if (source) ctx.drawImage(source, image.x, image.y, image.width, image.height)
   ctx.restore()
 
   // On the negative the edge print is dark: it was exposed, too.
   const ink: Ink = negative ? { color: style.monochrome ? '#262626' : '#4d1d08' } : style.monochrome ? silver : amber
   const [before, after] = film.edges
   const size = Math.min(42, before.height * 0.72)
+  const bold: Style = { size, weight: 800, stretch: 'expanded' }
   const small: Style = { size, weight: 600 }
-  const line = (edge: Rect, left: string, strong: string, right: string, optional = true) => {
-    // Half a line of print at the border of the picture would look like a mistake.
-    if (edge.y < 0 || edge.y + edge.height > plan.height) return
-    const middle = edge.y + edge.height / 2
-    const bold: Style = { size, weight: 800, stretch: 'expanded' }
-    let x = edge.x + 4
-    x += write(ctx, left, x, middle, ink, small) + size * 0.8
-    const room = edge.x + edge.width - 4 - x
-    // On a narrow strip the name is worth more than the second frame number.
-    const crowded = optional && width(ctx, strong, bold) + size + width(ctx, right, small) > room
-    const end = crowded ? 0 : write(ctx, right, edge.x + edge.width - 4, middle, ink, { ...small, align: 'right' }, edge.width * 0.46) + size
-    write(ctx, strong, x, middle, ink, bold, room - end)
+  // Print that is cut off or lies below the controls of Instagram would look like a mistake.
+  const clear = (edge: Rect) => edge.y >= plan.readable[0] && edge.y + edge.height <= plan.readable[1]
+  const centre = (edge: Rect) => edge.y + edge.height / 2
+  const [left, right] = [before.x + 4, before.x + before.width - 4]
+  const number = `▸ ${text.frame}`
+  const filmName = text.film.toLocaleUpperCase()
+
+  /** Frame numbers at both ends, and the name of the film if there is something to say about it. */
+  const numbers = (edge: Rect, name = '') => {
+    if (!clear(edge)) return
+    const start = left + write(ctx, number, left, centre(edge), ink, small) + size * 0.8
+    if (name) {
+      const fitted = fit(ctx, name, bold, right - start)
+      if (start + write(ctx, name, start, centre(edge), ink, fitted) + size > right - width(ctx, `${number}A`, small)) return
+    }
+    write(ctx, `${number}A`, right, centre(edge), ink, { ...small, align: 'right' })
   }
-  const { frame } = text
-  if (film.content === 'final') {
-    line(before, `▸ ${frame}`, text.film.toLocaleUpperCase(), `▸ ${frame}A`)
-    if (style.watermark) signature(ctx, after, ink, black, text)
-  } else if (negative) {
-    line(after, `▸ ${frame - 1}`, text.negative.toLocaleUpperCase(), `▸ ${frame - 1}A`)
+
+  if (negative) {
+    if (style.watermark) signature(ctx, left, centre(before), right - left, Math.min(46, size * 1.1), ink, style.base)
+    else numbers(before)
+    numbers(after)
+    return
+  }
+  const { title } = text
+  if (!title) {
+    numbers(before)
+    numbers(after, filmName)
+  } else if (after.height > 80) {
+    // Between two upright frames there is room for two lines.
+    write(ctx, title, left, after.y + after.height * 0.36, ink, fit(ctx, title, bold, right - left))
+    write(ctx, filmName, left, after.y + after.height * 0.79, ink, { ...small, size: size * 0.66 })
   } else {
-    line(before, `▸ ${frame + 1}`, text.crystalsLabel.toLocaleUpperCase(), text.detail.toLocaleUpperCase(), false)
+    const quiet: Style = { ...small, size: size * 0.86, align: 'right' }
+    const beside = width(ctx, filmName, quiet) + size
+    const together = width(ctx, title, { ...bold, stretch: 'normal' }) + beside <= right - left
+    write(ctx, title, left, centre(after), ink, fit(ctx, title, bold, right - left - (together ? beside : 0)))
+    if (together) write(ctx, filmName, right, centre(after), ink, quiet)
+    numbers(before, together ? '' : filmName)
   }
 }
 
 export function drawShare(ctx: Ctx, plan: SharePlan, pictures: SharePictures, text: ShareText, style: ShareStyle): void {
-  const { image, signature: room } = plan
+  const { image } = plan
   ctx.imageSmoothingQuality = 'high'
   ctx.fillStyle = plan.look === 'print' ? PAPER : '#000000'
   ctx.fillRect(0, 0, plan.width, plan.height)
@@ -198,34 +222,31 @@ export function drawShare(ctx: Ctx, plan: SharePlan, pictures: SharePictures, te
     ctx.lineWidth = 5
     ctx.strokeRect(image.x - 2.5, image.y - 2.5, image.width + 5, image.height + 5)
   }
-  if (!style.watermark) return
-  const [first, second] = [room.y + 24, room.y + 72]
+  const middle = (line: Rect) => line.y + line.height / 2
+  const { lines } = plan
+  if (!lines.length) return
   if (plan.look === 'print') {
-    const black: Ink = { color: '#0a0a0a' }
-    const [name, brand]: Style[] = [{ size: 38, weight: 800, stretch: 'expanded', spacing: 0 }, { size: 30, weight: 700, align: 'right' }]
-    const mark = width(ctx, 'Bromsilber', brand!) + 48
-    write(ctx, text.film, room.x, first, black, name!, room.width)
-    if (room.height > 96) {
-      crystal(ctx, room.x, room.y + 120, 34, black, PAPER)
-      write(ctx, 'Bromsilber', room.x + 48, room.y + 120, black, { ...brand!, align: 'left' })
-    } else {
-      // A long name keeps its size, and the mark moves down.
-      const line = width(ctx, text.film, name!) > room.width - mark - 40 ? second : first
-      crystal(ctx, room.x + room.width - mark, line, 34, black, PAPER)
-      write(ctx, 'Bromsilber', room.x + room.width, line, black, brand!)
-    }
-    write(ctx, text.crystals, room.x, second, { color: '#555555' }, { size: 28, weight: 500, spacing: 0.01 })
+    const [black, grey]: [Ink, Ink] = [{ color: '#0a0a0a' }, { color: '#555555' }]
+    const [first, second, third] = lines as [Rect, Rect, Rect?]
+    const head = text.title || text.film
+    write(ctx, head, first.x, middle(first), black, fit(ctx, head, { size: 38, weight: 800, stretch: 'expanded', spacing: 0 }, first.width))
+    const film: Style = { size: 28, weight: 500, spacing: 0.01 }
+    if (text.title) write(ctx, text.film, second.x, middle(second), grey, film)
+    if (!style.watermark) return
+    const own = third ?? second
+    // Next to the name of the film the address moves to the right edge.
+    const beside = text.title && !third ? width(ctx, text.film, film) + 40 : 0
+    signature(ctx, beside ? own.x + own.width : own.x, middle(own), own.width - beside, 30, black, PAPER, beside ? 'right' : 'left')
     return
   }
   // Light areas would swallow the glowing print.
-  const shade = ctx.createLinearGradient(0, room.y - 110, 0, room.y + room.height + 60)
+  const top = lines[0]!.y - 110
+  const shade = ctx.createLinearGradient(0, top, 0, lines[0]!.y + 60)
   shade.addColorStop(0, 'rgba(0, 0, 0, 0)')
-  shade.addColorStop(0.5, 'rgba(0, 0, 0, 0.42)')
   shade.addColorStop(1, 'rgba(0, 0, 0, 0.42)')
   ctx.fillStyle = shade
-  ctx.fillRect(0, room.y - 110, plan.width, plan.height - room.y + 110)
+  ctx.fillRect(0, top, plan.width, plan.height - top)
   const ink = style.monochrome ? silver : amber
-  const mark = crystal(ctx, room.x, first, 46, ink, '#000000')
-  write(ctx, 'BROMSILBER', room.x + mark + 16, first, ink, { size: 44, weight: 800, stretch: 'expanded' })
-  write(ctx, `${text.film}   ${text.crystals}`.toLocaleUpperCase(), room.x, second, ink, { size: 30, weight: 600 }, room.width)
+  if (text.title) write(ctx, text.title, lines[0]!.x, middle(lines[0]!), ink, fit(ctx, text.title, { size: 62, weight: 800, stretch: 'expanded', spacing: 0.02 }, lines[0]!.width))
+  if (style.watermark) signature(ctx, lines[0]!.x, middle(lines.at(-1)!), lines[0]!.width, text.title ? 38 : 46, ink, '#000000')
 }

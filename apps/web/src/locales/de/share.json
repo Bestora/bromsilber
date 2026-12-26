@@ -1,5 +1,5 @@
 {
-  "title": "Bild für Instagram",
+  "heading": "Bild für Instagram",
   "format": {
     "label": "Format",
     "story": "Story",
@@ -13,16 +13,14 @@
     "full": "Vollbild"
   },
   "lookHelp": {
-    "strip": "Dein Foto auf Kleinbildfilm, zwischen seinem Negativ und seinen Kristallen.",
+    "strip": "Dein Foto auf Kleinbildfilm, zusammen mit seinem Negativ.",
     "print": "Auf weißem Papier mit schwarzem Rand, wie aus dem Vergrößerer.",
     "full": "Das Foto füllt das Format, der Rest wird abgeschnitten."
   },
+  "title": "Titel",
+  "noTitle": "Ohne Titel",
   "watermark": "Wasserzeichen",
-  "watermarkHelp": "Die Randschrift des Films: bromsilber und die Zahl der Kristalle, aus denen dein Foto besteht.",
-  "crystals": "{count} Kristalle",
-  "negative": "Negativ",
-  "crystalsLabel": "Kristalle",
-  "detail": "{mm} mm dieses Fotos",
+  "watermarkHelp": "Die Adresse von bromsilber am Rand des Negativs, damit andere es finden.",
   "working": "Der Streifen wird belichtet",
   "share": "Teilen",
   "save": "Bild speichern",

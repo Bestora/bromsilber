@@ -1,5 +1,5 @@
 {
-  "title": "Picture for Instagram",
+  "heading": "Picture for Instagram",
   "format": {
     "label": "Format",
     "story": "Story",
@@ -13,16 +13,14 @@
     "full": "Full picture"
   },
   "lookHelp": {
-    "strip": "Your photo on 35 mm film, between its negative and its crystals.",
+    "strip": "Your photo on 35 mm film, together with its negative.",
     "print": "On white paper with a black edge, as from the enlarger.",
     "full": "The photo fills the format, the rest is cut off."
   },
+  "title": "Title",
+  "noTitle": "Untitled",
   "watermark": "Watermark",
-  "watermarkHelp": "The print along the edge of the film: bromsilber and the number of crystals your photo is made of.",
-  "crystals": "{count} crystals",
-  "negative": "Negative",
-  "crystalsLabel": "Crystals",
-  "detail": "{mm} mm of this photo",
+  "watermarkHelp": "The address of bromsilber on the edge of the negative, so that others can find it.",
   "working": "Exposing the strip",
   "share": "Share",
   "save": "Save picture",
