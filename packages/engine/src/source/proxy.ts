@@ -10,10 +10,11 @@
 import type { SourceImage } from '../types/image.ts'
 import { negativePixel, sensorRect, type FrameGeometry } from './geometry.ts'
 import { CLIP_END, CLIP_START, clippedness, highlightLevel, restoreLevel } from './highlights.ts'
+import { lampShare } from './lamps.ts'
 import { shadingLines, shadingOf } from './shading.ts'
 
 export interface Proxy {
-  /** Upright RGBA (alpha 1), camera RGB as SourceTiles delivers it. Pixel (i, j) covers the negative from (i·scale, j·scale). */
+  /** Upright, camera RGB as SourceTiles delivers it; the fourth channel is only meaningful for finished pictures (lamps.ts). Pixel (i, j) covers the negative from (i·scale, j·scale). */
   data: Float32Array
   width: number
   height: number
@@ -157,6 +158,20 @@ function bayerRaiser(source: SourceImage): Raiser {
   }
 }
 
+/** Adds the light of the lamps in one row of a finished picture (black 0, one white) to the fourth sum of each block. */
+function addLampRow(sums: Float32Array, samples: SourceImage['data'], i: number, side: number, white: number): void {
+  for (let bx = 0; bx * 4 < sums.length; bx++) {
+    for (const stop = i + 3 * side; i < stop; i += 3) {
+      const g = samples[i + 1] / white
+      // Most pixels are far from white: with less green than this even full red and blue are not enough.
+      if (g < 0.3) continue
+      const r = samples[i] / white
+      const b = samples[i + 2] / white
+      sums[bx * 4 + 3] += lampShare(r, g, b) * (r + g + b)
+    }
+  }
+}
+
 /** The same for a block of an RGB file, whose pixels carry all three channels. */
 function rgbRaiser(source: SourceImage): Raiser {
   const { data, width, black, white } = source
@@ -246,7 +261,7 @@ export function buildProxy(source: SourceImage, geometry: FrameGeometry, maxSide
       out[o] = Math.max(0, value[0])
       out[o + 1] = Math.max(0, value[1])
       out[o + 2] = Math.max(0, value[2])
-      out[o + 3] = 1
+      out[o + 3] = source.finished ? sums[bx * 4 + 3] / perPlane : 1
     }
     sums.fill(0)
     clipped.fill(0)
@@ -285,7 +300,10 @@ export function buildProxy(source: SourceImage, geometry: FrameGeometry, maxSide
     const { sums, clipped } = open[0]
     for (let by = 0; by < rows; by++) {
       const top = area.y + by * sideY
-      for (let y = top; y < top + sideY; y++) addRgbRow(sums, clipped, samples, 3 * (y * imageWidth + area.x), sideX, thresholds)
+      for (let y = top; y < top + sideY; y++) {
+        addRgbRow(sums, clipped, samples, 3 * (y * imageWidth + area.x), sideX, thresholds)
+        if (source.finished) addLampRow(sums, samples, 3 * (y * imageWidth + area.x), sideX, white[0])
+      }
       finish(by, sums, clipped)
     }
   }

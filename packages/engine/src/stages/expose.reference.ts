@@ -41,11 +41,13 @@ export function exposeReference(rgb: ArrayLike<number>, width: number, height: n
       const veil = Math.max(DARK_LUMINANCE - xyz[1], 0)
       const [X, Y, Z] = xyz.map(v => v + veil)
       const d = X + 15 * Y + 3 * Z
+      const light = rgb[at] + rgb[at + 1] + rgb[at + 2]
+      const lamps = p.lamps > 0 && light > 0 ? 1 + p.lamps * clamp(rgb[at + 3] / light, 0, 1) : 1
       const response = lookupChroma(p.chroma, (4 * X) / d, (9 * Y) / d)
       const dx = region.x + (i + 0.5) * region.scale - cx
       const dy = region.y + (j + 0.5) * region.scale - cy
       const falloff = (1 + (vignetteFactor(p.vignetteStops) * (dx * dx + dy * dy)) / (cx * cx + cy * cy)) ** -2
-      for (let lane = 0; lane < LANES; lane++) out[at + lane] = p.gain * xyz[1] * falloff * response[lane]
+      for (let lane = 0; lane < LANES; lane++) out[at + lane] = p.gain * lamps * xyz[1] * falloff * response[lane]
     }
   }
   return out

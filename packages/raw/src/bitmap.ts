@@ -262,6 +262,7 @@ export async function decodePicture(bytes: Uint8Array, type: FileType, decodeIma
     color: { toXyz: profile.toXyz, whiteXy: profile.white, neutral: [1, 1, 1] as [number, number, number] },
     // A finished picture already places a grey card at 18 % of its white.
     midGrey: 0.18,
+    finished: true,
     orientation: pixels.orientation ?? (stored >= 1 && stored <= 8 ? stored : 1),
     exif: tiff ? readExif(tiff, tiff.ifds[0]) : {},
     warnings,

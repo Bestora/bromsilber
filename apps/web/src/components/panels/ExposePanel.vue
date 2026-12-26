@@ -32,7 +32,7 @@ const film = computed(() => darkroom.film)
 const bw = computed(() => !!film.value && isBlackAndWhite(film.value))
 const exposure = computed(() => recipe.value?.exposure)
 
-type UndoName = 'exposure' | 'light' | 'filter' | 'time' | 'vignette'
+type UndoName = 'exposure' | 'lamps' | 'light' | 'filter' | 'time' | 'vignette'
 /** `commit` false while a control is being dragged: the whole gesture becomes one undo step. */
 function set(patch: DeepPartial<Recipe['exposure']>, name: UndoName, commit = true) {
   darkroom.change({ exposure: patch }, { commit, label: t(`develop.undo.${name}`) })
@@ -58,6 +58,10 @@ const lost = computed(() => (film.value && filter.value ? filterStops(film.value
 /** Stops of light given beyond what the meter asks for. */
 const given = computed(() => (exposure.value?.ev ?? 0) - meter.value)
 const stopsUnit = computed(() => (stopsPlural(exposure.value?.ev ?? 0) === 1 ? t('develop.expose.stop') : t('develop.corners.stops')))
+
+/* ------------------------------------------------------------------ light sources of finished pictures */
+const lamps = computed(() => exposure.value?.lamps ?? darkroom.suggestedLamps ?? 0)
+const lampStops = (stops: number) => formatNumber(stops, 1)
 
 /* ------------------------------------------------------------------ light */
 const whites = computed(() => [
@@ -163,7 +167,7 @@ const curveNote = computed(() => {
 const changed = computed(() => {
   const e = exposure.value
   if (!e) return false
-  return Math.abs(e.ev - meter.value) > 0.01 || !!e.filterId || !!e.warmth || !!e.tint || !!e.vignetteStops || e.white !== 'corrected'
+  return Math.abs(e.ev - meter.value) > 0.01 || (darkroom.suggestedLamps !== undefined && Math.abs(lamps.value - darkroom.suggestedLamps) > 0.01) || !!e.filterId || !!e.warmth || !!e.tint || !!e.vignetteStops || e.white !== 'corrected'
     || (cameraTime.value !== undefined && e.shutterS !== cameraTime.value)
 })
 </script>
@@ -205,6 +209,24 @@ const changed = computed(() => {
         <ToneCurve :curves="darkroom.curves" :tones="tones" :shift="shift" />
         <PanelNote v-if="curveNote">{{ curveNote }}</PanelNote>
       </div>
+    </UiPanel>
+
+    <!-- A camera file has measured its lights; only a finished picture needs this. -->
+    <UiPanel v-if="darkroom.suggestedLamps !== undefined" :title="t('develop.lamps.title')">
+      <UiSlider
+        :label="t('develop.lamps.slider')"
+        :model-value="lamps"
+        :min="0"
+        :max="10"
+        :step="0.5"
+        :default="darkroom.suggestedLamps"
+        :format="lampStops"
+        :unit="t('develop.corners.stops')"
+        :marks="[{ value: darkroom.suggestedLamps, label: t('develop.lamps.estimate') }]"
+        @preview="lamps => set({ lamps }, 'lamps', false)"
+        @update:model-value="lamps => set({ lamps }, 'lamps')"
+      />
+      <PanelNote>{{ t('develop.lamps.note') }}</PanelNote>
     </UiPanel>
 
     <UiPanel :title="t('develop.light.title')">

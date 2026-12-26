@@ -110,6 +110,8 @@ export interface DarkroomStore {
   stats: Ref<RenderStats | undefined>
   /** Suggested exposure compensation from metering. */
   suggestedEv: Ref<number>
+  /** Finished pictures (JPEG, HEIC …) only: how much brighter than white their light sources probably were, in stops. */
+  suggestedLamps: Ref<number | undefined>
   rendering: Ref<boolean>
   engineError: Ref<string | undefined>
 }
@@ -149,7 +151,7 @@ export interface SettingsStore {
 export interface EngineClient {
   /** Resolves once a WebGPU device exists; rejects with a message for people when there is none. */
   ready: Promise<{ adapter: string }>
-  load(photoId: string, file: Blob): Promise<{ width: number; height: number; suggestedEv: number; exif: SourceExif; warnings?: PhotoWarning[] }>
+  load(photoId: string, file: Blob): Promise<{ width: number; height: number; suggestedEv: number; suggestedLamps?: number; exif: SourceExif; warnings?: PhotoWarning[] }>
   configure(setup: { film: FilmStock; recipe: Recipe; paper?: PaperStock; scanner?: Scanner; developer?: Developer }): void
   /** Newer calls replace older ones that have not started; replaced calls resolve to undefined. */
   preview(options: { rect?: { x: number; y: number; width: number; height: number }; maxWidth: number; maxHeight: number; view?: PreviewView; grain?: 'auto' | 'off' }): Promise<{ bitmap: ImageBitmap; stats: RenderStats } | undefined>

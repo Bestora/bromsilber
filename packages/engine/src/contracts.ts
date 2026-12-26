@@ -188,6 +188,8 @@ export interface ExposeParams {
   chroma: ChromaLut
   /** Falloff in stops at the corners of the frame (cos⁴-like). */
   vignetteStops: number
+  /** How much brighter light sources are than they look, as a factor less one: 2^stops − 1. 0 for camera files. */
+  lamps: number
 }
 
 /** stages/blur.ts (owner: optics). Separable Gaussian per lane, sigma in field pixels; mirrored borders; sigma < 0.05 copies. */
@@ -332,9 +334,19 @@ export interface DevelopOptions {
   signal?: AbortSignal
 }
 
+export interface LoadedImage {
+  /** Upright, uncropped. */
+  width: number
+  height: number
+  /** What a light meter would recommend. 0 for finished pictures: their brightness has been chosen already. */
+  suggestedEv: number
+  /** Finished pictures only: how much brighter than white the light sources probably were, in stops. */
+  suggestedLamps?: number
+}
+
 /** render/session.ts: `createSession(gpu)`. One photo at a time. Safe to call from a worker. */
 export interface FilmSession {
-  load(source: SourceImage): Promise<{ width: number; height: number; suggestedEv: number }>
+  load(source: SourceImage): Promise<LoadedImage>
   configure(setup: FilmSetup): void
   preview(options: PreviewOptions): Promise<{ image: OutputImage; stats: RenderStats }>
   microscope(view: MicroscopeView): Promise<{ image: OutputImage; stats: RenderStats }>

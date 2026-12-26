@@ -210,7 +210,7 @@ export function createFakeEngine(): AppEngine {
       picture = decoded
       const scene = await isScene(file)
       exif = scene ? {} : { iso: 100, shutterS: 1 / 250, aperture: 5.6 }
-      return { width: picture.width, height: picture.height, suggestedEv: scene ? 0 : 0.33, exif }
+      return { width: picture.width, height: picture.height, suggestedEv: scene ? 0 : 0.33, suggestedLamps: scene ? undefined : 4, exif }
     },
     unload() {
       loads++

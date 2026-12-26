@@ -53,6 +53,7 @@ export const useDarkroom = defineStore('darkroom', () => {
   const histogram = ref<{ bins: number[]; clippedLow: number; clippedHigh: number } | undefined>()
   const stats = ref<RenderStats | undefined>()
   const suggestedEv = ref(0)
+  const suggestedLamps = ref<number | undefined>()
   const rendering = ref(false)
   const engineError = ref<string | undefined>()
 
@@ -189,6 +190,7 @@ export const useDarkroom = defineStore('darkroom', () => {
     engineError.value = undefined
     filmMissing = false
     suggestedEv.value = 0
+    suggestedLamps.value = undefined
     for (const history of histories.values()) history.gesture = undefined
 
     const photo = id ? roll.photos.find(p => p.id === id) : undefined
@@ -215,6 +217,7 @@ export const useDarkroom = defineStore('darkroom', () => {
       if (ticket !== generation) return abandon()
       loaded = true
       suggestedEv.value = extra.suggestedEv = found.suggestedEv
+      suggestedLamps.value = found.suggestedLamps
       photo.width = found.width
       photo.height = found.height
       photo.exif = found.exif
@@ -365,6 +368,6 @@ export const useDarkroom = defineStore('darkroom', () => {
   return {
     view, station, recipe, film, paper, scanner, developer,
     change, undo, redo, canUndo, canRedo, reset, copyRecipe, pasteRecipe,
-    curves, histogram, stats, suggestedEv, rendering, engineError,
+    curves, histogram, stats, suggestedEv, suggestedLamps, rendering, engineError,
   }
 })

@@ -104,7 +104,7 @@ describe('ordinary pictures', () => {
   it('linearises an 8 bit PNG with its embedded profile, without any image decoder', async () => {
     const png = await writePng({ width: 2, height: 2, channels: 3, data: rgb } as Parameters<typeof writePng>[0], { icc: iccProfile('adobe-rgb') })
     const image = await decode(png)
-    expect(image).toMatchObject({ width: 2, height: 2, layout: 'rgb', midGrey: 0.18, orientation: 1, warnings: [] })
+    expect(image).toMatchObject({ width: 2, height: 2, layout: 'rgb', midGrey: 0.18, finished: true, orientation: 1, warnings: [] })
     expect([...image.data.subarray(3, 6)]).toEqual([0, linear('adobe-rgb', 128), 0])
     expect(image.color.toXyz[0]).toBeCloseTo(SPACES['adobe-rgb'].toXyz[0], 3)
   })

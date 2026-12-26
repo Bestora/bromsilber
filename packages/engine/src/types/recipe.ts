@@ -37,6 +37,8 @@ export interface ExposureSettings {
   shutterS?: number
   /** Light falloff towards the corners in stops, 0 = none. */
   vignetteStops?: number
+  /** Finished pictures only: how much brighter than white the light sources were, in stops. Default: the estimate of `FilmSession.load`. */
+  lamps?: number
 }
 
 export interface DevelopmentSettings {

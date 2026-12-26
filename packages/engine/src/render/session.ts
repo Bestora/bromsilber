@@ -6,7 +6,7 @@
  * in between.
  */
 import type {
-  DevelopOptions, ExposeParams, FilmCurves, FilmSession, FilmSetup, MicroscopeView, PreviewOptions, Region, RenderStats,
+  DevelopOptions, ExposeParams, FilmCurves, FilmSession, FilmSetup, MicroscopeView, PreviewOptions, Region, RenderStats, LoadedImage,
 } from '../contracts.ts'
 import { encodeTransfer, SPACES } from '../color/spaces.ts'
 import { filmCurves } from '../film/curves.ts'
@@ -14,6 +14,7 @@ import { suggestEv } from '../film/metering.ts'
 import type { Field, Gpu } from '../gpu/gpu.ts'
 import { scanners } from '../scan/scanners.ts'
 import { frameGeometry, type FrameGeometry, type Rect } from '../source/geometry.ts'
+import { suggestLamps } from '../source/lamps.ts'
 import { buildProxy, type Proxy } from '../source/proxy.ts'
 import { SourceTiles } from '../source/tiles.ts'
 import { crystalsPerUm2 } from '../stages/crystal-wgsl.ts'
@@ -50,6 +51,8 @@ const superseded = () => new DOMException('A newer preview replaced this one', '
 interface Picture {
   id: number
   source: SourceImage
+  /** Undefined for camera files, see source/lamps.ts. */
+  suggestedLamps?: number
   proxy?: { key: string; data: Proxy; field: Field }
   tiles?: { key: string; reader: SourceTiles }
 }
@@ -97,13 +100,14 @@ class Session implements FilmSession {
     return result
   }
 
-  load(source: SourceImage): Promise<{ width: number; height: number; suggestedEv: number }> {
+  load(source: SourceImage): Promise<LoadedImage> {
     this.latest++
     return this.queue(() => {
       const samples = source.width * source.height * (source.layout === 'rgb' ? 3 : 1)
       if (!(samples > 0) || source.data.length !== samples) throw new Error(`${source.width}×${source.height} ${source.layout} picture with ${source.data.length} values`)
       this.forget()
-      const picture: Picture = { id: ++this.pictures, source }
+      const suggestedLamps = suggestLamps(source)
+      const picture: Picture = { id: ++this.pictures, source, suggestedLamps }
       this.picture = picture
       const turned = source.orientation >= 5
       const crop = this.plan?.setup.recipe.frame
@@ -112,7 +116,8 @@ class Session implements FilmSession {
       return {
         width: turned ? source.height : source.width,
         height: turned ? source.width : source.height,
-        suggestedEv: suggestEv(luminanceOf(data.data, source), this.plan?.film.reversal),
+        suggestedEv: source.finished ? 0 : suggestEv(luminanceOf(data.data, source), this.plan?.film.reversal),
+        suggestedLamps,
       }
     })
   }
@@ -160,10 +165,10 @@ class Session implements FilmSession {
     if (plan === this.plan) this.plan = fitting
     const { setup, film } = fitting
     const geometry = frameGeometry(picture.source, setup.recipe.frame)
-    const params = exposeParams(fitting, picture.source)
+    const params = exposeParams(fitting, picture.source, picture.suggestedLamps)
     const { frameWidth, frameHeight, umPerPixel, map } = geometry
     const key = JSON.stringify([
-      picture.id, frameWidth, frameHeight, umPerPixel, map, params.toXyz, params.gain, params.vignetteStops,
+      picture.id, frameWidth, frameHeight, umPerPixel, map, params.toXyz, params.gain, params.vignetteStops, params.lamps,
       film.stock.emulsions.map(e => [e.lane, e.sensitivity]), film.stock.balanceKelvin, setup.recipe.exposure.filterId,
     ])
     return { plan: fitting, picture, geometry, params, key }

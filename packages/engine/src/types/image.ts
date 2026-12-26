@@ -19,6 +19,11 @@ export interface SourceImage {
    * are light, not clipping, and are taken as they are.
    */
   highlightsRestored?: boolean
+  /**
+   * A finished picture (JPEG, HEIC, PNG …) with linear RGB samples: a camera or a person has already decided how bright everything looks,
+   * and light sources are plain white, however much brighter they were (source/lamps.ts).
+   */
+  finished?: boolean
   /** Lens shading correction from the file. Multiply after subtracting black. */
   gainMaps?: GainMap[]
   color: SourceColor

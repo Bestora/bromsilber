@@ -22,6 +22,12 @@
       "blind": "Der Filter lässt fast kein Licht zu diesem Film durch.",
       "curveGone": "Dieses Motiv liegt weit unter dem, was der Film aufzeichnen kann."
     },
+    "lamps": {
+      "title": "Lichtquellen",
+      "slider": "Heller als Weiß",
+      "estimate": "Schätzung",
+      "note": "Ein fertiges Bild zeigt jede Lampe nur als Weiß, egal wie hell sie war. Erst mit ihrer wahren Helligkeit glüht sie auf dem Film."
+    },
     "light": {
       "title": "Licht und Weißabgleich",
       "label": "Farbe des Lichts",
@@ -173,6 +179,7 @@
     },
     "undo": {
       "exposure": "Belichtung",
+      "lamps": "Lichtquellen",
       "light": "Weißabgleich",
       "filter": "Filter",
       "time": "Belichtungszeit",

@@ -53,13 +53,15 @@ export function createPlan(setup: FilmSetup, shutterS: number, previous?: Plan):
 }
 
 /** Camera RGB → light on the film for this picture. */
-export function exposeParams({ film, setup }: Plan, source: Pick<SourceImage, 'color' | 'midGrey'>): ExposeParams {
+export function exposeParams({ film, setup }: Plan, source: Pick<SourceImage, 'color' | 'midGrey'>, suggestedLamps?: number): ExposeParams {
   const { exposure } = setup.recipe
   return {
     toXyz: exposeMatrix(source, exposure, film.stock.balanceKelvin),
     gain: (film.midExposure * 2 ** exposure.ev) / 0.18,
     chroma: film.chroma,
     vignetteStops: exposure.vignetteStops ?? 0,
+    // Without an estimate it is a camera file, which has measured its lights.
+    lamps: suggestedLamps === undefined ? 0 : 2 ** (exposure.lamps ?? suggestedLamps) - 1,
   }
 }
 

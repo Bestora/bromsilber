@@ -22,6 +22,12 @@
       "blind": "The filter lets almost no light through to this film.",
       "curveGone": "This scene lies far below what the film can record."
     },
+    "lamps": {
+      "title": "Light sources",
+      "slider": "Brighter than white",
+      "estimate": "Estimate",
+      "note": "A finished picture shows every lamp as plain white, however bright it was. Only with its true brightness does it glow on film."
+    },
     "light": {
       "title": "Light and white balance",
       "label": "Colour of the light",
@@ -173,6 +179,7 @@
     },
     "undo": {
       "exposure": "exposure",
+      "lamps": "light sources",
       "light": "white balance",
       "filter": "filter",
       "time": "exposure time",

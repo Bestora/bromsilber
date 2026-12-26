@@ -59,7 +59,7 @@ const shape = object({
     crop: object({ x: number, y: number, width: number, height: number }, ['x', 'y', 'width', 'height']),
     turns: oneOf(0, 1, 2, 3),
   }),
-  exposure: object({ ev: number, white: oneOf('film', 'corrected'), warmth: number, tint: number, filterId: string, shutterS: number, vignetteStops: number }),
+  exposure: object({ ev: number, white: oneOf('film', 'corrected'), warmth: number, tint: number, filterId: string, shutterS: number, vignetteStops: number, lamps: number }),
   development: object({ pushStops: number, celsiusOffset: number, agitation: oneOf('continuous', 'normal', 'reduced', 'stand'), developerId: string, bleachBypass: number }),
   output: object({
     mode: oneOf('scan', 'print', 'direct'),

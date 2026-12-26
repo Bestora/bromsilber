@@ -70,6 +70,19 @@ supported: they pass nothing below 730 nm, where the wavelength grid ends.
 **White.** In `film` mode the colour of the scene light is kept: tungsten light on daylight film turns orange, as it does in
 reality. In `corrected` mode the scene white is adapted (CAT16) to the balance illuminant first, like a perfect conversion filter.
 
+**Finished pictures.** A JPEG is not a measurement of light. The camera has pressed everything bright into the last bit below white, so a
+lamp that was 10 or 15 stops above mid grey is only 2.5 stops above it, and film has nothing to make halation from. In a night photo from a
+phone the brightest light was 5 stops above the median; in the same kind of scene measured with full range it is 18. We put that light back
+(`source/lamps.ts`). From linear RGB with white = 1:
+
+    x = 0.8·Y + 0.2·max(R, G, B),   s = clamp((x − 0.6) / 0.4)⁶,   light' = light · (1 + s·(2^stops − 1))
+
+This is an estimate, not a reconstruction: it knows that something is white, not why. Luminance counts most, because lamps burn out to white
+in all channels while a floodlit wall keeps its colour. The high power leaves light walls, skin and clouds alone. `stops` is estimated from
+the picture: up to 6 if its median is 3 stops or more below 16 % and little of it is white, 0 in daylight. The person can set it (0 to 10).
+Everything below white stays as it is: we do not try to undo the tone curve of the camera, which nobody but its maker knows. Camera files have
+measured their lights and are left alone. Metering, too, is only for camera files: how bright a finished picture should look has been decided.
+
 ## 2. Optics of the film
 
 **Scatter.** Light spreads sideways in the turbid emulsion. Point spread per lane: `(1 − w)·G(σ_core) + w·G(σ_wide)`,

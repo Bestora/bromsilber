@@ -16,7 +16,7 @@ const sensitivities = [0, 1, 2].map(lane => onGrid(sampleNegative.emulsions.find
 const chroma = buildChromaLut([...sensitivities, new Float64Array(71)], reference)
 
 const midExposure = 8.125 / sampleNegative.iso
-const params = (more: Partial<ExposeParams> = {}): ExposeParams => ({ toXyz: IDENTITY, gain: midExposure / 0.18, chroma, vignetteStops: 0, ...more })
+const params = (more: Partial<ExposeParams> = {}): ExposeParams => ({ toXyz: IDENTITY, gain: midExposure / 0.18, chroma, vignetteStops: 0, lamps: 0, ...more })
 const whole = (width: number, height: number): Region => ({ frameWidth: width, frameHeight: height, x: 0, y: 0, scale: 1, umPerPixel: 6 })
 
 /** XYZ of light with this spectrum at mid grey luminance. */
@@ -103,9 +103,10 @@ describe('exposure', () => {
       // Camera values over 16 stops, some channels below zero, a few highlights above 1 and a few black pixels.
       const level = i % 97 === 0 ? 0 : 2 ** (unit(hash(1, i)) * 16 - 13)
       for (let c = 0; c < 3; c++) rgb[i * 4 + c] = level * (unit(hash(2, i, c)) * 1.2 - 0.1)
+      if (i % 5 === 0) rgb[i * 4 + 3] = level * unit(hash(3, i)) * 2
     }
     const region: Region = { frameWidth: 6000, frameHeight: 4000, x: -48, y: 1200, scale: 3.5, umPerPixel: 6 }
-    const p = params({ toXyz: [0.66, 0.25, 0.09, 0.27, 0.68, 0.05, 0.02, -0.12, 1.19], gain: (midExposure * 2) / 0.18, vignetteStops: 1.5 })
+    const p = params({ toXyz: [0.66, 0.25, 0.09, 0.27, 0.68, 0.05, 0.02, -0.12, 1.19], gain: (midExposure * 2) / 0.18, vignetteStops: 1.5, lamps: 30 })
     const input = gpu.upload(rgb, width, height)
     const stage = new ExposeStage(gpu)
     const encoder = gpu.encoder()
@@ -120,6 +121,21 @@ describe('exposure', () => {
     // 0.007 stops: where the cubic runs steeply towards 0, the f32 position in the table limits a small response.
     expect(worst).toBeLessThan(5e-3)
     expect(actual.every(v => Number.isFinite(v) && v >= 0)).toBe(true)
+  })
+
+  it('raises light sources by their share of the light, so that averages stay exact', () => {
+    const p = params({ lamps: 2 ** 6 - 1 })
+    const sum = (rgb: number[]) => rgb[0] + rgb[1] + rgb[2]
+    const lamp = [0.9, 1, 1.1], wall = [0.018, 0.02, 0.022]
+    const [bright, dark] = [exposeReference([...lamp, sum(lamp)], 1, 1, whole(1, 1), p), exposeReference([...wall, 0], 1, 1, whole(1, 1), p)]
+    const plain = exposeReference([...lamp, 0], 1, 1, whole(1, 1), p)
+    // one lamp in a block of eight pixels, averaged before the exposure
+    const mean = [0, 1, 2].map(c => (lamp[c] + 7 * wall[c]) / 8)
+    const block = exposeReference([...mean, sum(lamp) / 8], 1, 1, whole(1, 1), p)
+    for (let lane = 0; lane < 3; lane++) {
+      expect(bright[lane] / plain[lane]).toBeCloseTo(64, 6)
+      expect(block[lane] / ((bright[lane] + 7 * dark[lane]) / 8)).toBeCloseTo(1, 6)
+    }
   })
 
   it('the GPU interpolates a rough table with negative values like the reference', async () => {

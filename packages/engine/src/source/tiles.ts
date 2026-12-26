@@ -8,6 +8,7 @@ import { DEMOSAIC_SUPPORT, DemosaicStage } from '../stages/demosaic.ts'
 import type { SourceImage } from '../types/image.ts'
 import { mirrorIndex, sensorRect, type FrameGeometry, type Rect } from './geometry.ts'
 import { HIGHLIGHT_WGSL } from './highlights.ts'
+import { LAMP_WGSL } from './lamps.ts'
 import { SHADING_WGSL, shadingOf, type Shading } from './shading.ts'
 
 /* Output pixel → negative pixel (mirrored beyond the frame) → sensor pixel relative to the uploaded rectangle. */
@@ -38,7 +39,7 @@ ${PLACEMENT}
 
 /* RGB files need no demosaicing: normalise, shade, restore highlights and place in one pass. */
 const RGB = /* wgsl */ `
-struct P { ${PLACE_UNIFORM}, black: vec4f, white: vec4f, neutral: vec4f, imageSize: vec2f, gridSize: vec2u, gridOrigin: vec2f, gridSpacing: vec2f, clips: f32 }
+struct P { ${PLACE_UNIFORM}, black: vec4f, white: vec4f, neutral: vec4f, imageSize: vec2f, gridSize: vec2u, gridOrigin: vec2f, gridSpacing: vec2f, clips: f32, finished: f32 }
 @group(0) @binding(0) var<uniform> p: P;
 @group(0) @binding(1) var<storage, read> samples: array<f32>;
 @group(0) @binding(2) var<storage, read> grid: array<vec4f>;
@@ -55,7 +56,8 @@ ${SHADING_WGSL}
   let u = 1.0 - a;
   let level = highlight_level(dot(u, w), dot(u, vec3f(1.0)), max(w.r, max(w.g, w.b)));
   w += a * max(vec3f(0.0), vec3f(level) - w);
-  out[g.y * p.size.x + g.x] = vec4f(max(w * p.neutral.rgb, vec3f(0.0)), 1.0);
+  let lamps = p.finished * lamp_share(v) * dot(v, vec3f(1.0));
+  out[g.y * p.size.x + g.x] = vec4f(max(w * p.neutral.rgb, vec3f(0.0)), lamps);
 }`
 
 /** Smallest range of 0..n−1 that contains the mirrored indices start .. start + length − 1. */
@@ -97,7 +99,7 @@ export class SourceTiles {
   }
 
   /**
-   * Upright camera RGB (black/white normalised, shading applied, highlights restored) of a rectangle of the negative at full
+   * Upright camera RGB (black/white normalised, shading applied, highlights restored; fourth channel see lamps.ts) of a rectangle of the negative at full
    * resolution. Parts outside the frame are its mirror image. The caller releases the field.
    */
   encode(enc: GPUCommandEncoder, rect: Rect): Field {
@@ -123,9 +125,9 @@ export class SourceTiles {
       const uniform = gpu.uniform([
         ...place(needed), ['vec4f', black], ['vec4f', white], ['vec4f', [...color.neutral, 1]], ['vec2f', [imageWidth, imageHeight]],
         ['vec2u', [s.columns, s.rows]], ['vec2f', [s.originX, s.originY]], ['vec2f', [s.spacingX, s.spacingY]],
-        ['f32', this.source.highlightsRestored ? 0 : 1],
+        ['f32', this.source.highlightsRestored ? 0 : 1], ['f32', this.source.finished ? 1 : 0],
       ])
-      gpu.compute(enc, COMMON + HIGHLIGHT_WGSL + RGB, [uniform, gpu.temporary(this.rgbSamples(needed)), gpu.constant(s.gains), out], groups)
+      gpu.compute(enc, COMMON + HIGHLIGHT_WGSL + LAMP_WGSL + RGB, [uniform, gpu.temporary(this.rgbSamples(needed)), gpu.constant(s.gains), out], groups)
     }
     return out
   }

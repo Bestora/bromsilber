@@ -18,6 +18,7 @@ struct Params {
   inverseCorner2: f32,
   vignette: f32,
   gain: f32,
+  lamps: f32,
   lutSize: u32,
   lutPerUv: f32,
   dark: f32,
@@ -57,8 +58,11 @@ fn response(uv: vec2f) -> vec4f {
   if (any(g.xy >= p.size)) { return; }
   let i = g.y * p.size.x + g.x;
   // Noise can push a channel below zero, light cannot be.
-  let xyz = max(p.toXyz * rgb[i].rgb, vec3f(0.0));
+  var xyz = max(p.toXyz * rgb[i].rgb, vec3f(0.0));
   let c = xyz + max(p.dark - xyz.y, 0.0);
+  // Light sources in finished pictures, source/lamps.ts: the fourth channel holds their part of R + G + B.
+  let light = dot(rgb[i].rgb, vec3f(1.0));
+  if (p.lamps > 0.0 && light > 0.0) { xyz *= 1.0 + p.lamps * clamp(rgb[i].a / light, 0.0, 1.0); }
   let uv = vec2f(4.0 * c.x, 9.0 * c.y) / (c.x + 15.0 * c.y + 3.0 * c.z);
   // cos^4 law: (1 + tan^2)^-2, scaled so that the corner of the frame loses the given number of stops.
   let d = p.offset + (vec2f(g.xy) + 0.5) * p.scale - p.centre;
@@ -92,6 +96,7 @@ export class ExposeStage implements ExposeContract {
       ['f32', 1 / (centre[0] ** 2 + centre[1] ** 2)],
       ['f32', vignetteFactor(p.vignetteStops)],
       ['f32', p.gain],
+      ['f32', p.lamps],
       ['u32', p.chroma.size],
       ['f32', (p.chroma.size - 1) / p.chroma.uvMax],
       ['f32', DARK_LUMINANCE],
