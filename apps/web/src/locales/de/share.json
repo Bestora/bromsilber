@@ -8,20 +8,24 @@
   },
   "look": {
     "label": "Look",
-    "strip": "Filmstreifen",
+    "film": "Film",
+    "frame": "Leuchttisch",
     "print": "Abzug",
-    "full": "Vollbild"
+    "full": "Nur Foto"
   },
   "lookHelp": {
-    "strip": "Dein Foto auf Kleinbildfilm, zusammen mit seinem Negativ.",
+    "film": "Dein Foto füllt das Format, der Film liegt darüber.",
+    "frame": "Das ganze Foto als ein Bild auf Kleinbildfilm.",
     "print": "Auf weißem Papier mit schwarzem Rand, wie aus dem Vergrößerer.",
-    "full": "Das Foto füllt das Format, der Rest wird abgeschnitten."
+    "full": "Dein Foto füllt das Format."
   },
+  "crop": "Ausschnitt",
+  "middle": "Mitte",
   "title": "Titel",
   "noTitle": "Ohne Titel",
   "watermark": "Wasserzeichen",
-  "watermarkHelp": "Die Adresse von bromsilber am Rand des Negativs, damit andere es finden.",
-  "working": "Der Streifen wird belichtet",
+  "watermarkHelp": "Die Adresse von bromsilber am Rand des Films, damit andere es finden.",
+  "working": "Das Bild wird entwickelt",
   "share": "Teilen",
   "save": "Bild speichern",
   "saved": "{name} gespeichert",

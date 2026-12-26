@@ -29,6 +29,8 @@ export interface Photo {
   fileName: string
   /** Given by the person. */
   title?: string
+  /** Which part of it is shared where it fills a format: −1 its left or upper end, 0 or none the middle, 1 the other end. */
+  shift?: number
   addedAt: number
   width?: number
   height?: number

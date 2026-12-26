@@ -21,6 +21,8 @@ export interface SourcePhoto {
   id: string
   fileName: string
   title?: string
+  /** Which part of it is shared where it fills a format, −1 … 1. */
+  shift?: number
   frame: number
   /** Full size of the developed picture, if already known. */
   width?: number
@@ -54,11 +56,12 @@ export interface PrintSource {
   full(maxSide: number, onProgress: (share: number) => void, signal: AbortSignal): Promise<OutputImage>
   /** The same for frames of the roll, open or not. Playgrounds may leave it out: their frame pictures are printed as they are. */
   developFrames?: DevelopFrames
-  /** For sharing: the film, the negative's size, and pictures of the open photo; undefined if a newer request replaced this one. */
+  /** For sharing: the film and the size of the negative. */
   film?: ComputedRef<FilmStock | undefined>
   negative?: ComputedRef<Frame | undefined>
-  setTitle?(title: string): void
-  view?(content: 'final' | 'negative', width: number, height: number): Promise<ImageBitmap | undefined>
+  describe?(change: { title?: string; shift?: number }): void
+  /** The developed photo, at most this large; undefined if a newer request replaced this one. */
+  picture?(width: number, height: number): Promise<ImageBitmap | undefined>
   exportFile(options: ExportOptions, onProgress: (share: number) => void, signal: AbortSignal): Promise<Blob>
 }
 
@@ -81,8 +84,8 @@ function storeSource(): PrintSource {
   const photo = computed(() => {
     const current = roll.current as Photo | undefined
     if (!current) return undefined
-    const { id, fileName, title, frame, width, height, exif, status } = current
-    return { id, fileName, title, frame, width, height, exif, loading: status === 'new' || status === 'decoding' }
+    const { id, fileName, title, shift, frame, width, height, exif, status } = current
+    return { id, fileName, title, shift, frame, width, height, exif, loading: status === 'new' || status === 'decoding' }
   })
   const negative = computed(() => {
     const { width, height } = photo.value ?? {}
@@ -92,14 +95,15 @@ function storeSource(): PrintSource {
     photo,
     film: computed(() => darkroom.film as FilmStock | undefined),
     negative,
-    setTitle(title) {
+    describe(change) {
       const current = roll.current as Photo | undefined
-      if (current) current.title = title || undefined
+      if (!current) return
+      if (change.title !== undefined) current.title = change.title || undefined
+      if (change.shift !== undefined) current.shift = change.shift || undefined
     },
-    async view(content, width, height) {
+    async picture(width, height) {
       await engine.ready
-      const shown = await engine.preview({ maxWidth: width, maxHeight: height, ...(content === 'negative' ? { view: 'negative' as const } : {}) })
-      return shown?.bitmap
+      return (await engine.preview({ maxWidth: width, maxHeight: height }))?.bitmap
     },
     frames: computed(() => [...(roll.photos as Photo[])].sort((a, b) => a.frame - b.frame)),
     filmName: computed(() => darkroom.film?.name),

@@ -15,18 +15,16 @@ export interface SharedPicture {
   name: string
   width: number
   height: number
-  /** False while parts of the strip are still being developed. */
-  complete: boolean
 }
 
 const STORAGE = 'bromsilber.share'
 
 export function restore(stored: string | null): ShareSettings {
-  const settings: ShareSettings = { format: 'story', look: 'strip', watermark: true }
+  const settings: ShareSettings = { format: 'story', look: 'film', watermark: true }
   try {
     const { format, look, watermark } = JSON.parse(stored ?? '{}') as Partial<ShareSettings>
     if (format === 'post' || format === 'square') settings.format = format
-    if (look === 'print' || look === 'full') settings.look = look
+    if (look === 'frame' || look === 'print' || look === 'full') settings.look = look
     if (watermark === false) settings.watermark = false
   } catch {
     // A damaged entry: start with the defaults.

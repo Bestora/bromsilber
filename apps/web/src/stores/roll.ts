@@ -25,6 +25,7 @@ interface PhotoRecord extends PhotoExtra {
   frame: number
   fileName: string
   title?: string
+  shift?: number
   addedAt: number
   width?: number
   height?: number
@@ -67,10 +68,10 @@ export const useRoll = defineStore('roll', () => {
   let saveTimer: ReturnType<typeof setTimeout> | undefined
 
   function recordOf(photo: Photo): PhotoRecord {
-    const { id, frame, fileName, title, addedAt, width, height, exif, recipe, developed, status, error, problem, warnings } = photo
+    const { id, frame, fileName, title, shift, addedAt, width, height, exif, recipe, developed, status, error, problem, warnings } = photo
     const failed = status === 'error'
     return {
-      id, frame, fileName, title, addedAt, width, height, exif, recipe, developed, warnings,
+      id, frame, fileName, title, shift, addedAt, width, height, exif, recipe, developed, warnings,
       error: failed ? error : undefined,
       problem: failed ? problem : undefined,
       ...files.extras.get(id)!,
@@ -373,10 +374,10 @@ export const useRoll = defineStore('roll', () => {
     const copyId = newId()
     files.extras.set(copyId, { fileKey: extra.fileKey, metered: extra.metered, suggestedEv: extra.suggestedEv, shows: extra.shows, said: extra.said })
     if (kept.has(id)) kept.add(copyId)
-    const { fileName, title, frame, width, height, exif, developed, problem, warnings } = original
+    const { fileName, title, shift, frame, width, height, exif, developed, problem, warnings } = original
     // Same frame of the negative: same number, same seed, its own recipe.
     const photo: Photo = {
-      id: copyId, frame, fileName, title, width, height, developed, addedAt: Date.now(),
+      id: copyId, frame, fileName, title, shift, width, height, developed, addedAt: Date.now(),
       exif: exif && { ...exif },
       warnings: warnings && [...warnings],
       recipe: copy(original.recipe),

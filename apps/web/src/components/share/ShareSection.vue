@@ -2,25 +2,36 @@
 /** "Instagram": format, look and watermark, then the share sheet of the device. */
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { formatNumber } from '../../i18n.ts'
 import { canShare, download, share } from '../print/platform.ts'
 import { usePrintSource } from '../print/source.ts'
-import { UiButton, UiField, UiPanel, UiProgress, UiSegments, UiToggle, useToasts } from '../ui/index.ts'
+import { UiButton, UiField, UiPanel, UiProgress, UiSegments, UiSlider, UiToggle, useToasts } from '../ui/index.ts'
+import { cropped } from './layout.ts'
 import { failed, picture, settings } from './state.ts'
 import { useSharePicture } from './useSharePicture.ts'
 
 const { t } = useI18n()
 const toasts = useToasts()
 const source = usePrintSource()
-const { retry } = useSharePicture(source)
+const { retry, settled } = useSharePicture(source)
 
 const formats = computed(() => (['story', 'post', 'square'] as const).map(value => ({ value, label: t(`share.format.${value}`) })))
-const looks = computed(() => (['strip', 'print', 'full'] as const).map(value => ({ value, label: t(`share.look.${value}`) })))
-const title = computed({ get: () => source.photo.value?.title ?? '', set: value => source.setTitle?.(value) })
+const looks = computed(() => (['film', 'frame', 'print', 'full'] as const).map(value => ({ value, label: t(`share.look.${value}`) })))
+const title = computed({ get: () => source.photo.value?.title ?? '', set: title => source.describe?.({ title }) })
+/** Photos that fill the format lose something: this moves what is left. */
+const movable = computed(() => {
+  const negative = source.negative?.value
+  return !!negative && cropped(settings.format, settings.look, negative.width / negative.height)
+})
+const shift = computed(() => Math.round(100 * (source.photo.value?.shift ?? 0)))
+const move = (value: number) => source.describe?.({ shift: value / 100 })
+const shiftText = (value: number) => (value === 0 ? t('share.middle') : (value > 0 ? '+' : '−') + formatNumber(Math.abs(value), 0))
 const sharing = canShare()
-const ready = computed(() => picture.value?.complete ?? false)
+const ready = computed(() => picture.value !== undefined)
 const refused = ref(false)
 
-function save() {
+async function save() {
+  await settled()
   if (!picture.value) return
   download(picture.value.blob, picture.value.name)
   toasts.show({ text: t('share.saved', { name: picture.value.name }) })
@@ -28,6 +39,8 @@ function save() {
 
 /** The picture is already there when the button is pressed, so the browser still knows about the tap and opens its share sheet. */
 async function send() {
+  // At most a moment, if something was changed just now.
+  await settled()
   if (!picture.value) return
   const result = await share(picture.value.blob, picture.value.name)
   refused.value = result === 'failed' || result === 'needs-tap'
@@ -40,6 +53,18 @@ async function send() {
       <UiSegments v-model="settings.format" :label="t('share.format.label')" :options="formats" />
       <UiSegments v-model="settings.look" :label="t('share.look.label')" :options="looks" />
       <p class="hint">{{ t(`share.lookHelp.${settings.look}`) }}</p>
+      <UiSlider
+        v-if="movable"
+        :label="t('share.crop')"
+        :model-value="shift"
+        :min="-100"
+        :max="100"
+        :step="1"
+        :default="0"
+        :format="shiftText"
+        @preview="move"
+        @update:model-value="move"
+      />
       <UiField v-slot="field" :label="t('share.title')">
         <input v-bind="field" v-model="title" type="text" maxlength="60" :placeholder="t('share.noTitle')" :disabled="!source.photo.value" autocomplete="off" enterkeyhint="done" />
       </UiField>

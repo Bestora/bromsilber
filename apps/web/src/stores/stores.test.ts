@@ -96,14 +96,14 @@ describe('roll', () => {
   it('keeps the roll over a reload', async () => {
     const first = await opened()
     first.darkroom.change({ development: { pushStops: 1 } })
-    first.roll.current!.title = 'Hamburg bei Nacht'
+    Object.assign(first.roll.current!, { title: 'Hamburg bei Nacht', shift: -0.4 })
     await later(400)
     const { roll } = reload()
     await later(20)
     expect(roll.photos).toHaveLength(1)
     expect(roll.photos[0].recipe.development.pushStops).toBe(1)
     expect(roll.photos[0].status).toBe('new')
-    expect(roll.photos[0].title).toBe('Hamburg bei Nacht')
+    expect(roll.photos[0]).toMatchObject({ title: 'Hamburg bei Nacht', shift: -0.4 })
     expect(await useRollFiles().original(first.id)).toBeDefined()
   })
 

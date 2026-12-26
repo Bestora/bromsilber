@@ -1,9 +1,8 @@
-/** Develops the parts of a shared picture and puts them together, again whenever the photo or a setting changes. */
+/** Develops the open photo in the size a shared picture needs and draws it, again whenever the photo or a setting changes. */
 import { onBeforeUnmount, watch } from 'vue'
-import { baseColour } from '../film/box.ts'
 import { fileName } from '../print/files.ts'
 import type { PrintSource } from '../print/source.ts'
-import { drawShare, GLOW_REACH, type SharePictures } from './draw.ts'
+import { drawShare, GLOW_REACH } from './draw.ts'
 import { planShare } from './layout.ts'
 import { failed, settings, show } from './state.ts'
 import { glowOf, grain } from './textures.ts'
@@ -21,22 +20,29 @@ async function insist(ask: () => Promise<ImageBitmap | undefined>, wanted: () =>
   return undefined
 }
 
-export function useSharePicture(source: PrintSource): { retry(): void } {
+export interface SharePicture {
+  retry(): void
+  /** Resolves when the picture shows the latest settings. */
+  settled(): Promise<void>
+}
+
+export function useSharePicture(source: PrintSource): SharePicture {
   let turn = 0
-  /** Parts of the current photo, also those still being developed: another look or watermark must not develop them again. */
-  let parts = new Map<string, Promise<ImageBitmap | undefined>>()
+  /** The current photo in the sizes asked for so far, also while still being developed: a title must not develop it again. */
+  let photos = new Map<string, Promise<ImageBitmap | undefined>>()
   let revision = ''
 
   function forget() {
-    for (const developing of parts.values()) void developing.then(bitmap => bitmap?.close(), () => {})
-    parts = new Map()
+    for (const developing of photos.values()) void developing.then(bitmap => bitmap?.close(), () => {})
+    photos = new Map()
   }
 
-  function part(key: string, ask: () => Promise<ImageBitmap | undefined>): Promise<ImageBitmap | undefined> {
-    const known = parts.get(key)
+  function photoOf(width: number, height: number): Promise<ImageBitmap | undefined> {
+    const key = `${width}×${height}`
+    const known = photos.get(key)
     if (known) return known
-    const mine = parts
-    const developing = insist(ask, () => mine === parts)
+    const mine = photos
+    const developing = insist(() => source.picture!(width, height), () => mine === photos)
     mine.set(key, developing)
     // Not made: the next attempt starts afresh.
     const drop = () => void mine.delete(key)
@@ -44,49 +50,44 @@ export function useSharePicture(source: PrintSource): { retry(): void } {
     return developing
   }
 
-  async function make() {
+  async function make(): Promise<void> {
     const mine = ++turn
     const current = () => mine === turn
     failed.value = false
     const photo = source.photo.value, stock = source.film?.value, negative = source.negative?.value
     if (revision !== source.revision.value) { forget(); show(undefined); revision = source.revision.value }
-    if (!photo || photo.loading || !stock || !negative || !source.view) return
-    const { view } = source
-    const title = photo.title?.trim() ?? ''
+    if (!photo || photo.loading || !stock || !negative || !source.picture) return
     try {
       const { format, look, watermark } = settings
-      const plan = planShare(format, look, negative.width / negative.height, { title, watermark })
-      await Promise.all([500, 600, 800].map(weight => document.fonts.load(`${weight} 40px "Archivo Variable"`)))
-      const canvas = Object.assign(document.createElement('canvas'), { width: plan.width, height: plan.height })
-      const context = canvas.getContext('2d')!
-      const pictures: SharePictures = { grain: grain() }
-      const [width, height] = [Math.round(plan.image.width), Math.round(plan.image.height)]
-      const name = fileName(photo.fileName, stock.name, source.pushStops.value, 'jpeg').replace(/\.jpg$/, ` ${format}.jpg`)
-      const publish = async (complete: boolean) => {
-        drawShare(context, plan, pictures, { title, film: stock.name, frame: photo.frame }, { base: baseColour(stock), monochrome: stock.kind.startsWith('bw') })
-        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95))
-        if (blob && current()) show({ blob, url: URL.createObjectURL(blob), name, width: plan.width, height: plan.height, complete })
-      }
-
-      const final = await part(`final ${width}`, () => view('final', width, height))
+      const title = photo.title?.trim() ?? ''
+      const plan = planShare(format, look, negative.width / negative.height, { title, watermark }, photo.shift)
+      const { image } = plan
+      const [developed] = await Promise.all([
+        photoOf(Math.round(image.width), Math.round(image.height)),
+        ...[500, 600, 800].map(weight => document.fonts.load(`${weight} 40px "Archivo Variable"`)),
+      ])
       if (!current()) return
-      if (!final) throw new Error('no picture')
-      pictures.final = final
-      if (look === 'strip' && !stock.kind.startsWith('bw') && Math.max(...stock.halation.gain) > GLOWS_FROM) {
-        pictures.glow = glowOf(final, (GLOW_REACH * plan.pieces[0]!.scale) / Math.max(plan.image.width, plan.image.height))
-      }
-      if (look !== 'strip') return await publish(true)
-      await publish(false)
-      pictures.negative = await part(`negative ${width}`, () => view('negative', width, height))
-      if (current()) await publish(true)
+      if (!developed) throw new Error('no picture')
+      const monochrome = stock.kind.startsWith('bw')
+      const glows = look === 'frame' && !monochrome && Math.max(...stock.halation.gain) > GLOWS_FROM
+      const glow = glows ? glowOf(developed, (GLOW_REACH * plan.film!.scale) / Math.max(image.width, image.height)) : undefined
+      const canvas = Object.assign(document.createElement('canvas'), { width: plan.width, height: plan.height })
+      drawShare(canvas.getContext('2d')!, plan, { photo: developed, grain: grain(), glow }, { title, film: stock.name, frame: photo.frame }, monochrome)
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95))
+      if (!current()) return
+      if (!blob) throw new Error('no file')
+      const name = fileName(photo.fileName, stock.name, source.pushStops.value, 'jpeg').replace(/\.jpg$/, ` ${format}.jpg`)
+      show({ blob, url: URL.createObjectURL(blob), name, width: plan.width, height: plan.height })
     } catch (error) {
       console.error(error)
       if (current()) failed.value = true
     }
   }
 
+  let latest = Promise.resolve()
+  const run = () => void (latest = make())
   // As text: the roll renews its photos after every preview, which changes nothing here.
-  watch(() => JSON.stringify([settings, source.revision.value, source.negative?.value, source.photo.value?.title]), () => void make(), { immediate: true })
+  watch(() => { const { title, shift } = source.photo.value ?? {}; return JSON.stringify([settings, source.revision.value, source.negative?.value, title, shift]) }, run, { immediate: true })
   onBeforeUnmount(() => { turn++; forget(); show(undefined) })
-  return { retry: () => void make() }
+  return { retry: run, settled: () => latest }
 }

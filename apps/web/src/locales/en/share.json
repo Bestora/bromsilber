@@ -8,20 +8,24 @@
   },
   "look": {
     "label": "Look",
-    "strip": "Film strip",
+    "film": "Film",
+    "frame": "Light table",
     "print": "Print",
-    "full": "Full picture"
+    "full": "Photo only"
   },
   "lookHelp": {
-    "strip": "Your photo on 35 mm film, together with its negative.",
+    "film": "Your photo fills the format, and the film lies over it.",
+    "frame": "The whole photo as one frame of 35 mm film.",
     "print": "On white paper with a black edge, as from the enlarger.",
-    "full": "The photo fills the format, the rest is cut off."
+    "full": "Your photo fills the format."
   },
+  "crop": "Crop",
+  "middle": "Middle",
   "title": "Title",
   "noTitle": "Untitled",
   "watermark": "Watermark",
-  "watermarkHelp": "The address of bromsilber on the edge of the negative, so that others can find it.",
-  "working": "Exposing the strip",
+  "watermarkHelp": "The address of bromsilber on the edge of the film, so that others can find it.",
+  "working": "Developing the picture",
   "share": "Share",
   "save": "Save picture",
   "saved": "Saved {name}",
