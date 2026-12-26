@@ -13,6 +13,19 @@ describe('mergeMessages', () => {
     expect(merged.en).toEqual({ film: { title: 'Film', shelf: { empty: 'No films' } }, roll: { title: 'Roll', frame: { one: 'Frame' } } })
     expect(merged.de).toEqual({ roll: { title: 'Film' } })
   })
+  it('keeps a text that is called like its part', () => {
+    const share = { title: 'Picture', share: 'Share', save: 'Save' }
+    expect(mergeMessages({ './locales/en/share.json': share }).en).toEqual({ share })
+  })
+  it('loses no text of any file', () => {
+    const texts = (value: unknown): string[] => (typeof value === 'object' ? Object.values(value ?? {}).flatMap(texts) : [String(value)])
+    const files = import.meta.glob('./locales/*/*.json', { eager: true, import: 'default' })
+    const merged = mergeMessages(files)
+    for (const [path, content] of Object.entries(files)) {
+      const [language, part] = path.replace('.json', '').split('/').slice(-2) as [string, string]
+      expect(texts(merged[language]![part]).sort(), path).toEqual(texts(content).sort())
+    }
+  })
   it('loads the files of the app', () => {
     setLanguage('en')
     expect(i18n.global.t('kit.close')).toBe('Close')

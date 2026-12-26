@@ -1,0 +1,35 @@
+{
+  "title": "Bild für Instagram",
+  "format": {
+    "label": "Format",
+    "story": "Story",
+    "post": "Beitrag",
+    "square": "Quadrat"
+  },
+  "look": {
+    "label": "Look",
+    "strip": "Filmstreifen",
+    "print": "Abzug",
+    "full": "Vollbild"
+  },
+  "lookHelp": {
+    "strip": "Dein Foto auf Kleinbildfilm, zwischen seinem Negativ und seinen Kristallen.",
+    "print": "Auf weißem Papier mit schwarzem Rand, wie aus dem Vergrößerer.",
+    "full": "Das Foto füllt das Format, der Rest wird abgeschnitten."
+  },
+  "watermark": "Wasserzeichen",
+  "watermarkHelp": "Die Randschrift des Films: bromsilber und die Zahl der Kristalle, aus denen dein Foto besteht.",
+  "crystals": "{count} Kristalle",
+  "negative": "Negativ",
+  "crystalsLabel": "Kristalle",
+  "detail": "{mm} mm dieses Fotos",
+  "working": "Der Streifen wird belichtet",
+  "share": "Teilen",
+  "save": "Bild speichern",
+  "saved": "{name} gespeichert",
+  "noPhoto": "Öffne ein Foto, um es zu teilen.",
+  "failed": "Das Bild konnte nicht erstellt werden.",
+  "retry": "Noch einmal versuchen",
+  "preview": "Bild für Instagram, {width} × {height} Pixel",
+  "desktop": "Am Handy geht es direkt: dort bromsilber öffnen und teilen."
+}

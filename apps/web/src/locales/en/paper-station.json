@@ -5,6 +5,7 @@
   "mode": {
     "label": "Output",
     "print": "Print",
+    "share": "Instagram",
     "file": "Save file"
   },
   "printer": {

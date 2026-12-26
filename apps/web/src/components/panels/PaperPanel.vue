@@ -9,6 +9,7 @@ import OutputSection from '../print/OutputSection.vue'
 import PaperStage from '../print/PaperStage.vue'
 import PrinterSection from '../print/PrinterSection.vue'
 import SaveFileSection from '../print/SaveFileSection.vue'
+import ShareSection from '../share/ShareSection.vue'
 import { setup, stages } from '../print/station.ts'
 
 const { t } = useI18n()
@@ -23,7 +24,7 @@ function reveal(event: FocusEvent) {
     if (shown.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) shown.scrollIntoView({ block: 'center' })
   })
 }
-const modes = computed(() => (['print', 'file'] as const).map((value) => ({ value, label: t(`paper-station.mode.${value}`) })))
+const modes = computed(() => (['print', 'share', 'file'] as const).map((value) => ({ value, label: t(`paper-station.mode.${value}`) })))
 </script>
 
 <template>
@@ -38,6 +39,7 @@ const modes = computed(() => (['print', 'file'] as const).map((value) => ({ valu
       <ColourSection />
       <OutputSection />
     </template>
+    <ShareSection v-else-if="setup.mode === 'share'" />
     <SaveFileSection v-else />
   </div>
 </template>

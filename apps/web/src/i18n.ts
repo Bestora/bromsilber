@@ -20,7 +20,8 @@ export function mergeMessages(files: Record<string, unknown>): Record<string, Me
     const [, language, part] = match
     const root = (messages[language] ??= {})
     for (const [key, value] of Object.entries(content as Messages)) {
-      const inside = key === part ? [part] : key.startsWith(`${part}.`) ? key.split('.') : [part, ...key.split('.')]
+      // A text that happens to be called like its part ("share" in share.json) is a text, not the outer key.
+      const inside = key === part && typeof value === 'object' ? [part] : key.startsWith(`${part}.`) ? key.split('.') : [part, ...key.split('.')]
       assign(root, inside, value)
     }
   }

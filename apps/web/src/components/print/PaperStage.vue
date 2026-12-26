@@ -5,6 +5,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ShareStage from '../share/ShareStage.vue'
 import { UiButton, UiProgress } from '../ui/index.ts'
 import { latestWins } from '../../engine/latest.ts'
 import { formatNumber, formatPercent } from '../../i18n.ts'
@@ -302,6 +303,7 @@ const proofLabel = computed(() => (conversion.value.kind !== 'printer' && setup.
 
 <template>
   <slot v-if="setup.mode === 'file' && $slots.default" />
+  <ShareStage v-else-if="setup.mode === 'share'" />
   <div v-else class="stage" :class="{ inline }" data-testid="paper-stage">
     <div ref="easel" class="easel">
       <p v-if="!source.photo.value && !usesRoll(setup)" class="empty">{{ t('paper-station.stage.noPhoto') }}</p>

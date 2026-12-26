@@ -3,7 +3,7 @@ import type { LayoutOptions, PictureSize, FilmLook, Border } from '@bromsilber/p
 import { customMedium, customPrinter, PRINTERS, type Medium, type Printer, type Surface } from '@bromsilber/printing/printers'
 import type { FilmFormat } from '@bromsilber/engine/types/recipe'
 
-export type StationMode = 'print' | 'file'
+export type StationMode = 'print' | 'share' | 'file'
 export type LayoutKind = 'single' | 'grid' | 'contact'
 export type BorderKind = 'none' | 'white' | 'wide-bottom' | 'passepartout' | 'film'
 export type LineKind = 'none' | 'keyline' | 'carrier'
@@ -73,7 +73,7 @@ export const defaultSetup = (): PrintSetup => ({
 
 /** The words a choice may take; anything else in storage is an old version or a hand edit. */
 const CHOICES: Partial<Record<keyof PrintSetup, readonly string[]>> = {
-  mode: ['print', 'file'],
+  mode: ['print', 'share', 'file'],
   layout: ['single', 'grid', 'contact'],
   border: ['none', 'white', 'wide-bottom', 'passepartout', 'film'],
   line: ['none', 'keyline', 'carrier'],

@@ -73,6 +73,18 @@ Black-and-white films get bands of grey that follow their characteristic curve. 
 to change its thickness, tap a layer to edit crystals, sensitivity and dye. Characteristic curve, grain sample and a test picture update live.
 Problems found by `validateFilm` appear next to the layer they concern.
 
+## Pictures for Instagram (`components/share`)
+
+Film has always carried its own watermark: the print along its edge. Ours is that print, exposed like the photo, so it glows a little; amber on
+colour film, white on black-and-white film. It names the app and the number of crystals the photo is made of. On by default, one switch turns it off.
+
+- **Film strip**: 35 mm film to scale. Above the photo lies its own negative, below it the crystals it is made of. All three are real results of
+  the simulation, none is decoration. Upright photos run down the strip, with the print between the frames, where it can be read.
+- **Print**: white paper, a thin black edge as from a filed-out negative carrier, the signature below like a caption.
+- **Full picture**: the only look with print on the photo.
+- A story keeps everything that has to be read out of the top 250 and the bottom 340 pixels, where Instagram puts its own controls.
+  `layout.test.ts` and `draw.test.ts` check that for every format, look and aspect ratio.
+
 ## Words
 
 English is the source language, German is the second one (`locales/en.json`, `locales/de.json`). Plain verbs, sentence case, no marketing.

@@ -5,6 +5,7 @@
   "mode": {
     "label": "Ausgabe",
     "print": "Drucken",
+    "share": "Instagram",
     "file": "Als Datei"
   },
   "printer": {

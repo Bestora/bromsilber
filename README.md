@@ -16,10 +16,14 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 * **Zoom until you see the crystals.** The microscope shows the very crystals the picture is made of.
 * **Print it.** Exact sizes for the Canon SELPHY CP1500, Epson ET-8550 and small Xiaomi printers, soft proof, contact sheets, and a printer
   calibration that needs only a scanner or a good camera.
+* **Share it.** Pictures for Instagram stories and posts: your photo on a strip of film between its negative and its crystals, as a print, or
+  filling the format. The watermark is the print along the edge of the film. It can be switched off.
 
 ![Canon R5 on Portra 400, Galaxy S23 on Velvia 50, Pixel 8 Pro on Tri-X printed on fibre paper](docs/images/films.jpg)
 
 ![The darkroom: a night scene on Nachtschicht 800T](docs/images/app.jpg)
+
+![Two stories and a post for Instagram: a landscape and an upright photo on a strip of film, and a print on white paper](docs/images/instagram.jpg)
 
 ## Use it
 

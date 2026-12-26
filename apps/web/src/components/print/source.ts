@@ -3,6 +3,7 @@
  * provide their own with `provide(PRINT_SOURCE, …)`.
  */
 import { computed, inject, type ComputedRef, type InjectionKey } from 'vue'
+import type { FilmStock } from '@bromsilber/engine/types/film'
 import type { SourceExif, OutputImage } from '@bromsilber/engine/types/image'
 import type { FilmFormat } from '@bromsilber/engine/types/recipe'
 import { engine } from '../../engine/client.ts'
@@ -12,6 +13,7 @@ import { useRoll } from '../../stores/roll.ts'
 import { useRollFiles } from '../../stores/rollFiles.ts'
 import { services } from '../../stores/services.ts'
 import { frameDeveloper, type DevelopFrames } from './frames.ts'
+import { frameOf, type Frame } from '../viewer/geometry.ts'
 import { pixelsOf } from './pixels.ts'
 import type { ExportOptions, Photo } from '../../contracts.ts'
 
@@ -51,6 +53,13 @@ export interface PrintSource {
   full(maxSide: number, onProgress: (share: number) => void, signal: AbortSignal): Promise<OutputImage>
   /** The same for frames of the roll, open or not. Playgrounds may leave it out: their frame pictures are printed as they are. */
   developFrames?: DevelopFrames
+  /** For sharing: the film, the negative's size, and pictures of the open photo; undefined if a newer request replaced this one. */
+  film?: ComputedRef<FilmStock | undefined>
+  negative?: ComputedRef<Frame | undefined>
+  crystals?: ComputedRef<number | undefined>
+  view?(content: 'final' | 'negative', width: number, height: number): Promise<ImageBitmap | undefined>
+  /** The processed film through the microscope, `widthUm` wide around a point of the picture (0..1). */
+  microscope?(at: { x: number; y: number }, widthUm: number, width: number, height: number): Promise<ImageBitmap | undefined>
   exportFile(options: ExportOptions, onProgress: (share: number) => void, signal: AbortSignal): Promise<Blob>
 }
 
@@ -76,8 +85,29 @@ function storeSource(): PrintSource {
     const { id, fileName, frame, width, height, exif, status } = current
     return { id, fileName, frame, width, height, exif, loading: status === 'new' || status === 'decoding' }
   })
+  const negative = computed(() => {
+    const { width, height } = photo.value ?? {}
+    return width && height && darkroom.recipe ? frameOf(width, height, darkroom.recipe.frame) : undefined
+  })
   return {
     photo,
+    film: computed(() => darkroom.film as FilmStock | undefined),
+    negative,
+    crystals: computed(() => darkroom.curves?.crystalsPerFrame),
+    async view(content, width, height) {
+      await engine.ready
+      const shown = await engine.preview({ maxWidth: width, maxHeight: height, ...(content === 'negative' ? { view: 'negative' as const } : {}) })
+      return shown?.bitmap
+    },
+    async microscope(at, widthUm, width, height) {
+      const frame = negative.value
+      if (!frame) return undefined
+      const shown = await engine.microscope({
+        centerXUm: at.x * frame.width * frame.umPerPixel, centerYUm: at.y * frame.height * frame.umPerPixel, widthUm,
+        outputWidth: width, outputHeight: height, seed: darkroom.recipe?.seed ?? 1, show: 'clouds', lanes: [true, true, true, true],
+      })
+      return shown?.bitmap
+    },
     frames: computed(() => [...(roll.photos as Photo[])].sort((a, b) => a.frame - b.frame)),
     filmName: computed(() => darkroom.film?.name),
     format: computed(() => darkroom.recipe?.frame.format ?? '35mm'),
