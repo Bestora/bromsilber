@@ -1,11 +1,9 @@
 /**
- * Geometry of pictures for Instagram, in pixels: the photo on 35 mm film drawn to scale, as a darkroom print, or filling the format.
- *
- * On film the photo comes with its negative: below it, or next to it if there is no room for two upright pictures one above the other.
+ * Geometry of pictures for Instagram, in pixels: the photo and its negative as 35 mm film on a light table, drawn to scale; as a darkroom
+ * print; or filling the format.
  */
 export type ShareFormat = 'story' | 'post' | 'square'
 export type ShareLook = 'strip' | 'print' | 'full'
-export type Content = 'final' | 'negative'
 
 export interface Rect {
   x: number
@@ -14,155 +12,185 @@ export interface Rect {
   height: number
 }
 
-/** A piece of film with one frame. `edges`: where the two lines of edge print stand, before and after the picture. */
+/** The outer edge of a film, where its maker prints. `turned`: the film runs upright, and the print with it. */
+export interface Edge extends Rect {
+  turned?: boolean
+}
+
+/** A piece of film with one frame. */
 export interface Piece {
-  content: Content
+  content: 'final' | 'negative'
   body: Rect
   image: Rect
   holes: Rect[]
-  holeRadius: number
-  edges: [Rect, Rect]
+  edges: [Edge, Edge]
+  /** Pixels per millimetre. */
+  scale: number
+}
+
+/** Room for one line of text of this size. */
+export interface Place extends Rect {
+  size: number
+  align?: 'right'
 }
 
 export interface SharePlan {
   width: number
   height: number
   look: ShareLook
-  /** Photo and negative, only for the strip. */
+  /** Photo and negative, only for the film strip. */
   pieces: Piece[]
   image: Rect
-  /** Lines of text below a print or on a full picture, from top to bottom. */
-  lines: Rect[]
-  /** Between these heights text can be read. */
-  readable: [number, number]
+  title?: Place
+  /** Name of the film below a print. On the strip it stands on the edge of the film. */
+  film?: Place
+  address?: Place
 }
 
 /** What there is to write. */
 export interface Words {
-  title: boolean
+  title: string
   watermark: boolean
 }
 
 export const SHARE_SIZE: Record<ShareFormat, [number, number]> = { story: [1080, 1920], post: [1080, 1350], square: [1080, 1080] }
-/** Instagram lays its own controls over these parts of a story: nothing to read may lie there. */
+/** Instagram lays its own controls over these parts of a story: nothing that has to be read may lie there. */
 export const STORY_COVERED = { top: 250, bottom: 340 }
 
 /** 35 mm film in millimetres: frame, distance from its edge to the picture, and KS perforations. */
-const FILM = { long: 36, short: 24, margin: 5.5, along: 1.98, across: 2.79, edge: 2.01, pitch: 4.75, radius: 0.5 }
-/** Gap between two pieces of film lying next to each other. */
-const APART = 14
+export const FILM = { long: 36, short: 24, margin: 5.5, along: 1.98, across: 2.79, edge: 2.01, pitch: 4.75, radius: 0.5 }
+/** How much of the negative has to be visible at least. The photo is as large as that allows. */
+const SEEN: Record<ShareFormat, number> = { story: 0.6, post: 0.5, square: 0.5 }
 /** The film goes on beyond the border of the format. */
 const BEYOND = 200
+/** Light table to be seen above the first film. */
+const TOP = 28
 
-/** Part of the format in which text can be read. */
-const readable = (format: ShareFormat, height: number): [number, number] => (format === 'story' ? [STORY_COVERED.top, height - STORY_COVERED.bottom] : [0, height])
-
-/** Perforations along a piece, symmetrical about its picture. The film is cut between two of them. `scale`: pixels per mm. */
+/** Perforations along a piece, symmetrical about its picture. The film is cut between two of them. */
 function perforate(from: number, to: number, centre: number, scale: number): number[] {
   const [pitch, along] = [FILM.pitch * scale, FILM.along * scale]
   const first = Math.ceil((from - centre) / pitch - 1)
   return Array.from({ length: Math.ceil((to - from) / pitch) + 2 }, (_, i) => centre + (first + i + 0.5) * pitch - along / 2).filter(at => at > from + 6 && at + along < to - 6)
 }
 
-/** How much of the negative has to be visible at least. The photo is as large as that allows. */
-const SEEN: Record<ShareFormat, number> = { story: 0.6, post: 0.5, square: 0.5 }
+/** Film running from left to right with one picture. */
+function across(content: Piece['content'], body: Rect, centre: number, size: Pick<Rect, 'width' | 'height'>, scale: number): Piece {
+  const end = body.y + body.height
+  const holes = [body.y + FILM.edge * scale, end - (FILM.edge + FILM.across) * scale].flatMap(y =>
+    perforate(body.x, body.x + body.width, centre, scale).map(x => ({ x, y, width: FILM.along * scale, height: FILM.across * scale })))
+  const image = { x: centre - size.width / 2, y: body.y + FILM.margin * scale, ...size }
+  const edge = (y: number): Edge => ({ x: image.x, y, width: size.width, height: FILM.edge * scale })
+  return { content, body, image, holes, edges: [edge(body.y), edge(end - FILM.edge * scale)], scale }
+}
 
-/** Landscape: two strips lie across the format, as on a contact sheet. The print between photo and negative is in the middle, where nothing covers it. */
-function rows(format: ShareFormat, aspect: number): SharePlan {
+/** Film running from top to bottom. */
+function down(content: Piece['content'], body: Rect, top: number, size: Pick<Rect, 'width' | 'height'>, scale: number): Piece {
+  const right = body.x + body.width
+  const image = { x: body.x + FILM.margin * scale, y: top, ...size }
+  const holes = [body.x + FILM.edge * scale, right - (FILM.edge + FILM.across) * scale].flatMap(x =>
+    perforate(body.y, body.y + body.height, top + size.height / 2, scale).map(y => ({ x, y, width: FILM.across * scale, height: FILM.along * scale })))
+  const edge = (x: number): Edge => ({ x, y: image.y, width: FILM.edge * scale, height: size.height, turned: true })
+  return { content, body, image, holes, edges: [edge(body.x), edge(right - FILM.edge * scale)], scale }
+}
+
+/** Title and address on the light table. */
+function caption({ title, watermark }: Words): { height: number; places(x: number, y: number, width: number): Pick<SharePlan, 'title' | 'address'> } {
+  const [big, small, pad] = [50, 31, 34]
+  if (!title && !watermark) return { height: 30, places: () => ({}) }
+  const line = (x: number, y: number, width: number, size: number): Place => ({ x, y, width, height: size, size })
+  if (!title) return { height: 2 * pad + small, places: (x, y, width) => ({ address: line(x, y + pad, width, small) }) }
+  if (!watermark) return { height: 2 * pad + big, places: (x, y, width) => ({ title: line(x, y + pad, width, big) }) }
+  return { height: 2 * pad + big + 20 + small, places: (x, y, width) => ({ title: line(x, y + pad, width, big), address: line(x, y + pad + big + 20, width, small) }) }
+}
+
+/** Landscape: photo above, negative below, as strips on a contact sheet. The caption between them is in the middle, where nothing covers it. */
+function rows(format: ShareFormat, aspect: number, words: Words): SharePlan {
   const [width, height] = SHARE_SIZE[format]
   const tall = FILM.long / aspect
-  const scale = Math.min(width / (FILM.long + 1.4), (height - APART) / (3 * FILM.margin + (1 + SEEN[format]) * tall))
-  const across = (tall + 2 * FILM.margin) * scale
-  const top = Math.max(0, (height - 2 * across - APART) / 2)
-  const piece = (content: Content, y: number) => strip(content, { x: -BEYOND, y, width: width + 2 * BEYOND, height: across }, width / 2, { width: FILM.long * scale, height: tall * scale }, scale)
-  return planOf(format, piece('final', top), piece('negative', top + across + APART))
+  const text = caption(words)
+  const scale = Math.min(width / (FILM.long + 1.4), (height - TOP - text.height) / (3 * FILM.margin + (1 + SEEN[format]) * tall))
+  const high = (tall + 2 * FILM.margin) * scale
+  const top = Math.max(TOP, (height - 2 * high - text.height) / 2)
+  const piece = (content: Piece['content'], y: number) => across(content, { x: -BEYOND, y, width: width + 2 * BEYOND, height: high }, width / 2, { width: FILM.long * scale, height: tall * scale }, scale)
+  const [photo, negative] = [piece('final', top), piece('negative', top + high + text.height)]
+  const x = Math.max(40, photo.image.x)
+  return { width, height, look: 'strip', pieces: [photo, negative], image: photo.image, ...text.places(x, top + high, width - 2 * x) }
+}
+
+/** Upright story: the film runs from top to bottom. */
+function column(format: ShareFormat, aspect: number, words: Words): SharePlan {
+  const [width, height] = SHARE_SIZE[format]
+  const tall = FILM.short / aspect
+  const text = caption(words)
+  /** Film left beyond the frame where it was cut. */
+  const [rest, end] = [36, 44]
+  const scale = Math.min(width / (FILM.short + 2 * FILM.margin), (height - rest - 2 * end - text.height) / ((1 + SEEN[format]) * tall))
+  const size = { width: FILM.short * scale, height: tall * scale }
+  const wide = (FILM.short + 2 * FILM.margin) * scale
+  const left = (width - wide) / 2
+  const cut = rest + size.height + end
+  const photo = down('final', { x: left, y: -BEYOND, width: wide, height: cut + BEYOND }, rest, size, scale)
+  const negative = down('negative', { x: left, y: cut + text.height, width: wide, height }, cut + text.height + end, size, scale)
+  return { width, height, look: 'strip', pieces: [photo, negative], image: photo.image, ...text.places(photo.image.x, cut, size.width) }
 }
 
 /** Upright, next to each other: half-frame film, which is made for upright pictures. Both can be seen completely. */
-function pair(format: ShareFormat, aspect: number): SharePlan {
+function pair(format: ShareFormat, aspect: number, words: Words): SharePlan {
   const [width, height] = SHARE_SIZE[format]
+  const [margin, gap] = [40, 26]
+  const text = caption(words)
   const wide = FILM.short * aspect
-  const scale = Math.min((width - APART) / (2 * wide + 4), height / (FILM.short + 2 * FILM.margin))
-  const across = (FILM.short + 2 * FILM.margin) * scale
-  const half = (width - APART) / 2
-  const piece = (content: Content, x: number, centre: number) =>
-    strip(content, { x, y: (height - across) / 2, width: half + BEYOND, height: across }, centre, { width: wide * scale, height: FILM.short * scale }, scale)
-  return planOf(format, piece('final', -BEYOND, half / 2), piece('negative', half + APART, width - half / 2))
+  const half = (width - 2 * margin - gap) / 2
+  const scale = Math.min(half / (wide + 2.4), (height - margin - text.height) / (FILM.short + 2 * FILM.margin))
+  const [w, h] = [(wide + 2.4) * scale, (FILM.short + 2 * FILM.margin) * scale]
+  const left = (width - 2 * w - gap) / 2
+  const top = (height - h - text.height + (text.height > 40 ? 0 : 10)) / 2
+  const piece = (content: Piece['content'], x: number) => across(content, { x, y: top, width: w, height: h }, x + w / 2, { width: wide * scale, height: FILM.short * scale }, scale)
+  const [photo, negative] = [piece('final', left), piece('negative', left + w + gap)]
+  return { width, height, look: 'strip', pieces: [photo, negative], image: photo.image, ...text.places(left, top + h, 2 * w + gap) }
 }
-
-/** A piece of film running from left to right with one picture. */
-function strip(content: Content, body: Rect, centre: number, size: Pick<Rect, 'width' | 'height'>, scale: number): Piece {
-  const x = centre - size.width / 2
-  const end = body.y + body.height
-  const lines = [body.y + FILM.edge * scale, end - (FILM.edge + FILM.across) * scale]
-  const holes = lines.flatMap(y => perforate(body.x, body.x + body.width, centre, scale).map(from => ({ x: from, y, width: FILM.along * scale, height: FILM.across * scale })))
-  const edge = (y: number): Rect => ({ x, y, width: size.width, height: FILM.edge * scale })
-  return { content, body, image: { x, y: body.y + FILM.margin * scale, ...size }, holes, holeRadius: FILM.radius * scale, edges: [edge(body.y), edge(end - FILM.edge * scale)] }
-}
-
-/** Upright story: the film runs from top to bottom, and the edge print stands between the frames, where it can be read. */
-function column(format: ShareFormat, aspect: number): SharePlan {
-  const [width, height] = SHARE_SIZE[format]
-  const bar = 100
-  /** What is left of the bar above the photo. */
-  const rest = 40
-  const tall = FILM.short / aspect
-  const scale = Math.min(width / (FILM.short + 2 * FILM.margin), (height - rest - 2 * bar - APART) / ((1 + SEEN[format]) * tall))
-  const size = { width: FILM.short * scale, height: tall * scale }
-  const across = (FILM.short + 2 * FILM.margin) * scale
-  const left = (width - across) / 2
-  const x = left + FILM.margin * scale
-  const piece = (content: Content, y: number): Piece => {
-    const body = { x: left, y, width: across, height: size.height + 2 * bar }
-    const holes = [left + FILM.edge * scale, left + across - (FILM.edge + FILM.across) * scale].flatMap(line =>
-      perforate(body.y, body.y + body.height, body.y + body.height / 2, scale).map(from => ({ x: line, y: from, width: FILM.across * scale, height: FILM.along * scale })))
-    const edge = (from: number): Rect => ({ x, y: from, width: size.width, height: bar })
-    return { content, body, image: { x, y: y + bar, ...size }, holes, holeRadius: FILM.radius * scale, edges: [edge(y), edge(y + bar + size.height)] }
-  }
-  return planOf(format, piece('final', rest - bar), piece('negative', rest + size.height + bar + APART))
-}
-
-function planOf(format: ShareFormat, photo: Piece, negative: Piece): SharePlan {
-  const [width, height] = SHARE_SIZE[format]
-  return { width, height, look: 'strip', pieces: [photo, negative], image: photo.image, lines: [], readable: readable(format, height) }
-}
-
-const LINE = 48
 
 /** White paper with a margin; title, film and address stand below the picture like a caption. */
-function print(format: ShareFormat, aspect: number, words: Words): SharePlan {
+function print(format: ShareFormat, aspect: number, { title, watermark }: Words): SharePlan {
   const [width, height] = SHARE_SIZE[format]
-  const [top, bottom] = readable(format, height)
-  const margin = 64
-  const above = 36
-  const noteOf = (count: number) => (count ? above + LINE * count : 0)
-  const widthWith = (count: number) => Math.min(width - 2 * margin, (bottom - top - (format === 'story' ? 0 : 2 * margin) - noteOf(count)) * aspect)
-  let count = words.title ? (words.watermark ? 3 : 2) : words.watermark ? 2 : 0
+  const [top, bottom] = format === 'story' ? [STORY_COVERED.top, height - STORY_COVERED.bottom] : [64, height - 64]
+  const margin = 72
+  const [big, small] = [42, 28]
+  const noteOf = (lines: number) => (lines ? 44 + big + (lines - 1) * (small + 18) : 0)
+  const widthWith = (lines: number) => Math.min(width - 2 * margin, (bottom - top - noteOf(lines)) * aspect)
+  let lines = title ? (watermark ? 3 : 2) : watermark ? 2 : 0
   // Below a wide picture film and address share a line.
-  if (count === 3 && widthWith(2) >= 860) count = 2
-  const wide = widthWith(count)
-  const image = { x: (width - wide) / 2, y: (top + bottom - wide / aspect - noteOf(count)) / 2, width: wide, height: wide / aspect }
-  const lines = Array.from({ length: count }, (_, i) => ({ x: image.x, y: image.y + image.height + above + LINE * i, width: wide, height: LINE }))
-  return { width, height, look: 'print', pieces: [], image, lines, readable: [top, bottom] }
+  if (lines === 3 && widthWith(2) >= 820) lines = 2
+  const wide = widthWith(lines)
+  const image = { x: (width - wide) / 2, y: (top + bottom - wide / aspect - noteOf(lines)) / 2, width: wide, height: wide / aspect }
+  const plan: SharePlan = { width, height, look: 'print', pieces: [], image }
+  if (!lines) return plan
+  const first = image.y + image.height + 44
+  // Below a narrow picture the caption may be wider: the paper goes on.
+  const room = width - margin - image.x
+  const row = (i: number): Place => ({ x: image.x, y: first + big + 18 + (i - 1) * (small + 18), width: room, height: small, size: small })
+  plan.title = { x: image.x, y: first, width: room, height: big, size: big }
+  if (title) plan.film = lines === 2 && watermark ? { ...row(1), width: wide * 0.42 } : row(1)
+  if (watermark) plan.address = title && lines === 2 ? { ...row(1), x: image.x + wide * 0.46, width: wide * 0.54, align: 'right' } : row(lines - 1)
+  return plan
 }
 
 /** The photo fills the format; what does not fit is cut off evenly. */
-function full(format: ShareFormat, aspect: number, words: Words): SharePlan {
+function full(format: ShareFormat, aspect: number, { title, watermark }: Words): SharePlan {
   const [width, height] = SHARE_SIZE[format]
-  const [top, bottom] = readable(format, height)
   const wide = Math.max(width, height * aspect)
-  const image = { x: (width - wide) / 2, y: (height - wide / aspect) / 2, width: wide, height: wide / aspect }
-  const heights = [...(words.title ? [84] : []), ...(words.watermark ? [60] : [])]
-  let y = bottom - 60 - heights.reduce((sum, h) => sum + h, 0)
-  const lines = heights.map(h => ({ x: 60, y: (y += h) - h, width: width - 120, height: h }))
-  return { width, height, look: 'full', pieces: [], image, lines, readable: [top, bottom] }
+  const plan: SharePlan = { width, height, look: 'full', pieces: [], image: { x: (width - wide) / 2, y: (height - wide / aspect) / 2, width: wide, height: wide / aspect } }
+  let y = (format === 'story' ? height - STORY_COVERED.bottom : height) - 56
+  if (watermark) plan.address = { x: 60, y: (y -= 32), width: width - 120, height: 32, size: 32 }
+  if (title) plan.title = { x: 60, y: (y -= watermark ? 54 + 22 : 54), width: width - 120, height: 54, size: 54 }
+  return plan
 }
 
 /** `aspect`: width / height of the photo. */
 export function planShare(format: ShareFormat, look: ShareLook, aspect: number, words: Words): SharePlan {
   if (look === 'print') return print(format, aspect, words)
   if (look === 'full') return full(format, aspect, words)
-  return aspect >= 1 ? rows(format, aspect) : format === 'story' ? column(format, aspect) : pair(format, aspect)
+  return aspect >= 1 ? rows(format, aspect, words) : format === 'story' ? column(format, aspect, words) : pair(format, aspect, words)
 }
 
 /** Which part of a picture can be seen at all. */

@@ -9,15 +9,16 @@ emulsion made of billions of these crystals, develops it, and scans the negative
 and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 
 * **Runs on your device.** A web app for Android, iPhone, Windows, macOS and Linux. No account, no upload, works offline.
-* **Reads RAW.** Canon CR3, DNG from Google Pixel and Samsung phones, and most other cameras (through LibRaw).
+* **Reads RAW.** Canon CR3, DNG from Google Pixel and Samsung phones, and most other cameras (through LibRaw). JPEG and HEIC work, too: lamps,
+  which a finished picture shows as plain white, get their brightness back, so that they glow on film as they should.
 * **67 films.** 59 are fitted to the data sheets of their makers (Portra, Ektar, Gold, Velvia, Provia, Tri-X, HP5, Vision3 …), 8 are our own.
 * **Build your own film.** The emulsion lab shows the film as a cross-section to scale. Change crystals, layers, dyes and chemistry,
   and see the result at once. Films are small JSON files that you can share.
 * **Zoom until you see the crystals.** The microscope shows the very crystals the picture is made of.
 * **Print it.** Exact sizes for the Canon SELPHY CP1500, Epson ET-8550 and small Xiaomi printers, soft proof, contact sheets, and a printer
   calibration that needs only a scanner or a good camera.
-* **Share it.** Pictures for Instagram stories and posts: your photo on a strip of film together with its negative, as a print, or filling the
-  format, with a title if you like. The watermark on the edge of the film is just the address of this app, and it can be switched off.
+* **Share it.** Pictures for Instagram stories and posts: photo and negative on a light table, a print with a filed-out border, or the photo alone,
+  with a title if you like. The watermark is just the address of this app, and it can be switched off.
 
 ![Canon R5 on Portra 400, Galaxy S23 on Velvia 50, Pixel 8 Pro on Tri-X printed on fibre paper](docs/images/films.jpg)
 

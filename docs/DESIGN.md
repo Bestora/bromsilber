@@ -75,20 +75,22 @@ Problems found by `validateFilm` appear next to the layer they concern.
 
 ## Pictures for Instagram (`components/share`)
 
-Film has always carried print along its edge. Everything we write on film is such print, exposed like the photo, so it glows a little: amber on
-colour film, white on black-and-white film, dark on the negative. The edge of the photo says what it is: title and film. The edge of the negative
-says where it was made. That is the watermark: the mark and the address, in full and in lower case, as it has to be typed. No claims, no numbers.
-On by default, one switch turns it off.
+Film is looked at on a light table, and that is where these pictures are taken. The light comes from below: through the perforations, through
+the negative, a little into the film around every hole. Nothing glows that would not glow there.
 
-- **Film strip**: 35 mm film to scale, the photo with its negative. The negative comes second, so that where it is cut off its upper part stays,
-  which is where the faces are. At least half of it can be seen, in a landscape story all of it. Upright photos in a post or square lie next to
-  their negative, on half-frame film, which is made for upright pictures.
-- **Print**: white paper, a thin black edge as from a filed-out negative carrier, title, film and address below like a caption.
-- **Full picture**: the only look with print on the photo, and only title and address.
+- **Film strip**: 35 mm film to scale, the photo and its negative. The photo comes first. Where the negative is cut off its upper part stays,
+  which is where the faces are; at least half of it can be seen. Upright photos in a post or square lie next to their negative, on half-frame
+  film, which is made for upright pictures.
+- On the edge of the film stands what its maker prints there: frame number and name of the film, small, spaced, amber on colour film.
+- On film without antihalation layer bright lights shine beyond the frame, as they do on real film.
+- Title and address lie on the table in plain black. The address is the whole watermark: the mark and `bestora.github.io/bromsilber`, in full and
+  in lower case, as it has to be typed. It says where to find the app and makes no claims. On by default, one switch turns it off.
+- **Print**: white paper, the black edge of a negative carrier filed out by hand, title, film and address below like a caption.
+- **Full picture**: only title and address, in white.
 - Long titles are set narrower first, as Archivo can, and only then smaller. They are never changed or cut off.
-- A story keeps everything that has to be read out of the top 250 and the bottom 340 pixels, where Instagram puts its own controls.
+- A story keeps title and address out of the top 250 and the bottom 340 pixels, where Instagram puts its own controls.
 
-`layout.test.ts` and `draw.test.ts` check all of this for every format, look and aspect ratio.
+`layout.test.ts` and `draw.test.ts` check this for every format, look and aspect ratio.
 
 ## Words
 
