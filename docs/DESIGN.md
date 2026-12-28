@@ -2,28 +2,34 @@
 
 ## Idea
 
-The interface is a **grey card**. Photographers judge exposure and colour against 18 % grey, so the whole app is that grey: neutral, calm, and the
-only honest surround for a picture. Colour belongs to the pictures and to the film boxes. The one thing people should remember is that everything
-they see is drawn from the physics: the bands on a film box are the real colours of its dyes, the cross-section in the emulsion lab is to scale,
-and zooming into a picture never stops at pixels but ends at single silver crystals.
+The interface is a **darkroom**: whatever is not a picture, film or a light table stays in the dark, neutral and calm, so that the photo and the film
+boxes are the only things that shine. The one thing people should remember is that everything they see is drawn from the physics: the bands on a film
+box are the real colours of its dyes, the cross-section in the emulsion lab is to scale, the pictures on the first page were developed by the app
+itself, and zooming into a picture never stops at pixels but ends at single silver crystals.
+
+Real things look real: a film box has a lid and a side and stands on a board, film has thickness and holes, the light table is brightest above its
+lamps. The interface around them is flat: no shadows, no gradients.
+
+There are two other lights. The **grey card** is the most honest surround for judging brightness and colour, because photographers judge both against
+18 % grey. The **safelight** is red and dark, for working at night.
 
 For photographers who shoot digital and love film. First job: turn a RAW file into a frame that looks exposed on real film, within a minute, on a phone or
 a desktop. Second job: let people build films that never existed. Third: get the result on paper in the right colours.
 
 ## Tokens (`styles/tokens.css`)
 
-| Token | Grey card (default) | Safelight |
-|---|---|---|
-| `--card` surround of the picture, app background | `#777777` | `#000000` |
-| `--panel` controls | `#8f8f8f` | `#140200` |
-| `--panel-raised` fields, menus, sheets | `#b4b4b4` | `#260500` |
-| `--groove` slider tracks, wells, dividers | `#5e5e5e` | `#3a0800` |
-| `--ink` text and icons | `#000000` | `#ff4a26` |
-| `--ink-soft` secondary text (only on panel and raised) | `#1f1f1f` | `#e53e1f` |
-| `--paper` light table, prints | `#f7f7f7` | `#ff4a26` |
-| `--film` colour of the loaded film's box, set at run time | from the film | `#ff4a26` |
-| `--film-ink` readable text on `--film` | black or white | `#000000` |
-| `--focus` | `#000000` with a 2 px `#ffffff` ring | `#ff9a80` |
+| Token | Dark (default) | Grey card | Safelight |
+|---|---|---|---|
+| `--card` surround of the picture, app background | `#141414` | `#777777` | `#000000` |
+| `--panel` controls | `#1f1f1f` | `#8f8f8f` | `#140200` |
+| `--panel-raised` fields, menus, sheets | `#363636` | `#b4b4b4` | `#260500` |
+| `--groove` slider tracks, wells, dividers | `#474747` | `#5e5e5e` | `#3a0800` |
+| `--ink` text and icons | `#f4f4f4` | `#000000` | `#ff4a26` |
+| `--ink-soft` secondary text (only on panel and raised) | `#b6b6b6` | `#1f1f1f` | `#e53e1f` |
+| `--paper` prints, `--table` the light table with its falloff | `#f7f7f7` | `#f7f7f7` | `#ff4a26` |
+| `--film` colour of the loaded film's box, set at run time | from the film | from the film | `#ff4a26` |
+| `--film-ink` readable text on `--film` | black or white | black or white | `#000000` |
+| `--focus` | `#ffffff` with a 2 px `#000000` ring | `#000000` with a 2 px `#ffffff` ring | `#ff9a80` |
 
 Greys are strictly neutral (R = G = B). The safelight theme turns the chrome red and dark for working at night; pictures keep their colours.
 No other accent colours. Errors use words and an icon, not only colour.
@@ -33,7 +39,7 @@ name of the current film; normal (`wdth 100`) for text; condensed (`wdth 80, wgh
 figures. Sizes: 12, 14, 16, 20, 28, 44 px. Sentence case everywhere. Capitals only where film has them: edge print and film codes.
 
 **Space and shape.** 4 px grid. Radius 2 px for controls, 0 for prints, boxes and panels, and the rounded rectangle of a film perforation (r = 25 % of the
-height) for toggles and frame selection. No shadows except under things that lie on the light table. No gradients except the ones in photographs.
+height) for toggles and frame selection. No shadows except under things that lie on the light table or stand on a board.
 Touch targets at least 44 px, on desktop at least 28 px high.
 
 **Motion.** Only in answer to an action, 120 to 200 ms. One special moment: when a photo is developed for the first time the picture comes up in the tray
@@ -65,7 +71,10 @@ Left aligned throughout. The panel is 340 px wide. The film strip shows perforat
 
 Other views: **Roll** (light table with all photos), **Film shelf** (inside the Film station: boxes on shelves; the names of the boards stay on top and lead to them), **Emulsion lab** (full screen).
 
-**Film box** (`FilmBox.vue`): drawn as SVG from the film's data. Front panel in the box colour, the ISO number huge and expanded, the name below, and
+**First page** (`EmptyTable.vue`): three strips of film lie across the light table, with pictures the app has developed on them (`tools/render/start.ts`);
+the words stand beside their cut ends. The strips being laid down is the only thing that moves.
+
+**Film box** (`FilmBox.vue`): drawn as SVG from the film's data, seen a little from above and from the right. Front panel in the box colour, the ISO number huge and expanded, the name below, and
 three bands whose colours are computed from the emulsion's dye spectra in white light and whose heights follow the maximum density of each layer.
 Black-and-white films get bands of grey that follow their characteristic curve. Works from 40 px (icon) to 400 px.
 

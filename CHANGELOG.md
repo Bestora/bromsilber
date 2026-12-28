@@ -6,6 +6,11 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Added
 
+* A dark room is now the usual surround: only pictures, film boxes and the light table shine. The grey card and the safelight are in the settings.
+* The first page shows what the app does: three strips of film with pictures it has developed itself.
+* Every film comes in the size it was mainly sold in: cinema film as Super 35, Verichrome Pan and Tri-X 320 as roll film, Ektapan as sheet film, films
+  for Super 8 as Super 8. Another size can still be chosen, and then it stays. Roll film and sheets have no holes, on the strip and in pictures for
+  Instagram.
 * 144 more films, 211 in all, fitted to the data sheets of their makers:
   * Slides: Kodachrome 25 and 200, Ektachrome 64, 100 (EPN), 100 Plus, 400X, P1600, E100G, E100VS, E200 and, for lamp light, 64T, 160T and 320T;
     Elite Chrome 100, Extra Color, 200 and 400; Fujifilm Velvia 100F, Provia 400F and 400X, Sensia 100, 200 and 400, T64 and 64T; Agfachrome RSX II
@@ -18,8 +23,8 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
     400; Foma Retropan and Fomapan R; ORWO UN 54 and N 75; Kodak's reversal films for the cinema.
   * Cinema: Kodak Vision, Vision2 and EXR, Fujifilm F and Eterna, and CineStill 800T and 50D made from Vision3.
   * Instant: Polaroid 600, 690, 669, 64T, 52, 53, 55, 664, 665, 667 and 72, two of them with their negatives.
-* The film shelf opens with a board of classics. Instant film and the films we invented have boards of their own, and the names on top lead
-  from board to board.
+* Film boxes have a lid and a side and stand on boards. The film shelf opens with a board of classics. Instant film and the films we invented have
+  boards of their own, and the names on top lead from board to board.
 * The edge of the film carries what is on real film: the maker's lettering, frame numbers, and the DX barcode on colour and black and white
   negatives. In the app and in the pictures for Instagram.
 * Pictures for Instagram stories and posts: film lying over your photo, one frame on a light table, a print with the edge of a filed-out
@@ -48,6 +53,7 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Fixed
 
+* A small photo shown larger than it is took minutes, because every single crystal was drawn. It takes less than a second now.
 * Gold 100 was far too grainy, and the skin of ProImage 100 too red: numbers of their data sheets were read wrongly.
 * Eleven ways to lose photos, edits or queued work: reloads during an import, a second tab, a closed database, sharing into the app.
 * Memory: the app keeps about half as much on the graphics processor, and says so when it runs out instead of showing a black picture.

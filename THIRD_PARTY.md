@@ -103,6 +103,9 @@ facts; this has not been checked by a lawyer.
   colour-science, BSD 3-Clause, © 2013 Colour Developers.
 - Grey wedge: computed.
 
+The pictures on the strips of film of the first page (`apps/web/src/components/roll/start/`) were developed by bromsilber from these scenes and from
+two camera files of [raw.pixls.us](https://raw.pixls.us), CC0 1.0: Samsung Galaxy S23 (mountains) and Google Pixel 8 Pro (lake).
+
 No camera RAW files are part of the repository.
 
 ## Methods from papers

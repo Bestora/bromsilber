@@ -13,7 +13,8 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
   HEIC in Safari: lamps, which a finished picture shows as plain white, get their brightness back, so that they glow on film as they should. Night
   photos in Ultra HDR bring it with them in their gain map, and then that is what is used.
 * **211 films.** 201 are fitted to the data sheets of their makers: Portra, Ektar, Gold, Superia, Kodachrome, Velvia, Ektachrome, Tri-X, HP5, APX,
-  Neopan, Optima, Centuria, Scala, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own.
+  Neopan, Optima, Centuria, Scala, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own. Each comes in
+  the size it was mainly sold in: 35 mm, roll film, sheets, Super 35, Super 8, instant.
 * **Build your own film.** The emulsion lab shows the film as a cross-section to scale. Change crystals, layers, dyes and chemistry,
   and see the result at once. Films are small JSON files that you can share.
 * **Zoom until you see the crystals.** The microscope shows the very crystals the picture is made of.
@@ -24,9 +25,11 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 
 ![Canon R5 on Portra 400, Galaxy S23 on Velvia 50, Pixel 8 Pro on Tri-X printed on fibre paper](docs/images/films.jpg)
 
+![The darkroom: a street at night on CineStill 800T](docs/images/app.jpg)
+
 ![The film shelf: 211 films on boards, from the classics to films we invented](docs/images/shelf.jpg)
 
-![The darkroom: a night scene on Nachtschicht 800T](docs/images/app.jpg)
+![The first page: strips of film with pictures the app has developed](docs/images/start.jpg)
 
 ![For Instagram: a story with film lying over the photo, an upright photo as one frame of film, and a print on white paper](docs/images/instagram.jpg)
 
@@ -58,7 +61,7 @@ Depending on the film, a 35 mm frame holds from 1.5 to over 300 billion crystals
 
 ![Tri-X through the microscope](docs/images/microscope.png)
 
-![The emulsion lab](docs/images/lab.png)
+![The emulsion lab](docs/images/lab.jpg)
 
 ## What to expect
 
