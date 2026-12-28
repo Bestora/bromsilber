@@ -8,9 +8,10 @@ import { addFiles, controls, expect, openSample, picture, settled, stage, start,
 import { dng, WEDGE_STOPS } from './files.ts'
 
 const FILMS = [
-  { name: 'Kodak Portra 400', kind: 'colour negative', monochrome: false },
-  { name: 'Fuji Velvia 50', kind: 'slide', monochrome: false },
-  { name: 'Ilford HP5 Plus', kind: 'black and white', monochrome: true },
+  { name: 'Kodak Portra 400', kind: 'colour negative', monochrome: false, cast: 12 },
+  // Slides keep the grey of their published curves, and that of Velvia 50 is cool (docs/PHYSICS.md, section 7).
+  { name: 'Fuji Velvia 50', kind: 'slide', monochrome: false, cast: 18 },
+  { name: 'Ilford HP5 Plus', kind: 'black and white', monochrome: true, cast: 3 },
 ]
 
 /** The middles of the neutral patches in the upper half of the test chart, then of the colour patches below. */
@@ -57,7 +58,7 @@ test.describe('@real', () => {
       for (let i = 1; i < brightness.length; i++) expect(brightness[i]!, `more light, never darker: ${table}`).toBeGreaterThanOrEqual(brightness[i - 1]! - 2)
       expect(brightness.at(-1)! - brightness[0]!, `from shadow to light: ${table}`).toBeGreaterThan(120)
       // Grain is averaged away; a cast that the eye sees at once is what fails here.
-      for (const rgb of wedge) expect.soft(colourCast(rgb), `neutral: ${table}`).toBeLessThanOrEqual(film.monochrome ? 3 : 12)
+      for (const rgb of wedge) expect.soft(colourCast(rgb), `neutral: ${table}`).toBeLessThanOrEqual(film.cast)
       // The last patch of the lower half is grey, the others are coloured.
       const coloured = chart.spots.slice(WEDGE.length, -1)
       if (film.monochrome) for (const rgb of coloured) expect(colourCast(rgb)).toBeLessThanOrEqual(3)

@@ -374,6 +374,19 @@ with the inverse of the film's own neutral curve, so greys are neutral at every 
 the character of the film stay visible.
 Then a tone curve in log exposure (contrast, black point, white point) gives display-linear light.
 
+**Slides** are not corrected. `profiled` shows them as they look on a light table of 5000 K, their clear parts being white; that is what a scanner
+with a profile made from an IT8 target shows. Their greys are therefore as neutral as the film itself, and most slide films are a little cool:
+
+| Status A at mid grey (R, G, B) | from the published curves | where the dyes look neutral | on the light table |
+|---|---|---|---|
+| Velvia 50 | 1.21, 1.14, 1.14 | 1.14, 1.17, 1.22 | b\* −5.0 |
+| Provia 100F | 1.15, 1.15, 1.15 | 1.13, 1.15, 1.23 | b\* −4.4 |
+| Ektachrome E100G | 1.15, 1.14, 1.05 | 1.09, 1.15, 1.22 | b\* −9.5 |
+| Kodachrome 64 | 1.45, 1.26, 1.15 | 1.38, 1.28, 1.27 | b\* −6.6 |
+
+The colours of the light table are not the cause: the "visual neutral" that Kodak and Agfa print next to the dyes comes out within a\* −3.0 to 1.9 and
+b\* −1.1 to 1.1 for every sheet that has one (`packages/engine/test/slides.test.ts`).
+
 **Lab machine** (the minilab scanner, colour negatives only). A lab scanner does not undo each film's curve: it balances the three channels for the
 film type and reads every negative with the same slope γ (`gamma` in `data/scanners`). With the neutral scale still matching the channels (greys stay
 grey), the picture's tones come from the green density d above the unexposed film:
