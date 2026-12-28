@@ -19,8 +19,8 @@ const smooth = (from: number, to: number, v: number) => {
   return u * u * (3 - 2 * u)
 }
 /**
- * How much a colour counts as warm, and as a leaf: 0 at white, and never both. Leaves are known by their hue in CIELAB, which hardly depends
- * on the light: 98 to 132° in 36 measured plants. Dry grass lies below 92°, most green paints and fabrics above 140°.
+ * How much a colour counts as warm, and how much as a leaf: 0 at white, together at most 1. Leaves are known by their hue in CIELAB, which
+ * hardly depends on the light: 98 to 132° in 36 measured plants. Dry grass lies below 92°, most green paints and fabrics above 140°.
  */
 function kindOf([x, y]: Xy, white: Xy): { warm: number; leaf: number } {
   const a = 500 * (Math.cbrt((x / y) * (white[1] / white[0])) - 1)
