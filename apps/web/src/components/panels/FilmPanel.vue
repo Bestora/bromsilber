@@ -16,7 +16,7 @@ import { recentFilms } from '../film/recent.ts'
 import SampleCanvas from '../film/SampleCanvas.vue'
 import { tryOns } from '../film/shelf.ts'
 import { boxDesign } from '../film/box.ts'
-import { crystalsOnFrame, grainGain, grainOf, traitsOf } from '../film/traits.ts'
+import { crystalsOnFrame, grainGain, grainOf, kindOf, traitsOf } from '../film/traits.ts'
 import { useFilmChoice } from '../film/useFilmChoice.ts'
 import { useSamples } from '../film/useSamples.ts'
 import UiButton from '../ui/UiButton.vue'
@@ -47,7 +47,7 @@ const FORMAT_GROUPS: { key: string; formats: FilmFormat[] }[] = [
   { key: 'medium', formats: ['645', '6x6', '6x7', '6x9'] },
   { key: 'large', formats: ['4x5', '8x10'] },
   { key: 'cine', formats: ['super-35', 'super-16', 'super-8'] },
-  { key: 'instant', formats: ['instax-mini'] },
+  { key: 'instant', formats: ['polaroid', 'pack-film', 'instax-mini'] },
 ]
 const formatGroups = computed(() =>
   FORMAT_GROUPS.map(g => ({ label: t(`film.formatGroup.${g.key}`), options: g.formats.map(value => ({ value, label: t(`film.format.${value}`) })) })))
@@ -152,7 +152,7 @@ const recent = computed(() =>
         </button>
         <div class="words">
           <p class="name t-box">{{ plainName(film.name) }}</p>
-          <p>{{ t('film.details.kindAt', { kind: t(`film.kind.${film.kind}`), iso: film.iso }) }}</p>
+          <p>{{ t('film.details.kindAt', { kind: t(`film.kind.${kindOf(film)}`), iso: film.iso }) }}</p>
           <p class="soft">{{ t(film.balanceKelvin >= 4500 ? 'film.details.daylight' : 'film.details.tungsten', { kelvin: film.balanceKelvin }) }}</p>
           <p v-if="!darkroom.recipe" class="soft">{{ t('film.panel.forNewPhotos') }}</p>
         </div>

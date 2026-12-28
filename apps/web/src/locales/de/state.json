@@ -3,7 +3,7 @@
     "error": {
       "noWebgpu": "Dieser Browser kann die Filmsimulation nicht ausführen, weil WebGPU fehlt. Nimm ein aktuelles Chrome, Edge, Safari oder Firefox und prüfe, ob die Hardwarebeschleunigung eingeschaltet ist.",
       "noAdapter": "Kein nutzbarer Grafikprozessor gefunden. Schalte in den Browser-Einstellungen die Hardwarebeschleunigung ein und lade die Seite neu.",
-      "unsupportedFile": "{name} ist kein Bild, das sich öffnen lässt. Nimm eine RAW-Datei, JPEG, PNG oder WebP.",
+      "unsupportedFile": "{name} ist kein Bild, das sich öffnen lässt. Nimm eine RAW-Datei, DNG, JPEG, PNG, TIFF oder WebP.",
       "memory": "Dafür reicht der Grafikspeicher nicht. Schließe andere Tabs und Apps oder exportiere kleiner.",
       "lost": "Der Grafikprozessor hat ausgesetzt und wurde neu gestartet. Versuch es noch einmal.",
       "lostForGood": "Der Grafikprozessor setzt immer wieder aus. Lade die Seite neu oder starte den Browser neu.",
@@ -28,7 +28,8 @@
       "correction": "Eine in der Datei gespeicherte Objektiv- oder Sensorkorrektur wird nicht angewendet.",
       "crop": "Der in der Datei gespeicherte Beschnitt ist fehlerhaft und wurde ignoriert.",
       "other": "Der Decoder konnte nicht alles aus dieser Datei verwenden.",
-      "distortion": "Die in der Datei gespeicherte Objektivkorrektur wird nicht angewendet; gerade Linien am Rand können leicht gebogen sein."
+      "distortion": "Die in der Datei gespeicherte Objektivkorrektur wird nicht angewendet; gerade Linien am Rand können leicht gebogen sein.",
+      "standInProfile": "Diese Datei sagt nicht, welche Farben ihr Sensor sieht; verwendet werden die eines ähnlichen Handysensors. Die Farben sind nur ungefähr."
     },
     "notice": {
       "twinOne": "{name} wurde weggelassen, weil die RAW-Datei dabei ist.",

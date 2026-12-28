@@ -3,7 +3,7 @@
     "error": {
       "noWebgpu": "This browser cannot run the film simulation because WebGPU is not available. Use a current Chrome, Edge, Safari or Firefox and check that hardware acceleration is on.",
       "noAdapter": "No usable graphics processor was found. Check that hardware acceleration is switched on in the browser settings, then reload.",
-      "unsupportedFile": "{name} is not a picture that can be opened. Use a RAW file, JPEG, PNG or WebP.",
+      "unsupportedFile": "{name} is not a picture that can be opened. Use a RAW, DNG, JPEG, PNG, TIFF or WebP file.",
       "memory": "There is not enough graphics memory for this. Close other tabs and apps, or export a smaller size.",
       "lost": "The graphics processor stopped responding. It was restarted; try again.",
       "lostForGood": "The graphics processor keeps stopping. Reload the page or restart the browser.",
@@ -28,7 +28,8 @@
       "correction": "A lens or sensor correction stored in this file is not applied.",
       "crop": "The crop stored in this file is wrong and was ignored.",
       "other": "The decoder could not use everything in this file.",
-      "distortion": "The lens correction stored in this file is not applied, so straight lines near the edges may be slightly bent."
+      "distortion": "The lens correction stored in this file is not applied, so straight lines near the edges may be slightly bent.",
+      "standInProfile": "This file does not say what colours its sensor sees, so those of a similar phone sensor are used. Colours are approximate."
     },
     "notice": {
       "twinOne": "{name} was left out because its RAW file is here.",

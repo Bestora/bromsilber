@@ -36,8 +36,21 @@ function outside(e: Event) {
   if (!root.value?.contains(e.target as Node)) close(false)
 }
 
+/* Android's back gesture closes dialogs by itself, but not a list like this one: without a watcher it leaves the view. */
+type Watcher = { onclose: (() => void) | null; destroy(): void }
+let watcher: Watcher | undefined
+
+function watchBack() {
+  const CloseWatcher = (globalThis as { CloseWatcher?: new () => Watcher }).CloseWatcher
+  watcher?.destroy()
+  watcher = CloseWatcher && new CloseWatcher()
+  if (watcher) watcher.onclose = () => close(true)
+}
+
 async function show(at: 'current' | 'first' | 'last' = 'current') {
   open.value = true
+  // Now, while the tap still counts: only then does Back close this list and nothing under it.
+  watchBack()
   document.addEventListener('pointerdown', outside, true)
   await nextTick()
   place()
@@ -62,6 +75,8 @@ function place() {
 const dismiss = () => close(false)
 
 function unlisten() {
+  watcher?.destroy()
+  watcher = undefined
   document.removeEventListener('pointerdown', outside, true)
   window.removeEventListener('resize', dismiss)
 }

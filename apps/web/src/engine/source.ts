@@ -16,7 +16,12 @@ import type { FrameSettings } from '@bromsilber/engine/types/recipe'
 const WHOLE: FrameSettings = { format: '35mm' }
 
 /** A sample scene file of `public/scenes`: scene light in floating point, no camera file (format in its README). */
-export const isScene = async (file: Blob): Promise<boolean> => (await file.slice(0, 4).text()) === 'BSCN'
+export const isScene = (file: Blob): Promise<boolean> =>
+  file.slice(0, 4).text().then(
+    (magic) => magic === 'BSCN',
+    // A file that cannot be read: the decoder is asked next and says so.
+    () => false,
+  )
 
 /** The source itself, small: camera RGB averaged over blocks, upright and cropped. */
 export function shrinkSource(source: SourceImage, maxSide: number, frame: FrameSettings = WHOLE): SourceImage {
@@ -27,6 +32,8 @@ export function shrinkSource(source: SourceImage, maxSide: number, frame: FrameS
     width, height, layout: 'rgb', data: rgb,
     black: [0, 0, 0, 0], white: [1, 1, 1, 1],
     color: source.color, midGrey: source.midGrey, orientation: 1, exif: source.exif,
+    // Still a finished picture whose lamps have to be put back (source/lamps.ts), and already restored by the averaging.
+    finished: source.finished, headroom: source.headroom, lampsAsShown: source.lampsAsShown, highlightsRestored: true,
   }
 }
 

@@ -46,7 +46,8 @@ MIT licence (CIE tables stay CC BY-SA 4.0, see `THIRD_PARTY.md`).
    node tools/datasheets/validate.mjs <id>
    python3 tools/datasheets/plot.py <id> plot.png
    ```
-3. In `tools/fit/catalogue.ts` give the box its colours, and an estimate in `RMS_ESTIMATES` if no granularity is published.
+3. In `tools/fit/catalogue.ts` give the box its colours, and an estimate in `RMS_ESTIMATES` if no granularity is published. If you have a
+   source for what is printed along the film's edge, or for its DX number, add them to `EDGE_TEXT` and `DX_NUMBERS` there.
 4. Fit the crystal model: `node tools/fit/fit-all.ts <id>`. It writes `data/films/<id>.json` and the film list, and prints how
    far the simulation is from the datasheet. Do not edit the fitted file by hand.
 5. Add a German description under `about.films.<id>` in `apps/web/src/locales/de/data.json`.

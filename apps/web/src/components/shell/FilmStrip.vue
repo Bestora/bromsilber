@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import type { Photo } from '../../contracts.ts'
 import UiIcon from '../ui/UiIcon.vue'
-import { edgeText, stripColours, stripStep } from './filmStrip.ts'
+import { blankPieces, edgeText, stripColours, stripStep } from './filmStrip.ts'
 import StripFrame from './StripFrame.vue'
 
 const props = defineProps<{ photos: Photo[]; currentId?: string; film?: FilmStock }>()
@@ -14,9 +14,11 @@ const { t } = useI18n()
 
 const frames = computed(() => [...props.photos].sort((a, b) => a.frame - b.frame || a.addedAt - b.addedAt))
 const lettering = computed(() => edgeText(props.film))
+const dx = computed(() => props.film?.packaging?.dx)
 const colours = computed(() => stripColours(props.film?.kind))
 /* Unexposed film runs on to the end of the window: one frame holds the add button, the rest are blank. */
-const blanks = computed(() => Math.max(3, 8 - frames.value.length))
+const size = ref({ width: 0, piece: 0 })
+const blanks = computed(() => blankPieces(frames.value.length, size.value.width, size.value.piece))
 
 /* One stop in the tab order; arrows move along the strip. */
 const focusAt = ref(0)
@@ -40,6 +42,8 @@ watch(
 let wasHidden = true
 const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => {
   const hidden = !scroller.value?.clientWidth
+  // Not offsetWidth: it rounds a piece of 95.53 px up to 96, which over a wide window leaves the last pixels bare.
+  size.value = { width: scroller.value?.clientWidth ?? 0, piece: scroller.value?.querySelector('li')?.getBoundingClientRect().width ?? 0 }
   if (wasHidden && !hidden && currentIndex.value >= 0) reveal(buttons()[currentIndex.value])
   wasHidden = hidden
 })
@@ -90,6 +94,7 @@ function name(photo: Photo): string {
               :frame="photo.frame"
               :image="photo.thumbnailUrl"
               :lettering="i % 2 === 0 ? lettering : ''"
+              :dx="dx"
               :developed="photo.developed"
               :busy="photo.status === 'decoding' || photo.status === 'developing' || photo.status === 'queued'"
               :progress="photo.progress"

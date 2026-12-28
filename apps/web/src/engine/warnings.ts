@@ -8,6 +8,7 @@ const PATTERNS: [RegExp, PhotoWarning][] = [
   [/no colour profile for this camera/i, 'noProfile'],
   [/colour profile in this file is broken/i, 'brokenProfile'],
   [/colour profile of this picture cannot be read/i, 'pictureProfile'],
+  [/matrices in this file are only those of sRGB/i, 'standInProfile'],
   [/file is incomplete/i, 'incomplete'],
   [/irregular data/i, 'irregular'],
   [/shading correction|GainMap/i, 'shading'],

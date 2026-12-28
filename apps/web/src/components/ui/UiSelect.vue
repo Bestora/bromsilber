@@ -55,6 +55,8 @@ select {
   border: 0;
   border-radius: var(--radius);
   background: var(--panel-raised);
+  /* As in UiField: below 16 px iOS zooms into the field and stays there */
+  font-size: var(--text-16);
   text-overflow: ellipsis;
   cursor: pointer;
 }

@@ -45,23 +45,26 @@
       "infrared": "Zeichnet Licht auf, das das Auge nicht sieht"
     },
     "shelfName": {
+      "classic": "Klassiker",
       "negative": "Farbnegativ",
       "slide": "Dia",
       "bw": "Schwarzweiß",
       "cinema": "Kino",
-      "special": "Besonderes",
+      "instant": "Sofortbild",
+      "special": "Von uns erfunden",
       "own": "Deine Filme"
     },
     "kind": {
       "color-negative": "Farbnegativfilm",
       "color-reversal": "Farbdiafilm",
+      "instant": "Sofortbildfilm",
       "bw-negative": "Schwarzweiß-Negativfilm",
       "bw-reversal": "Schwarzweiß-Diafilm"
     },
     "undo": "{name} einlegen",
     "toast": {
       "loaded": "{name} eingelegt",
-      "undo": "Zurück",
+      "undo": "Rückgängig",
       "nextPhotos": "{name} ist für deine nächsten Fotos eingelegt",
       "imported": "{name} steht in deinem Regal",
       "deleted": "{name} gelöscht",
@@ -115,7 +118,9 @@
       "super-35": "Super 35",
       "super-16": "Super 16",
       "super-8": "Super 8",
-      "instax-mini": "Instax Mini"
+      "instax-mini": "Instax Mini",
+      "polaroid": "Polaroid 8×8 cm",
+      "pack-film": "Trennbildfilm 7×9,5 cm"
     },
     "details": {
       "title": "Über den Film",

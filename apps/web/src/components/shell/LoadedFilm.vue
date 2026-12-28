@@ -3,6 +3,7 @@
 import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import FilmBox from '../film/FilmBox.vue'
+import { kindOf } from '../film/traits.ts'
 import UiIcon from '../ui/UiIcon.vue'
 
 defineProps<{ film: FilmStock }>()
@@ -15,7 +16,7 @@ const { t } = useI18n()
     <FilmBox class="box" :film="film" :width="40" label="" />
     <span class="words">
       <span class="name t-box">{{ film.name }}</span>
-      <span class="kind t-tight">{{ t(`shell.film.kind.${film.kind}`) }}, ISO {{ film.iso }}</span>
+      <span class="kind t-tight">{{ t(`shell.film.kind.${kindOf(film)}`) }}, ISO {{ film.iso }}</span>
     </span>
     <UiIcon name="chevron-right" />
   </button>

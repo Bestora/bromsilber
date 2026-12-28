@@ -7,7 +7,12 @@ import UiIcon from '@/components/ui/UiIcon.vue'
 import type { LabServices, Scene } from './services.ts'
 import { useLatest } from './useLatest.ts'
 
-const props = defineProps<{ film: FilmStock; services: LabServices }>()
+const props = defineProps<{
+  film: FilmStock
+  services: LabServices
+  /** Why the film could not exist like this. The picture of such a film may be blank or wrong, so it says why. */
+  problem?: string
+}>()
 const scene = defineModel<Scene>('scene', { required: true })
 const { t } = useI18n()
 
@@ -42,7 +47,8 @@ const scenes = computed<Scene[]>(() => ['portrait', 'night', 'landscape', 'chart
   <figure class="test">
     <div class="frame" :class="{ waiting: !shown }">
       <canvas ref="canvas" role="img" :aria-label="t('lab.picture.alt', { film: film.name, scene: t(`lab.scene.${scene}`) })" />
-      <p v-if="error" class="error" role="alert"><UiIcon name="warning" />{{ t('lab.picture.failed', { reason: error }) }}</p>
+      <p v-if="problem" class="error"><UiIcon name="warning" />{{ t('lab.picture.impossible', { reason: problem }) }}</p>
+      <p v-else-if="error" class="error" role="alert"><UiIcon name="warning" />{{ t('lab.picture.failed', { reason: error }) }}</p>
       <span v-else class="busy" role="status">{{ busy ? t('lab.picture.developing') : '' }}</span>
     </div>
     <div class="scenes" role="group" :aria-label="t('lab.picture.scene')">

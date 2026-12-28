@@ -15,7 +15,9 @@ Object.assign(window, {
     const plan = planShare(job.format, job.look, photo.width / photo.height, { title: job.text.title, watermark: job.watermark })
     const canvas = Object.assign(document.createElement('canvas'), { width: plan.width, height: plan.height })
     const glow = job.glow && plan.look === 'frame' ? glowOf(photo, (GLOW_REACH * plan.film!.scale) / Math.max(plan.image.width, plan.image.height)) : undefined
-    drawShare(canvas.getContext('2d')!, plan, { photo, grain: grain(), glow }, job.text, film(job.filmId).kind.startsWith('bw'))
+    const stock = film(job.filmId)
+    const text = { edge: stock.packaging?.edgeText, dx: stock.packaging?.dx, ...job.text }
+    drawShare(canvas.getContext('2d')!, plan, { photo, grain: grain(), glow }, text, stock.kind.startsWith('bw'))
     document.body.replaceChildren(canvas)
     return canvas.toDataURL('image/jpeg', 0.94)
   },

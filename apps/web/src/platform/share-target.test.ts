@@ -32,11 +32,14 @@ describe('share target', () => {
     expect(answer.status).toBe(303)
     expect(answer.headers.get('location')).toBe(`${SCOPE}?share-target=ok`)
 
-    const files = await takeSharedFiles(cache)
+    const { files, forget } = await takeSharedFiles(cache)
     expect(files.map(f => f.name)).toEqual(['Ärger 1.CR3', 'b.dng'])
     expect(files[0].type).toBe('image/x-canon-cr3')
     expect(await files[0].text()).toBe('one')
-    expect(await takeSharedFiles(cache)).toEqual([])
+    // A reload before they are stored finds them again.
+    expect((await takeSharedFiles(cache)).files).toHaveLength(2)
+    await forget()
+    expect((await takeSharedFiles(cache)).files).toEqual([])
   })
 
   it('says so when only a link was shared', async () => {

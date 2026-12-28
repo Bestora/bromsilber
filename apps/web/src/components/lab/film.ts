@@ -209,7 +209,8 @@ export function addLayer(film: FilmStock, at: number, label: string): FilmStock 
     id: `layer-${Date.now().toString(36)}-${lane}`,
     label,
     lane,
-    thickness: 3,
+    // As thick as the layer whose crystals it copies: they fitted there, so they fit here.
+    thickness: neighbour?.thicknessUm ?? 3,
     sees: silver ? 'panchromatic' : seen[lane],
     dye: dyes.find(d => !taken.has(dyeById(d).name)) ?? dyes[0],
     crystals: neighbour ? clone(neighbour.crystals) : [population('Medium', { diameter: 0.7, coverage: 1.2, density: 1.4 })],
@@ -218,7 +219,11 @@ export function addLayer(film: FilmStock, at: number, label: string): FilmStock 
   if (ratio && !silver) added.image.couplerRatio = ratio
   const emulsions = [...film.emulsions]
   emulsions.splice(at, 0, added)
-  const next = { ...film, emulsions }
+  // Films fitted to a datasheet leave the chemistry of their unused lanes at zero: the new layer develops like its neighbour.
+  const from = neighbour?.lane ?? 0
+  const like = (v: Vec4) => v.map((x, i) => (i === lane ? v[from] : x)) as Vec4
+  const process = { ...film.process, completion: like(film.process.completion), fog: like(film.process.fog) }
+  const next = { ...film, emulsions, process }
   return withAntihalation(next, film.halation.layer, film.halation.transmittance)
 }
 
@@ -238,6 +243,19 @@ export function moveLayer(film: FilmStock, from: number, to: number): FilmStock 
 }
 
 export const THICKNESS = { min: 0.8, max: 16 }
+
+/**
+ * Ranges of the controls that films of the shelf come close to: they must hold every film's value, or the first touch
+ * throws it down to the end of the slider.
+ */
+export const RANGES = {
+  efficiencyPercent: { min: 0.1, max: 60 },
+  aspect: { min: 1, max: 30 },
+  inhibition: { min: 0, max: 4 },
+  diffusionUm: { min: 0, max: 200 },
+  completion: { min: 0.25, max: 8 },
+  minutes: { min: 0.25, max: 30 },
+}
 
 /**
  * Change a layer's thickness. With `packed` the emulsion keeps its crystals per volume, so a thicker layer holds more of them

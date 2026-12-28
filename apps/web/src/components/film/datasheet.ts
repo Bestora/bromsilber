@@ -30,13 +30,13 @@ export type Estimate = 'curves' | 'sensitivity' | 'sensitivityBorrowed' | 'dyes'
 /** What of the simulated film does not come from its datasheet. Follows the rules of the fit (engine/film/fit.ts). */
 export function estimatesOf(sheet: Datasheet): Estimate[] {
   const quality: Record<string, string | undefined> = sheet.quality ?? {}
-  const colour = sheet.kind !== 'bw-negative'
+  const colour = !sheet.kind.startsWith('bw')
   const dyes = sheet.dyeDensity
   const list: Estimate[] = []
   if (quality.curves === 'estimated') list.push('curves')
   if (!colour && !sheet.spectralSensitivity?.pan) list.push('sensitivityBorrowed')
   else if (quality.spectralSensitivity === 'estimated') list.push('sensitivity')
-  if (colour && !(dyes?.cyan && dyes.magenta && dyes.yellow)) list.push('dyes')
+  if (colour && (quality.dyeDensity === 'estimated' || !(dyes?.cyan && dyes.magenta && dyes.yellow))) list.push('dyes')
   if (sheet.granularity?.rms == null) list.push(sheet.granularity?.printGrainIndex ? 'grainIndex' : 'grain')
   else if (quality.granularity === 'estimated') list.push('grain')
   // No manufacturer publishes these.

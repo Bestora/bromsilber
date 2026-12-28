@@ -84,7 +84,13 @@ and a little into the film around every hole.
   story, with its perforations where Instagram has its controls. On film without antihalation layer bright lights shine beyond the frame.
 - **Print**: white paper, the black edge of a negative carrier filed out by hand, title, film and address below like a caption.
 - **Photo only**: only title and address, in white.
-- Everything written on film is print along its edge, amber on colour film: the title, the name of the film, the frame number, and the address.
+- Everything written on film is print along its edge, amber on colour film, white on black and white: the title, the name of the film, the frame
+  numbers, and the address.
+- The edge is that of the real film: its own lettering ("KODAK 400TX", "FUJI RVP50"; our name where no source shows it), in the maker's manner
+  as far as Archivo goes, "12" and "▸12A" every half frame, and on negative film behind each number the DX barcode with the film's number,
+  correctly encoded. Films without a known number or without that barcode (slide, motion picture, instant, our own designs) get the numbers alone. The barcode is factory
+  print: it may run into the parts of a story that Instagram covers. The same holds for the strip at the bottom of the app.
+- On the light table, title and name stand on the upper edge of a sideways frame, numbers, barcode and address on the lower one.
 - The address is the whole watermark: the mark and `bestora.github.io/bromsilber`, in full and in lower case, as it has to be typed. It says where
   to find the app and makes no claims. On by default, one switch turns it off.
 - Long titles are set narrower first, as Archivo can, and only then smaller. They are never changed or cut off.

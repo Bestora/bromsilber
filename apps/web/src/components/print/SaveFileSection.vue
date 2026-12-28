@@ -126,7 +126,7 @@ onBeforeUnmount(() => abort?.abort())
       <UiSelect v-model="file.dpi" :label="t('paper-station.file.dpi')" :options="resolutions" />
     </UiPanel>
 
-    <div ref="result" class="result">
+    <div ref="result" class="result" data-stick>
       <p v-if="source.photo.value" class="name">{{ name }}</p>
       <p v-if="printed">{{ printed }}</p>
       <p v-if="bytes">{{ t('paper-station.file.about', { bytes }) }}</p>
@@ -166,6 +166,15 @@ onBeforeUnmount(() => abort?.abort())
   padding: var(--s3) var(--s4) var(--s4);
   border-top: 2px solid var(--groove);
   font-variant-numeric: tabular-nums;
+}
+/* As on paper: on a tall screen the button that saves stays in reach while the settings scroll. */
+@media (min-width: 960px) and (min-height: 640px) {
+  .result {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--panel);
+  }
 }
 .name {
   font-weight: 700;

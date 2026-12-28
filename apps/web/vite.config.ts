@@ -9,13 +9,14 @@ const base = `/${process.env.BASE_PATH ?? ''}/`.replace(/\/{2,}/g, '/')
 
 export default defineConfig({
   base,
-  plugins: [vue(), headTags(), VitePWA(pwaOptions(base))],
+  plugins: [vue(), headTags(process.env.SITE_URL), VitePWA(pwaOptions(base))],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   worker: { format: 'es' },
   build: { target: 'es2023' },
   server: {
     // Several tools share one dev server: reload by hand instead of pushing updates.
     hmr: process.env.NO_HMR ? false : undefined,
-    fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))] },
+    // SHARED_MODULES: working copies that share one node_modules folder outside of their own.
+    fs: { allow: [fileURLToPath(new URL('../..', import.meta.url))], strict: !process.env.SHARED_MODULES },
   },
 })

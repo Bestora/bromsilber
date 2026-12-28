@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** One 38 mm piece of film: base with perforations, the frame, and what the edge says beside it. All units are mm. */
 import { computed, ref, watch } from 'vue'
-import { edgeNumbers, FILM, GATE, SEGMENT_MM, SEGMENT_PATH } from './filmStrip.ts'
+import { bars, DX_MODULE_MM, DX_MODULES, dxCode, edgeNumbers, edgeType, FILM, GATE, SEGMENT_MM, SEGMENT_PATH } from './filmStrip.ts'
 
 const props = defineProps<{
   /** Missing on the unexposed pieces at the end of the strip. */
@@ -9,6 +9,8 @@ const props = defineProps<{
   image?: string
   /** Edge lettering above this frame, empty on the frames in between. */
   lettering?: string
+  /** DX number of the film: a barcode follows each frame number. */
+  dx?: string
   developed?: boolean
   busy?: boolean
   /** 0..1 */
@@ -17,6 +19,23 @@ const props = defineProps<{
 }>()
 
 const numbers = computed(() => (props.frame === undefined ? undefined : edgeNumbers(props.frame)))
+const type = computed(() => edgeType(props.lettering ?? ''))
+
+/* The clock track beside the perforations, the data track along the very edge: one path for both codes of a frame. */
+const TRACKS = { clock: 33.1, data: 34, height: 0.9 }
+/* Half a frame is 19 mm; the barcode takes the end of it, the number the rest. */
+const CODES = [0, 19].map(start => start + 19 - DX_MODULES * DX_MODULE_MM)
+const barcode = computed(() =>
+  [false, true]
+    .flatMap((half, i) => {
+      const code = props.frame === undefined ? undefined : dxCode(props.dx, props.frame, half)
+      if (!code) return []
+      return (['clock', 'data'] as const).flatMap(track =>
+        bars(code[track]).map(([at, long]) => `M${(CODES[i]! + at * DX_MODULE_MM).toFixed(2)} ${TRACKS[track]}h${(long * DX_MODULE_MM).toFixed(2)}v${TRACKS.height}h${(-long * DX_MODULE_MM).toFixed(2)}z`),
+      )
+    })
+    .join(''),
+)
 
 /* A camera held upright leaves a sideways picture on the film, as on any contact sheet. */
 const upright = ref(false)
@@ -50,11 +69,12 @@ const placed = computed(() =>
     <!-- not developed yet: darker, without taking on the colour of the base -->
     <rect v-if="image && !developed" class="latent" :x="GATE.x" :y="GATE.y" :width="GATE.width" :height="GATE.height" />
     <g class="print">
-      <text v-if="lettering" x="7" y="1.86">{{ lettering }}</text>
+      <text v-if="lettering" x="7" y="1.86" :style="{ fontWeight: type.weight, fontStretch: type.stretch, letterSpacing: `${type.spacing * 2.5}px` }">{{ lettering }}</text>
       <template v-if="numbers">
-        <path d="M1.2 33.25l1.7 0.8l-1.7 0.8z M20.2 33.25l1.7 0.8l-1.7 0.8z" />
-        <text x="3.7" y="34.88">{{ numbers[0] }}</text>
-        <text x="22.7" y="34.88">{{ numbers[1] }}</text>
+        <text class="number" x="2.9" y="34.88">{{ numbers[0] }}</text>
+        <path d="M19.2 33.5l1.2 0.65l-1.2 0.65z" />
+        <text class="half" x="22.8" y="34.8">{{ numbers[1] }}</text>
+        <path v-if="barcode" class="dx" :d="barcode" />
       </template>
     </g>
     <g v-if="busy" class="wind">
@@ -94,6 +114,14 @@ const placed = computed(() =>
   font-stretch: var(--condensed);
   letter-spacing: 0.12px;
   font-variant-numeric: tabular-nums;
+}
+.number,
+.half {
+  text-anchor: middle;
+}
+/* Half numbers are printed smaller than full ones. */
+.half {
+  font-size: 2.1px;
 }
 .track {
   fill: rgb(0 0 0 / 0.65);

@@ -65,6 +65,9 @@ under the MIT licence, and pictures developed with it are not copies of the tabl
   that project's data (https://github.com/JanLohse/spectral_film_lut), MIT licence, © 2026 Jan Lohse: in most of them all the
   curves, in a few only single facts (usedFor says which). Films and papers made from them contain those numbers.
 - data/developers/ holds published development times next to our own estimates.
+- Most DX numbers in the films (DX_NUMBERS in tools/fit/catalogue.ts) are single facts looked up in
+  The Big Film Database (https://github.com/merinorus/Open-source-film-database),
+  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); changed: written as the two parts of the number.
 - data/printers/ holds facts about printers, with sources. No profiles or drivers are included.
 
 ## Other spectra

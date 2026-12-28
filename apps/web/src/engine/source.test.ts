@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { sourceColorFromSpace } from '@bromsilber/engine/color/camera'
+import { suggestLamps } from '@bromsilber/engine/source/lamps'
 import type { SourceImage } from '@bromsilber/engine/types/image'
-import { renderNeutral, shrinkSource } from './source.ts'
+import { isScene, renderNeutral, shrinkSource } from './source.ts'
 
 /** An even linear picture of 18 % grey. */
 const grey = (width = 8, height = 4): SourceImage => ({
@@ -10,11 +11,30 @@ const grey = (width = 8, height = 4): SourceImage => ({
 })
 
 describe('source', () => {
+  // The decoder is asked next, and it says what is wrong; a browser's own error would end up as "unknown".
+  it('takes a file that cannot be read for no scene', async () => {
+    const gone = { slice: () => ({ text: () => Promise.reject(new DOMException('gone', 'NotReadableError')) }) } as unknown as Blob
+    expect(await isScene(gone)).toBe(false)
+    expect(await isScene(new Blob(['BSCN....']))).toBe(true)
+  })
+
   it('shrinks to camera RGB with the same colour description', () => {
     const small = shrinkSource(grey(64, 32), 16)
     expect([small.width, small.height]).toEqual([16, 8])
     expect(small.data[0]).toBeCloseTo(0.181, 2)
     expect(small.midGrey).toBe(0.18)
+  })
+
+  it('keeps a finished picture finished, so that its lamps glow in test pictures of it too', () => {
+    const night = grey(64, 32)
+    night.data.fill(0.01)
+    for (let y = 8; y < 12; y++) night.data.fill(1, 3 * (y * 64 + 8), 3 * (y * 64 + 12))
+    night.finished = true
+    const small = shrinkSource(night, 32)
+    expect(suggestLamps(small)).toBe(suggestLamps(night))
+    expect(suggestLamps(small)).toBeGreaterThan(0)
+    // Camera files stay camera files.
+    expect(suggestLamps(shrinkSource(grey(), 4))).toBeUndefined()
   })
 
   it('renders a grey card grey, brighter with exposure', () => {

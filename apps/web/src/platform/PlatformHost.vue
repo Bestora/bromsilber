@@ -19,7 +19,7 @@ import { chooseNotice } from './notice.ts'
 import PlatformNotices from './PlatformNotices.vue'
 import { routeIncoming } from './route.ts'
 import { registerServiceWorker, useUpdate } from './update.ts'
-import { keepAwake } from './wake-lock.ts'
+import { busyWorking, keepAwake } from './wake-lock.ts'
 
 const roll = useRoll()
 const library = useLibrary()
@@ -46,7 +46,8 @@ watch(developing, busy => {
 /* ---- update and install ---- */
 const notice = computed(() => chooseNotice({
   needRefresh: update.needRefresh.value,
-  developing: developing.value,
+  // Also an export or a print outside the queue: a reload would lose it just the same.
+  developing: developing.value || busyWorking.value,
   installWay: install.way.value,
   installSnoozed: install.snoozed.value,
   photos: roll.photos.length,

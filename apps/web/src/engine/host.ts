@@ -202,7 +202,7 @@ export function createHost(deps: HostDeps): Handlers {
         current = { photoId, source, suggestedEv }
         stale = true
         if (testLoaded?.startsWith('current ')) testLoaded = undefined
-        return { width, height, suggestedEv, suggestedLamps: loaded.suggestedLamps, exif: source.exif, warnings: source.warnings }
+        return { width, height, suggestedEv, suggestedLamps: loaded.suggestedLamps, heldStops: loaded.heldStops, exif: source.exif, warnings: source.warnings }
       })
     },
 

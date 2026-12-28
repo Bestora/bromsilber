@@ -8,7 +8,7 @@ const TEXT = {
   },
   de: {
     file: 'Datei', open: 'Öffnen…', edit: 'Bearbeiten', undo: 'Rückgängig', redo: 'Wiederholen', view: 'Ansicht', roll: 'Rolle',
-    film: 'Film', expose: 'Belichten', develop: 'Entwickeln', print: 'Abzug', paper: 'Papier', lab: 'Emulsionslabor',
+    film: 'Film', expose: 'Belichtung', develop: 'Entwicklung', print: 'Abzug', paper: 'Papier', lab: 'Emulsionslabor',
     safelight: 'Dunkelkammerlicht', help: 'Hilfe', website: 'Projektseite',
   },
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cropped, planShare, SHARE_SIZE, STORY_COVERED, type Place, type Rect, type ShareFormat, type SharePlan } from './layout.ts'
+import { cropped, dragged, EDGE, planShare, SHARE_SIZE, STORY_COVERED, type Place, type Rect, type ShareFormat, type SharePlan } from './layout.ts'
 import { restore } from './state.ts'
 
 const formats = Object.keys(SHARE_SIZE) as ShareFormat[]
@@ -35,6 +35,40 @@ describe('film over the photo', () => {
     expect(at(0).x + at(0).width / 2).toBeCloseTo(540)
     expect(planShare('square', 'full', 0.75, signed, 1).image.y).toBeCloseTo(1080 - 1440)
     expect([cropped('story', 'film', 1.5), cropped('story', 'film', 9 / 16), cropped('story', 'frame', 1.5), cropped('post', 'full', 0.8)]).toEqual([true, false, false, false])
+  })
+
+  it('follows a finger that drags the photo', () => {
+    const at = (shift: number) => planShare('story', 'film', 1.5, signed, shift).image
+    // The photo moves exactly as far as the finger.
+    expect(at(dragged('story', 1.5, 0, 90, 40)).x - at(0).x).toBeCloseTo(90, 0)
+    // To the nearest percent of 1800 pixels that can move.
+    expect(Math.abs(at(dragged('story', 1.5, 0.5, -60, 0)).x - at(0.5).x + 60)).toBeLessThanOrEqual(9)
+    // It stops at the ends, and does not move where nothing is cut off.
+    expect(dragged('story', 1.5, 0, 5000, 0)).toBe(-1)
+    expect(dragged('story', 1.5, 0, -5000, 0)).toBe(1)
+    expect(dragged('square', 0.75, 0, 0, -5000)).toBe(1)
+    expect(dragged('square', 0.75, 0.2, 300, 0)).toBe(0.2)
+    expect(dragged('story', 9 / 16, 0.3, 100, 100)).toBe(0.3)
+  })
+})
+
+describe('numbers and barcodes along the edge', () => {
+  it.each(cases)('%s, aspect %f: this frame is numbered, and every half frame has its place 19 mm further on', (format, aspect) => {
+    for (const look of ['film', 'frame'] as const) for (const words of everyWords) {
+      const { film, width, height, image } = planShare(format, look, aspect, words)
+      const marks = film!.marks.filter(mark => mark.what !== 'name')
+      const along = (mark: (typeof marks)[number]) => (film!.upright ? height - mark.place.y - mark.place.height : mark.place.x)
+      const number = marks.find(mark => mark.what === 'number' && mark.step === 0)!
+      expect(number, `${look} ${words.watermark}`).toBeDefined()
+      expect(inside(number.place, width, height)).toBe(true)
+      for (const mark of marks) {
+        const offset = mark.what === 'dx' ? EDGE.label * film!.scale : 0
+        expect(along(mark) - along(number)).toBeCloseTo(mark.step * EDGE.half * film!.scale + offset, 4)
+        if (look === 'frame') expect(apart(mark.place, image)).toBe(true)
+        for (const other of [...film!.holes, ...marks.map(m => m.place)]) expect(other === mark.place || apart(mark.place, other)).toBe(true)
+      }
+      expect(marks.some(mark => mark.what === 'dx' && mark.step === 0)).toBe(true)
+    }
   })
 })
 
@@ -78,6 +112,8 @@ describe('title and address', () => {
         if (look === 'frame' || look === 'print') expect(apart(place, plan.image)).toBe(true)
         for (const other of [...(plan.film?.holes ?? []), ...marks, ...written]) expect(other === place || apart(place, other)).toBe(true)
       }
+      // The maker's prints must not lie on each other either: a long name of a film fills all the room it is given.
+      for (const mark of marks) for (const other of marks) expect(other === mark || apart(mark, other), `aspect ${aspect}`).toBe(true)
     }
   })
 })

@@ -5,7 +5,8 @@
  *   npm run e2e -- --project=real                       `@real`: the film simulation on the software rasteriser, slow
  *
  * The app is built and served for the run. `E2E_URL=http://127.0.0.1:5180` tests a server that is already running instead,
- * `E2E_PORT` moves the preview server, `CHROMIUM` names another browser.
+ * `E2E_PORT` moves the preview server, `CHROMIUM` names another browser. With `CI` set, the browser of
+ * `npx playwright install chromium` is used.
  */
 import { defineConfig } from '@playwright/test'
 
@@ -28,7 +29,8 @@ export default defineConfig({
   use: {
     baseURL: running ?? address,
     launchOptions: {
-      executablePath: process.env.CHROMIUM ?? '/usr/bin/chromium',
+      // CI brings Playwright's own browser.
+      executablePath: process.env.CHROMIUM ?? (process.env.CI ? undefined : '/usr/bin/chromium'),
       args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--no-sandbox', '--disable-dev-shm-usage'],
     },
     locale: 'en-US',

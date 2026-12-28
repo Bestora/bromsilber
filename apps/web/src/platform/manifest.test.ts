@@ -25,6 +25,21 @@ describe('manifest', () => {
     expect(manifest.id).toBe('/bromsilber/')
   })
 
+  it('leaves the rotation lock of the phone alone', () => {
+    // "any" makes Android turn the installed app although the person has locked the screen upright.
+    expect(manifest.orientation).toBeUndefined()
+  })
+
+  it('has shortcuts to addresses of the app inside its scope', () => {
+    expect(manifest.shortcuts!.map(s => s.url)).toEqual(['./#/roll', './#/lab'])
+    for (const icon of manifest.shortcuts!.flatMap(s => s.icons ?? [])) expect(existsSync(inPublic(icon.src)), icon.src).toBe(true)
+  })
+
+  it('offers itself for DNG and JPEG under "Open with"', () => {
+    const endings = manifest.file_handlers!.flatMap(handler => Object.values(handler.accept).flat())
+    expect(endings).toEqual(expect.arrayContaining(['.dng', '.jpg', '.jpeg']))
+  })
+
   it('navigates the open window on a launch: focusing it alone would lose shared files', () => {
     expect([manifest.launch_handler!.client_mode].flat()[0]).toBe('navigate-existing')
   })

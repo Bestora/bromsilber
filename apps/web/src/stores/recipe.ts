@@ -1,8 +1,9 @@
 /** Everything about recipes that is plain logic: defaults, deep merge, what a change of film does to the rest. */
+import { usualPaper } from '@bromsilber/engine/print/pairing'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import type { SourceExif } from '@bromsilber/engine/types/image'
 import type { PaperStock } from '@bromsilber/engine/types/paper'
-import type { DevelopmentSettings, ExposureSettings, Recipe } from '@bromsilber/engine/types/recipe'
+import { FORMAT_MM, type DevelopmentSettings, type ExposureSettings, type FilmFormat, type Recipe } from '@bromsilber/engine/types/recipe'
 import type { DeepPartial } from '../contracts.ts'
 
 export type OutputMode = Recipe['output']['mode']
@@ -42,12 +43,7 @@ export function papersFor(film: FilmStock, papers: PaperStock[]): PaperStock[] {
   return papers.filter(p => (p.kind === 'bw-paper') === isBw(film) && !printsPositives(p))
 }
 
-/** Motion picture negative is printed on print film, stills negative on paper. */
-function preferredPaper(film: FilmStock, papers: PaperStock[]): PaperStock | undefined {
-  const fitting = papersFor(film, papers)
-  const cine = film.process.id.startsWith('ECN')
-  return fitting.find(p => (p.kind === 'print-film') === cine) ?? fitting[0]
-}
+const preferredPaper = (film: FilmStock, papers: PaperStock[]) => usualPaper(film, papersFor(film, papers))
 
 /**
  * The usual way to look at each kind of film: slides on the light table, black and white printed in the darkroom (scanned when
@@ -79,11 +75,17 @@ export function defaultDevelopment(film: FilmStock): DevelopmentSettings {
   return { pushStops: 0, celsiusOffset: 0, agitation: film.process.id === 'BW' ? 'normal' : 'continuous', ...(developerId ? { developerId } : {}) }
 }
 
+/** The size of an instant film. A film file from elsewhere may name one that does not exist. */
+const ownFormat = (film: FilmStock): FilmFormat | undefined => {
+  const format = film.packaging?.format
+  return format && format in FORMAT_MM ? format : undefined
+}
+
 export function defaultRecipe(film: FilmStock, context: RecipeContext = {}): Recipe {
   return {
     schema: 'recipe/1',
     filmId: film.id,
-    frame: { format: '35mm' },
+    frame: { format: ownFormat(film) ?? '35mm' },
     exposure: defaultExposure(context),
     development: defaultDevelopment(film),
     output: defaultOutput(defaultMode(film, context.papers), film, context.papers),
@@ -148,11 +150,30 @@ function adaptToFilm(recipe: Recipe, from: FilmStock | undefined, to: FilmStock,
     recipe.development.developerId = to.process.developer
   }
 
+  // An instant film is as large as its picture. After it, the next film is small format again.
+  const own = ownFormat(to)
+  if (own) recipe.frame.format = own
+  else if (from && recipe.frame.format === ownFormat(from)) recipe.frame.format = '35mm'
+
   const output = recipe.output
-  const wasUsual = from && output.mode === defaultMode(from, papers)
+  const usualBefore = from && defaultMode(from, papers)
+  const wasUsual = output.mode === usualBefore
+  const untouched = from && usualBefore && equal(output, defaultOutput(usualBefore, from, papers))
   const paperFits = output.mode !== 'print' || papersFor(to, papers).some(p => p.id === output.paperId)
   // Someone who looked at the film the usual way wants the new film's usual way; a deliberate choice stays if it still works.
-  if (!paperFits || (!sameFamily && (wasUsual || output.mode === 'print'))) recipe.output = defaultOutput(defaultMode(to, papers), to, papers)
+  // A cinema film is usually seen as a cinema print, a stills negative as a scan: whoever has not touched the output gets that.
+  const otherWay = untouched && usualBefore !== defaultMode(to, papers)
+  if (!paperFits || (!sameFamily && (wasUsual || output.mode === 'print')) || otherWay) recipe.output = keepingLocal(defaultOutput(defaultMode(to, papers), to, papers), output)
+  // In the darkroom the material that went with the old film makes way for the one that goes with the new.
+  else if (from && output.mode === 'print' && output.paperId === preferredPaper(from, papers)?.id) output.paperId = preferredPaper(to, papers)!.id
+}
+
+/** Dodging and burning are drawn on one picture: they stay with it when the rest of a print's settings are replaced. */
+function keepingLocal(next: Recipe['output'], before: Recipe['output']): Recipe['output'] {
+  if (next.mode !== 'print') return next
+  delete next.local
+  if (before.mode === 'print' && before.local) next.local = before.local
+  return next
 }
 
 export type RecipeSection = 'exposure' | 'development' | 'output'
@@ -178,7 +199,6 @@ export function pasteOnto(target: Recipe, source: Recipe): Recipe {
   delete next.exposure.shutterS
   if (target.exposure.shutterS !== undefined) next.exposure.shutterS = target.exposure.shutterS
   next.development = from.development
-  next.output = from.output
-  if (next.output.mode === 'print') delete next.output.local
+  next.output = keepingLocal(from.output, next.output)
   return next
 }

@@ -22,7 +22,8 @@ Open the published page (GitHub Pages of this repository: `https://bestora.githu
 
 * **Chrome, Edge (desktop):** the install symbol at the right end of the address bar, or the "Install" offer in the app.
 * **Android:** menu ⋮ → "Install app". See [ANDROID.md](ANDROID.md).
-* **iPhone, iPad:** Safari → Share → "Add to Home Screen".
+* **iPhone, iPad:** Safari → Share → "Add to Home Screen". The installed app has storage of its own: a roll started in the
+  Safari tab does not move over, so install first.
 * **Safari on a Mac:** File → "Add to Dock".
 
 Installed, it starts in its own window and **works without a network**: the whole app, the RAW decoder and all film data
@@ -36,12 +37,15 @@ What the installed app can do depends on the system:
 
 | | Windows, macOS, Linux (Chrome, Edge) | Android (Chrome) | iPhone, iPad |
 |---|---|---|---|
-| "Open with" for DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2, `.film.json` | yes | no | no |
+| "Open with" for DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2, JPEG, `.film.json` | yes | no | no |
 | Appears in the share sheet | ChromeOS, and Edge on Windows | yes | no |
-| Add files inside the app, drag and drop | yes | yes | yes, from the Files app |
+| Add files inside the app | yes, also by drag and drop | yes | yes, from the Files or Photos app |
+| Shortcuts on the icon (Roll, Emulsion lab) | yes | yes | no |
+| A finished picture goes | to Downloads, a file or a folder you choose | to Downloads, or to another app through **Share** | to Files, or through **Share** → "Save Image" into Photos |
 
 Your roll and your own films live in the browser's storage for this site. The app asks the browser to keep them; clearing
-"site data" deletes them. Export films you care about as `.film.json`.
+"site data" deletes them. Safari on iPhone and iPad also deletes the data of a website that has not been used for a while;
+the app on the home screen is spared that. Export films you care about as `.film.json`.
 
 ## Desktop program
 

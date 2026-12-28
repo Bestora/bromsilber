@@ -41,6 +41,7 @@
     "kind": {
       "color-negative": "Farbnegativ",
       "color-reversal": "Diafilm",
+      "instant": "Sofortbildfilm",
       "bw-negative": "Schwarzweiß",
       "bw-reversal": "Schwarzweiß-Dia"
     }
@@ -83,7 +84,7 @@
     "undo": "Rückgängig",
     "redo": "Wiederholen",
     "copyRecipe": "Rezept kopieren",
-    "pasteRecipe": "Rezept auf dieses Bild anwenden",
+    "pasteRecipe": "Rezept auf dieses Bild übertragen",
     "addFiles": "Fotos hinzufügen",
     "safelight": "Dunkelkammerlicht an oder aus",
     "settings": "Einstellungen",
@@ -99,11 +100,13 @@
   },
   "about": {
     "title": "Über bromsilber",
-    "what": "bromsilber entwickelt deine RAW-Fotos auf Film, der aus seiner Physik berechnet wird: Schichten, Silberhalogenid-Kristalle und Farbstoffe.",
+    "what": "bromsilber entwickelt deine Fotos, RAW oder JPEG, auf Film, der aus seiner Physik berechnet wird: Schichten, Silberhalogenid-Kristalle und Farbstoffe.",
     "private": "Alles läuft auf diesem Gerät. Deine Fotos werden nie hochgeladen.",
     "licence": "Freie Software unter der MIT-Lizenz.",
     "builtWith": "Gebaut mit",
     "trademarks": "Film- und Produktnamen sind Marken ihrer Inhaber und sagen nur, an welche Messwerte ein Film angepasst wurde. bromsilber steht mit ihnen in keiner Verbindung.",
+    "notices": "Lizenzen und Hinweise",
+    "noticesFailed": "Der Text konnte nicht geladen werden.",
     "credit": {
       "libraw": "Kameradateien lesen",
       "archivo": "Schrift",

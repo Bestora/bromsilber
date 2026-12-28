@@ -7,6 +7,8 @@ export interface History<T> {
   future: { value: T; label?: string }[]
   /** Key of the open gesture: what is being changed. */
   gesture?: string
+  /** What could be redone before the open gesture, in case it changes nothing after all. */
+  undone?: { value: T; label?: string }[]
 }
 
 export const LIMIT = 100
@@ -27,13 +29,17 @@ export function record<T>(history: History<T>, before: T, after: T, options: { k
   if (!open && !same(before, after)) {
     history.past.push({ value: before, label: options.label })
     if (history.past.length > LIMIT) history.past.shift()
+    history.undone = history.future
     history.future = []
     history.gesture = options.key
   }
   if (options.commit) {
     // A gesture that ends where it began leaves no trace.
     const last = history.past.at(-1)
-    if (history.gesture === options.key && last && same(last.value, after)) history.past.pop()
+    if (history.gesture === options.key && last && same(last.value, after)) {
+      history.past.pop()
+      history.future = history.undone ?? []
+    }
     history.gesture = undefined
   }
 }

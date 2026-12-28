@@ -41,11 +41,17 @@ export const useLibrary = defineStore('library', () => {
     return stock.id
   }
 
+  /** A free id for a new film. Asks the storage too: another tab may have saved films since this one read them. */
+  async function freeId(wanted: string): Promise<string> {
+    const stored = new Set((await storage.all<FilmStock>('films')).map(f => f.id))
+    return uniqueId(wanted, id => builtIn.has(id) || isOwn(id) || stored.has(id))
+  }
+
   /** Saving an own film again replaces it; anything else gets an id nobody has. */
   async function saveFilm(stock: FilmStock): Promise<string> {
     await loaded
     const next = copy(stock)
-    if (!isOwn(next.id)) next.id = uniqueId(next.id || next.name, id => builtIn.has(id) || isOwn(id))
+    if (!isOwn(next.id)) next.id = await freeId(next.id || next.name)
     return keep(next)
   }
 
@@ -81,7 +87,7 @@ export const useLibrary = defineStore('library', () => {
     const stock = withSafePackaging(content as FilmStock)
     const wrong = validate(stock).find(issue => issue.severity === 'error')
     if (wrong) throw new Error(message('filmInvalid', { name, detail: wrong.message }))
-    return keep({ ...stock, id: uniqueId(stock.id, id => builtIn.has(id) || isOwn(id)) })
+    return keep({ ...stock, id: await freeId(stock.id) })
   }
 
   function exportFilm(id: string): Blob {

@@ -9,9 +9,11 @@ emulsion made of billions of these crystals, develops it, and scans the negative
 and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 
 * **Runs on your device.** A web app for Android, iPhone, Windows, macOS and Linux. No account, no upload, works offline.
-* **Reads RAW.** Canon CR3, DNG from Google Pixel and Samsung phones, and most other cameras (through LibRaw). JPEG and HEIC work, too: lamps,
-  which a finished picture shows as plain white, get their brightness back, so that they glow on film as they should.
-* **67 films.** 59 are fitted to the data sheets of their makers (Portra, Ektar, Gold, Velvia, Provia, Tri-X, HP5, Vision3 …), 8 are our own.
+* **Reads RAW.** Canon CR3, DNG from Google Pixel and Samsung phones, and most other cameras (through LibRaw). JPEG, PNG and TIFF work, too, and
+  HEIC in Safari: lamps, which a finished picture shows as plain white, get their brightness back, so that they glow on film as they should. Night
+  photos in Ultra HDR bring it with them in their gain map, and then that is what is used.
+* **109 films.** 99 are fitted to the data sheets of their makers: Portra, Ektar, Gold, Superia, Kodachrome, Velvia, Ektachrome, Tri-X, HP5, APX,
+  Neopan, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own.
 * **Build your own film.** The emulsion lab shows the film as a cross-section to scale. Change crystals, layers, dyes and chemistry,
   and see the result at once. Films are small JSON files that you can share.
 * **Zoom until you see the crystals.** The microscope shows the very crystals the picture is made of.
@@ -31,10 +33,12 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 Open **https://bestora.github.io/bromsilber/** and drop a RAW file into it, or start with the sample scene.
 How to install it and what your device needs: [docs/INSTALL.md](docs/INSTALL.md). Android: [docs/ANDROID.md](docs/ANDROID.md).
 
-There is a command line, too ([packages/cli](packages/cli/README.md)):
+There is a command line, too ([packages/cli](packages/cli/README.md)). It runs from a checkout with Node 22.18 or newer:
 
 ```sh
-npx bromsilber develop IMG_1234.CR3 --film kodak-portra-400
+git clone https://github.com/Bestora/bromsilber.git && cd bromsilber
+npm ci
+node packages/cli/src/bin.ts develop IMG_1234.CR3 --film kodak-portra-400
 ```
 
 ## How it works
@@ -47,7 +51,7 @@ npx bromsilber develop IMG_1234.CR3 --film kodak-portra-400
 4. Development is a reaction with diffusion: used-up developer and released inhibitors create edge effects and colour contrast.
 5. Developed crystals leave dye clouds or silver. Their spectral density is scanned, or printed through an enlarger onto simulated paper.
 
-A 35 mm frame holds 5 to 100 billion crystals, depending on the film. The formulas are in [docs/PHYSICS.md](docs/PHYSICS.md), the sources in
+Depending on the film, a 35 mm frame holds from 1.5 to over 300 billion crystals. The formulas are in [docs/PHYSICS.md](docs/PHYSICS.md), the sources in
 [docs/research](docs/research).
 
 ![Tri-X through the microscope](docs/images/microscope.png)
@@ -74,7 +78,7 @@ npm test
 npm run typecheck
 ```
 
-Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Adding a film needs a data sheet and patience,
+What changed is in [CHANGELOG.md](CHANGELOG.md). Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Adding a film needs a data sheet and patience,
 not a compiler.
 
 ## Licence

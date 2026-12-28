@@ -25,9 +25,9 @@
     "bluer": "blauer",
     "cyaner": "mehr Cyan",
     "yellower": "gelber",
-    "direction": "Zurückdrehen macht das Bild {left}, aufdrehen {right}.",
+    "direction": "Beim Zurückdrehen: {left}. Beim Aufdrehen: {right}.",
     "out": "ohne Filter",
-    "directionUp": "Bei null ist kein Filter im Licht. Aufdrehen macht das Bild {right}."
+    "directionUp": "Bei null ist kein Filter im Licht. Beim Aufdrehen: {right}."
   },
   "scan": {
     "scanner": "Scanner",

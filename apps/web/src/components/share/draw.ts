@@ -2,6 +2,7 @@
  * Paints a picture for Instagram. Film is looked at on a light table: the light comes from below, through the perforations.
  * Everything written on the film is print along its edge, exposed onto it like the photo.
  */
+import { bars, DX_MODULES, dxCode, edgeText, edgeType } from '../shell/filmStrip.ts'
 import { FILM, type Film, type Mark, type Place, type Rect, type SharePlan } from './layout.ts'
 
 /** Where to find the app, in full and as it has to be typed. */
@@ -13,6 +14,10 @@ export interface ShareText {
   /** Name of the film. */
   film: string
   frame: number
+  /** What its maker prints along the edge; the name where there is nothing else. */
+  edge?: string
+  /** DX number, for the barcode along the edge. */
+  dx?: string
 }
 
 export interface SharePictures {
@@ -48,8 +53,13 @@ function font(ctx: Ctx, { size, weight, stretch = 'normal', align = 'left', spac
   ctx.textBaseline = 'alphabetic'
 }
 
+/** The first letter is Hebrew, Arabic or another one that is read from right to left. */
+const RIGHT_TO_LEFT = /^\P{L}*[\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u
+
 function width(ctx: Ctx, text: string, style: Style): number {
   font(ctx, style)
+  // A canvas reads from left to right unless told: punctuation and brackets would end up at the wrong end.
+  ctx.direction = RIGHT_TO_LEFT.test(text) ? 'rtl' : 'ltr'
   return ctx.measureText(text).width
 }
 
@@ -136,11 +146,22 @@ const heading = (ctx: Ctx, text: string, place: Place): void => {
 
 const rounded = (ctx: Ctx, { x, y, width: w, height: h }: Rect, radius: number): void => ctx.roundRect(x, y, w, h, radius)
 
-/** Small, spaced letters, as the maker of a film prints them. */
-function edgePrint(ctx: Ctx, { what, place }: Mark, text: ShareText): void {
-  const words = what === 'name' ? text.film.toLocaleUpperCase() : `▸ ${text.frame}${what === 'half' ? 'A' : ''}`
+/** Edge print: the maker's lettering, frame numbers, and the DX barcode in its two tracks. */
+function edgePrint(ctx: Ctx, { what, step, place }: Mark, text: ShareText): void {
+  const frame = text.frame + Math.floor(step / 2), half = step % 2 !== 0
+  if (frame < 0) return
   along(ctx, place, (long, middle) => {
-    const style = fit(ctx, words, { size: place.size, weight: 600, spacing: 0.1 }, long)
+    if (what === 'dx') {
+      const code = dxCode(text.dx, frame, half)
+      if (!code) return
+      const [module, high] = [long / DX_MODULES, place.size]
+      // Clock track beside the perforations, data track along the very edge.
+      for (const [track, top] of [[code.clock, middle - high], [code.data, middle]] as const)
+        for (const [at, modules] of bars(track)) ctx.fillRect(at * module, top, modules * module, high)
+      return
+    }
+    const words = what === 'name' ? edgeText({ name: text.film, packaging: { edgeText: text.edge } }) : `${half ? '▸' : ''}${frame}${half ? 'A' : ''}`
+    const style = fit(ctx, words, what === 'name' ? { size: place.size, ...edgeType(words) } : { size: place.size, weight: 700, stretch: 'condensed', spacing: 0.03 }, long)
     const rest = long - width(ctx, words, style)
     write(ctx, words, place.align === 'right' ? rest : place.align === 'center' ? rest / 2 : 0, middle, style)
   })

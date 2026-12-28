@@ -60,7 +60,16 @@ const given = computed(() => (exposure.value?.ev ?? 0) - meter.value)
 const stopsUnit = computed(() => (stopsPlural(exposure.value?.ev ?? 0) === 1 ? t('develop.expose.stop') : t('develop.corners.stops')))
 
 /* ------------------------------------------------------------------ light sources of finished pictures */
-const lamps = computed(() => exposure.value?.lamps ?? darkroom.suggestedLamps ?? 0)
+/** A gain map holds this much itself, so the slider starts there. */
+const lampFloor = computed(() => Math.floor(2 * (darkroom.heldStops ?? 0)) / 2)
+const lamps = computed(() => Math.max(lampFloor.value, exposure.value?.lamps ?? darkroom.suggestedLamps ?? 0))
+const lampMarks = computed(() => {
+  const estimate = darkroom.suggestedLamps ?? 0
+  const held = darkroom.heldStops
+  const marks = [{ value: estimate, label: t('develop.lamps.estimate') }]
+  if (held !== undefined && estimate - held > 1) marks.unshift({ value: held, label: t('develop.lamps.file') })
+  return marks
+})
 const lampStops = (stops: number) => formatNumber(stops, 1)
 
 /* ------------------------------------------------------------------ light */
@@ -216,17 +225,17 @@ const changed = computed(() => {
       <UiSlider
         :label="t('develop.lamps.slider')"
         :model-value="lamps"
-        :min="0"
+        :min="lampFloor"
         :max="10"
         :step="0.5"
         :default="darkroom.suggestedLamps"
         :format="lampStops"
         :unit="t('develop.corners.stops')"
-        :marks="[{ value: darkroom.suggestedLamps, label: t('develop.lamps.estimate') }]"
+        :marks="lampMarks"
         @preview="lamps => set({ lamps }, 'lamps', false)"
         @update:model-value="lamps => set({ lamps }, 'lamps')"
       />
-      <PanelNote>{{ t('develop.lamps.note') }}</PanelNote>
+      <PanelNote>{{ darkroom.heldStops === undefined ? t('develop.lamps.note') : t('develop.lamps.own', { stops: lampStops(darkroom.heldStops) }) }}</PanelNote>
     </UiPanel>
 
     <UiPanel :title="t('develop.light.title')">

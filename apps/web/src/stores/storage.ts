@@ -78,22 +78,42 @@ async function readFile(key: string): Promise<Blob | undefined> {
   }
 }
 
-function databaseStorage(database: () => Promise<IDBPDatabase>): AppStorage {
+/** What a call on a connection that is gone throws. iOS closes them on pages in the background. */
+const LOST = new Set(['InvalidStateError', 'UnknownError'])
+
+interface Connection {
+  open(): Promise<IDBPDatabase>
+  /** Forget this connection, unless a newer one has taken its place already. */
+  drop(lost: Promise<IDBPDatabase>): void
+}
+
+function databaseStorage({ open, drop }: Connection): AppStorage {
+  /** Every call here may safely be made twice: once more on a new connection when the old one turns out to be dead. */
+  async function run<T>(work: (db: IDBPDatabase) => Promise<T>): Promise<T> {
+    const connection = open()
+    try {
+      return await work(await connection)
+    } catch (error) {
+      if (!LOST.has((error as { name?: string } | undefined)?.name ?? '')) throw error
+      drop(connection)
+      return work(await open())
+    }
+  }
   return {
-    all: async <T>(table: Table) => (await (await database()).getAll(table)) as T[],
-    get: async <T>(table: Table, key: string) => (await (await database()).get(table, key)) as T | undefined,
-    put: async (table, key, value) => void (await (await database()).put(table, value, key)),
-    delete: async (table, key) => (await database()).delete(table, key),
+    all: async <T>(table: Table) => (await run(db => db.getAll(table))) as T[],
+    get: async <T>(table: Table, key: string) => (await run(db => db.get(table, key))) as T | undefined,
+    put: async (table, key, value) => void (await run(db => db.put(table, value, key))),
+    delete: async (table, key) => run(db => db.delete(table, key)),
     async getBlob(key) {
-      return (inFileSystem(key) ? await readFile(key) : undefined) ?? ((await (await database()).get('blobs', key)) as Blob | undefined)
+      return (inFileSystem(key) ? await readFile(key) : undefined) ?? ((await run(db => db.get('blobs', key))) as Blob | undefined)
     },
     async putBlob(key, blob) {
       if (inFileSystem(key) && (await writeFile(key, blob))) return
-      await (await database()).put('blobs', blob, key)
+      await run(db => db.put('blobs', blob, key))
     },
     async deleteBlob(key) {
       if (inFileSystem(key)) await (await originals())?.removeEntry(fileName(key)).catch(() => {})
-      await (await database()).delete('blobs', key)
+      await run(db => db.delete('blobs', key))
     },
   }
 }
@@ -114,25 +134,34 @@ export function browserStorage(name = 'bromsilber'): AppStorage {
     return { ...memoryStorage(), watchProblems }
   }
   let opening: Promise<IDBPDatabase> | undefined
-  const database = async () =>
-    (opening ??= openDB(name, 1, {
+  const drop = (lost: Promise<IDBPDatabase>) => {
+    if (opening !== lost) return
+    opening = undefined
+    void lost.then(db => db.close()).catch(() => {})
+  }
+  const database = (): Promise<IDBPDatabase> => {
+    if (opening) return opening
+    // Async, so that a browser that throws instead of rejecting is handled the same way.
+    const connection: Promise<IDBPDatabase> = (async () => openDB(name, 1, {
       upgrade(db) {
         for (const store of ['photos', 'films', 'meta', 'blobs']) db.createObjectStore(store)
       },
       // An older version of the app in another tab has to let go first; until then every call waits.
       blocked: () => report('blocked'),
       // A newer version of the app in another tab: let go, reopen on the next call.
-      blocking() {
-        void opening?.then(d => d.close())
-        opening = undefined
-      },
-    }))
+      blocking: () => drop(connection),
+      terminated: () => drop(connection),
+    }))()
+    // A failure to open is not kept: the next call tries again.
+    connection.catch(() => opening === connection && (opening = undefined))
+    return (opening = connection)
+  }
 
   // Some private windows refuse to open a database at all; then the roll lasts as long as the page.
   let chosen: Promise<AppStorage> | undefined
   const storage = () =>
     (chosen ??= database().then(
-      () => (problem === 'blocked' && report(undefined), databaseStorage(database)),
+      () => (problem === 'blocked' && report(undefined), databaseStorage({ open: database, drop })),
       error => (console.warn('nothing can be saved on this device', error), report('unavailable'), memoryStorage()),
     ))
   return {

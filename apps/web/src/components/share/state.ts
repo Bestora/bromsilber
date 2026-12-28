@@ -37,6 +37,8 @@ const read = () => { try { return localStorage.getItem(STORAGE) } catch { return
 export const settings = reactive<ShareSettings>(restore(read()))
 export const picture = shallowRef<SharedPicture>()
 export const failed = ref(false)
+/** A photo is being developed: the picture on show, if any, is not yet the one that was asked for. Takes seconds on a phone. */
+export const developing = ref(false)
 
 watch(settings, () => {
   try { localStorage.setItem(STORAGE, JSON.stringify(settings)) } catch { /* Storage blocked: the choice lasts until the page is closed. */ }

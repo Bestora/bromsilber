@@ -8,6 +8,7 @@ import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import UiSlider from '@/components/ui/UiSlider.vue'
 import { formatFixed } from '@/i18n.ts'
+import { RANGES } from './film.ts'
 import { layerName } from './names.ts'
 import { css, transmittedRgb } from './spectra.ts'
 
@@ -69,8 +70,8 @@ const direction = (i: number, j: number) => (i === j ? 'self' : i > j ? 'down' :
     </table>
     <UiSlider
       :label="sentence(selected[0], selected[1])"
-      :min="0"
-      :max="2"
+      :min="RANGES.inhibition.min"
+      :max="RANGES.inhibition.max"
       :step="0.05"
       :model-value="value(selected[0], selected[1])"
       @preview="v => set(v, false)"

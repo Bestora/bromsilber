@@ -39,8 +39,11 @@ export async function receiveShare(request: Request, openCache: () => Promise<In
   }
 }
 
-/** In the app: returns the parked files and removes them from the cache. */
-export async function takeSharedFiles(cache: IncomingCache): Promise<File[]> {
+/**
+ * In the app: returns the parked files. They stay parked until `forget` is called, once they are stored: a reload in
+ * between (a second share, an update) then finds them again instead of losing them.
+ */
+export async function takeSharedFiles(cache: IncomingCache): Promise<{ files: File[]; forget: () => Promise<void> }> {
   const requests = [...await cache.keys()].sort((a, b) => a.url.localeCompare(b.url))
   const files: File[] = []
   for (const request of requests) {
@@ -50,7 +53,6 @@ export async function takeSharedFiles(cache: IncomingCache): Promise<File[]> {
       const type = response.headers.get('content-type') ?? ''
       files.push(new File([await response.blob()], name, { type }))
     }
-    await cache.delete(request)
   }
-  return files
+  return { files, forget: async () => void (await Promise.all(requests.map(request => cache.delete(request)))) }
 }

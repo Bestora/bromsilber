@@ -41,6 +41,19 @@ describe('files from outside', () => {
     expect(d.roll.add).not.toHaveBeenCalled()
   })
 
+  it('lets go of a share only when the roll has the pictures', async () => {
+    const d = destinations()
+    const kept = vi.fn()
+    let store!: () => void
+    d.roll.add.mockImplementation(files => new Promise(resolve => (store = () => resolve(files.map(f => f.name)))))
+    const routed = routeIncoming({ source: 'share', files: [file('a.dng')], kept }, d)
+    await Promise.resolve()
+    expect(kept).not.toHaveBeenCalled()
+    store()
+    await routed
+    expect(kept).toHaveBeenCalledOnce()
+  })
+
   it('explains an empty share', async () => {
     const d = destinations()
     await routeIncoming({ source: 'share', files: [], problem: 'empty' }, d)

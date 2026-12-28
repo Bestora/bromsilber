@@ -51,7 +51,7 @@ export const useRollFiles = defineStore('roll-files', () => {
     if (saveProblem.value !== 'unavailable') saveProblem.value = isQuotaError(error) ? 'full' : 'failed'
   }
 
-  /** Originals the device would not take: kept by the page, so that they can still be developed and exported. */
+  /** Originals that are not stored: still on their way there, or refused by the device and kept by the page for this visit. */
   const held = new Map<string, Blob>()
 
   async function original(id: string): Promise<Blob | undefined> {
@@ -60,12 +60,13 @@ export const useRollFiles = defineStore('roll-files', () => {
   }
 
   async function keepOriginal(fileKey: string, file: Blob): Promise<boolean> {
-    held.delete(fileKey)
+    // At hand from the start: writing a large file takes a while, and the photo can be opened meanwhile.
+    held.set(fileKey, file)
     try {
       await storage.putBlob(fileKey, file)
+      if (held.get(fileKey) === file) held.delete(fileKey)
       return true
     } catch (error) {
-      held.set(fileKey, file)
       cannotSave(error)
       return false
     }

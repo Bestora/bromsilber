@@ -84,6 +84,8 @@ watch(
     'strip strip';
   height: 100%;
   min-height: 0;
+  /* Held sideways, the notch of a phone lies beside the picture. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 .picture {
   grid-area: picture;
@@ -116,6 +118,10 @@ watch(
   grid-area: strip;
   border-top: 1px solid var(--groove);
 }
+/* Where the strip is the lowest thing, its frames stay clear of the home indicator. */
+.darkroom > .strip {
+  padding-bottom: env(safe-area-inset-bottom);
+}
 .dock,
 .rail {
   display: none;
@@ -140,6 +146,10 @@ watch(
     display: none;
     border-top: 0;
   }
+  /* The stations lie below the strip and keep clear themselves. */
+  .darkroom > .strip {
+    padding-bottom: 0;
+  }
   .strip-open .strip {
     display: block;
   }
@@ -157,6 +167,16 @@ watch(
     grid-template-areas:
       'picture controls rail'
       'strip controls rail';
+    /* The rail keeps clear of the right edge itself. */
+    padding-right: 0;
+  }
+  .picture,
+  .scroll,
+  .darkroom > .strip {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .strip-open .picture {
+    padding-bottom: 0;
   }
   .controls {
     border-top: 0;

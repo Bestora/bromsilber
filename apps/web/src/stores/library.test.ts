@@ -21,6 +21,10 @@ describe('film files', () => {
     expect(filmShapeProblem({ ...sampleNegative, iso: -1 })).toBe('iso')
     expect(filmShapeProblem({ ...sampleNegative, emulsions: [{ ...sampleNegative.emulsions[0], crystals: [] }] })).toBe('emulsions[0].crystals')
     expect(filmShapeProblem([])).toBe('file')
+    // Not required, but the shelf searches these: if there, they are text.
+    expect(filmShapeProblem({ ...sampleNegative, description: ['a'] })).toBe('description')
+    expect(filmShapeProblem({ ...sampleNegative, maker: 5 })).toBe('maker')
+    expect(filmShapeProblem({ ...sampleNegative, description: '' })).toBeUndefined()
   })
 
   it('lets only colours into the box', () => {
@@ -79,5 +83,20 @@ describe('library', () => {
     impossible.emulsions[0].crystals[0].quantumEfficiency = 3
     expect(library.validate(impossible).some(issue => issue.severity === 'error')).toBe(true)
     expect(library.validate({} as never)[0].severity).toBe('error')
+  })
+})
+
+describe('two tabs', () => {
+  it('do not overwrite each other’s film of the same name', async () => {
+    const first = useLibrary()
+    await libraryReady()
+    setActivePinia(createPinia())
+    const second = useLibrary()
+    await libraryReady()
+    const a = await first.saveFilm({ ...sampleNegative, id: 'my-film', name: 'One' })
+    const b = await second.saveFilm({ ...sampleNegative, id: 'my-film', name: 'Two' })
+    const c = await second.importFilm(fileOf({ ...sampleNegative, id: 'my-film', name: 'Three' }))
+    expect(new Set([a, b, c]).size).toBe(3)
+    expect(await storage.all('films')).toHaveLength(3)
   })
 })

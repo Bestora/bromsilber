@@ -41,6 +41,7 @@
     "kind": {
       "color-negative": "Colour negative",
       "color-reversal": "Slide film",
+      "instant": "Instant film",
       "bw-negative": "Black and white",
       "bw-reversal": "Black and white slide"
     }
@@ -99,11 +100,13 @@
   },
   "about": {
     "title": "About bromsilber",
-    "what": "bromsilber develops your RAW photos on film that is simulated from its physics: layers, silver halide crystals and dyes.",
+    "what": "bromsilber develops your photos, RAW or JPEG, on film that is simulated from its physics: layers, silver halide crystals and dyes.",
     "private": "Everything runs on this device. Your photos are never uploaded.",
     "licence": "Open source under the MIT licence.",
     "builtWith": "Built with",
     "trademarks": "Film and product names are trademarks of their owners and only say which measurements a film was fitted to. bromsilber is not affiliated with them.",
+    "notices": "Licences and notices",
+    "noticesFailed": "The text could not be loaded.",
     "credit": {
       "libraw": "Reading camera files",
       "archivo": "Typeface",

@@ -1,7 +1,7 @@
 /** Big, clear changes a beginner can make with one tap. Each returns a new film. */
 import { describeFilm } from '@bromsilber/engine/film/validate'
 import type { Emulsion, FilmStock } from '@bromsilber/engine/types/film'
-import { interimage, isReversal, starveCoupler, STARVED, THICKNESS, tidy, withAntihalation } from './film.ts'
+import { isReversal, starveCoupler, STARVED, THICKNESS, tidy, withAntihalation } from './film.ts'
 import { boxSpeed } from './numbers.ts'
 import { peakNm, sensitisation, sensitivityWord } from './spectra.ts'
 
@@ -81,7 +81,11 @@ const mapLayer = (film: FilmStock, index: number, change: (e: Emulsion) => Emuls
 })
 
 export const isStarved = (film: FilmStock) => film.emulsions.some(e => e.image.type === 'dye' && (e.image.couplerRatio ?? 0) >= STARVED - 0.5)
-export const isSlow = (film: FilmStock) => (film.process.inductionMinutes ?? 0) > 0
+/**
+ * Most negative films fitted to a datasheet already wait a little at the start, so a wait alone says nothing: only the tap
+ * below also lets the bright parts go first.
+ */
+export const isSlow = (film: FilmStock) => (film.process.inductionMinutes ?? 0) > 0 && (film.process.exposureGain ?? 0) >= SLOW.gain
 
 /** What "Slow development" does, as factors so that the same tap takes it back. */
 const SLOW = { time: 2, completion: 0.4, induction: 0.2, gain: 1, inhibition: 1.5, lifetime: 1.5, reach: 2 }
@@ -90,16 +94,21 @@ const SLOW = { time: 2, completion: 0.4, induction: 0.2, gain: 1, inhibition: 1.
 export function slowDevelopment(film: FilmStock, on: boolean): FilmStock {
   const power = on ? 1 : -1
   const times = (v: number, factor: number) => tidy(v * factor ** power)
-  const { inductionMinutes: _i, exposureGain: was = 0, ...process } = film.process
+  const { inductionMinutes: wait = 0, exposureGain: was = 0, ...process } = film.process
   const minutes = times(process.minutes, SLOW.time)
   const gain = tidy(Math.min(5, Math.max(0, was + power * SLOW.gain)))
+  // A wait the film brought along grows with the time, and the tap back finds it again.
+  const induction = on
+    ? Math.min(0.8 * minutes, tidy(SLOW.time * wait + SLOW.induction * minutes))
+    : tidy((wait - SLOW.induction * film.process.minutes) / SLOW.time)
   return {
     ...film,
     process: {
       ...process,
       minutes,
       completion: process.completion.map(k => times(k, SLOW.completion)) as FilmStock['process']['completion'],
-      ...(on ? { inductionMinutes: tidy(minutes * SLOW.induction) } : {}),
+      // Below a tenth of a second it is only rounding.
+      ...(induction > 0.0015 ? { inductionMinutes: induction } : {}),
       ...(gain > 0 ? { exposureGain: gain } : {}),
     },
     interimage: {
@@ -190,7 +199,7 @@ export const MOVES: Move[] = [
     apply: film => ({
       ...film,
       process: { ...film.process, fog: film.process.fog.map(f => tidy(Math.min(0.3, f + 0.05), 3)) as FilmStock['process']['fog'] },
-      interimage: { ...film.interimage, inhibition: film.interimage.inhibition.every(r => r.every(v => v === 0)) ? film.interimage.inhibition : interimage(0.1, 0.1) },
+      interimage: { ...film.interimage, inhibition: film.interimage.inhibition.map(row => row.map(v => tidy(v / 3, 3))) as FilmStock['interimage']['inhibition'] },
       emulsions: film.emulsions.map((e, i) => ({
         ...e,
         crystals: e.crystals.map(c => ({ ...c, quantumEfficiency: tidy(c.quantumEfficiency * (i === film.emulsions.length - 1 ? 0.5 : 0.75), 3) })),

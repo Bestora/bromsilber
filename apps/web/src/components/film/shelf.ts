@@ -1,6 +1,6 @@
 /** Searching, filtering, grouping and moving around on the film shelf. No Vue, no DOM. */
 import type { FilmStock } from '@bromsilber/engine/types/film'
-import { SHELVES, shelfOf, traitsOf, type ShelfId, type Trait } from './traits.ts'
+import { CLASSICS, familyOf, SHELVES, shelfOf, traitsOf, type Family, type ShelfId, type Trait } from './traits.ts'
 
 export type SpeedRange = 'all' | 'slow' | 'medium' | 'fast'
 
@@ -32,7 +32,7 @@ export interface ShelfGroup {
   films: FilmStock[]
 }
 
-/** The shelves with the films that pass the filter; empty shelves are left out. Films stand by maker, then speed. */
+/** The shelves with the films that pass the filter; empty shelves are left out. Films stand by maker, then speed; the classics in their own order. */
 export function arrange(
   films: FilmStock[], filter: ShelfFilter, isOwn: (id: string) => boolean, favourites: string[],
   about?: (film: FilmStock) => string,
@@ -46,7 +46,7 @@ export function arrange(
     id,
     films: kept
       .filter(film => shelfOf(film, isOwn(film.id)) === id)
-      .sort((a, b) => (a.maker ?? '').localeCompare(b.maker ?? '') || a.iso - b.iso || a.name.localeCompare(b.name)),
+      .sort((a, b) => (id === 'classic' ? CLASSICS.indexOf(a.id) - CLASSICS.indexOf(b.id) : 0) || (a.maker ?? '').localeCompare(b.maker ?? '') || a.iso - b.iso || a.name.localeCompare(b.name)),
   })).filter(group => group.films.length)
 }
 
@@ -62,7 +62,7 @@ export function firstBoxes(groups: ShelfGroup[], count: number): ShelfGroup[] {
 }
 
 /**
- * Films worth a try instead of the loaded one: favourites and recently used first, then the closest relatives (same shelf,
+ * Films worth a try instead of the loaded one: favourites and recently used first, then the closest relatives (same family,
  * nearest speed), and always a few very different ones, because that is where the surprises are.
  */
 export function tryOns(films: FilmStock[], loadedId: string | undefined, favourites: string[], recent: string[], isOwn: (id: string) => boolean, count = 6): FilmStock[] {
@@ -76,15 +76,16 @@ export function tryOns(films: FilmStock[], loadedId: string | undefined, favouri
     }
   }
   const byId = (ids: string[]) => ids.flatMap(id => rest.find(f => f.id === id) ?? [])
-  const shelf = (film: FilmStock) => shelfOf(film, isOwn(film.id))
+  const family = (film: FilmStock) => familyOf(film, isOwn(film.id))
   const distance = (film: FilmStock) => Math.abs(Math.log2(film.iso / (loaded?.iso ?? 400)))
   const nearest = [...rest].sort((a, b) => distance(a) - distance(b) || a.name.localeCompare(b.name))
 
   take(byId(favourites), 2)
   take(byId(recent), 1)
-  take(loaded ? nearest.filter(f => shelf(f) === shelf(loaded)) : nearest, 2)
-  // One film from every other shelf, then fill up with whatever is closest in speed.
-  for (const id of SHELVES) if (!loaded || id !== shelf(loaded)) take(nearest.filter(f => shelf(f) === id && !picked.includes(f)), picked.some(f => shelf(f) === id) ? 0 : 1)
+  take(loaded ? nearest.filter(f => family(f) === family(loaded)) : nearest, 2)
+  // One film from every other family, then fill up with whatever is closest in speed.
+  const families: Family[] = SHELVES.filter(id => id !== 'classic')
+  for (const id of families) if (!loaded || id !== family(loaded)) take(nearest.filter(f => family(f) === id && !picked.includes(f)), picked.some(f => family(f) === id) ? 0 : 1)
   take(nearest, count)
   return picked
 }

@@ -2,6 +2,7 @@
  * Geometry of pictures for Instagram, in pixels. `film`: the photo fills the format, and the edges of a film lie over it. `frame`: the whole
  * photo as one frame of 35 mm film on a light table, drawn to scale. `print`: a darkroom print. `full`: the photo alone.
  */
+import { DX_MODULE_MM, DX_MODULES } from '../shell/filmStrip.ts'
 export type ShareFormat = 'story' | 'post' | 'square'
 export type ShareLook = 'film' | 'frame' | 'print' | 'full'
 
@@ -19,9 +20,12 @@ export interface Place extends Rect {
   turned?: boolean
 }
 
-/** What the maker of a film prints along its edge. */
+/** What the maker of a film prints along its edge: its name, frame numbers and, below each number, the DX barcode. */
 export interface Mark {
-  what: 'name' | 'number' | 'half'
+  what: 'name' | 'number' | 'dx'
+  /** Half frames after the start of this frame: 0 is "12", 1 is "▸12A", −1 is "▸11A". */
+  step: number
+  /** For 'dx' the size is the height of one track of the barcode. */
   place: Place
 }
 
@@ -65,6 +69,8 @@ export const STORY_COVERED = { top: 250, bottom: 340 }
 
 /** 35 mm film in millimetres: frame, distance from its edge to the picture, and KS perforations. */
 export const FILM = { long: 36, short: 24, margin: 5.5, along: 1.98, across: 2.79, edge: 2.01, pitch: 4.75, radius: 0.5 }
+/** Along the number edge, in mm: half a frame from number to number, of it the DX barcode, and before that the room for the number. */
+export const EDGE = { label: 19 - DX_MODULES * DX_MODULE_MM, code: DX_MODULES * DX_MODULE_MM, half: 19, track: 0.85, number: 1.9, halfNumber: 1.6 }
 /** The film goes on beyond the border of the format. */
 const BEYOND = 200
 
@@ -73,6 +79,27 @@ function perforate(length: number, scale: number): number[] {
   const pitch = FILM.pitch * scale
   const count = Math.ceil(length / pitch / 2) + 1
   return Array.from({ length: 2 * count }, (_, i) => length / 2 + (i - count + 0.5) * pitch - (FILM.along * scale) / 2)
+}
+
+const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height
+
+/**
+ * Frame numbers and barcodes along an edge of `long` pixels, as the factory exposed them: every half frame, whatever else lies there.
+ * `first`: where the number of this frame begins. `at` turns a stretch of the edge into a place. What `taken` covers is left out,
+ * and so is a number that the border of the format would cut; a barcode may run beyond it.
+ */
+function numbering(long: number, scale: number, first: number, taken: Rect[], at: (start: number, length: number, size: number) => Place): Mark[] {
+  const [label, code, pitch] = [EDGE.label * scale, EDGE.code * scale, EDGE.half * scale]
+  const free = (place: Place) => !taken.some(other => overlaps(place, other))
+  const marks: Mark[] = []
+  for (let step = -Math.ceil((first + label + code) / pitch); first + step * pitch < long; step++) {
+    const start = first + step * pitch
+    // The number stands in the middle of its room; half numbers are printed smaller.
+    const number: Place = { ...at(start, label, (step % 2 ? EDGE.halfNumber : EDGE.number) * scale), align: 'center' }, dx = at(start + label, code, EDGE.track * scale)
+    if (start >= 0 && start + label <= long && free(number)) marks.push({ what: 'number', step, place: number })
+    if (start + label + code > 0 && start + label < long && free(dx)) marks.push({ what: 'dx', step, place: dx })
+  }
+  return marks
 }
 
 /** Part of the format in which text can be read. */
@@ -104,11 +131,15 @@ function film(format: ShareFormat, aspect: number, words: Words, shift: Shift): 
   const small = 23
   const plan: SharePlan = { ...full(format, aspect, { title: '', watermark: false }, shift), look: 'film', film: { body: { x: 0, y: 0, width, height }, holes, scale, band, upright, marks: [] } }
   const { marks } = plan.film!
-  marks.push({ what: 'name', place: words.title ? { ...part(false, 0.7, 1, small), align: 'right' } : part(false, 0, 0.6, small) })
-  if (!words.title) marks.push({ what: 'number', place: { ...part(false, 0.7, 1, small), align: 'right' } })
-  marks.push({ what: words.title ? 'number' : 'half', place: { ...part(true, 0.8, 1, small), align: 'right' } })
+  marks.push({ what: 'name', step: 0, place: words.title ? { ...part(false, 0.7, 1, small), align: 'right' } : part(false, 0, 0.6, small) })
   if (words.title) plan.title = part(false, 0, 0.67, 36)
-  if (words.watermark) plan.address = part(true, 0, 0.77, 31)
+  // The other edge is the one with the numbers. This frame's number ends where reading ends; the address takes what lies before it.
+  const edge = (start: number, length: number, size: number): Place =>
+    upright ? { x: short - text, y: long - start - length, width: text, height: length, size, turned: true } : { x: start, y: short - text, width: length, height: text, size }
+  const first = (upright ? long - from : to) - (EDGE.label + EDGE.code) * scale
+  const begin = upright ? long - to : from
+  if (words.watermark) plan.address = edge(begin, first - 24 - begin, 31)
+  marks.push(...numbering(long, scale, first, plan.address ? [plan.address] : [], edge))
   return plan
 }
 
@@ -128,26 +159,30 @@ function frame(format: ShareFormat, aspect: number, words: Words): SharePlan {
   const holes = [top + FILM.edge * scale, top + high - (FILM.edge + FILM.across) * scale].flatMap(y =>
     perforate(width, scale).map(x => ({ x, y, width: FILM.along * scale, height: FILM.across * scale })))
   const edge = FILM.edge * scale
+  // The film goes on beside the frame: its top edge carries name and title, its bottom edge the numbers and the address.
   const row = (y: number, size: number): Place => ({ x: Math.max(24, image.x + 6), y, width: Math.min(width - 48, image.width - 12), height: edge, size })
   const above = row(top, 0.92 * scale)
-  const marks: Mark[] = upright
-    ? [{ what: 'number', place: above }, { what: 'name', place: { ...above, align: 'right' } }]
-    : [{ what: 'number', place: above }, { what: 'name', place: { ...above, align: 'center' } }, { what: 'half', place: { ...above, align: 'right' } }]
+  const below = row(top + high - edge, 0.92 * scale)
+  const marks: Mark[] = []
   const plan: SharePlan = { width, height, look: 'frame', image, film: { body: { x: -BEYOND, y: top, width: width + 2 * BEYOND, height: high }, holes, scale, band: 0, upright: false, marks } }
+  const unit = (EDGE.label + EDGE.code) * scale
+  const size = Math.min(42, edge * 0.72)
   if (upright) {
     const side = image.x
-    const size = Math.min(44, side * 0.62)
     const [from, to] = readable(format)
     const y = Math.max(from, image.y)
-    const column = (x: number): Place => ({ x, y, width: side, height: Math.min(to, image.y + image.height) - y, size, turned: true })
+    const column = (x: number): Place => ({ x, y, width: side, height: Math.min(to, image.y + image.height) - y, size: Math.min(44, side * 0.62), turned: true })
     if (words.title) plan.title = column(0)
-    if (words.watermark) plan.address = { ...column(width - side), size: size * 0.86 }
-    return plan
+    if (words.watermark) plan.address = { ...column(width - side), size: Math.min(44, side * 0.62) * 0.86 }
+    marks.push({ what: 'name', step: 0, place: { ...above, align: 'right' } })
+  } else {
+    if (words.title) plan.title = { ...above, width: above.width * 0.6, size }
+    marks.push({ what: 'name', step: 0, place: words.title ? { ...above, x: above.x + above.width * 0.62, width: above.width * 0.38, align: 'right' } : above })
+    // The address follows this frame's number and barcode.
+    if (words.watermark) plan.address = { ...below, x: below.x + unit + 24, width: Math.max(below.width, width - 48) - unit - 24, size: size * 0.86, align: 'right' }
   }
-  const size = Math.min(42, edge * 0.72)
-  const below = row(top + high - edge, size)
-  if (words.title) plan.title = { ...below, width: below.width * (words.watermark ? 0.46 : 1) }
-  if (words.watermark) plan.address = words.title ? { ...below, x: below.x + below.width * 0.5, width: below.width * 0.5, size: size * 0.86, align: 'right' } : below
+  const first = Math.min(below.x, width - unit - 4)
+  marks.push(...numbering(width, scale, first, plan.address && !upright ? [plan.address] : [], (start, length, size) => ({ ...below, x: start, width: length, size })))
   return plan
 }
 
@@ -187,6 +222,19 @@ function full(format: ShareFormat, aspect: number, { title, watermark }: Words, 
   if (watermark) plan.address = { x: 60, y: (y -= 32), width: width - 120, height: 32, size: 32 }
   if (title) plan.title = { x: 60, y: (y -= watermark ? 54 + 22 : 54), width: width - 120, height: 54, size: 54 }
   return plan
+}
+
+/**
+ * The shift after the photo has been dragged by `dx`, `dy` pixels of the finished picture: it moves with the finger, to whole
+ * percents like the slider, and only along the side on which something is cut off.
+ */
+export function dragged(format: ShareFormat, aspect: number, shift: Shift, dx: number, dy: number): Shift {
+  const [width, height] = SHARE_SIZE[format]
+  const { image } = full(format, aspect, { title: '', watermark: false }, 0)
+  const [over, by] = image.width - width > image.height - height ? [image.width - width, dx] : [image.height - height, dy]
+  // Less than a pixel over: nothing to choose.
+  if (over < 1) return shift
+  return Math.round(100 * Math.min(1, Math.max(-1, shift - (2 * by) / over))) / 100
 }
 
 /** `aspect`: width / height of the photo. */

@@ -47,3 +47,14 @@ describe('undo history', () => {
     expect(gestureKey({ output: { filters: [1, 2, 3], exposure: 1 } })).toBe('output.exposure output.filters')
   })
 })
+
+describe('undone steps', () => {
+  it('can still be redone after a drag that returns to where it began', () => {
+    const h = createHistory<number>()
+    step(h, 0, 1)
+    expect(undo(h, 1)).toBe(0)
+    step(h, 0, 2, false)
+    step(h, 2, 0, true)
+    expect(redo(h, 0)).toBe(1)
+  })
+})

@@ -49,6 +49,49 @@ export function edgeNumbers(frame: number): [string, string] {
   return [String(frame), `${frame}A`]
 }
 
+/**
+ * Width of one bar module of the DX edge barcode. Measured on a photo of a processed strip (Wikimedia Commons,
+ * "Dx-film-edge-barcode.jpg"): the 31 modules span 13.0 mm of the 19 mm from one half frame to the next, the number has the rest.
+ */
+export const DX_MODULE_MM = 0.42
+export const DX_MODULES = 31
+
+/**
+ * The DX barcode that 135 film carries below every frame number and half frame number, two tracks of 31 modules each. The data track
+ * along the very edge: entry 101010, part 1 of the DX number (7 bits, high bit first), 0, part 2 (4 bits), frame number (6 bits),
+ * half frame (1 bit), 0, even parity, exit 0101. The clock track beside the perforations: 11111, every second module, 111.
+ * The two tracks touch.
+ * As in Kodak's patent US 4,965,628; bit order as implemented by Zint (BSD) and BWIPP (MIT). Undefined where it cannot be encoded.
+ */
+export function dxCode(dx: string | undefined, frame: number, half: boolean): { clock: string; data: string } | undefined {
+  const [, part1, part2] = /^(\d{1,3})-(\d{1,2})$/.exec(dx ?? '')?.map(Number) ?? []
+  if (!part1 || part1 > 127 || part2! > 15 || !Number.isInteger(frame) || frame < 0 || frame > 63) return undefined
+  const bits = (value: number, length: number) => value.toString(2).padStart(length, '0')
+  const body = `${bits(part1, 7)}0${bits(part2!, 4)}${bits(frame, 6)}${half ? 1 : 0}0`
+  const parity = [...body].filter(bit => bit === '1').length % 2
+  return { clock: `11111${'01'.repeat(11)}0111`, data: `101010${body}${parity}0101` }
+}
+
+/** The dark bars of a track as [first module, number of modules]. */
+export function bars(track: string): [number, number][] {
+  return [...track.matchAll(/1+/g)].map(run => [run.index, run[0].length])
+}
+
+export interface EdgeType {
+  weight: number
+  stretch: 'condensed' | 'normal' | 'expanded'
+  /** Letter spacing in em. */
+  spacing: number
+}
+
+/** How a maker's edge lettering looks, as near as one typeface gets: Kodak heavy and narrow, Fuji light and wide, Ilford upright and plain. */
+export function edgeType(print: string): EdgeType {
+  if (/^(KODAK|EASTMAN)\b/.test(print)) return { weight: 700, stretch: 'condensed', spacing: 0.08 }
+  if (/^FUJI/.test(print)) return { weight: 500, stretch: 'expanded', spacing: 0.06 }
+  if (/^(ILFORD|HARMAN|KENTMERE)\b/.test(print)) return { weight: 700, stretch: 'normal', spacing: 0.05 }
+  return { weight: 600, stretch: 'normal', spacing: 0.1 }
+}
+
 export interface StripColours {
   /** The processed, unexposed film around the pictures. */
   base: string
@@ -72,4 +115,13 @@ export function stripStep(key: string, index: number, count: number): number | u
   if (key === 'Home') return 0
   if (key === 'End') return count - 1
   return undefined
+}
+
+/**
+ * Blank pieces of film after the piece that holds the add button: enough to reach the end of a window `width` px wide with
+ * pieces `piece` px long, and never so few that a short roll cannot be wound along. Both are 0 before the strip is measured.
+ */
+export function blankPieces(frames: number, width: number, piece: number): number {
+  const filling = piece > 0 ? Math.ceil(width / piece) - frames - 1 : 0
+  return Math.max(3, 8 - frames, filling)
 }

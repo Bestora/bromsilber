@@ -1,7 +1,7 @@
 import { sampleNegative } from '@bromsilber/engine/testing/sample-films'
 import { describe, expect, it, vi } from 'vitest'
 import { defaultRecipe } from '../stores/recipe.ts'
-import { createEngine, type WorkerLike } from './client.ts'
+import { createEngine, FIRST_PICTURE_MS, type WorkerLike } from './client.ts'
 import { EngineError } from './errors.ts'
 import { serve, type Handlers, type Port } from './rpc.ts'
 
@@ -159,6 +159,29 @@ describe('engine client', () => {
     await Promise.all([picture, ...variants])
     expect(names()).toEqual(['preview', 'sample', 'sample', 'sample'])
     expect(most).toBe(1)
+  })
+
+  // On a slow graphics processor six test pictures ahead of it keep the opened photo away for minutes.
+  it('starts no test picture between opening a photo and showing it', async () => {
+    const { engine, names } = setup({ load: () => ({}), sample: () => 'bitmap' })
+    await engine.load('a', new Blob())
+    const sample = engine.sample(sampleNegative, { scene: 'current', width: 320, height: 213 })
+    await settle()
+    expect(names()).toEqual(['load'])
+    await engine.preview(preview)
+    await sample
+    expect(names()).toEqual(['load', 'preview', 'sample'])
+  })
+
+  it('makes the test pictures all the same when no picture of the photo is asked for', async () => {
+    vi.useFakeTimers()
+    const { engine, names } = setup({ load: () => ({}), sample: () => 'bitmap' })
+    await engine.load('a', new Blob())
+    const sample = engine.sample(sampleNegative, { scene: 'current', width: 320, height: 213 })
+    await vi.advanceTimersByTimeAsync(FIRST_PICTURE_MS)
+    await sample
+    expect(names()).toEqual(['load', 'sample'])
+    vi.useRealTimers()
   })
 
   it('renders every variant asked for at once, and the same one only once', async () => {

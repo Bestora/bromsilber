@@ -9,6 +9,8 @@ type Check = (value: unknown, path: string) => string | undefined
 const number: Check = (v, path) => (typeof v === 'number' && Number.isFinite(v) ? undefined : path)
 const positive: Check = (v, path) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? undefined : path)
 const text: Check = (v, path) => (typeof v === 'string' && v.trim() !== '' && v.length <= 2000 ? undefined : path)
+/** Text that may be left out or left empty. */
+const optionalText: Check = (v, path) => (v === undefined || (typeof v === 'string' && v.length <= 2000) ? undefined : path)
 const oneOf = (...values: string[]): Check => (v, path) => (values.includes(v as string) ? undefined : path)
 const list = (item: Check, min: number, max = 10_000): Check => (v, path) => {
   if (!Array.isArray(v) || v.length < min || v.length > max) return path
@@ -34,6 +36,8 @@ const film = object({
   schema: oneOf('film/1'),
   id: text,
   name: text,
+  maker: optionalText,
+  description: optionalText,
   kind: oneOf('color-negative', 'color-reversal', 'bw-negative', 'bw-reversal'),
   iso: positive,
   balanceKelvin: positive,
@@ -65,9 +69,9 @@ const COLOUR = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|hsl|hwb|lab|lch|oklab|oklch)a?\([\d
 /** Box colours are put into styles: only colours get through. */
 export function withSafePackaging(stock: FilmStock): FilmStock {
   if (!stock.packaging) return stock
-  const { colors, edgeText } = stock.packaging
+  const { colors, edgeText, dx } = stock.packaging
   const safe = (Array.isArray(colors) ? colors : []).filter(c => typeof c === 'string' && COLOUR.test(c.trim())).slice(0, 4)
-  return { ...stock, packaging: { colors: safe, ...(typeof edgeText === 'string' ? { edgeText: edgeText.slice(0, 80) } : {}) } }
+  return { ...stock, packaging: { colors: safe, ...(typeof edgeText === 'string' ? { edgeText: edgeText.slice(0, 80) } : {}), ...(typeof dx === 'string' ? { dx: dx.slice(0, 8) } : {}) } }
 }
 
 /** `id`, or `id-2`, `id-3` … until it is free. */

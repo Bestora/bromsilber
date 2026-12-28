@@ -1,10 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { effectScope } from 'vue'
 import { compileFilm } from '@bromsilber/engine/film/compile'
 import { filmCurves } from '@bromsilber/engine/film/curves'
 import { validateFilm } from '@bromsilber/engine/film/validate'
 import { defaultHalation } from '@bromsilber/engine/optics/halation'
 import type { FilmStock } from '@bromsilber/engine/types/film'
-import { addLayer, keepHalation, MAX_LAYERS, moveLayer, removeLayer, setThickness, starveCoupler, withAntihalation, withProcess } from './film.ts'
+import { createDraft } from './draft.ts'
+import { addLayer, keepHalation, MAX_LAYERS, moveLayer, RANGES, removeLayer, setThickness, starveCoupler, withAntihalation, withProcess } from './film.ts'
 import { createHistory } from './history.ts'
 import { groupIssues, layerOf, WHOLE_FILM } from './issues.ts'
 import { isSlow, isStarved, MOVES, scaleCrystals, seesInfrared } from './moves.ts'
@@ -33,6 +35,37 @@ describe('templates', () => {
 
 describe('layers', () => {
   const film = TEMPLATES['colour-negative']()
+
+  it('adds a layer to every film of the shelf without making it impossible', () => {
+    const shelf = import.meta.glob<FilmStock>('../../../../../data/films/*.json', { eager: true, import: 'default' })
+    expect(Object.keys(shelf).length).toBeGreaterThan(60)
+    for (const [path, stock] of Object.entries(shelf)) {
+      if (stock.emulsions.length >= MAX_LAYERS) continue
+      for (let at = 0; at <= stock.emulsions.length; at++) {
+        expect(validateFilm(addLayer(stock, at, 'New layer')).filter(i => i.severity === 'error'), `${path} at ${at}`).toEqual([])
+      }
+    }
+  }, 60_000)
+
+  it('has controls that hold the values of every film of the shelf', () => {
+    const shelf = import.meta.glob<FilmStock>('../../../../../data/films/*.json', { eager: true, import: 'default' })
+    const holds = (range: { min: number; max: number }, value: number, what: string) => {
+      expect(value, what).toBeGreaterThanOrEqual(range.min)
+      expect(value, what).toBeLessThanOrEqual(range.max)
+    }
+    for (const [path, stock] of Object.entries(shelf)) {
+      holds(RANGES.diffusionUm, stock.interimage.diffusionUm, path)
+      holds(RANGES.minutes, stock.process.minutes, path)
+      for (const { lane, crystals } of stock.emulsions) {
+        holds(RANGES.completion, stock.process.completion[lane], path)
+        for (const other of stock.emulsions) holds(RANGES.inhibition, stock.interimage.inhibition[lane][other.lane], path)
+        for (const c of crystals) {
+          holds(RANGES.aspect, c.aspectRatio, path)
+          holds(RANGES.efficiencyPercent, c.quantumEfficiency * 100, path)
+        }
+      }
+    }
+  })
 
   it('adds up to four layers with their own lane and removes down to one', () => {
     let next = addLayer(film, 3, 'New layer')
@@ -167,6 +200,21 @@ describe('the new chemistry', () => {
     expect(back.interimage.diffusionUm).toBeCloseTo(film.interimage.diffusionUm, 3)
   })
 
+  it('offers slow development on films of the shelf and takes it back to the film it was', () => {
+    const shelf = import.meta.glob<FilmStock>('../../../../../data/films/*.json', { eager: true, import: 'default' })
+    for (const [path, stock] of Object.entries(shelf)) {
+      if (stock.kind.endsWith('reversal')) continue
+      expect(isSlow(stock), path).toBe(false)
+      const slow = move('slow').apply(stock)
+      expect(isSlow(slow), path).toBe(true)
+      expect(validateFilm(slow).filter(i => i.severity === 'error'), path).toEqual([])
+      const back = move('slow').apply(slow)
+      expect(back.process.minutes, path).toBeCloseTo(stock.process.minutes, 2)
+      expect(back.process.inductionMinutes ?? 0, path).toBeCloseTo(stock.process.inductionMinutes ?? 0, 2)
+      expect(back.process.exposureGain, path).toBe(stock.process.exposureGain)
+    }
+  }, 60_000)
+
   it('lets a push count for more after a wait', () => {
     const usual = pushReach(film)
     expect(usual).toBeGreaterThan(1.1)
@@ -240,5 +288,39 @@ describe('odds and ends', () => {
     expect([407, 757, 1206, 0].map(boxSpeed)).toEqual([400, 800, 1250, 6])
     expect(fileName({ ...film, name: 'Nächte / 800 T!' })).toBe('nachte-800-t.film.json')
     expect(fileName({ ...film, name: '∞' })).toBe('film.film.json')
+  })
+})
+
+describe('the film on the bench', () => {
+  it('knows after a reload that it was never saved', async () => {
+    const stored = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => void stored.set(k, v) })
+    vi.useFakeTimers()
+    const first = createDraft(TEMPLATES['colour-negative']())
+    expect(first.dirty.value).toBe(false)
+    first.set({ ...first.film.value, name: 'Mine' })
+    await vi.advanceTimersByTimeAsync(500)
+    const reloaded = createDraft(first.film.value)
+    expect(reloaded.dirty.value).toBe(true)
+    reloaded.markSaved('mine')
+    await vi.advanceTimersByTimeAsync(500)
+    expect(createDraft(reloaded.film.value).dirty.value).toBe(false)
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('keeps being remembered after the lab that first asked for it is gone', async () => {
+    const stored = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => void stored.set(k, v) })
+    vi.useFakeTimers()
+    // The first one to ask is the setup of the lab, which is unmounted when somebody goes to the photo.
+    const lab = effectScope()
+    const draft = lab.run(() => createDraft(TEMPLATES['colour-negative']()))!
+    lab.stop()
+    draft.set({ ...draft.film.value, name: 'Made on the second visit' })
+    await vi.advanceTimersByTimeAsync(500)
+    expect(JSON.parse(stored.get('bromsilber.lab.draft')!).name).toBe('Made on the second visit')
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
   })
 })

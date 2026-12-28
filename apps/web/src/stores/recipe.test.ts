@@ -7,7 +7,9 @@ import { deepMerge, defaultRecipe, equal, mergeRecipe, papersFor, pasteOnto, res
 const paper = (id: string, kind: PaperStock['kind'], layers = 3) => ({ schema: 'paper/1', id, name: id, kind, emulsions: Array(layers).fill({}) }) as unknown as PaperStock
 const reversalPaper = { ...paper('ilfochrome', 'color-paper'), emulsions: [{ curve: [[-1, 2], [1, 0]] }] } as unknown as PaperStock
 const papers = [reversalPaper, paper('ra4', 'color-paper'), paper('vc', 'bw-paper'), paper('cine', 'print-film')]
-const films = [sampleNegative, sampleBlackAndWhite, sampleReversal, { ...sampleNegative, id: 'cine', process: { ...sampleNegative.process, id: 'ECN-2' } }]
+const instant = (id: string, format: string) => ({ ...sampleReversal, id, process: { ...sampleReversal.process, id: 'instant' }, packaging: { colors: [], format: format as never } })
+const films = [sampleNegative, sampleBlackAndWhite, sampleReversal, { ...sampleNegative, id: 'cine', process: { ...sampleNegative.process, id: 'ECN-2' } },
+  instant('sx', 'polaroid'), instant('pack', 'pack-film'), instant('odd', 'no such size')]
 const context = { film: (id: string) => films.find(f => f.id === id), papers }
 const merge = (r: Recipe, patch: Parameters<typeof mergeRecipe>[1]) => mergeRecipe(r, patch, context)
 
@@ -42,6 +44,29 @@ describe('merging', () => {
     expect((next.output as { balance: number[] }).balance).toEqual([1, 0, 0])
     expect(base.exposure).not.toHaveProperty('filterId')
     expect(deepMerge(next, { exposure: { filterId: undefined } }).exposure).not.toHaveProperty('filterId')
+  })
+
+  it('takes a cinema film to the cinema print and its partner material along in the darkroom', () => {
+    const cine = merge(base, { filmId: 'cine' })
+    expect(cine.output).toMatchObject({ mode: 'print', paperId: 'cine' })
+    expect(merge(cine, { filmId: sampleNegative.id }).output.mode).toBe('scan')
+    const darkroom = merge(base, { output: { mode: 'print', exposure: 0.5 } as never })
+    expect(merge(darkroom, { filmId: 'cine' }).output).toMatchObject({ mode: 'print', paperId: 'cine', exposure: 0.5 })
+    // A scan of a cinema negative was a deliberate choice: it stays.
+    const scanned = merge(cine, { output: { mode: 'scan' } as never })
+    expect(merge(scanned, { filmId: sampleNegative.id }).output.mode).toBe('scan')
+  })
+
+  it('gives instant film its own size, and small format to the film after it', () => {
+    const of = (r: Recipe) => r.frame.format
+    expect(of(defaultRecipe(films.find(f => f.id === 'sx')!, { papers }))).toBe('polaroid')
+    const sx = merge(base, { filmId: 'sx' })
+    expect(of(sx)).toBe('polaroid')
+    expect(of(merge(sx, { filmId: 'pack' }))).toBe('pack-film')
+    expect(of(merge(sx, { filmId: sampleNegative.id }))).toBe('35mm')
+    // A size chosen by hand stays with ordinary film, and a film file with a size nobody knows changes nothing.
+    expect(of(merge(merge(sx, { frame: { format: '4x5' } }), { filmId: sampleNegative.id }))).toBe('4x5')
+    expect(of(merge(merge(base, { frame: { format: '6x6' } }), { filmId: 'odd' }))).toBe('6x6')
   })
 
   it('starts a new output mode from its defaults', () => {
@@ -94,6 +119,16 @@ describe('reset and paste', () => {
     expect(pasted).toMatchObject({ filmId: sampleBlackAndWhite.id, seed: 2, frame: { format: '6x6' }, exposure: { shutterS: 0.01 } })
     expect(pasted.frame).not.toHaveProperty('crop')
     expect(pasted.output).not.toHaveProperty('local')
+  })
+
+  it('leaves a picture its own dodging and burning, through a paste and a change of film', () => {
+    const areas = [{ shape: 'circle' }]
+    const source = defaultRecipe(sampleBlackAndWhite, { papers })
+    const target = defaultRecipe(sampleBlackAndWhite, { papers })
+    ;(target.output as { local?: unknown[] }).local = areas
+    expect(pasteOnto(target, source).output).toMatchObject({ mode: 'print', local: areas })
+    const cine = merge(target, { filmId: 'cine' })
+    expect(cine.output).toMatchObject({ mode: 'print', paperId: 'cine', local: areas })
   })
 
   it('compares values, not objects', () => {

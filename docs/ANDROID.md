@@ -10,6 +10,18 @@ You need Android 12 or newer and Chrome 121 or newer (the film is computed with 
 
 After the first visit it works without a network.
 
+## Living with it
+
+* **Shortcuts:** long-press the icon for **Roll** and **Emulsion lab**.
+* **Back** closes a sheet, a dialog or a menu of the picture first, then goes from the darkroom to the roll.
+* **Turning:** the app follows the phone's rotation setting; with the rotation lock on it stays upright.
+* **Updates** are offered, never forced. While a picture is being developed, exported or printed the app advises you to
+  wait with reloading.
+* **Instagram:** Paper → Instagram → **Share**, then pick Instagram in the share sheet. Where the photo fills the format,
+  drag it in the picture to choose what stays (or use the slider).
+* **Keeping your roll:** the app asks Android not to delete its storage when space runs short. "Clear data" for Chrome or
+  uninstalling with "also clear data" deletes it all the same.
+
 ## Hand it RAW files
 
 * **Share:** in the *Files* app (Google Files, Samsung "My Files"), long-press one or several `.dng`/`.cr3`/… files →
@@ -20,10 +32,12 @@ After the first visit it works without a network.
 Where phones keep their RAW files: Pixel in `DCIM/Camera` (switch RAW on in the camera), Samsung Expert RAW in
 `DCIM/Expert RAW`.
 
-**Share from the Files app, not from the gallery.** Gallery apps often hand over a JPEG copy instead of the RAW file.
+**For RAW, share from the Files app, not from the gallery.** Gallery apps, Google Photos among them, often hand over a JPEG
+copy instead of the RAW file. For JPEG pictures they are fine: select one or several → Share → **bromsilber**.
 
 If bromsilber is missing from the share sheet: it is only there for the installed app, not for a home screen shortcut; and
-Android picks up changes to it with up to a few days' delay (uninstalling and installing again forces it).
+Android picks up changes to it (share sheet, shortcuts, rotation) with up to a few days' delay (uninstalling and installing
+again forces it; export your own films first, and keep the storage when asked).
 
 Android has no "Open with" for web apps; use Share.
 

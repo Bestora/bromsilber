@@ -173,4 +173,28 @@ const darkroom = computed(() => props.view === 'darkroom')
     padding: 0 var(--s2) 0 0;
   }
 }
+
+/* A small phone, or large text: the arrow alone leads back, or the last button leaves the screen. */
+@media (max-width: 339px) {
+  .topbar.on-darkroom {
+    gap: 0;
+    padding-inline: 0;
+  }
+  .on-darkroom .roll {
+    min-width: var(--target);
+  }
+  .on-darkroom .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .on-darkroom .chip {
+    padding: 0;
+  }
+  .on-darkroom .actions {
+    gap: 0;
+  }
+}
 </style>

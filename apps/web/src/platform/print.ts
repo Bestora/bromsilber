@@ -12,6 +12,6 @@ export async function printPicture(blob: Blob, medium: PrintMedium): Promise<boo
     await printPage(blob, medium)
     return true
   }
-  const { widthMm, heightMm, printWidthMm, printHeightMm } = medium
-  return desktop.print({ data: await blob.arrayBuffer(), mimeType: blob.type, widthMm, heightMm, printWidthMm, printHeightMm })
+  const { widthMm, heightMm, printWidthMm, printHeightMm, printTopMm } = medium
+  return desktop.print({ data: await blob.arrayBuffer(), mimeType: blob.type, widthMm, heightMm, printWidthMm, printHeightMm, printTopMm })
 }

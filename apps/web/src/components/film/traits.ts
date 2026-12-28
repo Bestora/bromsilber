@@ -1,13 +1,21 @@
 /** What a film is like, derived from how it is built. Used to sort the shelf, filter it and pick films to compare. */
 import { compileFilm } from '@bromsilber/engine/film/compile'
 import { granularityOf } from '@bromsilber/engine/film/curves'
-import type { FilmStock } from '@bromsilber/engine/types/film'
+import type { FilmKind, FilmStock } from '@bromsilber/engine/types/film'
 import { FORMAT_MM, type FilmFormat } from '@bromsilber/engine/types/recipe'
 import { builtInFilms } from '../../stores/data.ts'
 
-export type ShelfId = 'negative' | 'slide' | 'bw' | 'cinema' | 'special' | 'own'
+/** What kind of film it is. `special`: films nobody can buy, invented by us. */
+export type Family = 'negative' | 'slide' | 'bw' | 'cinema' | 'instant' | 'special' | 'own'
+export type ShelfId = 'classic' | Family
 /** Order of the shelves from top to bottom. */
-export const SHELVES: ShelfId[] = ['negative', 'slide', 'bw', 'cinema', 'special', 'own']
+export const SHELVES: ShelfId[] = ['classic', 'negative', 'slide', 'bw', 'cinema', 'instant', 'special', 'own']
+
+/** The films people know by name even if they never loaded one, in the order they stand on the uppermost shelf. */
+export const CLASSICS = [
+  'kodak-portra-400', 'kodak-tri-x-400', 'kodachrome-64', 'fuji-velvia-50', 'ilford-hp5-plus', 'cinestill-800t', 'kodak-gold-200', 'kodak-ektar-100',
+  'fuji-superia-x-tra-400', 'fuji-provia-100f', 'agfapan-apx-100', 'kodak-plus-x-125', 'fuji-neopan-1600', 'ilford-delta-3200', 'kodak-ektachrome-100d', 'polaroid-600',
+]
 
 export type Trait = 'fine' | 'coarse' | 'tungsten' | 'glow' | 'infrared'
 export const TRAITS: Trait[] = ['fine', 'coarse', 'tungsten', 'glow', 'infrared']
@@ -19,15 +27,25 @@ export const isInfrared = (film: FilmStock): boolean =>
     return e.sensitivity.some(([nm, s]) => nm >= 720 && s - peak > -1)
   })
 
-export function shelfOf(film: FilmStock, own: boolean): ShelfId {
+/** Sold or once sold under this name by somebody else. */
+const isReal = (film: FilmStock): boolean => film.maker !== undefined && !/bromsilber/i.test(film.maker)
+
+export function familyOf(film: FilmStock, own: boolean): Family {
   if (own) return 'own'
-  // Invented films and films built from another one are not something you can buy.
-  const invented = film.provenance !== undefined && film.provenance.origin !== 'fitted'
-  if (film.process.id === 'instant' || invented || isInfrared(film)) return 'special'
+  // Films built from another one can be real ones (CineStill cuts Kodak's cinema film); ours carry our own name.
+  const invented = film.provenance !== undefined && film.provenance.origin !== 'fitted' && !isReal(film)
+  if (film.process.id === 'instant') return 'instant'
+  if (invented) return 'special'
   if (film.process.id.startsWith('ECN') || film.process.id.startsWith('ECP')) return 'cinema'
   if (film.kind === 'color-negative') return 'negative'
   return film.kind === 'color-reversal' ? 'slide' : 'bw'
 }
+
+/** What to call it: an instant print is no slide, although it is developed like one. The Type 55 negative stays a negative. */
+export const kindOf = (film: FilmStock): FilmKind | 'instant' => (film.process.id === 'instant' && film.kind.endsWith('reversal') ? 'instant' : film.kind)
+
+/** Every film stands on one shelf: the classics together, all others with their family. */
+export const shelfOf = (film: FilmStock, own: boolean): ShelfId => (!own && CLASSICS.includes(film.id) ? 'classic' : familyOf(film, own))
 
 const grains = new WeakMap<FilmStock, number>()
 

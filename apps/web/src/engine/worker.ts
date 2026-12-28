@@ -47,7 +47,8 @@ async function cameraData(file: Blob): Promise<Inspection> {
 
 /** A small picture of a file that was just added, without decoding more than needed. */
 async function inspect(file: Blob, name: string): Promise<Inspection> {
-  const type = sniff(new Uint8Array(await file.slice(0, 64 * 1024).arrayBuffer()))
+  // A file that cannot be read is of no known type; the decoder below says what is wrong with it.
+  const type = sniff(new Uint8Array(await file.slice(0, 64 * 1024).arrayBuffer().catch(() => new ArrayBuffer(0))))
   if (type === 'jpeg' || type === 'png' || type === 'webp' || type === 'avif' || type === 'gif' || type === 'heic') {
     try {
       const { blob, width, height } = await smallJpeg(file, PREVIEW_SIDE)

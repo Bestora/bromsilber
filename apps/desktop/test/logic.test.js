@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { assetPath, contentType, CSP } from '../src/assets.js'
@@ -65,6 +66,12 @@ test('the page is exactly the paper', () => {
   assert.match(printDocument(job, true), /size: 148mm 100mm[\s\S]*width: 138mm; height: 90mm/)
 })
 
+test('a margin that differs between the ends is kept on the page', () => {
+  const thick = { ...sheet, widthMm: 210, heightMm: 297, printWidthMm: 204, printHeightMm: 274, printTopMm: 3 }
+  assert.match(printDocument(checkJob(thick), false), /left: 3mm; top: 3mm; width: 204mm; height: 274mm/)
+  assert.throws(() => checkJob({ ...thick, printTopMm: -1 }))
+})
+
 test('the menu speaks German and sends commands', () => {
   const sent = []
   const menu = menuTemplate({ language: 'de', send: command => sent.push(command), open: () => {} })
@@ -73,4 +80,14 @@ test('the menu speaks German and sends commands', () => {
   for (const item of view) item.click?.()
   assert.deepEqual(sent, ['roll', 'film', 'expose', 'develop', 'print', 'paper', 'lab', 'safelight'])
   assert.equal(menuTemplate({ language: 'fr', send() {}, open() {} })[0].label, 'File')
+})
+
+test('the menu names the stations as the app does', () => {
+  for (const language of ['en', 'de']) {
+    const shell = JSON.parse(readFileSync(new URL(`../../web/src/locales/${language}/shell.json`, import.meta.url), 'utf8'))
+    const view = menuTemplate({ language, send() {}, open() {} })[2].submenu
+    const labels = view.filter(entry => entry.click).map(entry => entry.label)
+    const names = [shell.nav.roll, ...['film', 'expose', 'develop', 'print', 'paper'].map(station => shell.station[station]), shell.nav.lab]
+    assert.deepEqual(labels.slice(0, names.length), names)
+  }
 })

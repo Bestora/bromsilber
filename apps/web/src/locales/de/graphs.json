@@ -73,7 +73,7 @@
       "perArea": "{value} je µm²",
       "covered": "Nebeneinander würden die Kristalle den Film {value}-mal bedecken.",
       "cursor": "Größen bei einem Durchmesser ablesen",
-      "describe": "{name}: mittlerer Durchmesser {diameter} µm, {count} Kristalle je µm², genug, um den Film {share}-mal zu bedecken, {habit}, {ratio}-mal so breit wie dick.",
+      "describe": "{name}: Durchmesser im Median {diameter} µm, {count} Kristalle je µm², genug, um den Film {share}-mal zu bedecken, {habit}, {ratio}-mal so breit wie dick.",
       "empty": "In dieser Schicht liegen noch keine Kristalle.",
       "habit": {
         "cubic": "kubische Kristalle",

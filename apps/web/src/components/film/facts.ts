@@ -14,6 +14,7 @@ export function variationOf(film: FilmStock, name: string): FilmStock {
   // Nobody else made it: neither the maker nor the edge print of the original belong on its box.
   delete copy.maker
   if (copy.packaging) copy.packaging.edgeText = name.toUpperCase()
+  delete copy.packaging?.dx
   // The copy will be changed by hand: it is no longer a measured film.
   copy.provenance = { origin: 'derived', notes: `Copy of ${film.name}`, license: film.provenance?.license }
   return copy

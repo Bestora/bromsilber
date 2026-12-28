@@ -290,7 +290,8 @@
     "alt": "{scene}, fotografiert auf {film}",
     "scene": "Testbild",
     "developing": "Entwickelt",
-    "failed": "Kein Testbild: {reason}"
+    "failed": "Kein Testbild: {reason}",
+    "impossible": "So kann es diesen Film noch nicht geben. {reason}"
   },
   "scene": {
     "portrait": "Hauttöne",
@@ -410,7 +411,9 @@
     "useShort": "Aufs Foto",
     "myVersion": "{name}, meine Version",
     "savedBroken": "{name} liegt in deinem Filmregal, lässt sich aber noch nicht verwenden. {reason}",
-    "blocked": "Erst das beheben: {reason}"
+    "blocked": "Erst das beheben: {reason}",
+    "left": "{name} war nicht gespeichert.",
+    "bringBack": "Zurückholen"
   },
   "bench": "Der Film im Schnitt",
   "hint": "Probier oben eine Änderung oder tippe eine Schicht an.",

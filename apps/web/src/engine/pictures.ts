@@ -13,9 +13,9 @@ import type { Inspection } from './types.ts'
 
 const context = (canvas: OffscreenCanvas, settings?: CanvasRenderingContext2DSettings) => canvas.getContext('2d', settings) as OffscreenCanvasRenderingContext2D
 
-/** 8 bit RGB or RGBA → RGBA. */
+/** 8 bit RGB or RGBA → RGBA; RGBA is passed on as it is, ImageData only looks at it. */
 function rgba({ width, height, channels, data }: OutputImage): Uint8ClampedArray<ArrayBuffer> {
-  if (channels === 4) return new Uint8ClampedArray(data as Uint8ClampedArray)
+  if (channels === 4) return data as Uint8ClampedArray<ArrayBuffer>
   const out = new Uint8ClampedArray(width * height * 4)
   for (let i = 0, o = 0; o < out.length; i += 3, o += 4) {
     out[o] = data[i]

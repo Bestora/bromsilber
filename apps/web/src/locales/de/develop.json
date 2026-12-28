@@ -6,8 +6,8 @@
       "reset": "Zurücksetzen",
       "resetAll": "Belichtung zurücksetzen",
       "ratedAs": "{film} belichtet wie",
-      "atBox": "Nennempfindlichkeit, so wie der Belichtungsmesser das Motiv liest.",
-      "atMeter": "Genau so, wie der Belichtungsmesser das Motiv liest.",
+      "atBox": "Nennempfindlichkeit, so wie der Belichtungsmesser das Motiv misst.",
+      "atMeter": "Genau so, wie der Belichtungsmesser das Motiv misst.",
       "over": "{stops} Blende mehr als bei normaler Belichtung. | {stops} Blenden mehr als bei normaler Belichtung.",
       "under": "{stops} Blende weniger als bei normaler Belichtung. | {stops} Blenden weniger als bei normaler Belichtung.",
       "filterCounted": "Die {stops} Blende des Filters ist mitgerechnet. | Die {stops} Blenden des Filters sind mitgerechnet.",
@@ -26,7 +26,9 @@
       "title": "Lichtquellen",
       "slider": "Heller als Weiß",
       "estimate": "Schätzung",
-      "note": "Ein fertiges Bild zeigt jede Lampe nur als Weiß, egal wie hell sie war. Erst mit ihrer wahren Helligkeit glüht sie auf dem Film."
+      "note": "Ein fertiges Bild zeigt jede Lampe nur als Weiß, egal wie hell sie war. Erst mit ihrer wahren Helligkeit glüht sie auf dem Film.",
+      "file": "Foto",
+      "own": "Dieses HDR-Foto bringt eigene Helligkeitswerte mit, bis {stops} Blenden über Weiß. Geschätzt wird nur, was noch heller war."
     },
     "light": {
       "title": "Licht und Weißabgleich",
@@ -81,8 +83,8 @@
       "blue": "Blau",
       "uv": "UV",
       "tints": "Ein Filter für Schwarzweißfilm: Auf Farbfilm färbt er das ganze Bild ein.",
-      "meter": "Der Belichtungsmesser liest hindurch {stops} Blende weniger. | Der Belichtungsmesser liest hindurch {stops} Blenden weniger.",
-      "meterMadeUp": "Der Belichtungsmesser liest hindurch {stops} Blende weniger. Deine Belichtung gleicht das aus. | Der Belichtungsmesser liest hindurch {stops} Blenden weniger. Deine Belichtung gleicht das aus.",
+      "meter": "Durch den Filter misst der Belichtungsmesser {stops} Blende weniger. | Durch den Filter misst der Belichtungsmesser {stops} Blenden weniger.",
+      "meterMadeUp": "Durch den Filter misst der Belichtungsmesser {stops} Blende weniger. Deine Belichtung gleicht das aus. | Durch den Filter misst der Belichtungsmesser {stops} Blenden weniger. Deine Belichtung gleicht das aus.",
       "all": "Alle Filter",
       "fewer": "Weniger Filter"
     },

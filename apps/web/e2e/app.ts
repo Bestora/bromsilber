@@ -1,4 +1,5 @@
 /** What every test shares: the watch over console and network, the way around the app, and a look at the picture. */
+import { readFile } from 'node:fs/promises'
 import { test as base, expect, type BrowserContext, type Locator, type Page } from '@playwright/test'
 import type { TestFile } from './files.ts'
 
@@ -75,6 +76,14 @@ export async function addFiles(page: Page, files: TestFile[]) {
   const chooser = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Add photos' }).click()
   await (await chooser).setFiles(files)
+}
+
+/** Presses a button of the controls and reads the file the browser is handed. */
+export async function download(page: Page, button: string) {
+  const coming = page.waitForEvent('download')
+  await controls(page).getByRole('button', { name: button }).click()
+  const file = await coming
+  return { name: file.suggestedFilename(), bytes: await readFile(await file.path()) }
 }
 
 /** Loads a film from the shelf of the Film station. */

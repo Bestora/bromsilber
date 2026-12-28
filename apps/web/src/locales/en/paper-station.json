@@ -353,7 +353,7 @@
     "image": "Test page with trim gauges on all four edges, two rulers, grey steps, colour patches and fine lines",
     "intro": "Print it on this paper the way you print your pictures. No profile or calibration is applied.",
     "size": "Size",
-    "sizeHow": "Lay a ruler on the print. The one across should measure {across} mm, the one down {down} mm. If they are longer, the printer enlarges.",
+    "sizeHow": "Check the two printed rulers with a real one. The one across should be {across} mm long, the one down {down} mm. If they are longer, the printer enlarges.",
     "trim": "Trimming",
     "trimHow": "On each edge, find the lowest number whose bar is still there. If 1 and 2 are gone and 3 is left, 2 to 3 mm are cut off.",
     "expected": "Expected here: about {sides} mm at the sides, {ends} mm at top and bottom.",

@@ -38,9 +38,16 @@ export async function routeIncoming(batch: IncomingBatch, { roll, library, darkr
   if (strangers.length === 1) say('platform.incoming.unsupported', { name: strangers[0].name })
   else if (strangers.length > 1) say('platform.incoming.unsupportedMany', { count: strangers.length })
 
-  if (!photos.length) return
+  let ids: string[] = []
   try {
-    const ids = await roll.add(photos)
+    if (photos.length) ids = await roll.add(photos)
+  } catch (error) {
+    report(reason(error))
+  }
+  // Refused files too: trying them again at every start would help nobody.
+  batch.kept?.()
+
+  try {
     // One picture: straight into the darkroom. Several: look at them on the light table first.
     if (ids.length === 1) {
       await roll.open(ids[0])

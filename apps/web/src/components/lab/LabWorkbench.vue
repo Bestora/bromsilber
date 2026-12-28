@@ -151,12 +151,14 @@ function start(next: FilmStock, source: StartSource) {
   const own = source === 'file' || (source === 'shelf' && props.services.isOwn(next.id))
   // A film from the shelf that is not yours gets a name of its own, so that nobody takes it for the original.
   const named = source === 'shelf' && !own ? t('lab.file.myVersion', { name: next.name }) : undefined
-  draft.load(benchCopy(next, { own, named }))
+  const left = draft.load(benchCopy(next, { own, named }))
   selected.value = 0
   told.value = ''
   moved.value = undefined
   view.value = 'exposed'
   stops.value = startStops(next.kind)
+  // Undo would bring it back too, but nobody looks there for a film that has just disappeared.
+  if (left) toasts.show({ text: t('lab.file.left', { name: left.name }), action: { label: t('lab.file.bringBack'), run: () => draft.set(left) } })
 }
 const picker = useTemplateRef<HTMLInputElement>('picker')
 async function openFile(event: Event) {
@@ -168,7 +170,9 @@ async function openFile(event: Event) {
     start(await props.services.open(file), 'file')
     startOpen.value = false
   } catch (error) {
-    toasts.show({ text: t('lab.file.failed', { file: file.name, reason: error instanceof Error ? error.message : String(error) }) })
+    const reason = error instanceof Error ? error.message : String(error)
+    // The reasons of the film shelf already say which file it was.
+    toasts.show({ text: reason.includes(file.name) ? reason : t('lab.file.failed', { file: file.name, reason }) })
   }
 }
 const saving = ref(false)
@@ -201,8 +205,11 @@ async function useOnPhoto() {
   if (id) props.services.useOnPhoto?.(id)
 }
 const rename = (event: Event) => {
-  const name = (event.target as HTMLInputElement).value.trim()
+  const input = event.target as HTMLInputElement
+  const name = input.value.trim()
   if (name) draft.set({ ...film.value, name })
+  // A film cannot be nameless: an emptied field gets the old name back.
+  else input.value = film.value.name
 }
 
 /* ------------------------------------------------------------------ keys */
@@ -228,6 +235,8 @@ onBeforeUnmount(() => {
 })
 const canUse = computed(() => props.services.useOnPhoto !== undefined && props.services.hasPhoto())
 watch(film, () => {
+  // What a big move said is no longer true once the film has changed again, above all after undo.
+  if (moved.value?.film !== film.value) told.value = ''
   if (typeof selected.value === 'number' && selected.value >= film.value.emulsions.length) selected.value = film.value.emulsions.length - 1
 })
 
@@ -268,7 +277,7 @@ const measuredIso = computed(() => (curves.value.value?.speedIso ? curves.value.
 
     <!-- what the film does -->
     <aside class="results" :class="{ compact: !wide && tab !== 'measure' }" :aria-label="t('lab.results')">
-      <TestPicture v-model:scene="scene" :film="film" :services="services" />
+      <TestPicture v-model:scene="scene" :film="film" :services="services" :problem="blocker?.message" />
       <template v-if="wide || tab === 'measure'">
         <div class="identity">
           <FilmBox class="box" :film="film" label="" />
@@ -374,6 +383,8 @@ const measuredIso = computed(() => (curves.value.value?.speedIso ? curves.value.
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  /* The lab has no top bar of the app above it: it keeps clear of notch and status bar itself. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background: var(--card);
 }
 .bar {

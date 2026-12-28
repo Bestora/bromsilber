@@ -40,7 +40,7 @@
       "button": "Histogramm"
     },
     "scale": "Maßstab: Diese Strecke ist auf dem Film {length} lang",
-    "locator": "Sichtbarer Ausschnitt des Negativs. Ganzes Bild einpassen",
+    "locator": "Sichtbarer Bildausschnitt. Ganzes Bild einpassen",
     "micro": {
       "title": "Mikroskop",
       "show": "Anzeigen",

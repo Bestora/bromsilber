@@ -36,6 +36,11 @@ describe('both languages', () => {
   it('has German for every short English line about the data', () => expect(without(keys(branch(en, 'data')), keys(branch(de, 'data')))).toEqual([]))
 })
 
+describe('English texts of the data', () => {
+  // The data files are the English text: a film without one shows nothing in English, but a line in German.
+  it('describes all films', () => expect(data.films.filter(film => !film.description).map(film => film.id)).toEqual([]))
+})
+
 describe('German texts of the data', () => {
   it.each(KINDS)('describes all %s', kind => {
     const texts = branch(de, 'data', 'about', kind)

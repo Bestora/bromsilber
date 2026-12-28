@@ -2,7 +2,7 @@
 /** The test page: what it looks like, how to read it, and printing it exactly like a picture. */
 import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { testRulers } from '@bromsilber/printing/testpage'
+import { expectedTrim, testRulers } from '@bromsilber/printing/testpage'
 import { UiButton, UiProgress, UiSheet } from '../ui/index.ts'
 import { formatNumber } from '../../i18n.ts'
 import { printPicture } from '../../platform/print.ts'
@@ -22,11 +22,8 @@ const sharing = canShare()
 
 const name = computed(() => (printer.value.id === 'custom' ? '' : shortName(printer.value.id)))
 const rulers = computed(() => testRulers(medium.value))
-/** What borderless printing is expected to cut, mm; an estimate from the printer's data. */
-const expected = computed(() => {
-  const o = medium.value.overscanMm
-  return { sides: (o.left + o.right) / 2, ends: (o.top + o.bottom) / 2 }
-})
+/** What the trim gauges should show on borderless paper, mm; an estimate from the printer's data. */
+const expected = computed(() => expectedTrim(medium.value))
 
 const canvas = ref<HTMLCanvasElement>()
 const preview = shallowRef<ImageData>()

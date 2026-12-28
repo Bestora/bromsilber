@@ -45,7 +45,7 @@
     "cropMarks": "Schnittmarken",
     "allowTrim": "Abstand zum Beschnitt halten",
     "allowTrimHelp": "Beim randlosen Druck wird die Datei leicht vergrößert, die Ränder fallen weg. An: Die Anordnung wird so verkleinert, dass nichts Wichtiges verloren geht. Aus: Das Bild läuft so groß wie möglich und verliert seine Ränder.",
-    "rollFrames": "{n} Bild auf diesem Film | {n} Bilder auf diesem Film",
+    "rollFrames": "{n} Bild auf dieser Rolle | {n} Bilder auf dieser Rolle",
     "noTitle": "Ohne Überschrift"
   },
   "border": {
@@ -77,11 +77,11 @@
   "gridSource": {
     "label": "Welche Bilder",
     "current": "Dieses",
-    "roll": "Ganzer Film"
+    "roll": "Ganze Rolle"
   },
   "contactScale": {
     "label": "Größe der Negative",
-    "roll": "Ganzer Film",
+    "roll": "Ganze Rolle",
     "actual": "Originalgröße"
   },
   "orientation": {
@@ -92,7 +92,7 @@
   },
   "colour": {
     "title": "Farbe",
-    "source": "Farben wandelt um",
+    "source": "Farbumwandlung durch",
     "printer": "Der Drucker selbst (sRGB)",
     "profiles": "Papierprofile",
     "calibrations": "Eigene Kalibrierungen",
@@ -125,7 +125,7 @@
     "savePdf": "PDF speichern",
     "share": "Teilen",
     "guide": "So druckt man auf diesem Gerät",
-    "developing": "Entwickeln",
+    "developing": "Wird entwickelt",
     "making": "Datei wird erstellt",
     "saved": "{name} gespeichert",
     "failed": "Die Datei konnte nicht erstellt werden: {reason}",
@@ -155,7 +155,7 @@
     "printSize": "{width} × {height} cm bei {dpi} dpi",
     "about": "Etwa {bytes}",
     "save": "Als {format} speichern",
-    "noPhoto": "Ein Foto auf dem Film öffnen, um es zu speichern.",
+    "noPhoto": "Öffne ein Foto von der Rolle, um es zu speichern.",
     "grain": "Korn",
     "grains": {
       "crystals": "Jeder Kristall",
@@ -185,8 +185,8 @@
     "xyz-d50": "Geräteunabhängige Messwerte."
   },
   "stage": {
-    "noPhoto": "Ein Foto auf dem Film öffnen, um es aufs Papier zu legen.",
-    "noFrames": "Auf dem Film sind noch keine Bilder.",
+    "noPhoto": "Öffne ein Foto von der Rolle, um es aufs Papier zu legen.",
+    "noFrames": "Auf der Rolle sind noch keine Bilder.",
     "noFit": "Das passt nicht auf dieses Papier. Schmaleren Rand, kleinere Abzüge oder größeres Papier wählen.",
     "loadError": "Das Bild konnte nicht für die Vorschau entwickelt werden.",
     "renderError": "Die Vorschau ließ sich nicht zeichnen. Eine Einstellung ändern oder die Seite neu laden.",
@@ -299,7 +299,7 @@
     "uncorrected": "ohne Korrektur",
     "corrected": "mit dieser Korrektur",
     "scale": "In ΔE2000: etwa 1 sieht man kaum, 5 deutlich.",
-    "honest": "Das sind Vorhersagen für druckbare Farben, das sind {gamut} % von sRGB. Unbekannte Felder trifft das Modell im Mittel auf {fit}, im schlechtesten Zwanzigstel auf {worst}.",
+    "honest": "Die Werte sind Vorhersagen für druckbare Farben ({gamut} % von sRGB). Farbfelder, die das Modell nicht kennt, trifft es im Mittel auf {fit} genau, im schlechtesten Zwanzigstel auf {worst}.",
     "limit": {
       "scanner": "Nicht enthalten: Ein Scanner sieht Farben anders als das Auge, kräftige Farben können einige ΔE mehr abweichen. Ein Testbild drucken.",
       "camera": "Nicht enthalten: Eine Kamera sieht Farben nicht genau wie das Auge, kräftige Farben können einige ΔE mehr abweichen. Ein Testbild drucken."
@@ -353,7 +353,7 @@
     "image": "Testseite mit Schnittskalen an allen vier Kanten, zwei Linealen, Graustufen, Farbfeldern und feinen Linien",
     "intro": "Drucke sie auf diesem Papier so, wie du deine Bilder druckst. Profil und Kalibrierung werden nicht angewendet.",
     "size": "Größe",
-    "sizeHow": "Lege ein Lineal auf den Druck. Das quer liegende soll {across} mm messen, das senkrechte {down} mm. Sind sie länger, vergrößert der Drucker.",
+    "sizeHow": "Miss die beiden gedruckten Lineale mit einem echten nach. Das quer liegende soll {across} mm lang sein, das senkrechte {down} mm. Sind sie länger, vergrößert der Drucker.",
     "trim": "Beschnitt",
     "trimHow": "Suche an jeder Kante die kleinste Zahl, deren Strich noch da ist. Fehlen 1 und 2 und die 3 ist da, werden 2 bis 3 mm abgeschnitten.",
     "expected": "Hier erwartet: etwa {sides} mm an den Seiten, {ends} mm oben und unten.",

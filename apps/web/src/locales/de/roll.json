@@ -86,11 +86,11 @@
     "emptyFolder": "In diesem Ordner sind keine Bilder.",
     "filmAdded": "„{name}“ steht jetzt in deinem Filmregal.",
     "twins": "{n} JPEG weggelassen, weil die RAW-Datei dabei ist. | {n} JPEGs weggelassen, weil die RAW-Dateien dabei sind.",
-    "twinsAdd": "Auch laden",
+    "twinsAdd": "Auch hinzufügen",
     "folderFailed": "Der Ordner ließ sich nicht lesen. Füge die Bilder stattdessen als Dateien hinzu."
   },
   "reason": {
-    "unsupported": "Kein Foto. Möglich sind RAW, DNG, JPEG und TIFF.",
+    "unsupported": "Kein Foto. Nimm RAW, DNG, JPEG, PNG, TIFF oder WebP.",
     "video": "Das ist ein Video. Belichten lassen sich nur Standbilder.",
     "heic": "Dieser Browser kann HEIC nicht lesen. Stell die Kamera auf JPEG (iPhone: Kamera, Formate, Maximale Kompatibilität) oder fotografiere in RAW.",
     "empty": "Die Datei ist leer. Kopier sie noch einmal von Kamera oder Handy.",

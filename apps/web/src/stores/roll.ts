@@ -6,7 +6,7 @@ import { defineStore, getActivePinia, storeToRefs } from 'pinia'
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import { useToasts } from '../components/ui/useToasts.ts'
 import type { ExportOptions, Photo, PhotoProblem, PhotoWarning } from '../contracts.ts'
-import { isAbort } from '../engine/errors.ts'
+import { EngineError, isAbort, type ErrorCode } from '../engine/errors.ts'
 import { kindOf } from '../platform/formats.ts'
 import { setupFor } from './data.ts'
 import { useDarkroom } from './darkroom.ts'
@@ -40,11 +40,31 @@ interface PhotoRecord extends PhotoExtra {
 const CURRENT_KEY = 'bromsilber.current'
 const SAVE_DELAY_MS = 300
 const EXTENSION = { jpeg: 'jpg', png: 'png', tiff: 'tif' } as const
+/** With these there is no engine left until the page is loaded again. */
+const ENGINE_GONE: ReadonlySet<ErrorCode> = new Set(['noWebgpu', 'noAdapter', 'lostForGood'])
 
 /** `crypto.randomUUID` needs a secure page; a phone on the local network does not have one. */
 const newId = (): string => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('')
 /** Where a photo stands when nothing is being done to it. */
 const atRest = (photo: Photo): 'ready' | 'new' => (photo.developed ? 'ready' : 'new')
+
+/**
+ * Two tabs that both restore the queue would develop every job twice, side by side. The first one holds a lock as long as it is
+ * open. `first` resolves to false in any tab after it; browsers without locks count every tab as the first.
+ */
+function claimQueue(): { first: Promise<boolean>; release(): void } {
+  let release = () => {}
+  const closed = new Promise<void>(resolve => (release = resolve))
+  const locks = globalThis.navigator?.locks
+  const first = !locks
+    ? Promise.resolve(true)
+    : new Promise<boolean>(resolve => {
+        locks
+          .request('bromsilber-queue', { ifAvailable: true }, lock => (resolve(lock !== null), lock ? closed : undefined))
+          .catch(() => resolve(true))
+      })
+  return { first, release }
+}
 
 export const useRoll = defineStore('roll', () => {
   // What this store was made with; tests replace the services for the next one.
@@ -138,6 +158,8 @@ export const useRoll = defineStore('roll', () => {
   /* ---- the queue ---- */
   const queuePaused = ref(false)
   let developQueue: DevelopQueue | undefined
+  const claim = claimQueue()
+  onScopeDispose(claim.release)
 
   async function developOne({ id, options }: Job, signal: AbortSignal): Promise<void> {
     const photo = find(id)
@@ -185,6 +207,8 @@ export const useRoll = defineStore('roll', () => {
       void measure()
     } catch (error) {
       photo.progress = undefined
+      // None of the others would fare better: they all wait, paused, for a page that has a graphics processor.
+      if (error instanceof EngineError && ENGINE_GONE.has(error.code)) developQueue!.pause()
       // Paused jobs stay on the list; cancelled ones are gone from it.
       if (signal.aborted || isAbort(error)) photo.status = developQueue!.state.jobs.some(j => j.id === id) ? 'queued' : atRest(photo)
       throw error
@@ -193,12 +217,21 @@ export const useRoll = defineStore('roll', () => {
 
   function startQueue(restored: QueueState): DevelopQueue {
     queuePaused.value = restored.paused
+    /** What this tab last read or wrote. */
+    let saved = JSON.stringify(restored)
     return createQueue(
       {
         run: developOne,
         changed(state) {
           queuePaused.value = state.paused
-          void disk.put('meta', 'queue', copy(state)).catch(files.cannotSave)
+          // Only real changes: a tab with an older list must not write it over another tab's without cause.
+          const text = JSON.stringify(state)
+          if (text === saved) return
+          saved = text
+          void disk.put('meta', 'queue', copy(state)).catch(error => {
+            saved = ''
+            files.cannotSave(error)
+          })
         },
         failed({ id }, error) {
           const photo = find(id)
@@ -211,9 +244,10 @@ export const useRoll = defineStore('roll', () => {
 
   /* ---- loading ---- */
   async function hydrate(): Promise<void> {
-    const [records, queued] = await Promise.all([
+    const [records, queued, firstTab] = await Promise.all([
       disk.all<PhotoRecord>('photos'),
       disk.get<QueueState>('meta', 'queue'),
+      claim.first,
       libraryLoaded,
     ])
     const jobs = (queued?.jobs ?? []).filter(job => records.some(r => r.id === job.id))
@@ -228,7 +262,8 @@ export const useRoll = defineStore('roll', () => {
     }
     const before = local.get(CURRENT_KEY)
     if (!currentId.value && before && find(before)) currentId.value = before
-    developQueue = startQueue({ jobs, paused: queued?.paused ?? false })
+    // In a second tab the jobs wait: the first one may be at them.
+    developQueue = startQueue({ jobs, paused: (queued?.paused ?? false) || (!firstTab && jobs.length > 0) })
     await Promise.all(
       photos.value.map(async photo => {
         const thumbnail = await disk.getBlob(thumbKey(photo.id))
@@ -253,7 +288,9 @@ export const useRoll = defineStore('roll', () => {
     if (!photo) return
     const file = await files.original(id)
     if (!file) return files.fail(photo, new Said('missingFile', { name: photo.fileName }), 'file')
-    photo.status = 'decoding'
+    // A photo in the queue says so; looking at its file meanwhile is nobody's business.
+    const queued = () => photo.status === 'queued' || photo.status === 'developing'
+    if (!queued()) photo.status = 'decoding'
     try {
       const found = await engine.inspect(new File([file], photo.fileName), photo.fileName)
       if (!find(id)) return
@@ -267,7 +304,10 @@ export const useRoll = defineStore('roll', () => {
       if (found.preview && !photo.developed) await files.setThumbnail(photo, found.preview)
       if (photo.status === 'decoding') photo.status = atRest(photo)
     } catch (error) {
-      if (find(id)) files.fail(photo, error, 'file')
+      if (!find(id) || queued()) return
+      // Says nothing about the file: it is looked at again after a reload.
+      if (error instanceof EngineError && ENGINE_GONE.has(error.code)) photo.status = atRest(photo)
+      else files.fail(photo, error, 'file')
     }
   }
 
@@ -313,8 +353,17 @@ export const useRoll = defineStore('roll', () => {
         developed: false,
         status: 'decoding',
       })
+      const fileKey = `file:${id}`
       // What the device does not take is worked on all the same, and not written down.
-      if (await files.keepOriginal(`file:${id}`, file)) kept.add(id)
+      const stored = await files.keepOriginal(fileKey, file)
+      // While it was being written the frame may have been duplicated, or taken off the roll.
+      const users = photos.value.filter(p => files.extras.get(p.id)?.fileKey === fileKey)
+      if (!users.length) {
+        files.held.delete(fileKey)
+        await disk.deleteBlob(fileKey)
+        continue
+      }
+      if (stored) for (const photo of users) kept.add(photo.id)
       void inspect(id)
     }
     await save()
@@ -348,21 +397,22 @@ export const useRoll = defineStore('roll', () => {
     // Room has been made; the next refusal says so again.
     if (files.saveProblem === 'full') files.saveProblem = undefined
     photos.value = photos.value.filter(p => !ids.includes(p.id))
+    const blobs: string[] = []
     for (const photo of gone) {
       files.show(photo, undefined)
       const extra = files.extras.get(photo.id)
       files.extras.delete(photo.id)
       kept.delete(photo.id)
       written.delete(photo.id)
-      const shared = [...files.extras.values()].some(e => e.fileKey === extra?.fileKey)
-      if (extra && !shared) files.held.delete(extra.fileKey)
-      await Promise.all([
-        disk.delete('photos', photo.id),
-        disk.deleteBlob(thumbKey(photo.id)),
-        disk.deleteBlob(resultKey(photo.id)),
-        extra && !shared ? disk.deleteBlob(extra.fileKey) : undefined,
-      ])
+      blobs.push(thumbKey(photo.id), resultKey(photo.id))
+      if (extra && ![...files.extras.values()].some(e => e.fileKey === extra.fileKey)) {
+        files.held.delete(extra.fileKey)
+        blobs.push(extra.fileKey)
+      }
     }
+    // The records first, all at once: a removal cut short by closing the page must not bring photos back.
+    await Promise.all(gone.map(photo => disk.delete('photos', photo.id)))
+    await Promise.all(blobs.map(key => disk.deleteBlob(key)))
     void measure()
   }
 

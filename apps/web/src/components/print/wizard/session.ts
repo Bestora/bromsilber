@@ -73,7 +73,9 @@ export function useCalibration() {
     if (!picked || busy.value) return
     await working(t('paper-station.wizard.reading'), async () => {
       const found = await run('detect', { file: picked, fileName: picked.name, media: paper, pages: pages.value })
-      readings.value = [...readings.value.filter((r) => r.reading.page !== found.reading.page), found]
+      // The reader may have found that another number of pages was printed than is chosen here.
+      pages.value = found.chart.pages.length
+      readings.value = [...readings.value.filter((r) => r.reading.page !== found.reading.page && r.chart.pages.length === pages.value), found]
       shown.value = found
       step.value = 'check'
     }, (problem) => {

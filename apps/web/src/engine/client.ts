@@ -26,6 +26,8 @@ type SampleRequest = { film: FilmStock; options: Parameters<EngineClient['sample
 const RESTART_WINDOW_MS = 60_000
 const RESTART_LIMIT = 3
 const SAMPLE_CACHE = 80
+/** How long test pictures wait for the first picture of a photo to be asked for, once it is loaded. */
+export const FIRST_PICTURE_MS = 4000
 
 function listeners<T>() {
   const all = new Set<(value: T) => void>()
@@ -163,12 +165,46 @@ export function createEngine(spawn: () => WorkerLike, copyBitmap: (bitmap: Image
   function urgent<A extends unknown[], T>(render: (...args: A) => Promise<T>): (...args: A) => Promise<T> {
     return (...args) => {
       onScreen++
-      return render(...args).finally(() => {
-        if (--onScreen > 0) return
-        const go = waiting
-        waiting = []
-        for (const resume of go) resume()
-      })
+      // The picture that was waited for is on its way and counts for itself.
+      shown?.()
+      return render(...args).finally(done)
+    }
+  }
+
+  function done(): void {
+    if (--onScreen > 0) return
+    const go = waiting
+    waiting = []
+    for (const resume of go) resume()
+  }
+
+  /** Set while a photo is loaded or being loaded whose picture has not been asked for. */
+  let owed: (() => void) | undefined
+  /** Set from the moment that load is finished: from then on a request for a picture is one of this photo. */
+  let shown: (() => void) | undefined
+
+  /**
+   * The viewer asks for the picture of a new photo only when it has laid itself out, which takes a frame; test pictures that
+   * start before that can keep a slow graphics processor, and with it the next frame, busy until the last of them is done.
+   */
+  function holdSamples(): { loaded(): void; failed(): void } {
+    owed?.()
+    onScreen++
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const release = () => {
+      if (owed !== release) return
+      owed = shown = undefined
+      clearTimeout(timer)
+      done()
+    }
+    owed = release
+    return {
+      loaded() {
+        if (owed !== release) return
+        shown = release
+        timer = setTimeout(release, FIRST_PICTURE_MS)
+      },
+      failed: release,
     }
   }
 
@@ -240,17 +276,22 @@ export function createEngine(spawn: () => WorkerLike, copyBitmap: (bitmap: Image
 
     async load(photoId, file) {
       photo = { id: photoId, file }
+      const held = holdSamples()
       try {
-        return await call('load', [photoId, file, nameOf(file)], { name: nameOf(file) })
+        const result = await call<Awaited<ReturnType<EngineClient['load']>>>('load', [photoId, file, nameOf(file)], { name: nameOf(file) })
+        held.loaded()
+        return result
       } catch (error) {
         // The processor was lost in the middle of it: the new worker is already loading this photo.
-        if (error instanceof EngineError && error.code === 'lost' && photo?.id === photoId && reloading) return reloading
+        if (error instanceof EngineError && error.code === 'lost' && photo?.id === photoId && reloading) return reloading.finally(held.loaded)
+        held.failed()
         throw error
       }
     },
 
     unload() {
       photo = undefined
+      owed?.()
       // No worker yet: nothing to forget, and no reason to start one.
       if (caller) void call('unload').catch(report)
     },

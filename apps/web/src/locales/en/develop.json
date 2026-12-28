@@ -26,7 +26,9 @@
       "title": "Light sources",
       "slider": "Brighter than white",
       "estimate": "Estimate",
-      "note": "A finished picture shows every lamp as plain white, however bright it was. Only with its true brightness does it glow on film."
+      "note": "A finished picture shows every lamp as plain white, however bright it was. Only with its true brightness does it glow on film.",
+      "file": "Photo",
+      "own": "This HDR photo brings its own brightness values, up to {stops} stops above white. Only what was brighter still is estimated."
     },
     "light": {
       "title": "Light and white balance",

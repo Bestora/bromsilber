@@ -90,7 +90,7 @@
     "folderFailed": "The folder could not be read. Add the pictures as files instead."
   },
   "reason": {
-    "unsupported": "Not a photo. Add RAW, DNG, JPEG or TIFF files.",
+    "unsupported": "Not a photo. Add RAW, DNG, JPEG, PNG, TIFF or WebP files.",
     "video": "This is a video. Only still pictures can be exposed.",
     "heic": "This browser cannot read HEIC. Set the camera to JPEG (on an iPhone: Camera, Formats, Most Compatible) or shoot RAW.",
     "empty": "The file is empty. Copy it from the camera or phone again.",

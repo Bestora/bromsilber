@@ -45,16 +45,19 @@
       "infrared": "Records light the eye cannot see"
     },
     "shelfName": {
+      "classic": "Classics",
       "negative": "Colour negative",
       "slide": "Slide",
       "bw": "Black and white",
       "cinema": "Cinema",
-      "special": "Special",
+      "instant": "Instant",
+      "special": "Invented by us",
       "own": "Your films"
     },
     "kind": {
       "color-negative": "Colour negative",
       "color-reversal": "Colour slide",
+      "instant": "Instant film",
       "bw-negative": "Black and white negative",
       "bw-reversal": "Black and white slide"
     },
@@ -115,7 +118,9 @@
       "super-35": "Super 35",
       "super-16": "Super 16",
       "super-8": "Super 8",
-      "instax-mini": "Instax mini"
+      "instax-mini": "Instax mini",
+      "polaroid": "Polaroid 8×8 cm",
+      "pack-film": "Pack film 7×9.5 cm"
     },
     "details": {
       "title": "About the film",

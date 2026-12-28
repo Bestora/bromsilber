@@ -1,30 +1,17 @@
 /** Getting the picture out: as a file, and on paper through the printer. The bytes are checked, not only the buttons. */
-import { readFile } from 'node:fs/promises'
 import { inflateSync } from 'node:zlib'
-import type { Page } from '@playwright/test'
-import { controls, expect, openSample, start, test } from './app.ts'
+import { addFiles, controls, download, expect, settled, start, test } from './app.ts'
+import { jpeg, jpegSize } from './files.ts'
 
+// A photo of our own: which sample scene the app offers, and how large it is, may change.
 test.beforeEach(async ({ page }) => {
   await start(page)
-  await openSample(page)
+  await addFiles(page, [await jpeg(page, 'holiday.jpg', 1500, 1000)])
+  await page.getByRole('button', { name: /^Frame 1, holiday\.jpg/ }).click()
+  await settled(page)
   await page.getByRole('button', { name: 'Export' }).click()
   await expect(page).toHaveURL(/#\/darkroom\/paper$/)
 })
-
-async function download(page: Page, button: string) {
-  const coming = page.waitForEvent('download')
-  await controls(page).getByRole('button', { name: button }).click()
-  const file = await coming
-  return { name: file.suggestedFilename(), bytes: await readFile(await file.path()) }
-}
-
-/** Width and height from the frame header of a JPEG. */
-function jpegSize(bytes: Buffer): [number, number] {
-  for (let at = 2; at < bytes.length - 9; at += 2 + bytes.readUInt16BE(at + 2)) {
-    if (bytes[at] === 0xff && [0xc0, 0xc1, 0xc2].includes(bytes[at + 1]!)) return [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)]
-  }
-  throw new Error('no frame header: not a JPEG')
-}
 
 /** The PDF as text, with its compressed object streams unpacked: that is where the page dictionary lies. */
 function pdfText(bytes: Buffer): string {
@@ -42,10 +29,10 @@ function pdfText(bytes: Buffer): string {
 
 test('saves the developed picture as a JPEG of the chosen size', async ({ page }) => {
   await expect(controls(page).getByRole('radio', { name: 'Save file' })).toBeChecked()
-  await expect(controls(page).getByText('sample-landscape Kodak Portra 400.jpg')).toBeVisible()
+  await expect(controls(page).getByText('holiday Kodak Portra 400.jpg')).toBeVisible()
 
   const full = await download(page, 'Save as JPEG')
-  expect(full.name).toBe('sample-landscape Kodak Portra 400.jpg')
+  expect(full.name).toBe('holiday Kodak Portra 400.jpg')
   expect([...full.bytes.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff])
   expect([...full.bytes.subarray(-2)]).toEqual([0xff, 0xd9])
   expect(jpegSize(full.bytes)).toEqual([1500, 1000])
@@ -76,4 +63,20 @@ test('paper station: a SELPHY sheet as PDF', async ({ page }) => {
   expect(Number(box[1])).toBeCloseTo((100 / 25.4) * 72, 0)
   expect(Number(box[2])).toBeCloseTo((148 / 25.4) * 72, 0)
   expect(sheet.bytes.length).toBeGreaterThan(50_000)
+})
+
+// Export leads here. On a desktop the settings are taller than the panel, so the button has to stay at its edge.
+test('the button that saves is in sight without scrolling', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has no room to pin it')
+  await expect(controls(page).getByRole('button', { name: 'Save as JPEG' })).toBeInViewport({ ratio: 1 })
+  await controls(page).getByRole('group', { name: 'Output' }).getByText('Instagram', { exact: true }).click()
+  await expect(controls(page).getByRole('button', { name: 'Save picture' })).toBeInViewport({ ratio: 1 })
+})
+
+// A short window has the smallest pieces of film, 95.53 px: rounded to whole pixels they end before the window does.
+test('the film strip runs to the end of a wide window', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has its strip elsewhere')
+  await page.setViewportSize({ width: 1920, height: 480 })
+  const film = page.getByRole('list', { name: 'Frames on this roll' })
+  await expect.poll(async () => (await film.boundingBox())!.width).toBeGreaterThanOrEqual(1920)
 })

@@ -16,7 +16,7 @@ import HaloPreview from './HaloPreview.vue'
 import InteractionMatrix from './InteractionMatrix.vue'
 import { formatNumber } from '@/i18n.ts'
 import LogSlider from './LogSlider.vue'
-import { interimage, isSilver, PROCESSES, tidy, withAntihalation, withProcess, type AntihalationLayer } from './film.ts'
+import { interimage, isSilver, PROCESSES, RANGES, tidy, withAntihalation, withProcess, type AntihalationLayer } from './film.ts'
 import { layerName } from './names.ts'
 import { boxSpeed } from './numbers.ts'
 import { pushReach } from './push.ts'
@@ -206,7 +206,7 @@ const maker = (event: Event) => patch({ maker: (event.target as HTMLInputElement
         <InteractionMatrix :film="film" @change="(f, c) => emit('change', f, c)" />
       </template>
       <UiSlider
-        :label="t('lab.process.diffusion')" :help="t('lab.process.diffusionHelp')" unit="µm" :min="0" :max="60" :step="1" :model-value="film.interimage.diffusionUm"
+        :label="t('lab.process.diffusion')" :help="t('lab.process.diffusionHelp')" unit="µm" :min="RANGES.diffusionUm.min" :max="RANGES.diffusionUm.max" :step="1" :model-value="film.interimage.diffusionUm"
         @preview="v => inter({ diffusionUm: v }, false)" @update:model-value="v => inter({ diffusionUm: v })"
       />
       <UiSlider
@@ -235,10 +235,10 @@ const maker = (event: Event) => patch({ maker: (event.target as HTMLInputElement
         />
         <p class="hint">{{ t('lab.process.exposureGainHelp') }}</p>
         <UiSlider
-          :label="t('lab.process.completion')" :help="t('lab.process.completionHelp')" :min="0.5" :max="6" :step="0.1" :model-value="film.process.completion[0]"
+          :label="t('lab.process.completion')" :help="t('lab.process.completionHelp')" :min="RANGES.completion.min" :max="RANGES.completion.max" :step="0.1" :model-value="film.process.completion[0]"
           @preview="v => chemistry({ completion: all(v) }, false)" @update:model-value="v => chemistry({ completion: all(v) })"
         />
-        <UiSlider :label="t('lab.process.minutes')" unit="min" :min="1" :max="30" :step="0.25" :model-value="film.process.minutes" @preview="v => minutes(v, false)" @update:model-value="v => minutes(v, true)" />
+        <UiSlider :label="t('lab.process.minutes')" unit="min" :min="RANGES.minutes.min" :max="RANGES.minutes.max" :step="0.25" :model-value="film.process.minutes" @preview="v => minutes(v, false)" @update:model-value="v => minutes(v, true)" />
         <UiSlider :label="t('lab.process.celsius')" unit="°C" :min="15" :max="50" :step="0.1" :model-value="film.process.celsius" v-bind="chemistryBind('celsius')" />
         <UiSlider :label="t('lab.process.q10')" :min="1.5" :max="3.5" :step="0.1" :model-value="film.process.q10" v-bind="chemistryBind('q10')" />
         <UiSlider :label="t('lab.process.gain')" :min="0" :max="2" :step="0.05" :model-value="film.process.thresholdGain" v-bind="chemistryBind('thresholdGain')" />

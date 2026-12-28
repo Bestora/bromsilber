@@ -7,6 +7,8 @@ export interface IncomingBatch {
   source: 'share' | 'open' | 'drop'
   /** A share that brought nothing usable. */
   problem?: 'empty' | 'failed'
+  /** To be called once the files are kept in the app, or refused: until then a share is still parked. */
+  kept?: () => void
 }
 type Handler = (batch: IncomingBatch) => void
 
@@ -41,8 +43,9 @@ async function pickUpShare(): Promise<void> {
   }
   if (!('caches' in globalThis)) return
   // Also without the parameter: a share the app could not pick up last time is still there.
-  const files = await takeSharedFiles(await caches.open(INCOMING_CACHE))
-  deliver({ files, source: 'share', problem: outcome === 'failed' ? 'failed' : outcome === 'empty' ? 'empty' : undefined })
+  const { files, forget } = await takeSharedFiles(await caches.open(INCOMING_CACHE))
+  const kept = () => void forget().catch(error => console.warn('Shared files stay parked', error))
+  deliver({ files, source: 'share', problem: outcome === 'failed' ? 'failed' : outcome === 'empty' ? 'empty' : undefined, kept })
 }
 
 /** A drop nobody else took would make the browser leave the app to show the file. */

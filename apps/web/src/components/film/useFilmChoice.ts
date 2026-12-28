@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import { useDarkroom } from '../../stores/darkroom.ts'
+import { uniqueId } from '../../stores/filmFile.ts'
 import { useLibrary } from '../../stores/library.ts'
 import { useSettings } from '../../stores/settings.ts'
 import { useToasts } from '../ui/useToasts.ts'
@@ -40,11 +41,19 @@ export function useFilmChoice() {
   async function openInLab(film: FilmStock): Promise<void> {
     // The lab is a big part of its own; it is only fetched when somebody goes there.
     const { useDraft } = await import('../lab/draft.ts')
-    useDraft().load(film)
+    const draft = useDraft()
+    const left = draft.load(film)
     darkroom.view = 'lab'
+    // The same words and the same way back as inside the lab.
+    if (left) toasts.show({ text: t('lab.file.left', { name: left.name }), action: { label: t('lab.file.bringBack'), run: () => draft.set(left) } })
   }
 
-  const makeVariation = (film: FilmStock) => openInLab(variationOf(film, t('film.variationName', { name: film.name })))
+  function makeVariation(film: FilmStock): Promise<void> {
+    const copy = variationOf(film, t('film.variationName', { name: film.name }))
+    // Saving replaces an own film with the same id: a second variation must not take the place of the first.
+    copy.id = uniqueId(copy.id, id => library.film(id) !== undefined)
+    return openInLab(copy)
+  }
 
   /** Withdraw that offer, for when the film it would go back to no longer exists. */
   function dropUndo(): void {

@@ -22,7 +22,7 @@ import { axisStops, estimatesOf, loadSheets, ownSheet, publishedCurves, trustOf,
 import { bigCount, fileName, fitLevel, layerColour, relativeSensitivity, replacementFor } from './facts.ts'
 import FilmBox from './FilmBox.vue'
 import { plainName, shortName } from './boxText.ts'
-import { crystalsOnFrame, traitsOf } from './traits.ts'
+import { crystalsOnFrame, kindOf, traitsOf } from './traits.ts'
 import { useFilmChoice } from './useFilmChoice.ts'
 
 const props = defineProps<{ filmId: string }>()
@@ -229,7 +229,7 @@ async function remove() {
       <FilmBox class="box" :film="film" label="" />
       <div class="title">
         <h3 class="t-box">{{ film.name }}</h3>
-        <p>{{ t('film.details.kindAt', { kind: t(`film.kind.${film.kind}`), iso: film.iso }) }}</p>
+        <p>{{ t('film.details.kindAt', { kind: t(`film.kind.${kindOf(film)}`), iso: film.iso }) }}</p>
         <p v-if="madeBy" class="soft">{{ t('film.details.by', { maker: madeBy }) }}</p>
       </div>
     </header>

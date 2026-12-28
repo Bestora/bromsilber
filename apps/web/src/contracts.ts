@@ -16,7 +16,7 @@ export type ViewName = 'roll' | 'darkroom' | 'lab'
 export type PhotoProblem = 'file' | 'development' | 'missing'
 
 /** Why the picture may differ from what the person expects; texts are `state.warning.<code>`. */
-export type PhotoWarning = 'noProfile' | 'brokenProfile' | 'pictureProfile' | 'incomplete' | 'irregular' | 'shading' | 'distortion' | 'correction' | 'crop' | 'other'
+export type PhotoWarning = 'noProfile' | 'brokenProfile' | 'pictureProfile' | 'standInProfile' | 'incomplete' | 'irregular' | 'shading' | 'distortion' | 'correction' | 'crop' | 'other'
 
 /** Why the roll cannot be kept on this device. */
 export type SaveProblem = 'unavailable' | 'blocked' | 'full' | 'failed'
@@ -114,6 +114,8 @@ export interface DarkroomStore {
   suggestedEv: Ref<number>
   /** Finished pictures (JPEG, HEIC …) only: how much brighter than white their light sources probably were, in stops. */
   suggestedLamps: Ref<number | undefined>
+  /** Stops above white that the open photo's gain map holds; undefined without one. */
+  heldStops: Ref<number | undefined>
   rendering: Ref<boolean>
   engineError: Ref<string | undefined>
 }
@@ -153,7 +155,7 @@ export interface SettingsStore {
 export interface EngineClient {
   /** Resolves once a WebGPU device exists; rejects with a message for people when there is none. */
   ready: Promise<{ adapter: string }>
-  load(photoId: string, file: Blob): Promise<{ width: number; height: number; suggestedEv: number; suggestedLamps?: number; exif: SourceExif; warnings?: PhotoWarning[] }>
+  load(photoId: string, file: Blob): Promise<{ width: number; height: number; suggestedEv: number; suggestedLamps?: number; heldStops?: number; exif: SourceExif; warnings?: PhotoWarning[] }>
   configure(setup: { film: FilmStock; recipe: Recipe; paper?: PaperStock; scanner?: Scanner; developer?: Developer }): void
   /** Newer calls replace older ones that have not started; replaced calls resolve to undefined. */
   preview(options: { rect?: { x: number; y: number; width: number; height: number }; maxWidth: number; maxHeight: number; view?: PreviewView; grain?: 'auto' | 'off' }): Promise<{ bitmap: ImageBitmap; stats: RenderStats } | undefined>

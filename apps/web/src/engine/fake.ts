@@ -13,6 +13,7 @@ import { abortError, EngineError } from './errors.ts'
 import { latestWins } from './latest.ts'
 import { isScene, renderNeutral, shrinkSource } from './source.ts'
 import type { SourceImage } from '@bromsilber/engine/types/image'
+import { writeTiff } from '@bromsilber/engine/export/tiff'
 import type { AppEngine, DevelopJob, DisplaySettings } from './types.ts'
 
 type Scene = 'chart' | 'portrait' | 'night' | 'landscape'
@@ -123,8 +124,17 @@ function framed(picture: Drawable, { turns = 0, crop }: FrameSettings): Drawable
   return canvas
 }
 
-const toJpeg = (canvas: HTMLCanvasElement, quality = 0.9) =>
-  new Promise<Blob>((resolve, reject) => canvas.toBlob(b => (b ? resolve(b) : reject(new EngineError('memory'))), 'image/jpeg', quality))
+const toBlob = (canvas: HTMLCanvasElement, type: string, quality?: number) =>
+  new Promise<Blob>((resolve, reject) => canvas.toBlob(b => (b ? resolve(b) : reject(new EngineError('memory'))), type, quality))
+const toJpeg = (canvas: HTMLCanvasElement, quality = 0.9) => toBlob(canvas, 'image/jpeg', quality)
+
+/** The canvas has 8 bits: deeper files hold the same steps, spread over the wider range. */
+function tiffOf(canvas: HTMLCanvasElement, bits: ExportOptions['bits']): Promise<Blob> {
+  const { width, height } = canvas
+  const rgba = context(canvas).getImageData(0, 0, width, height).data
+  const data = bits === 32 ? Float32Array.from(rgba, v => v / 255) : bits === 16 ? Uint16Array.from(rgba, v => v * 257) : rgba
+  return writeTiff({ width, height, channels: 4, data }, { deflate: true })
+}
 
 function render(picture: Drawable, setup: FilmSetup | undefined, maxWidth: number, maxHeight: number, rect = { x: 0, y: 0, width: 1, height: 1 }): HTMLCanvasElement {
   const sw = picture.width * rect.width, sh = picture.height * rect.height
@@ -268,7 +278,10 @@ export function createFakeEngine(): AppEngine {
 
     async develop(options, onProgress, signal) {
       if (!picture) throw new EngineError('noPhoto')
-      return toJpeg(await developed(setup, picture, options, onProgress, signal), options.quality)
+      const canvas = await developed(setup, picture, options, onProgress, signal)
+      // The file the station announces: a TIFF or PNG must not arrive as a JPEG under that name.
+      if (options.format === 'tiff') return tiffOf(canvas, options.bits)
+      return options.format === 'png' ? toBlob(canvas, 'image/png') : toJpeg(canvas, options.quality)
     },
 
     async developForPrint(maxSide, onProgress, signal) {

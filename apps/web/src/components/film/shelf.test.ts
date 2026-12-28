@@ -6,7 +6,7 @@ import type { FilmStock } from '@bromsilber/engine/types/film'
 import { bigCount, fitLevel, layerColour, relativeSensitivity, replacementFor, variationOf } from './facts.ts'
 import { arrange, emptyFilter, firstBoxes, matches, move, speedRange, tryOns } from './shelf.ts'
 import { builtInFilms } from '../../stores/data.ts'
-import { crystalsOnFrame, grainGain, grainLimits, grainOf, shelfOf, traitsOf } from './traits.ts'
+import { CLASSICS, crystalsOnFrame, familyOf, grainGain, grainLimits, grainOf, kindOf, SHELVES, shelfOf, traitsOf } from './traits.ts'
 
 const never = () => false
 const film = (patch: Partial<FilmStock>): FilmStock => ({ ...sampleNegative, ...patch })
@@ -28,7 +28,28 @@ describe('shelves', () => {
     expect(shelfOf(sampleBlackAndWhite, false)).toBe('bw')
     expect(shelfOf(film({ process: { ...sampleNegative.process, id: 'ECN-2' } }), false)).toBe('cinema')
     expect(shelfOf(film({ provenance: { origin: 'designed' } }), false)).toBe('special')
+    expect(shelfOf(film({ provenance: { origin: 'derived' }, maker: 'CineStill' }), false)).toBe('negative')
+    expect(shelfOf(film({ process: { ...sampleNegative.process, id: 'instant' } }), false)).toBe('instant')
     expect(shelfOf(sampleNegative, true)).toBe('own')
+  })
+
+  it('calls an instant print instant film, not a slide', () => {
+    const instant = { process: { ...sampleNegative.process, id: 'instant' } }
+    expect(kindOf({ ...sampleReversal, ...instant })).toBe('instant')
+    expect(kindOf({ ...sampleBlackAndWhite, ...instant })).toBe(sampleBlackAndWhite.kind)
+    expect(kindOf(sampleReversal)).toBe('color-reversal')
+  })
+
+  it('shows the classics first, in their order, and each film once', () => {
+    const ids = new Set(builtInFilms.map(f => f.id))
+    expect(CLASSICS.filter(id => !ids.has(id))).toEqual([])
+    const shelf = arrange(builtInFilms, emptyFilter(), never, [])
+    expect(shelf[0]).toMatchObject({ id: 'classic' })
+    expect(shelf[0]!.films.map(f => f.id)).toEqual(CLASSICS)
+    expect(shelf.flatMap(g => g.films)).toHaveLength(builtInFilms.length)
+    // Only films that existed: nothing of ours stands among them.
+    for (const f of shelf[0]!.films) expect(familyOf(f, false), f.id).not.toBe('special')
+    expect(SHELVES.indexOf('special')).toBeGreaterThan(SHELVES.indexOf('instant'))
   })
 
   it('leaves out empty shelves and applies speed, favourites and character', () => {

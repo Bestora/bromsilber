@@ -1,0 +1,7 @@
+# The workflows name their actions by commit; this proposes the newer commits.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

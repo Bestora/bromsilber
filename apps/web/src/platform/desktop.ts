@@ -18,6 +18,8 @@ export interface PrintJob {
   /** Picture size, centred; default: the whole sheet. */
   printWidthMm?: number
   printHeightMm?: number
+  /** White above the printed area; default: centred. */
+  printTopMm?: number
 }
 
 export interface DesktopBridge {

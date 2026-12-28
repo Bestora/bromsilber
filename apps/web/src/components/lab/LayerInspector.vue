@@ -14,7 +14,7 @@ import GrainGraph from '@/components/graphs/GrainGraph.vue'
 import SpectrumGraph from '@/components/graphs/SpectrumGraph.vue'
 import { formatNumber, formatUm } from '@/i18n.ts'
 import LogSlider from './LogSlider.vue'
-import { MAX_LAYERS, MAX_POPULATIONS, population, THICKNESS } from './film.ts'
+import { MAX_LAYERS, MAX_POPULATIONS, population, RANGES, THICKNESS } from './film.ts'
 import { dyeName, layerName } from './names.ts'
 import { css, dyeById, DYES, matchDye, SENSITISATIONS, sensitisation, transmittedRgb, type Sensitisation } from './spectra.ts'
 
@@ -170,8 +170,8 @@ const rename = (event: Event) => patch({ label: (event.target as HTMLInputElemen
         v-if="crystal.habit === 'tabular' || crystal.habit === 'irregular'"
         :label="t('lab.crystal.aspect')"
         :help="t('lab.crystal.aspectHelp')"
-        :min="1"
-        :max="20"
+        :min="RANGES.aspect.min"
+        :max="RANGES.aspect.max"
         :step="0.5"
         :model-value="crystal.aspectRatio"
         v-bind="bind('aspectRatio')"
@@ -180,9 +180,9 @@ const rename = (event: Event) => patch({ label: (event.target as HTMLInputElemen
         :label="t('lab.crystal.efficiency')"
         :help="t('lab.crystal.efficiencyHelp')"
         unit="%"
-        :min="1"
-        :max="60"
-        :step="0.5"
+        :min="RANGES.efficiencyPercent.min"
+        :max="RANGES.efficiencyPercent.max"
+        :step="0.1"
         :model-value="+(crystal.quantumEfficiency * 100).toFixed(1)"
         v-bind="bind('quantumEfficiency', 100)"
       />

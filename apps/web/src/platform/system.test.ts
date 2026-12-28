@@ -3,9 +3,18 @@ import { describe, expect, it, vi } from 'vitest'
 import { runCommand } from './commands.ts'
 import { systemOf } from './features.ts'
 import { installWay, snoozedAt } from './install.ts'
-import { wakeKeeper } from './wake-lock.ts'
+import { busyWorking, keepAwake, wakeKeeper } from './wake-lock.ts'
 
 describe('wake lock', () => {
+  it('tells that work is going on until the last one lets go, so that an update waits', () => {
+    const first = keepAwake()
+    const second = keepAwake()
+    first()
+    expect(busyWorking.value).toBe(true)
+    second()
+    expect(busyWorking.value).toBe(false)
+  })
+
   it('is held while anyone needs it and asked again when the page returns', async () => {
     const release = vi.fn(async () => {})
     const request = vi.fn(async () => ({ release }))

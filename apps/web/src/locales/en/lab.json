@@ -290,7 +290,8 @@
     "alt": "{scene}, photographed on {film}",
     "scene": "Test picture",
     "developing": "Developing",
-    "failed": "No test picture: {reason}"
+    "failed": "No test picture: {reason}",
+    "impossible": "Not a possible film yet. {reason}"
   },
   "scene": {
     "portrait": "Skin tones",
@@ -410,7 +411,9 @@
     "useShort": "Use it",
     "myVersion": "{name}, my version",
     "savedBroken": "{name} is on your film shelf, but it cannot be used yet. {reason}",
-    "blocked": "Fix this first. {reason}"
+    "blocked": "Fix this first. {reason}",
+    "left": "{name} was not saved.",
+    "bringBack": "Bring it back"
   },
   "bench": "The film, cut open",
   "hint": "Try a change above, or tap a layer to look inside.",

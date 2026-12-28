@@ -2,7 +2,7 @@
 import type { PageLayout } from '@bromsilber/printing/layout'
 import { openCms, type Cms } from '@bromsilber/printing/icc'
 import { renderTestPage } from '@bromsilber/printing/testpage'
-import type { Medium } from '@bromsilber/printing/printers'
+import type { Medium, PaperSize } from '@bromsilber/printing/printers'
 import { makePdf, type PdfPage } from '@bromsilber/printing/pdf'
 import { createChart, renderChartPage, type Chart, type ChartMedia } from '@bromsilber/printing/calibration/chart'
 import { detectChart, type ChartReading } from '@bromsilber/printing/calibration/detect'
@@ -35,7 +35,7 @@ export interface FileJob {
 }
 
 export interface ChartJob {
-  media: ChartMedia & { widthMm: number; heightMm: number }
+  media: ChartMedia & PaperSize
   pages: number
   /** `preview` renders only a small picture of the first page, which takes no time on any paper. */
   format: 'preview' | 'png' | 'pdf'
@@ -135,13 +135,15 @@ export function createJobs(env: Environment) {
       let shared: Uint8Array | undefined
       for (const layout of job.layouts) {
         const { image, icc } = renderPrintPage(engine, layout, job.pictures, job.conversion)
-        const { widthMm, heightMm, printWidthMm, printHeightMm } = layout.medium
+        const { widthMm, heightMm, printWidthMm, printHeightMm, printTopMm } = layout.medium
         pages.push({
           widthMm,
           heightMm,
+          printWidthMm,
+          printHeightMm,
+          printTopMm,
           image: { width: image.width, height: image.height, channels: 3, data: image.data },
           icc: (shared ??= icc),
-          area: { xMm: (widthMm - printWidthMm) / 2, yMm: (heightMm - printHeightMm) / 2, widthMm: printWidthMm, heightMm: printHeightMm },
         })
       }
       const bytes = await makePdf(pages, { title: job.title })
@@ -159,14 +161,16 @@ export function createJobs(env: Environment) {
         const files = await Promise.all(images.map((image) => writePng(image, { dpi: job.media.dpi })))
         return { files, preview, patches }
       }
-      const { widthMm, heightMm, printWidthMm, printHeightMm } = job.media
+      const { widthMm, heightMm, printWidthMm, printHeightMm, printTopMm } = job.media
       // Without a profile: the numbers must reach the printer exactly as they are.
       const bytes = await makePdf(images.map((image): PdfPage => ({
         widthMm,
         heightMm,
+        printWidthMm,
+        printHeightMm,
+        printTopMm,
         image: { width: image.width, height: image.height, channels: 3, data: image.data },
         icc: null,
-        area: { xMm: (widthMm - printWidthMm) / 2, yMm: (heightMm - printHeightMm) / 2, widthMm: printWidthMm, heightMm: printHeightMm },
       })), { title: 'bromsilber calibration chart' })
       return { files: [new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })], preview, patches }
     },
@@ -178,9 +182,21 @@ export function createJobs(env: Environment) {
     },
 
     async detect(job: DetectJob): Promise<Detection> {
-      const chart = createChart(job.media, { pages: job.pages })
       const capture = await env.decode(job.file, job.fileName)
-      return { reading: detectChart(capture, chart), chart, preview: screenCopy(capture, PREVIEW_PX) }
+      // Prints dry for an hour and the wizard forgets how many pages were chosen: the picture itself tells.
+      let failure: unknown
+      for (const pages of new Set([job.pages, 1, 2])) {
+        try {
+          const chart = createChart(job.media, { pages })
+          return { reading: detectChart(capture, chart), chart, preview: screenCopy(capture, PREVIEW_PX) }
+        } catch (error) {
+          failure ??= error
+          // Anything else (glare, blur …) is about the picture and would be the same for every chart.
+          const problem = (error as { problem?: string }).problem
+          if (problem !== 'mismatch' && problem !== 'not-found') throw error
+        }
+      }
+      throw failure
     },
 
     async fit(job: { samples: Sample[]; info: CalibrationInfo }): Promise<{ calibration: PrinterCalibration; proof: CalibrationProof }> {
