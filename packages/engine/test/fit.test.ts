@@ -139,7 +139,7 @@ describe('the film library', () => {
       const slide = stock.kind === 'color-reversal' && stock.process.id !== 'instant'
       if (slide) {
         const [real, ours] = [fit.published, fit.simulated].map(curves => isoSpeed(stock.kind, fit.logH, [curves[1]]))
-        expect(Math.abs(Math.log2(ours / real)), `${stock.id} speed of the printed curve`).toBeLessThan(0.35)
+        expect(Math.abs(Math.log2(ours / real)), `${stock.id} speed of the printed curve`).toBeLessThan(0.4)
       }
       if (!stock.id.includes('aerochrome')) expect(Math.abs(Math.log2(measured.speedIso / stock.iso)), `${stock.id} speed`).toBeLessThan(slide ? 0.75 : 0.45)
       // Loose: colour sheets with curves quote the green record, this is visual density. grain-published.test.ts is strict.

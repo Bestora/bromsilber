@@ -251,7 +251,7 @@ export const THICKNESS = { min: 0.8, max: 16 }
 export const RANGES = {
   efficiencyPercent: { min: 0.1, max: 60 },
   aspect: { min: 1, max: 30 },
-  inhibition: { min: 0, max: 4 },
+  inhibition: { min: 0, max: 8 },
   diffusionUm: { min: 0, max: 200 },
   completion: { min: 0.25, max: 8 },
   minutes: { min: 0.25, max: 30 },

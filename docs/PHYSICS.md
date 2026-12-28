@@ -66,13 +66,14 @@ alone, too. Mean and root mean square error of the red record against the green 
 | dry grass, yellow leaves | 0.04 (0.07) | 0.06 (0.09) | 0.04 (0.07) | 0.07 (0.11) | 0.04 (0.07) | 0.06 (0.09) |
 | soils | 0.04 (0.08) | 0.05 (0.10) | 0.04 (0.08) | 0.07 (0.12) | 0.04 (0.09) | 0.05 (0.10) |
 
-The mean error of the blue record is at most 0.05 stops for green plants and soils, and at most 0.1 for dry grass. So Velvia's lush greens are not a matter of taste: its red layer looks at 650 nm,
-where leaves are dark. The 18 colours of the ColorChecker and 7 samples of human skin come out with an error of 0.18 stops (red against
-green) and 0.07 (blue against green). The bell-shaped spectra used at first (exp of a parabola) missed by 0.41 and 0.21: they fell to zero in the far red.
+The mean error of the blue record is at most 0.05 stops for green plants and soils, and at most 0.1 for dry grass. So Velvia's lush greens are not a
+matter of taste: its red layer looks at 650 nm, where leaves are dark. The 18 colours of the ColorChecker and 7 samples of human skin come out with an
+error of 0.18 stops (red against green) and 0.07 (blue against green). The bell-shaped spectra used at first (exp of a parabola) missed by 0.41 and
+0.21: they fell to zero in the far red.
 
-What is made by people can deviate more. Green paint is no leaf: the painted foliage of a ColorChecker is taken for one, and its red record comes
-out 0.3 stops low. Blue dyes and plastics often reflect in the far red, 0.5 stops more than we think; the blue that fills most photographs, the
-sky, does not. `test/spectral.test.ts` holds these numbers for the chart, the skin and twelve plants (`tools/scenes/leaves.ts`).
+What is made by people can deviate more. Green paint is no leaf: the painted foliage of a ColorChecker is taken for one, and its red record comes out
+0.3 stops low. Blue dyes and plastics often reflect in the far red, 0.5 stops more than we think; the blue that fills most photographs, the sky, does
+not. `test/spectral.test.ts` holds these numbers for the chart, the skin and twelve plants (`tools/scenes/leaves.ts`).
 
 `L_ref` is a blackbody up to 3500 K and CIE daylight from 4500 K. In between the two spectra are mixed with a smoothstep, so a
 film balance moved across the range has no step (the two loci are about 0.007 apart in xy).
@@ -92,9 +93,9 @@ There are no spectra outside the locus, but the cubic needs values there. The ta
 the colour matching functions. Such support values may be negative; further out they are held.
 
 Against the exact spectra (five measured films, 5500 K) the 99th percentile of the relative error is 0.3 % inside sRGB (at most 3 %, where leaves
-begin among saturated yellows) and 1 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response bends within one cell). Low
-balance temperatures are harder outside sRGB: over the whole locus the 99th percentile is 3 % at 3200 K, and at 1500 K the table is good for
-ordinary colours only.
+begin among saturated yellows) and 1 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response
+bends within one cell). Low balance temperatures are harder outside sRGB: over the whole locus the 99th percentile is 3 % at 3200 K, and at 1500 K the
+table is good for ordinary colours only.
 
 Lens filters are those of kind `filter` in `data/spectra/filters.json`. Infrared filters (Wratten 87 and similar) are not
 supported: they pass nothing below 730 nm, where the wavelength grid ends.
@@ -427,7 +428,7 @@ Even greys through the model (measured films and curves; CIELAB of the print):
 
 With the daylight stock 2383 comes out as it is described: black near the limit of projection, warm highlights, shadows a
 shade towards cyan. The highlights of 500T lean green instead (a\* −3.5), not yet explained. Mean
-chroma of the 18 coloured ColorChecker patches, print over original: 0.87 on 2383, 0.91 on Portra Endura, 0.61 on 3513DI.
+chroma of the 18 coloured ColorChecker patches, print over original: 0.89 on 2383, 0.93 on Portra Endura, 0.63 on 3513DI.
 No measurement of a real print of this chart is at hand to check these. Printing with separate red, green and blue light, as
 motion picture printers do, changes them by 0.03 or less.
 Variable-contrast black-and-white paper is three emulsions that are equally sensitive to blue and differently sensitive to green: blue light

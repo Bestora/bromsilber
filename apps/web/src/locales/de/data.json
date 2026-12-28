@@ -207,7 +207,11 @@
       "kodak-vision2-500t-5260": "Kunstlicht-Kinonegativ mit 500 ASA: satte, lebhafte Farben wie bei den Vision-Filmen und das feinere Korn von Vision2.",
       "kodak-vision2-50d-5201": "Niedrig empfindliches Tageslicht-Kinonegativ mit feinen Details, sehr scharfen Bildern und großem Umfang, der auch bei hartem Sonnenlicht die Schatten hält.",
       "kodak-vision2-expression-500t-5229": "Hochempfindliches Kunstlicht-Kinonegativ mit zurückhaltendem Kontrast und gedämpfter Farbsättigung für weiche Hauttöne, bei wenig Korn.",
-      "agfacolor-portrait-160": "Professioneller Porträtfilm mit ISO 160: zurückhaltende Sättigung, flacher Kontrast und äußerst feines Korn, abgestimmt auf Hauttöne. Nimmt satten Farben und hartem Licht die Spitze."
+      "agfacolor-portrait-160": "Professioneller Porträtfilm mit ISO 160: zurückhaltende Sättigung, flacher Kontrast und äußerst feines Korn, abgestimmt auf Hauttöne. Nimmt satten Farben und hartem Licht die Spitze.",
+      "kodak-portra-160nc": "Tageslicht-Porträtfilm mit natürlichen Farben („Natural Color“), geringem Kontrast und äußerst feinem Korn, gemacht für Hauttöne in kontrolliertem Licht.",
+      "kodak-portra-160vc": "Die kräftigere Fassung des Portra 160NC („Vivid Color“): stärkere Farben und etwas mehr Kontrast bei äußerst feinem Korn. Kodak hat die Kurven veröffentlicht, aber nicht, wie viel stärker die Farben sind; das ist geschätzt.",
+      "kodak-portra-400nc": "Schneller Porträtfilm mit natürlichen, zurückhaltenden Farben („Natural Color“) und geringem Kontrast, für wenig Licht und Blitz auf der Kamera.",
+      "kodak-portra-400vc": "Die kräftigere Fassung des Portra 400NC („Vivid Color“): stärkere Farben und etwas mehr Kontrast, für flaches oder trübes Licht. Kodak hat die Kurven veröffentlicht, aber nicht, wie viel stärker die Farben sind; das ist geschätzt."
     },
     "papers": {
       "fuji-crystal-archive-dpii": "Satte Farben auf sehr weißem Papier, tiefes Schwarz.",

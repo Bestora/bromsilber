@@ -752,7 +752,7 @@ function sampleTargets(sheet: Datasheet, shift: number, dmin: Points, dyes: Floa
     for (let k = 1; k <= 5; k++) {
       const d = 0.3 * k
       const q = end.q.map((v, c) => Math.max(0, v + direction * slope[c] * 0.7 * (1 - Math.exp(-d / 0.7))))
-      samples.push({ logH: end.logH + direction * d, q, weight: direction > 0 ? Number(process.env.EXT ?? 0.25) : 0.25 })
+      samples.push({ logH: end.logH + direction * d, q, weight: 0.25 })
     }
   }
   const step = Math.min(count - 1, Math.max(2, Math.round(count / 10)))
