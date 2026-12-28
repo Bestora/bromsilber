@@ -1,6 +1,6 @@
 /** What people do most: their own JPEG, a film, a picture for Instagram or as a file, also without a network and in German. */
 import type { Page } from '@playwright/test'
-import { addFiles, blackAndWhiteTile, changed, choose, controls, download, enter, expect, goTo, openSample, settled, stage, start, test } from './app.ts'
+import { addFiles, blackAndWhiteTile, changed, choose, controls, download, enter, expect, goTo, openSample, settled, stage, start, stored, test } from './app.ts'
 import { jpeg, jpegSize, tiffTags } from './files.ts'
 
 async function openJpeg(page: Page) {
@@ -37,8 +37,7 @@ test('the light sources of a JPEG are estimated, can be set and are kept', async
   await enter(lamps, '6')
   await expect(lamps).toHaveValue(/^6(\.0)?$/)
   await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled()
-  // The thumbnail is written last: once it is there, the recipe is too.
-  await page.waitForTimeout(1500)
+  await stored(page, /"lamps":6[,}]/)
   await page.reload()
   await expect(controls(page).getByRole('textbox', { name: /^Brighter than white/ })).toHaveValue(/^6(\.0)?$/)
 })
@@ -106,7 +105,7 @@ test('Instagram: the crop moves, and title, look and watermark survive a reload'
   await another(() => watermark.click())
   await expect(watermark).not.toBeChecked()
   await choose(page, 'Format', 'Post')
-  await page.waitForTimeout(1500)
+  await stored(page, /"title":"Summer in Hanover"/)
 
   await page.reload()
   await output(page, 'Instagram')

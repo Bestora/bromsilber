@@ -1,5 +1,5 @@
 /** First start, the sample scene, files from disk and what a reload keeps. */
-import { addFiles, controls, enter, expect, goTo, openSample, settled, stage, start, test } from './app.ts'
+import { addFiles, controls, enter, expect, goTo, openSample, settled, stage, start, stored, test } from './app.ts'
 import { dng, png } from './files.ts'
 
 test('first start explains itself and develops the sample scene', async ({ page }) => {
@@ -37,8 +37,7 @@ test('a reload keeps the roll, the open frame and its recipe', async ({ page }) 
   const exposure = controls(page).getByRole('textbox', { name: /^Exposure compensation/ })
   await enter(exposure, '1')
   await expect(exposure).toHaveValue('+1')
-  // The thumbnail is written last: once it is there, the recipe is too.
-  await page.waitForTimeout(1500)
+  await stored(page, /"ev":1[,}]/)
 
   await page.reload()
   await expect(page).toHaveURL(/#\/darkroom\/expose$/)

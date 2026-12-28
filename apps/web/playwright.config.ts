@@ -23,6 +23,8 @@ export default defineConfig({
   // One browser at a time: the software rasteriser uses every core it gets.
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
+  // A test that passes at the second try is reported as flaky, not hidden.
+  retries: process.env.CI ? 1 : 0,
   timeout: 90_000,
   expect: { timeout: 15_000 },
   // 'github' writes what failed onto the page of the run, where it can be read without downloading the report.

@@ -62,6 +62,22 @@ export async function openSample(page: Page) {
   return settled(page)
 }
 
+/** Waits until the photos on the roll are written to the browser's storage with a change in them. Only then may a test reload the page. */
+export async function stored(page: Page, change: RegExp) {
+  await expect.poll(() => page.evaluate(() => new Promise<string>((resolve, reject) => {
+    const request = indexedDB.open('bromsilber')
+    request.onerror = () => reject(request.error)
+    request.onsuccess = () => {
+      const photos = request.result.transaction('photos').objectStore('photos').getAll()
+      photos.onerror = () => reject(photos.error)
+      photos.onsuccess = () => {
+        request.result.close()
+        resolve(JSON.stringify(photos.result))
+      }
+    }
+  })), { message: 'the change is not in storage' }).toMatch(change)
+}
+
 /** Black and white films that may be among the suggestions: which one is there changes with the library. */
 const BLACK_AND_WHITE = /^Load ((?:Agfapan|Fomapan|Ilford|Kentmere|Kodak Tri-X|Kodak T-Max|Fujifilm Neopan|Fuji Neopan)[^,]*), ISO/
 
