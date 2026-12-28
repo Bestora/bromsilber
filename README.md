@@ -24,6 +24,8 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 
 ![Canon R5 on Portra 400, Galaxy S23 on Velvia 50, Pixel 8 Pro on Tri-X printed on fibre paper](docs/images/films.jpg)
 
+![The film shelf: 211 films on boards, from the classics to films we invented](docs/images/shelf.jpg)
+
 ![The darkroom: a night scene on Nachtschicht 800T](docs/images/app.jpg)
 
 ![For Instagram: a story with film lying over the photo, an upright photo as one frame of film, and a print on white paper](docs/images/instagram.jpg)
