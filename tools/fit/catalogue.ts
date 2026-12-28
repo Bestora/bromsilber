@@ -25,13 +25,6 @@ export const RMS_ESTIMATES: Record<string, number> = {
  */
 export const TAKING_FILTERS: Record<string, string> = { 'kodak-aerochrome-iii-infrared-film-1443': 'wratten_15' }
 
-/**
- * Films with a sound data sheet that the simulation does not render as the real film does, and why. `fit-all.ts` makes them only when named.
- */
-export const HELD_BACK: Record<string, string> = Object.fromEntries(
-  ['kodak-portra-160nc', 'kodak-portra-160vc', 'kodak-portra-400nc', 'kodak-portra-400vc'].map(id =>
-    [id, 'red record sensitised like that of the eye, deep into yellow-green: without its stronger colour correction foliage turns brown (docs/PHYSICS.md section 6)']))
-
 /** Descriptions where the datasheet promises something the simulation cannot show. */
 export const DESCRIPTIONS: Record<string, string> = {
   'kodak-portra-160vc':

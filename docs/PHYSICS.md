@@ -34,14 +34,26 @@ Mid grey (18 % reflectance), metered normally, exposes the film with `H_mid = 8.
 
 ## 1. Scene to layer exposure
 
-Input is scene-linear XYZ (scaled so that mid grey has Y = 0.18, see `SourceImage`). For chromaticity (x, y) we need a spectrum.
-We use the smoothest strictly positive one relative to the film's balance illuminant `L_ref`:
+Input is scene-linear XYZ (scaled so that mid grey has Y = 0.18, see `SourceImage`). For chromaticity (x, y) we need a spectrum: a camera
+gives three numbers, a film layer sees every wavelength. Of all spectra with that chromaticity we take the flattest one relative to the
+film's balance illuminant `L_ref`:
 
-    L(λ) = L_ref(λ) · exp(a0 + a1·u + a2·u²),   u = (λ − 560) / 100
+    L(λ) = L_ref(λ) · exp(z(λ)),   Σ (z(λ+5 nm) − z(λ) − w·r(λ))² → minimum,   r = 0.02 from 600 nm on, 0 below
 
-a1 and a2 are solved by Newton iteration so that L has the requested chromaticity; a0 sets Y. The neutral of the balance
-illuminant gives exactly `L_ref`, a warmer light gives something very close to a Planckian radiator, saturated colours become
-narrow bands. Chromaticities outside the spectral locus (sensor noise) are first pulled towards white until they are 1 % inside.
+z is solved by Newton's method so that L has the requested XYZ; the matrix is tridiagonal, which makes a solution cost a few microseconds.
+Where the eye sees nothing a step costs without helping, so z runs level into both ends of the spectrum, as real surfaces do: the foliage
+patch of a ColorChecker reflects at 700 nm still 60 % of what it does at 550 nm. r is a rise towards red: what is warm (skin, wood, earth, incandescent light) keeps getting
+brighter there. w goes from 0 at the white of `L_ref` to 1 at 0.03 more in x, and stays 0 for cool colours. The neutral of the balance
+illuminant gives exactly `L_ref`, a warmer light something very close to a Planckian radiator (2700 K on daylight film: red record 0.03 stops
+low), saturated colours narrow bands. Chromaticities outside the spectral locus (sensor noise) are first pulled towards white until they are
+1 % inside.
+
+How well that works can be measured: 18 patches of the ColorChecker and 7 samples of human skin have known reflectances, so what 12 colour
+films really see of them is known, too. Difference of the red and the green record, root mean square over patches and films: 0.17 stops; blue
+against green: 0.08. The bell-shaped spectra used before (exp of a parabola) missed by 0.41 and 0.21: they fell to zero in the far red, so
+greens came out purer than they are, and differently on every film (foliage −0.22 ± 0.26 stops, now 0.00 ± 0.02). Worst now: a deep blue
+patch that reflects in the far red (0.4 stops). `test/spectral.test.ts` holds these numbers. Paints and skin are all we have measured
+spectra of; living leaves, with their absorption at 675 nm and the steep rise behind it, are not among them.
 
 `L_ref` is a blackbody up to 3500 K and CIE daylight from 4500 K. In between the two spectra are mixed with a smoothstep, so a
 film balance moved across the range has no step (the two loci are about 0.007 apart in xy).
@@ -60,9 +72,10 @@ There are no spectra outside the locus, but the cubic needs values there. The ta
 (X + 15Y + 3Z), linearly along the normal of the 1 % limit for three cells, which is exact for a lane that is a combination of
 the colour matching functions. Such support values may be negative; further out they are held.
 
-Against the exact spectra (five measured films, 5500 K) the 99th percentile of the relative error is 0.1 % inside sRGB (at
-most 1.1 %) and 3 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response
-bends within one cell). Low balance temperatures are harder: at 1500 K the 99th percentile over the whole locus is 12 %.
+Against the exact spectra (five measured films, 5500 K) the 99th percentile of the relative error is 0.2 % inside sRGB (at most 0.6 %) and
+1 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response bends within one cell). Low
+balance temperatures are harder outside sRGB: over the whole locus the 99th percentile is 3 % at 3200 K, and at 1500 K the table is good for
+ordinary colours only.
 
 Lens filters are those of kind `filter` in `data/spectra/filters.json`. Infrared filters (Wratten 87 and similar) are not
 supported: they pass nothing below 730 nm, where the wavelength grid ends.
@@ -330,12 +343,6 @@ tablet of even thickness), the granularity a datasheet value or, where the maker
     D(λ) = D_min(λ) + Σ_c q_c · d_c(λ),     T(λ) = 10^(−D(λ))
 
 D_min contains base, fog and the orange mask.
-
-**What the model cannot do yet: Portra NC and VC.** Kodak gave them "human eye spectral sensitivity" (E-4040): the red record peaks at 620 nm
-and is more sensitive than the green one from 577 nm on, where other films keep it below up to 590 nm. The real film makes up for that with
-stronger masking and DIR couplers. With the inhibition matrix all films share, foliage turns 22° towards yellow in the scan, so hedges look
-brown (Portra 400: 2°). Six times the inhibition of red by green takes only 5° of that back, and a stronger effect between all layers none. The
-four data sheets are checked and in `data/datasheets`; the films wait until the colour correction of such films is modelled.
 
 ## 7. Scanner
 

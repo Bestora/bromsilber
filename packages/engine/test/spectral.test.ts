@@ -8,6 +8,9 @@ import { chromaticity, clampToLocus, LOCUS, spectrumForXy, tristimulus } from '.
 import { lookupChroma } from '../src/stages/expose.reference.ts'
 import { sampleNegative } from '../src/testing/sample-films.ts'
 import type { Xy } from '../src/types/common.ts'
+import { film } from '../src/film/library.ts'
+import checker from '../../../tools/scenes/data/colorchecker.json' with { type: 'json' }
+import skin from '../../../tools/scenes/data/skin-reflectance.json' with { type: 'json' }
 
 const largestRatio = (a: Float64Array, b: Float64Array) => Math.max(...a.map((v, i) => Math.abs(v / b[i] - 1)))
 const distance = (a: Xy, b: Xy) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -139,6 +142,33 @@ describe('spectrum for a chromaticity', () => {
     const L = spectrumForXy(chromaticity(tungsten), d55)
     // The daylight reference keeps its narrow absorption dips, but each layer is exposed like by the blackbody within 0.05 stops.
     for (const s of emulsions) expect(Math.abs(Math.log2(integrate(L, s) / integrate(tungsten, s)))).toBeLessThan(0.05)
+  })
+
+  it('shows a film measured surfaces nearly as they are', () => {
+    const light = balanceIlluminant(5500)
+    const layers = ['kodak-portra-400', 'kodak-gold-200', 'kodak-ektar-100', 'fuji-superia-100', 'fuji-velvia-50', 'fuji-provia-100f', 'kodachrome-64'].map(id =>
+      [0, 1, 2].map(lane => onGrid(film(id).emulsions.find(e => e.lane === lane)!.sensitivity, -12).map(v => 10 ** v)))
+    /** Exposure of the red and the blue record against the green one, in stops, relative to a grey. */
+    const seen = (L: Float64Array, [red, green, blue]: Float64Array[]) => {
+      const [r, g, b] = [red, green, blue].map(s => Math.log2(integrate(L, s) / integrate(light, s)))
+      return [r - g, b - g]
+    }
+    const surface = (values: number[], step: number) => onGrid(values.map((v, i) => [380 + i * step, v]), 0).map((v, i) => v * light[i])
+    const off = (L: Float64Array) => {
+      const rebuilt = spectrumForXy(chromaticity(L), light)
+      return layers.map(l => { const a = seen(L, l), b = seen(rebuilt, l); return [b[0] - a[0], b[1] - a[1]] })
+    }
+    const rms = (errors: number[][], k: number) => Math.sqrt(errors.reduce((s, e) => s + e[k] ** 2, 0) / errors.length)
+    const patches = checker.patches.slice(0, 18).map(p => ({ name: p.name, errors: off(surface(p.reflectance, 10)) }))
+    const faces = skin.samples.flatMap(s => off(surface(s.reflectance, 5)))
+    const all = patches.flatMap(p => p.errors)
+    // The bell-shaped spectra used before were off by 0.41 and 0.21 stops.
+    expect(rms(all, 0)).toBeLessThan(0.2)
+    expect(rms(all, 1)).toBeLessThan(0.1)
+    expect(rms(faces, 0)).toBeLessThan(0.12)
+    expect(rms(faces, 1)).toBeLessThan(0.1)
+    // Foliage looks the same to every film, as it does in reality; before, the films disagreed by half a stop.
+    for (const [red] of patches.find(p => p.name === 'foliage')!.errors) expect(Math.abs(red)).toBeLessThan(0.06)
   })
 
   it('pulls impossible chromaticities inside the locus, towards white', () => {

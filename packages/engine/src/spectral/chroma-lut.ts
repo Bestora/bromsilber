@@ -2,7 +2,7 @@ import type { BuildChromaLut } from '../contracts.ts'
 import { clamp } from '../math/special.ts'
 import { LANES, type Xy } from '../types/common.ts'
 import { GRID, GRID_STEP, integrate } from './grid.ts'
-import { clampToLocus, LOCUS, LOCUS_MARGIN, spectrumFamily, type Coefficients } from './upsample.ts'
+import { clampToLocus, LOCUS, LOCUS_MARGIN, spectrumFamily, type Shape } from './upsample.ts'
 
 /** The table covers u' and v' from 0 to this; the spectral locus ends at u' = 0.62, v' = 0.59. */
 export const UV_MAX = 0.65
@@ -52,7 +52,7 @@ function solveGrid(reference: Float64Array, size: number): Float32Array {
   const outwards = (from: number) => Array.from({ length: size }, (_, k) => k).sort((a, b) => Math.abs(a - from) - Math.abs(b - from))
   const columns = outwards(whiteI)
   const n = GRID.length
-  const solved: Coefficients[] = new Array(size * size)
+  const solved: Shape[] = new Array(size * size)
   const spectra = new Float32Array(size * size * n)
   const further = new Float64Array(n)
   for (const j of outwards(whiteJ)) {
@@ -71,11 +71,8 @@ function solveGrid(reference: Float64Array, size: number): Float32Array {
         spectra.copyWithin(at * n, (at - step) * n, (at - step + 1) * n)
         continue
       }
-      // Extrapolating from the two solved texels behind saves a Newton step.
-      const near = solved[at - step], far = solved[at - 2 * step]
-      const start: Coefficients | undefined = near && far ? [2 * near[0] - far[0], 2 * near[1] - far[1]] : near
       const spectrum = spectra.subarray(at * n, (at + 1) * n)
-      solved[at] = family.fit(uvToXy(...p), start)
+      solved[at] = family.fit(uvToXy(...p), solved[at - step])
       family.write(solved[at], spectrum)
       if (inside) continue
 

@@ -30,6 +30,15 @@ for (const id of ids) {
   const ss = d.spectralSensitivity; if (ss) (bw ? ['pan'] : chans).forEach(c => ss[c] ? curve(ss[c], `spectralSensitivity.${c}`, [240, 950], [-4, 5], 8) : err.push(`spectralSensitivity.${c} missing`)); else warn.push('no spectralSensitivity');
   for (const [k, c] of Object.entries(d.dyeDensity ?? {})) curve(c, `dyeDensity.${k}`, [340, 950], [-0.1, 4.5], 8);
   if (!bw && !d.dyeDensity) err.push('dyeDensity missing');
+  // Makers print wrong axes, too: Kodak's E-4040 puts the orange mask of four Portras at 630 nm, and their greens came out brown.
+  if (d.process === 'C-41' || d.process === 'ECN-2') {
+    const { dmin, midscale } = d.dyeDensity ?? {}, at = (c, x) => { const i = c.findIndex(p => p[0] >= x); if (i < 1) return NaN; const [[a, u], [b, v]] = [c[i - 1], c[i]]; return u + ((v - u) * (x - a)) / (b - a); };
+    if (!bw && dmin && at(dmin, 540) - at(dmin, 660) > 0.2) {
+      const half = (at(dmin, 540) + at(dmin, 660)) / 2; let x = 540; while (x < 660 && at(dmin, x) > half) x++;
+      if (x < 560 || x > 605) err.push(`dyeDensity.dmin: the mask falls off at ${x} nm instead of near 580 nm: wrong wavelength axis`);
+    }
+    if (!bw && midscale) { let x = 570; for (let i = 570; i <= 690; i++) if (at(midscale, i) < at(midscale, x)) x = i; if (x < 585 || x > 625) err.push(`dyeDensity.midscale: lowest at ${x} nm instead of near 605 nm: wrong wavelength axis`); }
+  }
   for (const [k, c] of Object.entries(d.mtf ?? {})) curve(c, `mtf.${k}`, [0.5, 700], [0.5, 200], 4);
   if (d.granularity?.rms != null && (d.granularity.rms < 1 || d.granularity.rms > 60)) err.push('granularity.rms out of range');
   need(d.sources?.length, 'sources'); need(d.quality, 'quality');

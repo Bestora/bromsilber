@@ -2,13 +2,13 @@ import type { Xy } from '../types/common.ts'
 import { GRID, GRID_STEP, integrate } from './grid.ts'
 import { observer } from './tables.ts'
 
-/** Wavelength coordinate u = (λ − 560 nm) / 100 nm of docs/PHYSICS.md section 1. */
-const U = Float64Array.from(GRID, nm => (nm - 560) / 100)
-const FIRST = U[0], LAST = U[U.length - 1]
-/** Chromaticity error at which the Newton iteration stops. */
+/** Error of the tristimulus values (Y = 1) at which the Newton iteration stops. */
 const TOLERANCE = 1e-7
-/** Largest |a2|: a band of about 2 nm sigma, narrower than the grid resolves. */
-const A2_LIMIT = 2000
+/**
+ * What is warm keeps getting brighter towards the red end: skin, wood, earth and incandescent light alike. Rise of log L / L_ref per grid
+ * step from this wavelength on, and how far in x from white it takes to count in full. Measured, see docs/PHYSICS.md section 1.
+ */
+const WARM = { rise: 0.02, from: 600, within: 0.03 }
 
 /** Tristimulus values of a spectrum on GRID (no scaling). */
 export const tristimulus = (spectrum: ArrayLike<number>): [number, number, number] => [
@@ -49,112 +49,169 @@ export function clampToLocus(xy: Xy, white: Xy, margin = LOCUS_MARGIN): Xy {
   return t >= 1 ? xy : [white[0] + t * dx, white[1] + t * dy]
 }
 
-export type Coefficients = [a1: number, a2: number]
+/** A solved spectrum: z = log(L / L_ref) on GRID, and the multipliers of its three tristimulus conditions. */
+export interface Shape {
+  z: Float64Array
+  multipliers: [number, number, number]
+}
 
 /**
- * The spectra reference·exp(a1·u + a2·u²) of one reference illuminant: `fit` finds the member with a chromaticity inside the
- * locus, `write` puts its values on GRID, scaled to ∫ L·ȳ dλ = 1.
+ * The flattest spectra relative to one reference illuminant: of all L = L_ref·exp(z) with a given chromaticity the one whose z has the
+ * smallest sum of squared steps from one wavelength to the next. `fit` solves for z by Newton's method, `write` puts L on GRID, scaled to
+ * ∫ L·ȳ dλ = 1.
+ *
+ * Where the observer sees nothing, a step costs without helping, so z runs level into both ends of the spectrum. Real surfaces do the
+ * same: the foliage patch of a ColorChecker reflects at 700 nm still 60 % of what it does at 550 nm. A bell-shaped spectrum goes to
+ * zero there instead.
  */
 export function spectrumFamily(reference: ArrayLike<number>) {
-  const n = U.length
-  // Quadrature weights of X, Y and X + Y + Z with the reference already multiplied in.
-  const wx = new Float64Array(n), wy = new Float64Array(n), ws = new Float64Array(n)
-  for (let i = 0; i < n; i++) {
-    const w = (i === 0 || i === n - 1 ? 0.5 : 1) * GRID_STEP * reference[i]
-    wx[i] = w * observer.x[i]
-    wy[i] = w * observer.y[i]
-    ws[i] = w * (observer.x[i] + observer.y[i] + observer.z[i])
-  }
+  const n = GRID.length
   const white = chromaticity(reference)
+  const unit = tristimulus(reference)[1]
+  /** Tristimulus weights of exp(z), with quadrature and reference multiplied in: the reference itself has Y = 1. */
+  const [wx, wy, wz] = [observer.x, observer.y, observer.z].map(cmf =>
+    Float64Array.from(GRID, (_, i) => ((i === 0 || i === n - 1 ? 0.5 : 1) * GRID_STEP * reference[i] * cmf[i]) / unit))
+  /** Gradient of the wanted rise: −1 at the first step that rises, +1 at the last. */
+  const firstRise = GRID.findIndex(nm => nm >= WARM.from)
 
-  /** exp(a1·u + a2·u²) on GRID, divided by its largest sample: filled by `exponential`. */
-  const e = new Float64Array(n)
+  /** Right-hand sides of one Newton step, the gradient and the three conditions, solved in place; and the conditions themselves. */
+  const g = new Float64Array(n), px = new Float64Array(n), py = new Float64Array(n), pz = new Float64Array(n)
+  const bx = new Float64Array(n), by = new Float64Array(n), bz = new Float64Array(n), factor = new Float64Array(n)
 
   /**
-   * The exponent has a constant second difference on an even grid, so two multiplications per sample replace exp. Starting at
-   * the largest sample and walking outwards nothing can overflow.
+   * One Newton step in place. Returns the largest change of z and the largest error of the conditions before the step. The matrix of
+   * second differences is tridiagonal, so one elimination over the wavelengths serves all four right-hand sides. Written out, because a
+   * table of colours takes some fifty thousand of these steps.
    */
-  function exponential(a1: number, a2: number): void {
-    const h = U[1] - U[0]
-    const at = a2 < 0
-      ? Math.round((Math.min(LAST, Math.max(FIRST, -a1 / (2 * a2))) - FIRST) / h)
-      : LAST * (a1 + a2 * LAST) > FIRST * (a1 + a2 * FIRST) ? n - 1 : 0
-    const q = Math.exp(2 * a2 * h * h)
-    e[at] = 1
-    for (let i = at + 1, r = Math.exp(h * (a1 + a2 * (2 * U[at] + h))); i < n; i++, r *= q) e[i] = e[i - 1] * r
-    for (let i = at - 1, r = Math.exp(-h * (a1 + a2 * (2 * U[at] - h))); i >= 0; i--, r *= q) e[i] = e[i + 1] * r
-  }
-
-  /** Chromaticity and its Jacobian with respect to (a1, a2): moments of one pass over the spectrum. */
-  function moments(a1: number, a2: number) {
-    exponential(a1, a2)
-    let X = 0, X1 = 0, X2 = 0, Y = 0, Y1 = 0, Y2 = 0, S = 0, S1 = 0, S2 = 0
+  function step({ z, multipliers }: Shape, target: number[], rise: number): { change: number; error: number } {
+    const [l0, l1, l2] = multipliers
+    let ex = -target[0], ey = -target[1], ez = -target[2]
+    let before = 0
     for (let i = 0; i < n; i++) {
-      const u = U[i], v = e[i], vu = v * u, vuu = vu * u
-      X += wx[i] * v; X1 += wx[i] * vu; X2 += wx[i] * vuu
-      Y += wy[i] * v; Y1 += wy[i] * vu; Y2 += wy[i] * vuu
-      S += ws[i] * v; S1 += ws[i] * vu; S2 += ws[i] * vuu
+      const v = Math.exp(z[i])
+      const x = (bx[i] = wx[i] * v), y = (by[i] = wy[i] * v), q = (bz[i] = wz[i] * v)
+      ex += x
+      ey += y
+      ez += q
+      const pull = l0 * x + l1 * y + l2 * q
+      const after = i < n - 1 ? z[i] - z[i + 1] : 0
+      let gi = -2 * (before + after) - pull
+      if (i === firstRise) gi -= 2 * rise
+      if (i === n - 1) gi += 2 * rise
+      before = -after
+      // Second difference with free ends, twice, plus the curvature of the conditions. The last term keeps a level z solvable.
+      const diagonal = (i === 0 || i === n - 1 ? 2 : 4) + pull + 1e-7
+      if (i === 0) {
+        factor[0] = diagonal
+        g[0] = gi
+        px[0] = x
+        py[0] = y
+        pz[0] = q
+        continue
+      }
+      const m = 2 / factor[i - 1]
+      const pivot = diagonal - 2 * m
+      factor[i] = Math.abs(pivot) < 1e-9 ? 1e-9 : pivot
+      g[i] = gi + m * g[i - 1]
+      px[i] = x + m * px[i - 1]
+      py[i] = y + m * py[i - 1]
+      pz[i] = q + m * pz[i - 1]
     }
-    const x = X / S, y = Y / S
-    return { x, y, xa1: (X1 - x * S1) / S, xa2: (X2 - x * S2) / S, ya1: (Y1 - y * S1) / S, ya2: (Y2 - y * S2) / S }
+    // Back substitution, and the three equations for the change of the multipliers on the way.
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0, gx = ex, gy = ey, gz = ez
+    for (let i = n - 1; i >= 0; i--) {
+      const inverse = 1 / factor[i]
+      const last = i === n - 1
+      const a = (g[i] = (g[i] + (last ? 0 : 2 * g[i + 1])) * inverse)
+      const p = (px[i] = (px[i] + (last ? 0 : 2 * px[i + 1])) * inverse)
+      const q = (py[i] = (py[i] + (last ? 0 : 2 * py[i + 1])) * inverse)
+      const r = (pz[i] = (pz[i] + (last ? 0 : 2 * pz[i + 1])) * inverse)
+      xx += bx[i] * p
+      xy += bx[i] * q
+      xz += bx[i] * r
+      yy += by[i] * q
+      yz += by[i] * r
+      zz += bz[i] * r
+      gx += bx[i] * a
+      gy += by[i] * a
+      gz += bz[i] * a
+    }
+    const [d0, d1, d2] = solve3([[xx, xy, xz, gx], [xy, yy, yz, gy], [xz, yz, zz, gz]])
+    let change = 0
+    for (let i = 0; i < n; i++) {
+      g[i] -= d0 * px[i] + d1 * py[i] + d2 * pz[i]
+      change = Math.max(change, Math.abs(g[i]))
+    }
+    // Trust region: exp must not run away.
+    const length = Math.min(1, 2 / change)
+    for (let i = 0; i < n; i++) z[i] += length * g[i]
+    multipliers[0] += length * d0
+    multipliers[1] += length * d1
+    multipliers[2] += length * d2
+    return { change, error: Math.max(Math.abs(ex), Math.abs(ey), Math.abs(ez)) }
   }
 
-  /** Damped Newton iteration from `start`. */
-  function newton(target: Xy, start: Coefficients): { a: Coefficients; error: number } {
-    let [a1, a2] = start
-    let m = moments(a1, a2)
-    let error = Math.hypot(m.x - target[0], m.y - target[1])
-    for (let iteration = 0; iteration < 40 && error > TOLERANCE; iteration++) {
-      const fx = m.x - target[0], fy = m.y - target[1]
-      const det = m.xa1 * m.ya2 - m.xa2 * m.ya1
-      let d1 = (fy * m.xa2 - fx * m.ya2) / det
-      let d2 = (fx * m.ya1 - fy * m.xa1) / det
-      if (!Number.isFinite(d1 + d2)) break
-      // Trust region that grows with the coefficients: narrow bands need large ones.
-      const limit = 2 + 0.5 * Math.hypot(a1, a2)
-      const shrink = Math.min(1, limit / Math.hypot(d1, d2))
-      d1 *= shrink
-      d2 *= shrink
-      let improved = false
-      for (let step = 1; step > 1e-3 && !improved; step /= 2) {
-        const b1 = a1 + step * d1, b2 = Math.max(-A2_LIMIT, Math.min(A2_LIMIT, a2 + step * d2))
-        const trial = moments(b1, b2)
-        const e = Math.hypot(trial.x - target[0], trial.y - target[1])
-        if (e < error) { a1 = b1; a2 = b2; m = trial; error = e; improved = true }
-      }
-      if (!improved) break
+  function newton([x, y]: Xy, start?: Shape): { shape: Shape; solved: boolean } {
+    const target = [x / y, 1, (1 - x - y) / y]
+    const u = Math.min(1, Math.max(0, (x - white[0]) / WARM.within))
+    const rise = WARM.rise * u * u * (3 - 2 * u)
+    const shape: Shape = start ? { z: start.z.slice(), multipliers: [...start.multipliers] } : { z: new Float64Array(n), multipliers: [0, 0, 0] }
+    const size = Math.max(...target)
+    for (let iteration = 0; iteration < 60; iteration++) {
+      const { change, error } = step(shape, target, rise)
+      if (!Number.isFinite(change)) break
+      // Newton's method squares its error: after a change this small the next one would be far below the tolerance.
+      if (error <= 1e3 * TOLERANCE * size && change < 1e-3) return { shape, solved: true }
     }
-    return { a: [a1, a2], error }
+    return { shape, solved: false }
   }
 
   return {
-    /** Chromaticity of the reference, the member a1 = a2 = 0. */
+    /** Chromaticity of the reference, the member z = 0. */
     white,
-    /** Coefficients for a chromaticity inside the locus. A close `start` (a neighbouring colour) saves iterations. */
-    fit(target: Xy, start: Coefficients = [0, 0]): Coefficients {
-      let best = newton(target, start)
-      // Too far from the start (only near the locus of extreme illuminants): walk there from white, in more steps each time.
-      for (let steps = 8; !(best.error <= TOLERANCE) && steps <= 512; steps *= 4) {
-        let next = { a: [0, 0] as Coefficients, error: Infinity }
-        for (let k = 1; k <= steps; k++) {
+    /** The spectrum of a chromaticity inside the locus. A close `start` (a neighbouring colour) saves iterations. */
+    fit(target: Xy, start?: Shape): Shape {
+      const direct = newton(target, start)
+      if (direct.solved) return direct.shape
+      // Too far from the start (only near the locus): walk there from white, in more steps each time.
+      for (let steps = 8; steps <= 512; steps *= 4) {
+        let next: Shape | undefined, solved = true
+        for (let k = 1; k <= steps && solved; k++) {
           const t = k / steps
-          next = newton([white[0] + t * (target[0] - white[0]), white[1] + t * (target[1] - white[1])], next.a)
+          const at = newton([white[0] + t * (target[0] - white[0]), white[1] + t * (target[1] - white[1])], next)
+          next = at.shape
+          solved = at.solved
         }
-        if (!(best.error <= next.error)) best = next
+        if (solved) return next!
       }
-      return best.a
+      throw new RangeError(`no spectrum for the chromaticity ${target}`)
     },
-    write([a1, a2]: Coefficients, out: Float32Array | Float64Array): void {
-      exponential(a1, a2)
+    write({ z }: Shape, out: Float32Array | Float64Array): void {
       let Y = 0
-      for (let i = 0; i < n; i++) Y += wy[i] * e[i]
-      for (let i = 0; i < n; i++) out[i] = (reference[i] * e[i]) / Y
+      for (let i = 0; i < n; i++) Y += wy[i] * Math.exp(z[i])
+      for (let i = 0; i < n; i++) out[i] = (reference[i] * Math.exp(z[i])) / (Y * unit)
     },
   }
 }
 
+/** Solves three equations, each [a, b, c, right-hand side], by elimination with pivoting. */
+function solve3(m: number[][]): [number, number, number] {
+  for (let k = 0; k < 3; k++) {
+    let best = k
+    for (let r = k + 1; r < 3; r++) if (Math.abs(m[r][k]) > Math.abs(m[best][k])) best = r
+    ;[m[k], m[best]] = [m[best], m[k]]
+    for (let r = k + 1; r < 3; r++) {
+      const f = m[r][k] / m[k][k]
+      for (let c = k; c < 4; c++) m[r][c] -= f * m[k][c]
+    }
+  }
+  const c = m[2][3] / m[2][2]
+  const b = (m[1][3] - m[1][2] * c) / m[1][1]
+  return [(m[0][3] - m[0][1] * b - m[0][2] * c) / m[0][0], b, c]
+}
+
 /**
- * Smoothest positive spectrum with the given chromaticity: reference · exp(a0 + a1·u + a2·u²), scaled so that ∫ L·ȳ dλ = 1.
+ * Flattest positive spectrum with the given chromaticity relative to `reference`, scaled so that ∫ L·ȳ dλ = 1.
  * Chromaticities outside the spectral locus are first pulled towards the white of the reference.
  */
 export function spectrumForXy(xy: Xy, reference: Float64Array): Float64Array {
