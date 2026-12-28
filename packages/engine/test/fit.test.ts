@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { compileFilm } from '../src/film/compile.ts'
-import { filmCurves } from '../src/film/curves.ts'
+import { filmCurves, isoSpeed } from '../src/film/curves.ts'
 import { readDensity, spectralDensity } from '../src/film/density.ts'
 import { axisShift, filmClass, fitFilm, measureFit, rmsFromPrintGrainIndex, unmix, type Datasheet } from '../src/film/fit.ts'
 import { film, films } from '../src/film/library.ts'
@@ -130,10 +130,18 @@ describe('the film library', () => {
     expect(fitted.length).toBeGreaterThan(50)
     for (const stock of fitted) {
       const published = sheet(stock.id)
-      expect(measureFit(stock, published).rms, `${stock.id} density`).toBeLessThan(0.045)
+      const fit = measureFit(stock, published)
+      expect(fit.rms, `${stock.id} density`).toBeLessThan(0.045)
       const measured = filmCurves(compile(stock, published.process === 'ECN-2' ? 1 / 50 : 1 / 100), '35mm')
       // The 40 of Aerochrome is an aerial film speed, which Kodak reads at another density than ISO 2240 does.
-      if (!stock.id.includes('aerochrome')) expect(Math.abs(Math.log2(measured.speedIso / stock.iso)), `${stock.id} speed`).toBeLessThan(0.45)
+      // Fast slide films are printed only down to 0.2 of density, short of their clearest point, on which the speed depends. So they are held
+      // against the speed of the printed curve, read over the same exposures.
+      const slide = stock.kind === 'color-reversal' && stock.process.id !== 'instant'
+      if (slide) {
+        const [real, ours] = [fit.published, fit.simulated].map(curves => isoSpeed(stock.kind, fit.logH, [curves[1]]))
+        expect(Math.abs(Math.log2(ours / real)), `${stock.id} speed of the printed curve`).toBeLessThan(0.35)
+      }
+      if (!stock.id.includes('aerochrome')) expect(Math.abs(Math.log2(measured.speedIso / stock.iso)), `${stock.id} speed`).toBeLessThan(slide ? 0.75 : 0.45)
       // Loose: colour sheets with curves quote the green record, this is visual density. grain-published.test.ts is strict.
       if (published.granularity?.rms) expect(Math.abs(measured.rmsGranularity / published.granularity.rms - 1), `${stock.id} grain`).toBeLessThan(0.5)
     }

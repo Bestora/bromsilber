@@ -123,7 +123,7 @@ const BLACK_AND_WHITE: FilmClass = {
   efficiency: 0.15, interimage: 0.3, couplerShape: [1, 1, 1], habit: 'irregular', rms: 12,
 }
 
-const VIVID = /ektar|velvia|vivid|e100vs|agfa-ultra/
+const VIVID = /ektar|velvia|vivid|e100vs|elite-chrome-extra|agfa-ultra|ultra-color|elite-color/
 /** Kodak's Portra VC ("vivid color") is left out: its sheets print the sensitivities of the NC, so the interimage effect has to make the difference. */
 const PORTRAIT = /portra(?!-\d+vc)|pro-160|pro-400|vericolor|astia|verita/
 /** More than this and the published curves of Velvia 50 and E100VS cannot be met: their RMS error grows from 0.016 to 0.026 at 0.25. */
