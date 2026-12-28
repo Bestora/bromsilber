@@ -1,12 +1,14 @@
 // Ordinary pictures (JPEG, PNG, WebP, AVIF, TIFF …) → linear RGB. TIFF and 16 bit PNG are read here, so that they keep
 // their precision; the rest is decoded by the browser, or by a decoder the caller supplies (Node).
+import { suggestLamps } from '@bromsilber/engine/source/lamps'
 import { readExif } from './dng/exif.ts'
 import { inflate } from './dng/inflate.ts'
 import { readPng } from './dng/png.ts'
 import { numbers, type Ifd, type Tiff } from './dng/tiff.ts'
 import { unpack } from './dng/unpack.ts'
 import { DecodeError, HEIC_HELP } from './errors.ts'
-import { embeddedProfile, exifBlock, namedProfile, type RgbProfile } from './profile.ts'
+import { applyGainMap, findGainMap, type FoundGainMap } from './gainmap.ts'
+import { embeddedProfile, exifBlock, namedProfile, withoutProfile, type RgbProfile } from './profile.ts'
 import { tryTiff, type FileType } from './sniff.ts'
 
 export interface Pixels {
@@ -47,18 +49,37 @@ export const browserDecoder: ImageDecoder = async (bytes, type, { convert }) => 
     throw new DecodeError(type === 'heic' || type === 'avif' ? 'unsupported-format' : 'damaged', `the browser cannot decode this ${type} file`, { cause })
   }
   const { width, height } = bitmap
+  try {
+    return readBitmap(bitmap, colorSpace, convert)
+  } catch (cause) {
+    if (cause instanceof DecodeError) throw cause
+    // What can fail here is memory: a canvas the browser refuses (iPhones are strict) or the array for the pixels.
+    throw new DecodeError('memory', `${width} × ${height} pixels: ${cause instanceof Error ? cause.message : cause}`, { cause })
+  } finally {
+    bitmap.close()
+  }
+}
+
+function readBitmap(bitmap: ImageBitmap, colorSpace: 'srgb' | 'display-p3', convert: boolean): Pixels {
+  const { width, height } = bitmap
+  // The same limit as for the formats read here.
+  if (width * height > 1 << 28) throw new DecodeError('memory', `${width} × ${height} pixels`)
   const columns = Math.min(width, STRIP_WIDTH)
   const rows = Math.max(1, Math.min(height, Math.floor(STRIP_PIXELS / columns)))
   const canvas = new OffscreenCanvas(columns, rows)
   const context = canvas.getContext('2d', { willReadFrequently: true, colorSpace }) as OffscreenCanvasRenderingContext2D
   const data = new Uint8Array(width * height * 3)
+  // A browser without wide gamut canvases (Firefox) ignores the wish for one and hands out sRGB.
+  let given: 'srgb' | 'display-p3' = 'srgb'
   for (let top = 0; top < height; top += rows) {
     const count = Math.min(rows, height - top)
     for (let left = 0; left < width; left += columns) {
       const across = Math.min(columns, width - left)
       context.clearRect(0, 0, columns, rows)
       context.drawImage(bitmap, left, top, across, count, 0, 0, across, count)
-      const rgba = context.getImageData(0, 0, across, count, { colorSpace }).data
+      const image = context.getImageData(0, 0, across, count, { colorSpace })
+      if (image.colorSpace === 'display-p3') given = 'display-p3'
+      const rgba = image.data
       for (let y = 0, i = 0; y < count; y++) {
         for (let x = 0, o = ((top + y) * width + left) * 3; x < across; x++, i += 4, o += 3) {
           data[o] = rgba[i]
@@ -68,8 +89,7 @@ export const browserDecoder: ImageDecoder = async (bytes, type, { convert }) => 
       }
     }
   }
-  bitmap.close()
-  return { width, height, channels: 3, data, orientation: 1, colorSpace: convert ? colorSpace : undefined }
+  return { width, height, channels: 3, data, orientation: 1, colorSpace: convert ? given : undefined }
 }
 
 /** TIFF 6.0 LZW: codes of 9 to 12 bits, most significant bit first, widening one code early. */
@@ -168,12 +188,20 @@ export async function readTiff(bytes: Uint8Array): Promise<Pixels> {
   if (!(chunkWidth >= 1 && chunkHeight >= 1 && chunkWidth * chunkHeight * spp <= 1 << 28)) throw new DecodeError('damaged', 'impossible TIFF tiles')
   if (offsets.length < across * down || counts.length < across * down) throw new DecodeError('damaged', 'incomplete TIFF strip table')
 
+  // The whole table first: a file whose header claims a picture that its data cannot hold must not get the memory for it.
+  // No compression read here packs tighter than 4096 : 1.
+  let stored = 0
+  for (let i = 0; i < across * down; i++) {
+    if (offsets[i] + counts[i] > bytes.length) throw new DecodeError('damaged', 'the file is truncated')
+    stored += counts[i]
+  }
+  if ((width * height * spp * (bits / 8)) / (compression === 1 ? 1 : 4096) > stored) throw new DecodeError('damaged', 'the file is truncated')
+
   const data = bits === 8 ? new Uint8Array(width * height * channels) : new Uint16Array(width * height * channels)
   for (let j = 0; j < down; j++) {
     for (let i = 0; i < across; i++) {
       const offset = offsets[j * across + i]
       const count = counts[j * across + i]
-      if (offset + count > bytes.length) throw new DecodeError('damaged', 'the file is truncated')
       const rows = tiled ? chunkHeight : Math.min(chunkHeight, height - j * chunkHeight)
       const size = rows * chunkWidth * spp * (bits / 8)
       let chunk = bytes.subarray(offset, offset + count)
@@ -230,11 +258,27 @@ function linearise({ width, height, channels, data }: Pixels, profile: RgbProfil
   return out
 }
 
+/** The light above white from the gain map of an HDR photo, into the linear data. False: the photo stays as it is. */
+async function brighten(data: Uint16Array, pixels: Pixels, map: FoundGainMap, turned: number, decodeImage?: ImageDecoder): Promise<boolean> {
+  try {
+    const found = await (decodeImage ?? browserDecoder)(map.jpeg, 'jpeg', { convert: false })
+    return applyGainMap(data, pixels.width, pixels.height, found, map, turned)
+  } catch {
+    // A map that cannot be read is no reason to lose the photo.
+    return false
+  }
+}
+
 export async function decodePicture(bytes: Uint8Array, type: FileType, decodeImage?: ImageDecoder) {
   const found = await embeddedProfile(bytes, type)
   // AVIF and HEIC describe their colours in several places; the browser knows them all.
   const convert = found === 'unsupported' || type === 'avif' || type === 'heic'
-  const pixels = await pixelsOf(bytes, type, convert && type !== 'tiff', decodeImage).catch((cause: unknown) => {
+  const map = type === 'jpeg' ? findGainMap(bytes) : undefined
+  // The decoder gets the photo without its gain map, so that no browser can have applied it already …
+  const photo = map ? bytes.subarray(0, map.start) : bytes
+  // … and without its colour profile where that is applied here.
+  const shown = found && !convert ? withoutProfile(photo, type) : photo
+  const pixels = await pixelsOf(shown, type, convert && type !== 'tiff', decodeImage).catch((cause: unknown) => {
     if (type !== 'heic' || (cause instanceof DecodeError && cause.code === 'memory')) throw cause
     throw new DecodeError('unsupported-format', HEIC_HELP.en, { cause })
   })
@@ -252,18 +296,30 @@ export async function decodePicture(bytes: Uint8Array, type: FileType, decodeIma
   const block = exifBlock(bytes, type)
   const tiff = block && tryTiff(block)
   const stored = (tiff && numbers(tiff, tiff.ifds[0], 274, 1)?.[0]) || 1
+  const orientation = pixels.orientation ?? (stored >= 1 && stored <= 8 ? stored : 1)
+  const linear = linearise(pixels, profile)
+  // The light sources are judged on the picture as it is shown, so before the map has raised anything.
+  const lampsAsShown = map && suggestLamps({ data: linear, width, height, black: [0, 0, 0, 0], white: [65535, 65535, 65535, 65535], finished: true })
+  // A decoder that has turned the photo leaves the map to be turned the same way.
+  const turned = pixels.orientation === 1 && stored >= 1 && stored <= 8 ? stored : 1
+  // By day the map mostly lifts the sky, a stop and more: film would record it paler than the photo everybody knows. So the map counts
+  // where light sources stand in a dark picture, which is what a photo without it lacks.
+  const headroom = map && lampsAsShown && (await brighten(linear, pixels, map, turned, decodeImage)) ? map.headroom : undefined
+  const white = 65535 / (headroom ?? 1)
   return {
     width,
     height,
     layout: 'rgb' as const,
-    data: linearise(pixels, profile),
+    data: linear,
     black: [0, 0, 0, 0] as [number, number, number, number],
-    white: [65535, 65535, 65535, 65535] as [number, number, number, number],
+    white: [white, white, white, white] as [number, number, number, number],
+    // Values above white are light from the gain map, not clipping.
+    ...(headroom ? { headroom, highlightsRestored: true, lampsAsShown } : {}),
     color: { toXyz: profile.toXyz, whiteXy: profile.white, neutral: [1, 1, 1] as [number, number, number] },
     // A finished picture already places a grey card at 18 % of its white.
     midGrey: 0.18,
     finished: true,
-    orientation: pixels.orientation ?? (stored >= 1 && stored <= 8 ? stored : 1),
+    orientation,
     exif: tiff ? readExif(tiff, tiff.ifds[0]) : {},
     warnings,
   }

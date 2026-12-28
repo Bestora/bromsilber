@@ -25,7 +25,7 @@ Film and exposure
   --ev <stops>            on top of the metered exposure, e.g. +1 or -0.7
   --push <stops>          push (+) or pull (-) development
   --developer <id>        black and white developer
-  --format <name>         35mm (default), half-frame, super-35, super-16, super-8, 645, 6x6, 6x7, 6x9, 4x5, 8x10, 110, instax-mini
+  --format <name>         35mm (default), half-frame, super-35, super-16, super-8, 645, 6x6, 6x7, 6x9, 4x5, 8x10, 110, instax-mini, polaroid, pack-film
   --seed <n>              where the crystals lie (default: from the file name)
 
 From negative to picture (default: as usual for the film)

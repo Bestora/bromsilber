@@ -167,10 +167,13 @@ async function developOne(path: string, job: Job, session: FilmSession, device: 
     io.progress?.(progressLine(0, 1, crystals, 0))
     const result = await session.develop({
       colorSpace: job.space, bits: job.bits, maxSide: wanted,
+      // `--fast` holds at full size too: without this every crystal of the frame would be simulated after all.
+      grain: job.fast ? 'fast' : 'crystals',
       onProgress: (done, total) => io.progress?.(progressLine(done, total, crystals, seconds())),
     })
     image = result.image
-    how = `${large(crystals / seconds())} crystals/s`
+    // From what the engine did, not from what was asked for.
+    how = result.stats.mode === 'explicit' ? `${large(crystals / seconds())} crystals/s` : 'grain statistical'
   }
   io.progress?.('')
   device.check()

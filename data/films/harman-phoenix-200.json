@@ -218,12 +218,13 @@
   },
   "packaging": {
     "colors": ["#c6521f","#23150f"],
-    "edgeText": "HARMAN PHOENIX 200"
+    "edgeText": "HARMAN PHOENIX 200",
+    "dx": "105-1"
   },
   "provenance": {
     "datasheets": ["harman-phoenix-200"],
     "origin": "fitted",
-    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "notes": "Dye curves taken from a related product. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "low",
     "fitError": 0.00899
   }

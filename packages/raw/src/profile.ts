@@ -34,6 +34,8 @@ function iccCurve(data: Uint8Array): ((v: number) => number) | undefined {
       const gamma = view.getUint16(12) / 256
       return (v) => v ** gamma
     }
+    // The count comes from the file: not an entry more than the tag holds.
+    if (12 + 2 * n > data.length) return undefined
     const table = Float64Array.from({ length: n }, (_, i) => view.getUint16(12 + 2 * i) / 65535)
     return (v) => {
       const x = v * (n - 1)
@@ -53,15 +55,28 @@ function iccCurve(data: Uint8Array): ((v: number) => number) | undefined {
   return (v) => (v >= d ? power(v) + e : c * v + f)
 }
 
-/** Undefined for profiles that are not three primaries and three curves (lookup tables, grey, CMYK). */
+/**
+ * Matrix and curve RGB profiles, and grey profiles with one curve (black and white scans, often with gamma 1.8).
+ * Undefined for everything else (lookup tables, CMYK).
+ */
 export function parseIcc(icc: Uint8Array): RgbProfile | undefined {
-  if (icc.length < 132 || ascii(icc, 16, 4) !== 'RGB ' || ascii(icc, 20, 4) !== 'XYZ ') return undefined
+  const space = ascii(icc, 16, 4)
+  if (icc.length < 132 || (space !== 'RGB ' && space !== 'GRAY') || ascii(icc, 20, 4) !== 'XYZ ') return undefined
   const view = new DataView(icc.buffer, icc.byteOffset, icc.byteLength)
   const tags = new Map<string, Uint8Array>()
   for (let i = 0; i < view.getUint32(128) && 144 + 12 * i <= icc.length; i++) {
     const entry = 132 + 12 * i
     const offset = view.getUint32(entry + 4)
     tags.set(ascii(icc, entry, 4), icc.subarray(offset, offset + view.getUint32(entry + 8)))
+  }
+  const curveOf = (name: string) => {
+    const data = tags.get(name)
+    return data && data.length >= 12 ? iccCurve(data) : undefined
+  }
+  if (space === 'GRAY') {
+    const curve = curveOf('kTRC')
+    // Grey has no primaries: equal parts of the sRGB ones give its white.
+    return curve && { ...namedProfile('srgb'), curves: [curve, curve, curve] }
   }
   const fixed = (name: string, count: number): number[] | undefined => {
     const data = tags.get(name)
@@ -70,10 +85,7 @@ export function parseIcc(icc: Uint8Array): RgbProfile | undefined {
     return Array.from({ length: count }, (_, i) => values.getInt32(8 + 4 * i) / 65536)
   }
   const [r, g, b] = ['rXYZ', 'gXYZ', 'bXYZ'].map((name) => fixed(name, 3))
-  const curves = ['rTRC', 'gTRC', 'bTRC'].map((name) => {
-    const data = tags.get(name)
-    return data && data.length >= 12 ? iccCurve(data) : undefined
-  })
+  const curves = ['rTRC', 'gTRC', 'bTRC'].map(curveOf)
   if (!r || !g || !b || curves.some((c) => !c)) return undefined
   const d50: Mat3 = [r[0], g[0], b[0], r[1], g[1], b[1], r[2], g[2], b[2]]
   // The primaries are adapted to D50; `chad` says from which white. Without it, D65 is what display spaces have.
@@ -81,6 +93,8 @@ export function parseIcc(icc: Uint8Array): RgbProfile | undefined {
   const native = inv3(chad)
   const toXyz = mul3(native, d50)
   const Y = apply3(toXyz, [1, 1, 1] as Vec3)[1]
+  // Zeroed or singular matrices would turn every pixel into NaN.
+  if (!(Y > 0) || ![...toXyz, ...native].every(Number.isFinite)) return undefined
   return { toXyz: toXyz.map((v) => v / Y) as Mat3, white: xyzToXy(apply3(native, D50_XYZ)), curves: curves as RgbProfile['curves'] }
 }
 
@@ -121,8 +135,11 @@ function pngChunk(bytes: Uint8Array, name: string): Uint8Array | undefined {
 function webpChunk(bytes: Uint8Array, name: string): Uint8Array | undefined {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   // Chunks are padded to even length.
-  for (let at = 12; at + 8 <= bytes.length; at += 8 + ((view.getUint32(at + 4, true) + 1) & ~1)) {
-    if (ascii(bytes, at, 4) === name) return bytes.subarray(at + 8, at + 8 + view.getUint32(at + 4, true))
+  for (let at = 12; at + 8 <= bytes.length; ) {
+    // Plain arithmetic: bit operations would wrap a huge length to a negative one, and the walk would never end.
+    const size = view.getUint32(at + 4, true)
+    if (ascii(bytes, at, 4) === name) return bytes.subarray(at + 8, at + 8 + size)
+    at += 8 + size + (size % 2)
   }
   return undefined
 }
@@ -142,6 +159,49 @@ function jpegIcc(bytes: Uint8Array): Uint8Array | undefined {
   return out
 }
 
+/**
+ * The file without its colour profile, for a decoder that is to hand out the stored numbers. Not every browser follows
+ * `colorSpaceConversion: 'none'` (WebKit may convert all the same), and the profile would then be applied twice. With
+ * no profile there is nothing to convert.
+ */
+export function withoutProfile(bytes: Uint8Array, type: FileType): Uint8Array {
+  const cut: [from: number, to: number][] = []
+  if (type === 'jpeg') {
+    for (let at = 2; at + 4 <= bytes.length && bytes[at] === 0xff && bytes[at + 1] !== 0xda; ) {
+      const end = at + 2 + ((bytes[at + 2] << 8) | bytes[at + 3])
+      if (bytes[at + 1] === 0xe2 && ascii(bytes, at + 4, 11) === 'ICC_PROFILE') cut.push([at, end])
+      at = end
+    }
+  } else if (type === 'png') {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    for (let at = 8; at + 12 <= bytes.length; ) {
+      const end = at + 12 + view.getUint32(at)
+      const name = ascii(bytes, at + 4, 4)
+      if (name === 'iCCP' || name === 'cICP') cut.push([at, end])
+      at = end
+    }
+  }
+  if (!cut.length) return bytes
+  const kept: Uint8Array[] = []
+  let from = 0
+  for (const [start, end] of cut) {
+    kept.push(bytes.subarray(from, start))
+    from = end
+  }
+  kept.push(bytes.subarray(from))
+  const out = new Uint8Array(kept.reduce((n, p) => n + p.length, 0))
+  kept.reduce((at, p) => (out.set(p, at), at + p.length), 0)
+  return out
+}
+
+/**
+ * A grey profile is applied here only where the values are read by our own code (TIFF, 16 bit PNG). The browser's
+ * decoder converts grey itself, which also holds where it ignores the wish for the stored numbers.
+ */
+function iccProfileOf(icc: Uint8Array, ours: boolean): RgbProfile | 'unsupported' {
+  return (ours || ascii(icc, 16, 4) !== 'GRAY' ? parseIcc(icc) : undefined) ?? 'unsupported'
+}
+
 async function pngProfile(bytes: Uint8Array): Promise<RgbProfile | 'unsupported' | undefined> {
   const code = pngChunk(bytes, 'cICP')
   if (code) return cicp(code[0], code[1])
@@ -152,7 +212,7 @@ async function pngProfile(bytes: Uint8Array): Promise<RgbProfile | 'unsupported'
   const head = await inflate(data, 4)
   const size = new DataView(head.buffer).getUint32(0)
   if (size > 1 << 24) return 'unsupported'
-  return parseIcc(await inflate(data, size)) ?? 'unsupported'
+  return iccProfileOf(await inflate(data, size), bytes[24] === 16)
 }
 
 /** AVIF and HEIC: the `colr` box among the item properties. */
@@ -192,7 +252,7 @@ export async function embeddedProfile(bytes: Uint8Array, type: FileType): Promis
       const tiff = tryTiff(bytes)
       icc = tiff && rawBytes(tiff, tiff.ifds[0], 34675)
     }
-    if (icc) return parseIcc(icc) ?? 'unsupported'
+    if (icc) return iccProfileOf(icc, type === 'tiff')
     const exif = type === 'jpeg' ? exifBlock(bytes, type) : undefined
     return exif && isDcfAdobeRgb(exif) ? namedProfile('adobe-rgb') : undefined
   } catch {

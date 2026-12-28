@@ -83,6 +83,27 @@ the picture: up to 6 if its median is 3 stops or more below 16 % and little of i
 Everything below white stays as it is: we do not try to undo the tone curve of the camera, which nobody but its maker knows. Camera files have
 measured their lights and are left alone. Metering, too, is only for camera files: how bright a finished picture should look has been decided.
 
+**HDR photos.** Phones since Android 14 save their JPEGs as Ultra HDR: a second, small picture inside the file, the gain map, says how much
+brighter than the JPEG the light was. The map is not a measurement by itself: it is the ratio between an HDR and an SDR rendering of the same shot, both made by
+the phone (or by an editor that wrote the file). Above the white of the JPEG it is the only record of the light there is, and we
+read it (`raw/src/gainmap.ts`: Ultra HDR, ISO 21496-1, Apple's older JPEG maps):
+
+    hdr = (sdr + k_sdr) · 2^(min + (max − min)·map^(1/γ)) − k_hdr,      h = (1 + k_sdr)·2^max − k_hdr
+
+with the full map, in linear light, in the colour space of the photo (ISO files may ask for the other one; that is not done). White stays
+the white of the photo; light lies above it, up to h. In six of Google's Ultra HDR sample photos h is 1.3 to 3.3 stops, and in the four
+with lamps the median map value under their plain white is 253 to 255 of 255: the lamps reach the ceiling of the file, so they were at least
+that bright. The reading of Apple's maps has been tested on built files only, not on a photo from an iPhone.
+The estimate above therefore stays, and adds only what lies above h: the same rule with `x / h` in the place of `x`, and the factor
+`2^(stops − log2 h)`. `stops` is judged on the photo without its map, as for any JPEG, and is never less than log2 h. HEIC files keep their
+maps out of the browser's reach; they and JPEGs without a map, or with a damaged one, are read as before.
+
+The map also raises what was below white in the JPEG. In Google's sample from a Pixel 7 Pro (h = 1.30 stops) the median gain of light
+areas (0.3 to 0.8 of white) is 2.0: on film the sky would lie one stop higher than in the photo everybody knows, and come out paler in
+scan and print. Another sample (grand canyon, no camera data in the file) would put blue sky 4.7 stops above mid grey, more than a real
+sky has over a sunlit scene. So the map is used only where the estimate above finds light sources in a dark picture. A photo by day is
+developed as the phone shows it.
+
 ## 2. Optics of the film
 
 **Scatter.** Light spreads sideways in the turbid emulsion. Point spread per lane: `(1 − w)·G(σ_core) + w·G(σ_wide)`,
@@ -124,6 +145,14 @@ No halo of a real film has been measured; the numbers are chosen to agree with w
 CineStill 800T (none) strongly, black-and-white film on grey base visibly, and Portra 400 (undercoat) only faintly against black. The
 undercoat is the most uncertain: published densities (0.6 to 1.5) span two orders of magnitude, and its value is taken at the weak end.
 Remjet is modelled like an undercoat; a transmittance of 0.15 gives about the near part of the light an index-matched backing returns.
+The numbers in a film file are those of this estimate at the time of fitting; a test compares every shipped film with it.
+
+Compared by eye with published scans of CineStill 800T (JPEGs of unknown exposure and scan settings, not a measurement): street lamps
+carry a filled red disc with a radius of about 4 to 5 % of the frame width, tubes and lanterns one of 1 to 2 %, red outside, orange to
+nearly white at the source. The model gives the same colours and, computed for a 0.2 mm lamp on 35 mm film 9, 12 and 14 stops above
+mid grey, radii of 1.0, 1.8 and 2.6 mm (3, 5 and 7 %) down to 3 stops below mid grey. **Open:** dark roofs and branches against a
+bright sky show at most a faint warm tint in those scans, while h = 0.36 puts red light of about a quarter of the sky's exposure into
+a thin dark branch (about an eighth right beside a long straight edge). h without antihalation may well be too high; it needs an exposure of an edge or a pinhole on real film to decide.
 
 In colour film the green lane gets a tenth of the red one (red-orange halos) and the blue lane less than a thousandth: blue light does
 not reach the base through silver halide and yellow filter. A blue lamp still rings faintly through the green in its spectrum, fifty times
@@ -262,18 +291,51 @@ lane with mean m and variance v over the pixel area A, q is a Poisson number of 
 
     grains = m²·A / v,        q = Poisson(grains) · m / grains
 
-which has exactly that mean and variance and is never negative.
+which has exactly that mean and variance and is never negative. From 10⁷ grains on a pixel, where their noise is below 0.04 %, q = m.
+
+**A picture made smaller.** A small picture is the large one with its pixels put together, and the dye clouds and the scanner's spot
+have mixed neighbours before that. A preview rendered small blurs on its own coarse grid, too narrowly to do the same, so the statistical
+pixel collects its grain over a larger area (`grainArea`). Portra 400, 6 µm spot, 10.6 µm negative pixels, sigma of L* on even grey at a
+quarter of the size: 1.27 without, 1.08 with, 1.06 in the full picture averaged 4 × 4. Explicit crystals are not corrected (they are drawn
+only below about 2000 crystals per pixel, where a picture is hardly made smaller).
 
 **Dye clouds.** The dye spreads around the crystal: Gaussian with σ_cloud. In the microscope every cloud is weighted with d'(S̄_s) of its
 population and lies on an even veil of dye, d(S̄_s) − d'(S̄_s)·S̄_s: clouds in dense areas are fainter. Silver grains stay where they are.
 
-RMS granularity of a real film (48 µm aperture, D = 1) fixes w and therefore the number of crystals.
+RMS granularity of a real film (48 µm aperture, D = 1) fixes w and therefore the number of crystals: more, smaller-weighted crystals carry
+the same curve with finer grain. Where the sheet measures it (a number, or curves against exposure) the fit may take up to 16 times the
+number of crystals in `docs/research/crystals.md`, otherwise 6 times (5 for silver). Tri-X 17, T-Max 100 8, T-Max 400 10, Portra 400 6
+(estimated from its print grain index). Read back from the rendered negative with a virtual microdensitometer: Tri-X 16.1 (crystal by crystal)
+and 16.6 (statistical), T-Max 100 7.8, Portra 400 6.0 and 6.2; σ·d stays within 11 % from 12 to 96 µm apertures (Selwyn).
+
+Colour sheets with curves give one number for the green record, not for visual density: Vision3 50D is 4.4 in the simulation as on the
+sheet, 250D 6.9 (sheet 6.3), 500T 8.5 (sheet 7.1) in green at net density 1.0. Not reached: the sheets' peak in the toe, 1.6 to 2 times the
+value at net 1.0; the simulation has 1.05 to 1.15. The fit matches the level over the whole curve, so deep shadows come out finer than the
+sheet (500T at net 0.2, red / green: 6.1 / 9.7 against 10 / 14) and the rest slightly coarser.
+
+**The price: silver.** More crystals of the researched size are more silver. Where the fit needs many, the coating weight and the layer
+thickness it writes are not those of a real film: Fujifilm Natura 1600 46 g/m², Eterna 500 Vivid 43, Superia X-TRA 400 28, T-Max 400 16,
+against about 4 to 8 g/m² in `docs/research/crystals.md` (several reversal films are at 13 to 20 too). Their crystal numbers and silver are
+effective values that reproduce the measured grain, not facts about the film; some mechanism that gives fine grain with less silver is
+missing.
+
+In silver film the fit gives w ∝ δ² across the populations of a layer as well: the characteristic curve fixes N_s·w_s of every
+population, this law shares it out between number and silver per crystal, and the granularity fixes the one constant left. So a
+small crystal never carries more silver than a large one, and grain rises steadily with density. The law is an assumption (a
+tablet of even thickness), the granularity a datasheet value or, where the maker publishes none, an estimate
+(`tools/fit/catalogue.ts`). Crystal numbers follow from the two and are not measurements.
 
 ## 6. The negative
 
     D(λ) = D_min(λ) + Σ_c q_c · d_c(λ),     T(λ) = 10^(−D(λ))
 
 D_min contains base, fog and the orange mask.
+
+**What the model cannot do yet: Portra NC and VC.** Kodak gave them "human eye spectral sensitivity" (E-4040): the red record peaks at 620 nm
+and is more sensitive than the green one from 577 nm on, where other films keep it below up to 590 nm. The real film makes up for that with
+stronger masking and DIR couplers. With the inhibition matrix all films share, foliage turns 22° towards yellow in the scan, so hedges look
+brown (Portra 400: 2°). Six times the inhibition of red by green takes only 5° of that back, and a stronger effect between all layers none. The
+four data sheets are checked and in `data/datasheets`; the films wait until the colour correction of such films is modelled.
 
 ## 7. Scanner
 
@@ -285,12 +347,63 @@ with the inverse of the film's own neutral curve, so greys are neutral at every 
 the character of the film stay visible.
 Then a tone curve in log exposure (contrast, black point, white point) gives display-linear light.
 
+**Lab machine** (the minilab scanner, colour negatives only). A lab scanner does not undo each film's curve: it balances the three channels for the
+film type and reads every negative with the same slope γ (`gamma` in `data/scanners`). With the neutral scale still matching the channels (greys stay
+grey), the picture's tones come from the green density d above the unexposed film:
+
+    H_rel = √( (10^(2d/γ) − 1) / (10^(2·d_mid/γ) − 1) )          (`basic`: (10^(c_k·d_k) − 1) with the same 1/γ)
+
+So a harder film comes out harder, the film's toe and shoulder remain, and black is the unexposed film. Black and white film and the other scanners
+keep the inversion of each film's own curve.
+
+* γ = 0.56 density per log10 exposure is our estimate of the negative the machine is set up for: the mean of ten popular films (Portra 160, 400 and
+  800, Ektar 100, Gold 200, UltraMax 400, Superia X-tra 400, Pro 400H, C200, Vista 100) as this scanner's LEDs read them between −1 and +3 stops of
+  mid grey (green channel 0.51 Portra 160, 0.56 Ektar 100, 0.65 Vista 100). Their datasheets' green curves (status M) average 0.575 and put them in
+  nearly the same order, so which film comes out harder is the datasheets' statement.
+* Phoenix 200 reads 1.0, so at these settings it comes out about twice as hard as the others, with black shadows and burnt highlights. Harman's own
+  advice for the SP-3000 is not to scan it at the default settings but to lower the gradation; here the contrast control does that.
+* How soft the black point is (the squares) is an estimate: at mid grey it adds 1 % of slope, two stops below it the shadows are 0.03 log10 deeper.
+* Not modelled, for lack of published numbers: the automatic gradation, dodging, sharpening and grain reduction of Frontier and Noritsu machines,
+  their tuning of skin and other memory colours, and the casts they leave in shadows. Labs and photographers describe the Frontier SP-3000 as
+  harder, with deeper blacks and cooler shadows, the Noritsu HS-1800 as flatter and warmer; no measurement we found says by how much, so there is
+  one minilab profile and not two.
+
 ## 8. Darkroom print
 
     log E_i = log10 ∫ lamp(λ) · filters(λ) · T(λ) · S_i(λ) dλ + log10(time)
-    q_i = curve_i(log E_i),   R(λ) = 10^(−D_paper(λ) − Σ q_i d_i(λ)),   XYZ = ∫ D50(λ) · R(λ) · cmf(λ) dλ
+    q_i = curve_i(log E_i),   R(λ) = 10^(−D_paper(λ) − Σ q_i d_i(λ)) + flare,   XYZ = ∫ view(λ) · R(λ) · cmf(λ) dλ
 
-Dichroic filters are set in CC units. `balancePrint` finds the filter pack and time that render mid grey neutral.
+Dichroic filters are set in CC units. `balancePrint` finds the filter pack and time that render mid grey neutral, at visual
+density 0.75 on paper and 1.0 on print film (the laboratory aim of Kodak's and Fuji's print stocks).
+
+**Viewing.** Paper is seen under D50, print film projected with xenon light (`view`). The eye adapts to the white in front of
+it, so the unexposed material (paper base, clear film) is adapted to the D50 white and has Y = 1; a paper's base tint is not
+seen. `flare` is stray light the measured densities do not contain. It is 0 for glossy paper, whose curves a reflection
+densitometer read at 45°/0° with the surface in place (adding 0.3 % again made Portra Endura's black L\* 10 instead of 7), and
+0.001 for print film, the veiling light of a cinema (an estimate).
+
+**What a negative is printed on** (`print/pairing.ts`): the material of the film's own maker. Kodak motion picture negative
+goes on Vision 2383, Fuji's on Eterna-CP 3513DI, Kodak stills negative on Portra Endura, Fuji's on Crystal Archive DPII.
+DPII is made for laser exposure; it is used because its curves are the datasheet's vector paths. The other Fuji sheet with
+curves, Super Type C, is a scan of a third party's copy whose graph ends at status A 2.86 / 2.77 / 2.54 (the bulletin's
+printer aims are 2.45 / 2.35 / 2.30), and through the model its shadows turn blue: b\* two stops under mid grey −6.8 (C200),
+−9.6 (Pro 400H), against −1.2 and −3.9 on DPII. No printed step wedge is at hand to say which is right.
+
+Even greys through the model (measured films and curves; CIELAB of the print):
+
+| Negative → print | black L\* (no exposure) | 18 % grey L\* | white card (90 %) L\* | a\*, b\* at −2 / +2 stops | gamma ±1 stop |
+|---|---|---|---|---|---|
+| Vision3 250D → 2383 | 1.8 | 40 | 82 | −0.7, 0.5 / −1.2, 3.0 | 1.79 |
+| Vision3 500T → 2383 | 1.9 | 40 | 83 | 0.1, 1.3 / −3.5, 3.2 | 1.65 |
+| Vision3 250D → 3513DI | 2.2 | 42 | 83 | −3.2, −0.2 / −1.9, 4.7 | 1.63 |
+| Portra 400 → Portra Endura | 6.8 | 54 | 92 | −0.4, 0.7 / −0.6, −2.7 | 1.44 |
+| Portra 400 → Endura Premier | 4.1 | 55 | 97 | −3.0, −1.1 / −1.3, −2.5 | 1.92 |
+
+With the daylight stock 2383 comes out as it is described: black near the limit of projection, warm highlights, shadows a
+shade towards cyan. The highlights of 500T lean green instead (a\* −3.5), not yet explained. Mean
+chroma of the 18 coloured ColorChecker patches, print over original: 0.87 on 2383, 0.91 on Portra Endura, 0.61 on 3513DI.
+No measurement of a real print of this chart is at hand to check these. Printing with separate red, green and blue light, as
+motion picture printers do, changes them by 0.03 or less.
 Variable-contrast black-and-white paper is three emulsions that are equally sensitive to blue and differently sensitive to green: blue light
 makes them respond together (hard), green light one after the other (soft).
 Reversal film can be projected or scanned directly.

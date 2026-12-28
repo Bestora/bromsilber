@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#d8d8d4","#2e5e4e"],
-    "edgeText": "ILFORD XP2 SUPER"
+    "edgeText": "ILFORD XP2 SUPER",
+    "dx": "110-4"
   },
   "provenance": {
     "datasheets": ["ilford-xp2-super"],

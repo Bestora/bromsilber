@@ -14,7 +14,10 @@ export interface PaperStock {
   /** Spectral density of the unexposed, processed paper relative to a perfect white diffuser. */
   dmin: Points
   surface: 'glossy' | 'luster' | 'matte' | 'film'
-  /** Diffuse surface reflection added to everything, limits the black (0.005 glossy, 0.03 matte). */
+  /**
+   * Stray light added to everything, on top of the measured densities. A reflection densitometer (45°/0°) already reads the
+   * surface of glossy paper, so it is 0 there; for print film it is the veiling light in the cinema.
+   */
   flare: number
   provenance?: { datasheets?: string[]; notes?: string }
 }

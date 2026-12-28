@@ -61,4 +61,4 @@ Rules
 * Do not copy anything from GPL projects (spektrafilm / agx-emulsion, Negs, Filmulator, darktable, RawTherapee, G'MIC).
   Allowed: manufacturer datasheets, papers, and the MIT-licensed dataset of `spectral_film_lut` (already converted, see below).
 * Files whose `sources` mention `spectral_film_lut` were converted from that dataset (MIT, © 2026 Jan Lohse).
-* Check a file with `node tools/datasheets/validate.mjs <id>` and look at it with `$PY -I tools/datasheets/plot.py <id> out.png`.
+* Check a file with `node tools/datasheets/validate.mjs <id>` and look at it with `python3 tools/datasheets/plot.py <id> out.png` (needs `matplotlib`).

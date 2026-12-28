@@ -94,6 +94,28 @@ function profiledTable(film: CompiledFilm, neutral: NeutralScale, spectrum: Floa
 }
 
 /**
+ * `profiled` on a lab machine (scanner.gamma): the three channels are still matched to each other with the film's neutral scale,
+ * the channel balance a minilab holds for each film type, so greys stay grey. But the picture's tones come from the density
+ * itself, through the one slope the machine is set up for:
+ *
+ *     exposure relative to mid grey = √((10^(2d/γ) − 1) / (10^(2·d_mid/γ) − 1)),   d = green density above the unexposed film
+ *
+ * The −1 is the black point on the unexposed film; squared, it bends only the last two or three stops above the base (at mid
+ * grey it steepens by 1 %). How soft that black point is, is an estimate. A film that is harder than that negative, or was pushed, comes out harder; its toe and shoulder remain.
+ */
+function labTable(film: CompiledFilm, neutral: NeutralScale, spectrum: Float32Array, gamma: number): Float32Array {
+  const green = (amount: Vec4) => scanDensities(spectrum, amount)[1]
+  const unexposed = green(neutral.amount.map(a => a[0]) as Vec4)
+  const linear = (density: number) => Math.sqrt(Math.max(10 ** ((2 * (density - unexposed)) / gamma) - 1, 0))
+  const atMid = Math.max(linear(green(neutralAmount(neutral, Math.log10(film.midExposure)))), 0.1)
+  return table(
+    i => scanDensities(spectrum, neutral.amount.map(a => a[i])),
+    // 1e-4 of mid grey is far below paper black.
+    i => Math.log10(Math.max(linear(green(neutral.amount.map(a => a[i]) as Vec4)) / atMid, 1e-4)),
+  )
+}
+
+/**
  * `basic`: the clear film is subtracted, once as density and once more in linear light (so it prints black), and each channel
  * gets one constant, its contrast, chosen so that mid grey is neutral. Channels whose curves differ in shape drift apart towards
  * shadows and highlights: that crossover is the film's.
@@ -103,13 +125,13 @@ function profiledTable(film: CompiledFilm, neutral: NeutralScale, spectrum: Floa
  * The contrast comes from the film's densities in diffuse light, as a densitometer and a datasheet have them. A scanner with
  * directed light reads silver denser (Callier effect), so silver film comes out harder in this mode; `profiled` knows better.
  */
-function basicTable(film: CompiledFilm, neutral: NeutralScale, spectrum: Float32Array, diffuse: Float32Array): Float32Array {
+function basicTable(film: CompiledFilm, neutral: NeutralScale, spectrum: Float32Array, diffuse: Float32Array, slope?: number): Float32Array {
   const mid = Math.log10(film.midExposure)
   const at = (logH: number, through = spectrum): Vec3 => scanDensities(through, neutralAmount(neutral, logH))
   const clear = scanDensities(spectrum, [0, 0, 0, 0])
   const net = at(mid).map((d, k) => Math.max(0.05, d - clear[k])) as Vec3
   // The film's contrast from a stop below mid grey to three above, past the toe.
-  const gamma = Math.max(0.1, (at(mid + 0.9, diffuse)[1] - at(mid - 0.3, diffuse)[1]) / 1.2)
+  const gamma = slope ?? Math.max(0.1, (at(mid + 0.9, diffuse)[1] - at(mid - 0.3, diffuse)[1]) / 1.2)
   // A layer that has barely left its toe at mid grey would otherwise be multiplied out of all proportion.
   const constant = net.map(n => clamp(net[1] / n, 2 / 3, 1.5) / gamma)
   const value = (i: number) => -4.5 + (9 * i) / (TABLE_SIZE - 1)
@@ -171,8 +193,12 @@ export function compileScan(film: CompiledFilm, neutral: NeutralScale, settings:
     // The limits are for slides that came out nearly black or nearly clear: a scanner can only open up so far.
     pivot = Math.log10(clamp(luma, 0.01, 0.5))
     lift = (0.18 * (1 - 10 ** pivot)) / (10 ** pivot * (1 - 0.18))
-  } else if (profiled) densityTable = profiledTable(film, neutral, spectrum)
-  else densityTable = basicTable(film, neutral, spectrum, scanSpectrum(film, { ...scanner, callier: 1 }))
+  } else {
+    // A lab machine's one slope is for colour negatives; black and white is set up roll by roll.
+    const slope = monochrome ? undefined : scanner.gamma
+    if (!profiled) densityTable = basicTable(film, neutral, spectrum, scanSpectrum(film, { ...scanner, callier: 1 }), slope)
+    else densityTable = slope ? labTable(film, neutral, spectrum, slope) : profiledTable(film, neutral, spectrum)
+  }
 
   const stop = Math.log10(2)
   const shift = settings.balance.map(b => (b + settings.brightness) * stop) as Vec3

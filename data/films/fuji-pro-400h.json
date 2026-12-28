@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#5e8f87","#efe9dc"],
-    "edgeText": "FUJICOLOR PRO 400H"
+    "edgeText": "FUJI 400",
+    "dx": "36-8"
   },
   "provenance": {
     "datasheets": ["fuji-pro-400h"],

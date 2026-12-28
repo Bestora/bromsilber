@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 9.178,
+          "coveragePerUm2": 7.441,
           "diameterUm": 0.784,
           "sizeSpread": 0.217,
           "aspectRatio": 7.13,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 1.68,
-          "densityPerCrystal": 0.111
+          "densityPerCrystal": 0.1369
         },
         {
           "label": "medium",
-          "coveragePerUm2": 20.51,
+          "coveragePerUm2": 21.14,
           "diameterUm": 0.5058,
           "sizeSpread": 0.209,
           "aspectRatio": 4.6,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 6.73,
-          "densityPerCrystal": 0.05872
+          "densityPerCrystal": 0.05697
         },
         {
           "label": "slow",
-          "coveragePerUm2": 24.29,
+          "coveragePerUm2": 86.86,
           "diameterUm": 0.3263,
           "sizeSpread": 0.172,
           "aspectRatio": 2.97,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 26.9,
-          "densityPerCrystal": 0.08478
+          "densityPerCrystal": 0.02371
         }
       ],
       "image": {
@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#3a3f46","#d5502f"],
-    "edgeText": "KODAK T-MAX 100"
+    "edgeText": "KODAK 100TMX",
+    "dx": "67-1"
   },
   "provenance": {
     "datasheets": ["kodak-t-max-100"],

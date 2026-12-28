@@ -466,7 +466,7 @@
   [730, 0.0862]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "kodak-ektachrome-radiance-iii-paper"

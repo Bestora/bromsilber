@@ -2,7 +2,7 @@
 // `@page` rule that asks for exactly that paper. The print dialog still has the last word: Safari before 18.2
 // ignores the page size, and mobile print services choose the paper themselves (see guides.ts).
 
-import type { PaperSize } from './printers.ts'
+import { printOrigin, type PaperSize } from './printers.ts'
 
 export type PrintMedium = PaperSize
 
@@ -134,14 +134,15 @@ function load(frame: HTMLIFrameElement, url: string, medium: PrintMedium): Promi
 
 function pageStyle(medium: PrintMedium, imageWidth: number, imageHeight: number): { css: string; width: string; height: string } {
   let { widthMm: width, heightMm: height, printWidthMm: printWidth = width, printHeightMm: printHeight = height } = medium
+  let { xMm: x, yMm: y } = printOrigin(medium)
   const turn = imageWidth !== imageHeight && width !== height && (imageWidth > imageHeight) !== (width > height)
-  if (turn) [width, height, printWidth, printHeight] = [height, width, printHeight, printWidth]
+  if (turn) [width, height, printWidth, printHeight, x, y] = [height, width, printHeight, printWidth, y, x]
   const mm = (value: number) => `${Math.round(value * 1000) / 1000}mm`
   const css = [
     `@page { size: ${mm(width)} ${mm(height)}; margin: 0 }`,
     `html, body { margin: 0; padding: 0; width: ${mm(width)}; height: ${mm(height)}; overflow: hidden }`,
     // `contain`: a picture with another aspect ratio gets a white edge instead of being stretched.
-    `img { position: absolute; left: ${mm((width - printWidth) / 2)}; top: ${mm((height - printHeight) / 2)}; `
+    `img { position: absolute; left: ${mm(x)}; top: ${mm(y)}; `
       + `width: ${mm(printWidth)}; height: ${mm(printHeight)}; object-fit: contain; -webkit-print-color-adjust: exact; print-color-adjust: exact }`,
   ].join('\n')
   return { css, width: mm(width), height: mm(height) }

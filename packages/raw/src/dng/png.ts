@@ -35,9 +35,14 @@ export async function readPng(png: Uint8Array): Promise<Pixels> {
   const stored = [1, 0, 3, 0, 2, 0, 4][type]
   if (!stored || (depth !== 8 && depth !== 16) || !width || !height) throw new Error('unsupported PNG')
 
+  // Deflate cannot pack tighter than about 1032 : 1, so a header that claims more than that lies, and is not believed with
+  // an allocation. 2^28 pixels are beyond any camera or scanner.
+  const packed = parts.reduce((n, p) => n + p.length, 0)
+  if (width * height > 1 << 28 || (((width * stored * depth) / 8 + 1) * height) / 1032 > packed) throw new Error('impossible PNG size')
+
   let compressed = parts[0]
   if (parts.length !== 1) {
-    compressed = new Uint8Array(parts.reduce((n, p) => n + p.length, 0))
+    compressed = new Uint8Array(packed)
     let at = 0
     for (const p of parts) {
       compressed.set(p, at)

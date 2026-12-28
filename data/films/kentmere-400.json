@@ -23,42 +23,42 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.807,
-          "diameterUm": 0.672,
-          "sizeSpread": 0.222,
+          "coveragePerUm2": 2.723,
+          "diameterUm": 0.8064,
+          "sizeSpread": 0.216,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.4974,
+          "quantumEfficiency": 0.3522,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.424,
-          "densityPerCrystal": 0.4815
+          "densityPerCrystal": 0.4947
         },
         {
           "label": "medium",
-          "coveragePerUm2": 6.274,
-          "diameterUm": 0.4335,
-          "sizeSpread": 0.285,
+          "coveragePerUm2": 5.553,
+          "diameterUm": 0.5203,
+          "sizeSpread": 0.283,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.105,
+          "quantumEfficiency": 0.07448,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 1.7,
-          "densityPerCrystal": 0.1813
+          "densityPerCrystal": 0.2059
         },
         {
           "label": "slow",
-          "coveragePerUm2": 7.43,
-          "diameterUm": 0.2797,
-          "sizeSpread": 0.29,
+          "coveragePerUm2": 16.01,
+          "diameterUm": 0.3357,
+          "sizeSpread": 0.291,
           "aspectRatio": 1,
           "habit": "cubic",
-          "quantumEfficiency": 0.02154,
+          "quantumEfficiency": 0.01502,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 6.79,
-          "densityPerCrystal": 0.184
+          "densityPerCrystal": 0.08571
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#d9d5cb","#1d1f22"],
-    "edgeText": "KENTMERE PAN 400"
+    "edgeText": "KENTMERE PAN 400",
+    "dx": "110-10"
   },
   "provenance": {
     "datasheets": ["kentmere-400"],
     "origin": "fitted",
     "notes": "Spectral sensitivity not published; taken from a related product. Exposure axis moved by -0.13 log H so that the curves give the box speed. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "low",
-    "fitError": 0.0121
+    "fitError": 0.012
   }
 }

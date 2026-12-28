@@ -4,6 +4,7 @@ import type { DevelopOptions, FilmSession, FilmSetup } from '../src/contracts.ts
 import { sourceColorFromSpace } from '../src/color/camera.ts'
 import type { Gpu } from '../src/gpu/gpu.ts'
 import { createSession, type SessionOptions } from '../src/render/session.ts'
+import { scanner } from '../src/scan/scanners.ts'
 import { testGpu } from '../src/testing/index.ts'
 import { sampleNegative } from '../src/testing/sample-films.ts'
 import type { FilmStock } from '../src/types/film.ts'
@@ -25,11 +26,18 @@ export const stock: FilmStock = {
   interimage: { ...sampleNegative.interimage, diffusionUm: 90 },
 }
 
+/**
+ * The film has ten times the grain of a real one. Through the lab machine's contrast curve that would shift the mean brightness by up to
+ * 15 levels (real films: 2 at most), so these tests scan without its one slope for all films.
+ */
+export const plainScanner = { ...scanner('minilab'), gamma: undefined }
+
 export const scan = { mode: 'scan', scannerId: 'minilab', inversion: 'profiled', brightness: 0, contrast: 1, balance: [0, 0, 0], black: 0, white: 1 } as const
 
 export function setup(change: Partial<Recipe> = {}, film: FilmStock = stock): FilmSetup {
   return {
     film,
+    scanner: plainScanner,
     recipe: {
       schema: 'recipe/1', filmId: film.id, frame: { format: 'super-8' }, seed: 7,
       exposure: { ev: 0, white: 'film' },

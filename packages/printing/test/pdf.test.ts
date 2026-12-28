@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { decodePDFRawStream, PDFDocument, PDFRawStream } from 'pdf-lib'
+import { decodePDFRawStream, PDFArray, PDFDocument, PDFRawStream } from 'pdf-lib'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { iccProfile } from '../../engine/src/color/icc.ts'
 import { makePdf, type PdfPage } from '../src/pdf.ts'
@@ -237,5 +237,19 @@ describe('makePdf', () => {
     await fails({ image: { jpeg: new Uint8Array([0xff, 0xd8, 0xff, 0xd9]) } }, /frame header/)
     // 12 bit extended JPEG header.
     await fails({ image: { jpeg: new Uint8Array([0xff, 0xd8, 0xff, 0xc1, 0, 17, 12, 0, 8, 0, 8, 3, 0, 0]) } }, /8 bit JPEG/)
+  })
+})
+
+describe('printed area off centre', () => {
+  it('starts printTopMm below the top edge', async () => {
+    const image = { width: 204, height: 274, channels: 3 as const, data: new Uint8Array(204 * 274 * 3) }
+    const bytes = await makePdf([{ widthMm: 210, heightMm: 297, printWidthMm: 204, printHeightMm: 274, printTopMm: 3, image, icc: null }])
+    const doc = await PDFDocument.load(bytes)
+    const content = doc.getPage(0).node.Contents() as PDFArray
+    const stream = content.lookup(0) as PDFRawStream
+    const text = new TextDecoder().decode(decodePDFRawStream(stream).decode())
+    // PDF counts from the bottom: 297 − 3 − 274 = 20 mm stay blank there.
+    const [, , , , , f] = /([\d. -]+) cm/.exec(text)![1]!.split(' ').map(Number)
+    expect((f! * 25.4) / 72).toBeCloseTo(20, 2)
   })
 })

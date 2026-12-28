@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRINTERS, medium } from '../src/printers.ts'
-import { renderTestPage, testPageLayout, testRulers, TEST_GREYS } from '../src/testpage.ts'
+import { renderTestPage, testPageLayout, testRulers, TEST_GREYS, expectedTrim } from '../src/testpage.ts'
 
 const postcard = medium('canon-selphy-cp1500', 'postcard')
 
@@ -78,5 +78,15 @@ describe('test page', () => {
     expect(testRulers(postcard)).toEqual({ across: 60, down: 100 })
     expect(testRulers(medium('xiaomi-portable-photo-printer', 'zink-2x3-sticker'))).toEqual({ across: 30, down: 50 })
     expect(testRulers(medium('canon-selphy-cp1500', 'card-mini-label'))).toEqual({ across: 0, down: 0 })
+  })
+})
+
+describe('expected trim', () => {
+  it('counts in the units of the gauges, which are enlarged with the page', () => {
+    // CP1500: 148 + 2 × 5.25 mm over 148 mm enlarges by 1.0709, so the sides lose 3.55 mm of paper, 3.3 on the gauges.
+    const { sides, ends } = expectedTrim(medium('canon-selphy-cp1500', 'postcard'))
+    expect(sides).toBeCloseTo(3.31, 2)
+    expect(ends).toBeCloseTo(4.9, 2)
+    expect(expectedTrim(medium('canon-selphy-cp1500', 'postcard-bordered'))).toEqual({ sides: 0, ends: 0 })
   })
 })

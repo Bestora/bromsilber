@@ -3,6 +3,7 @@
   "id": "kodak-aerocolor-iv-2460",
   "name": "Kodak Aerocolor IV 2460",
   "maker": "Kodak",
+  "description": "Colour negative film for aerial photography, without an orange mask.",
   "kind": "color-negative",
   "iso": 125,
   "balanceKelvin": 5500,

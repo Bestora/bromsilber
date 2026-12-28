@@ -17,11 +17,30 @@ export interface Jpeg {
   end?: number
 }
 
+/** Where the first end of image marker at or behind a position is, or -1. */
+type FindEnd = (from: number) => number
+
+/** Remembers the last answer: a file with thousands of starts and one end is searched once, not once per start. */
+function endFinder(bytes: Uint8Array): FindEnd {
+  let searched = Infinity
+  let found = -1
+  return (from) => {
+    // In entropy coded data 0xff is always followed by 0 or a restart marker; anything else ends a scan.
+    if (from >= searched && (found < 0 || from <= found)) return found
+    searched = from
+    for (found = bytes.indexOf(0xff, from); found >= 0 && bytes[found + 1] !== 0xd9; found = bytes.indexOf(0xff, found + 1));
+    return found
+  }
+}
+
+/** Far more segments than any camera writes (an ICC profile takes at most 255); only a damaged file has more. */
+const MOST_SEGMENTS = 1024
+
 /** Walks the marker segments of a JPEG at `from`. Returns undefined if there is none. */
-export function readJpeg(bytes: Uint8Array, from = 0, findEnd = false): Jpeg | undefined {
+export function readJpeg(bytes: Uint8Array, from = 0, findEnd?: FindEnd): Jpeg | undefined {
   if (bytes[from] !== 0xff || bytes[from + 1] !== 0xd8) return undefined
   const jpeg: Jpeg = { width: 0, height: 0, frame: 0 }
-  for (let at = from + 2; at + 4 <= bytes.length && bytes[at] === 0xff; ) {
+  for (let at = from + 2, segments = 0; at + 4 <= bytes.length && bytes[at] === 0xff && segments < MOST_SEGMENTS; segments++) {
     const marker = bytes[at + 1]
     if (marker === 0xff) {
       at++
@@ -35,15 +54,8 @@ export function readJpeg(bytes: Uint8Array, from = 0, findEnd = false): Jpeg | u
       jpeg.width = (bytes[at + 7] << 8) | bytes[at + 8]
     }
     if (marker === 0xda) {
-      if (findEnd) {
-        // In entropy coded data 0xff is always followed by 0 or a restart marker; anything else ends a scan.
-        for (let i = bytes.indexOf(0xff, at + 2 + length); i >= 0; i = bytes.indexOf(0xff, i + 1)) {
-          if (bytes[i + 1] === 0xd9) {
-            jpeg.end = i + 2
-            break
-          }
-        }
-      }
+      const end = findEnd?.(at + 2 + length) ?? -1
+      if (end >= 0) jpeg.end = end + 2
       return jpeg.frame ? jpeg : undefined
     }
     at += 2 + length
@@ -110,9 +122,13 @@ function tiffPreview(bytes: Uint8Array): Found {
 /** Last resort (Panasonic, Olympus, Sigma …): look for JPEG starts in the bytes. */
 function scanPreview(bytes: Uint8Array): Found {
   let best: Found
-  for (let at = bytes.indexOf(0xff); at >= 0; at = bytes.indexOf(0xff, at + 1)) {
+  const findEnd = endFinder(bytes)
+  // A camera file holds a handful of JPEGs; chance adds one in 16 MB. Only a crafted file has this many starts.
+  let tries = 1000
+  for (let at = bytes.indexOf(0xff); at >= 0 && tries > 0; at = bytes.indexOf(0xff, at + 1)) {
     if (bytes[at + 1] !== 0xd8 || bytes[at + 2] !== 0xff) continue
-    const jpeg = readJpeg(bytes, at, true)
+    tries--
+    const jpeg = readJpeg(bytes, at, findEnd)
     if (jpeg?.end && isPicture(jpeg) && jpeg.end - at > (best?.length ?? 0)) {
       best = bytes.subarray(at, jpeg.end)
       at = jpeg.end - 1

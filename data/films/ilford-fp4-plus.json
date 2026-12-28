@@ -11,7 +11,7 @@
     "material": "acetate",
     "thicknessUm": 125,
     "refractiveIndex": 1.49,
-    "dmin": [[380,0.09173],[390,0.09173],[400,0.09173],[410,0.09173],[420,0.09173],[430,0.09173],[440,0.09173],[450,0.09173],[460,0.09173],[470,0.09173],[480,0.09173],[490,0.09173],[500,0.09173],[510,0.09173],[520,0.09173],[530,0.09173],[540,0.09173],[550,0.09173],[560,0.09173],[570,0.09173],[580,0.09173],[590,0.09173],[600,0.09173],[610,0.09173],[620,0.09173],[630,0.09173],[640,0.09173],[650,0.09173],[660,0.09173],[670,0.09173],[680,0.09173],[690,0.09173],[700,0.09173],[710,0.09173],[720,0.09173],[730,0.09173]]
+    "dmin": [[380,0.09183],[390,0.09183],[400,0.09183],[410,0.09183],[420,0.09183],[430,0.09183],[440,0.09183],[450,0.09183],[460,0.09183],[470,0.09183],[480,0.09183],[490,0.09183],[500,0.09183],[510,0.09183],[520,0.09183],[530,0.09183],[540,0.09183],[550,0.09183],[560,0.09183],[570,0.09183],[580,0.09183],[590,0.09183],[600,0.09183],[610,0.09183],[620,0.09183],[630,0.09183],[640,0.09183],[650,0.09183],[660,0.09183],[670,0.09183],[680,0.09183],[690,0.09183],[700,0.09183],[710,0.09183],[720,0.09183],[730,0.09183]]
   },
   "emulsions": [
     {
@@ -23,42 +23,42 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 12.01,
+          "coveragePerUm2": 7.155,
           "diameterUm": 0.4639,
-          "sizeSpread": 0.286,
+          "sizeSpread": 0.268,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.1633,
+          "quantumEfficiency": 0.1725,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
-          "stateLifetimeS": 0.424,
-          "densityPerCrystal": 0.1003
+          "stateLifetimeS": 0.344,
+          "densityPerCrystal": 0.1442
         },
         {
           "label": "medium",
-          "coveragePerUm2": 26.84,
+          "coveragePerUm2": 11.96,
           "diameterUm": 0.2993,
-          "sizeSpread": 0.286,
+          "sizeSpread": 0.303,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.2787,
+          "quantumEfficiency": 0.2928,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
-          "stateLifetimeS": 1.7,
-          "densityPerCrystal": 0.02075
+          "stateLifetimeS": 1.38,
+          "densityPerCrystal": 0.06003
         },
         {
           "label": "slow",
-          "coveragePerUm2": 31.79,
+          "coveragePerUm2": 101.2,
           "diameterUm": 0.1931,
-          "sizeSpread": 0.286,
+          "sizeSpread": 0.29,
           "aspectRatio": 1,
           "habit": "cubic",
-          "quantumEfficiency": 0.06315,
+          "quantumEfficiency": 0.06317,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
-          "stateLifetimeS": 6.79,
-          "densityPerCrystal": 0.07932
+          "stateLifetimeS": 5.51,
+          "densityPerCrystal": 0.02499
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD FP4 PLUS"
+    "edgeText": "ILFORD FP4 PLUS",
+    "dx": "109-12"
   },
   "provenance": {
     "datasheets": ["ilford-fp4-plus"],
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.00811
+    "fitError": 0.00804
   }
 }

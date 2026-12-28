@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 12.81,
+          "coveragePerUm2": 11.18,
           "diameterUm": 0.3842,
           "sizeSpread": 0.241,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.666,
-          "densityPerCrystal": 0.08827
+          "densityPerCrystal": 0.1012
         },
         {
           "label": "medium",
-          "coveragePerUm2": 28.64,
+          "coveragePerUm2": 38.1,
           "diameterUm": 0.2479,
           "sizeSpread": 0.261,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.167,
-          "densityPerCrystal": 0.05602
+          "densityPerCrystal": 0.04212
         },
         {
           "label": "slow",
-          "coveragePerUm2": 33.92,
+          "coveragePerUm2": 25.07,
           "diameterUm": 0.1599,
           "sizeSpread": 0.292,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.0416,
-          "densityPerCrystal": 0.01296
+          "densityPerCrystal": 0.01753
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD ORTHO PLUS 80"
+    "edgeText": "ILFORD ORTHO PLUS 80",
+    "dx": "109-14"
   },
   "provenance": {
     "datasheets": ["ilford-ortho-plus"],
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.00435
+    "fitError": 0.00436
   }
 }

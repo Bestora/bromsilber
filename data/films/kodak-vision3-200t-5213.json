@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 1.015,
+          "coveragePerUm2": 1.014,
           "diameterUm": 0.6788,
           "sizeSpread": 0.287,
           "aspectRatio": 5.54,
@@ -32,11 +32,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 3.003
+          "densityPerCrystal": 3.008
         },
         {
           "label": "medium",
-          "coveragePerUm2": 2.738,
+          "coveragePerUm2": 2.733,
           "diameterUm": 0.438,
           "sizeSpread": 0.269,
           "aspectRatio": 3.58,
@@ -45,11 +45,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.262
+          "densityPerCrystal": 1.264
         },
         {
           "label": "slow",
-          "coveragePerUm2": 5.242,
+          "coveragePerUm2": 5.234,
           "diameterUm": 0.2825,
           "sizeSpread": 0.247,
           "aspectRatio": 2.31,
@@ -58,7 +58,7 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.7892
+          "densityPerCrystal": 0.7904
         }
       ],
       "image": {
@@ -69,7 +69,7 @@
         "couplerRatio": 3
       },
       "scatter": {
-        "coreUm": 0.206,
+        "coreUm": 0.201,
         "wideUm": 4.04,
         "wideWeight": 0.769
       }
@@ -83,7 +83,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.498,
+          "coveragePerUm2": 4.32,
           "diameterUm": 0.6788,
           "sizeSpread": 0.267,
           "aspectRatio": 5.54,
@@ -92,11 +92,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.043
+          "densityPerCrystal": 0.603
         },
         {
           "label": "medium",
-          "coveragePerUm2": 7.472,
+          "coveragePerUm2": 12.92,
           "diameterUm": 0.438,
           "sizeSpread": 0.237,
           "aspectRatio": 3.58,
@@ -105,11 +105,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.4398
+          "densityPerCrystal": 0.2543
         },
         {
           "label": "slow",
-          "coveragePerUm2": 17.22,
+          "coveragePerUm2": 29.77,
           "diameterUm": 0.2825,
           "sizeSpread": 0.194,
           "aspectRatio": 2.31,
@@ -118,7 +118,7 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.3986
+          "densityPerCrystal": 0.2305
         }
       ],
       "image": {
@@ -143,7 +143,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 1.953,
+          "coveragePerUm2": 2.602,
           "diameterUm": 0.8174,
           "sizeSpread": 0.281,
           "aspectRatio": 6.67,
@@ -152,11 +152,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.0708
+          "densityPerCrystal": 0.05315
         },
         {
           "label": "medium",
-          "coveragePerUm2": 7.176,
+          "coveragePerUm2": 9.559,
           "diameterUm": 0.5274,
           "sizeSpread": 0.217,
           "aspectRatio": 4.3,
@@ -165,11 +165,11 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.4041
+          "densityPerCrystal": 0.3033
         },
         {
           "label": "slow",
-          "coveragePerUm2": 15.67,
+          "coveragePerUm2": 20.88,
           "diameterUm": 0.3402,
           "sizeSpread": 0.185,
           "aspectRatio": 2.78,
@@ -178,7 +178,7 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.3641
+          "densityPerCrystal": 0.2733
         }
       ],
       "image": {
@@ -218,7 +218,7 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK VISION3 200T 5213"
+    "edgeText": "KODAK 5213 EO"
   },
   "provenance": {
     "datasheets": ["kodak-vision3-200t-5213"],

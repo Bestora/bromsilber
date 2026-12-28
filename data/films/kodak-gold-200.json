@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e8ad2e","#5b3315"],
-    "edgeText": "KODAK GOLD 200"
+    "edgeText": "KODAK GOLD 200-6",
+    "dx": "78-2"
   },
   "provenance": {
     "datasheets": ["kodak-gold-200"],

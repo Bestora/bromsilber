@@ -1,5 +1,6 @@
 /** Everything that follows from a film setup before any pixel is touched: the compiled film and what turns its negative into a picture. */
 import { exposeMatrix } from '../color/camera.ts'
+import { heldStops } from '../source/lamps.ts'
 import type { CompiledFilm, ExposeParams, FilmSetup } from '../contracts.ts'
 import { compileFilm } from '../film/compile.ts'
 import { developer } from '../film/developers.ts'
@@ -53,15 +54,15 @@ export function createPlan(setup: FilmSetup, shutterS: number, previous?: Plan):
 }
 
 /** Camera RGB → light on the film for this picture. */
-export function exposeParams({ film, setup }: Plan, source: Pick<SourceImage, 'color' | 'midGrey'>, suggestedLamps?: number): ExposeParams {
+export function exposeParams({ film, setup }: Plan, source: Pick<SourceImage, 'color' | 'midGrey' | 'headroom'>, suggestedLamps?: number): ExposeParams {
   const { exposure } = setup.recipe
   return {
     toXyz: exposeMatrix(source, exposure, film.stock.balanceKelvin),
     gain: (film.midExposure * 2 ** exposure.ev) / 0.18,
     chroma: film.chroma,
     vignetteStops: exposure.vignetteStops ?? 0,
-    // Without an estimate it is a camera file, which has measured its lights.
-    lamps: suggestedLamps === undefined ? 0 : 2 ** (exposure.lamps ?? suggestedLamps) - 1,
+    // Without an estimate it is a camera file, which has measured its lights. Stops that a gain map holds are in the data already.
+    lamps: suggestedLamps === undefined ? 0 : 2 ** Math.max(0, (exposure.lamps ?? suggestedLamps) - heldStops(source)) - 1,
   }
 }
 

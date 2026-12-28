@@ -3,6 +3,7 @@
   "id": "kodak-5247-ii-alt",
   "name": "Kodak 5247 II Alt",
   "maker": "Kodak",
+  "description": "Tungsten-balanced motion picture negative from Kodak, rated ISO 125, from the time before EXR and Vision.",
   "kind": "color-negative",
   "iso": 125,
   "balanceKelvin": 3200,
@@ -22,54 +23,54 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.496,
-          "diameterUm": 0.5367,
-          "sizeSpread": 0.244,
-          "aspectRatio": 4.71,
+          "coveragePerUm2": 2.503,
+          "diameterUm": 0.644,
+          "sizeSpread": 0.243,
+          "aspectRatio": 5.65,
           "habit": "tabular",
-          "quantumEfficiency": 0.3508,
+          "quantumEfficiency": 0.2439,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.723
+          "densityPerCrystal": 1.716
         },
         {
           "label": "medium",
-          "coveragePerUm2": 6.781,
-          "diameterUm": 0.3462,
-          "sizeSpread": 0.276,
-          "aspectRatio": 3.04,
+          "coveragePerUm2": 6.803,
+          "diameterUm": 0.4155,
+          "sizeSpread": 0.277,
+          "aspectRatio": 3.64,
           "habit": "tabular",
-          "quantumEfficiency": 0.05818,
+          "quantumEfficiency": 0.0407,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.6324
+          "densityPerCrystal": 0.6251
         },
         {
           "label": "slow",
-          "coveragePerUm2": 12.61,
-          "diameterUm": 0.2234,
+          "coveragePerUm2": 12.65,
+          "diameterUm": 0.268,
           "sizeSpread": 0.28,
-          "aspectRatio": 2,
+          "aspectRatio": 2.35,
           "habit": "tabular",
-          "quantumEfficiency": 0.02984,
+          "quantumEfficiency": 0.02104,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.2203
+          "densityPerCrystal": 0.2226
         }
       ],
       "image": {
         "type": "dye",
         "name": "yellow dye",
         "density": [[380,0.4999],[390,0.4999],[400,0.539],[410,0.6886],[420,0.8315],[430,0.9451],[440,1],[450,0.9984],[460,0.9278],[470,0.7974],[480,0.6324],[490,0.4676],[500,0.3293],[510,0.2213],[520,0.1524],[530,0.1087],[540,0.079],[550,0.06102],[560,0.04409],[570,0.03212],[580,0.02111],[590,0.01512],[600,0.009506],[610,0.006011],[620,0.002729],[630,0.0007322],[640,0],[650,0],[660,0],[670,0],[680,0],[690,0],[700,0],[710,0],[720,0],[730,0.0006243]],
-        "cloudUm": 0.471,
+        "cloudUm": 0.495,
         "couplerRatio": 3.3
       },
       "scatter": {
         "coreUm": 2.26,
-        "wideUm": 7.02,
+        "wideUm": 7,
         "wideWeight": 0.459
       }
     },
@@ -82,42 +83,42 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 3.104,
+          "coveragePerUm2": 3.114,
           "diameterUm": 0.5367,
-          "sizeSpread": 0.254,
+          "sizeSpread": 0.255,
           "aspectRatio": 4.71,
           "habit": "tabular",
-          "quantumEfficiency": 0.089,
+          "quantumEfficiency": 0.08878,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.52
+          "densityPerCrystal": 1.518
         },
         {
           "label": "medium",
-          "coveragePerUm2": 9.534,
+          "coveragePerUm2": 9.564,
           "diameterUm": 0.3462,
-          "sizeSpread": 0.275,
+          "sizeSpread": 0.274,
           "aspectRatio": 3.04,
           "habit": "tabular",
-          "quantumEfficiency": 0.0242,
+          "quantumEfficiency": 0.02399,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.4667
+          "densityPerCrystal": 0.468
         },
         {
           "label": "slow",
-          "coveragePerUm2": 21.7,
+          "coveragePerUm2": 21.76,
           "diameterUm": 0.2234,
           "sizeSpread": 0.276,
           "aspectRatio": 2,
           "habit": "tabular",
-          "quantumEfficiency": 0.01011,
+          "quantumEfficiency": 0.01002,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.1902
+          "densityPerCrystal": 0.1882
         }
       ],
       "image": {
@@ -129,7 +130,7 @@
       },
       "scatter": {
         "coreUm": 2.91,
-        "wideUm": 9.51,
+        "wideUm": 9.53,
         "wideWeight": 0.444
       }
     },
@@ -142,33 +143,33 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.496,
+          "coveragePerUm2": 2.503,
           "diameterUm": 0.6447,
-          "sizeSpread": 0.253,
+          "sizeSpread": 0.254,
           "aspectRatio": 5.65,
           "habit": "tabular",
-          "quantumEfficiency": 0.04295,
+          "quantumEfficiency": 0.04294,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.752
+          "densityPerCrystal": 1.745
         },
         {
           "label": "medium",
-          "coveragePerUm2": 9.182,
+          "coveragePerUm2": 9.211,
           "diameterUm": 0.4159,
           "sizeSpread": 0.273,
           "aspectRatio": 3.65,
           "habit": "tabular",
-          "quantumEfficiency": 0.03008,
+          "quantumEfficiency": 0.03019,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.193
+          "densityPerCrystal": 0.1928
         },
         {
           "label": "slow",
-          "coveragePerUm2": 19.52,
+          "coveragePerUm2": 19.58,
           "diameterUm": 0.2683,
           "sizeSpread": 0.221,
           "aspectRatio": 2.35,
@@ -177,7 +178,7 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.357
+          "densityPerCrystal": 0.3559
         }
       ],
       "image": {
@@ -206,7 +207,7 @@
     "inductionMinutes": 0.75
   },
   "interimage": {
-    "inhibition": [[0.5538,0.849,0.5171,0],[0.9599,0.5538,1.12,0],[0.443,0.849,0.6465,0],[0,0,0,0]],
+    "inhibition": [[0.5538,0.849,0.5171,0],[0.9599,0.5538,1.12,0],[0.4431,0.849,0.6465,0],[0,0,0,0]],
     "diffusionUm": 80,
     "lifetime": 0.6
   },
@@ -224,6 +225,6 @@
     "origin": "fitted",
     "notes": "Dye curves of a related product, shifted and widened to match the published midscale neutral. Exposure axis moved by 0.15 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "high",
-    "fitError": 0.00745
+    "fitError": 0.00746
   }
 }

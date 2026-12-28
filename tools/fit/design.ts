@@ -35,16 +35,18 @@ export function resensitise(e: Emulsion, sensitivity: Points, balanceKelvin: num
 }
 
 function derive(stock: FilmStock, changes: Partial<FilmStock> & { id: string; name: string; description: string }, from: string, notes: string, origin: 'derived' | 'designed'): FilmStock {
-  return { ...structuredClone(stock), maker: 'Bromsilber', ...changes, provenance: { datasheets: [from], origin, notes } }
+  const film: FilmStock = { ...structuredClone(stock), maker: 'Bromsilber', ...changes, provenance: { datasheets: [from], origin, notes } }
+  // Computed anew: the donor's halation does not fit layers that see other light.
+  return { ...film, halation: defaultHalation(film, film.halation.layer) }
 }
 
 /**
  * A motion picture negative with its antihalation layer left off, developed as still film in C-41 (the CineStill recipe).
  * `push` photons less make a crystal developable: the longer effective development.
  */
-function crossProcessed(stock: FilmStock, id: string, name: string, iso: number, push: number, description: string, colors: string[]): FilmStock {
+function crossProcessed(stock: FilmStock, id: string, name: string, iso: number, push: number, description: string, colors: string[], longer = 1.25): FilmStock {
   const emulsions = stock.emulsions.map(e => ({ ...e, crystals: e.crystals.map(c => ({ ...c, threshold: c.threshold - push })) }))
-  const completion = stock.process.completion.map(k => Number((k * 1.25).toPrecision(3))) as FilmStock['process']['completion']
+  const completion = stock.process.completion.map(k => Number((k * longer).toPrecision(3))) as FilmStock['process']['completion']
   return derive(
     stock,
     {
@@ -58,6 +60,18 @@ function crossProcessed(stock: FilmStock, id: string, name: string, iso: number,
     'Emulsion of the motion picture film, without antihalation, in C-41: development runs further, so contrast and speed rise.',
     'derived',
   )
+}
+
+/**
+ * A film you can buy: CineStill removes the remjet backing from Kodak Vision3 before it is exposed, so that still labs can
+ * develop it in C-41. The emulsion is Kodak's published one; speed and balance are those of the product name; how far C-41
+ * takes it (`push`, completion) is our estimate, because we know of no published curves of the result.
+ */
+function cineStill(stock: FilmStock, id: string, name: string, iso: number, push: number, description: string, colors: string[]): FilmStock {
+  // 1.5: C-41 takes the negative a little further than ECN-2, about 15 % more contrast.
+  const film = crossProcessed(stock, id, name, iso, push, description, colors, 1.5)
+  const notes = `CineStill ${name.slice(10)}: ${stock.name} without remjet, in C-41. Emulsion from Kodak's datasheet; exposure index and balance as in the product name; contrast and speed in C-41 estimated; halation computed for a bare base.`
+  return { ...film, maker: 'CineStill', provenance: { ...film.provenance!, notes } }
 }
 
 /** A characteristic curve from a few numbers: rises from D-min with a soft toe, slope gamma, and levels off at Dmin + range. */
@@ -105,6 +119,18 @@ function invent(v: Invention): FilmStock {
 }
 
 export const DESIGNS: Design[] = [
+  {
+    id: 'cinestill-800t',
+    needs: ['kodak-vision3-500t-5219'],
+    make: base => cineStill(base('kodak-vision3-500t-5219'), 'cinestill-800t', 'CineStill 800T', 800, 0.5,
+      'Cinema film for night streets: tungsten balance, cool shadows under mixed light, and a red-orange glow around bright lamps and neon signs.', ['#14161c', '#d5232a', '#f1ede4']),
+  },
+  {
+    id: 'cinestill-50d',
+    needs: ['kodak-vision3-50d-5203'],
+    make: base => cineStill(base('kodak-vision3-50d-5203'), 'cinestill-50d', 'CineStill 50D', 50, 0,
+      'Very fine daylight cinema film in C-41: clean colour, smooth skin, and warm red fringes where the sun glances off metal and water.', ['#ece6d8', '#e07a1f', '#1d1d1f']),
+  },
   {
     id: 'nachtschicht-800t',
     needs: ['kodak-vision3-500t-5219'],

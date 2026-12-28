@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "agfapan-apx-100",
+  "name": "Agfapan APX 100",
+  "maker": "Agfa",
+  "description": "Agfa's classic medium-speed black and white film from Leverkusen: a long, gently rising tonal scale with a soft toe and shoulder, fine grain and good sharpness.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 120,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.3034],[390,0.3034],[400,0.3034],[410,0.3034],[420,0.3034],[430,0.3034],[440,0.3034],[450,0.3034],[460,0.3034],[470,0.3034],[480,0.3034],[490,0.3034],[500,0.3034],[510,0.3034],[520,0.3034],[530,0.3034],[540,0.3034],[550,0.3034],[560,0.3034],[570,0.3034],[580,0.3034],[590,0.3034],[600,0.3034],[610,0.3034],[620,0.3034],[630,0.3034],[640,0.3034],[650,0.3034],[660,0.3034],[670,0.3034],[680,0.3034],[690,0.3034],[700,0.3034],[710,0.3034],[720,0.3034],[730,0.3034]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,1.217],[380.1,1.217],[388.6,1.166],[399,1.07],[416.5,0.929],[425,0.886],[436.8,0.852],[443.4,0.833],[451.4,0.796],[465.5,0.696],[474.5,0.616],[484.4,0.529],[493.9,0.475],[497.6,0.49],[514.6,0.655],[521.2,0.683],[529.3,0.691],[534,0.719],[545.8,0.832],[560.9,1.006],[565.1,1.031],[567.5,1.02],[569.8,0.985],[581.6,0.681],[588.7,0.583],[593.9,0.569],[604.3,0.59],[611.4,0.589],[629.3,0.545],[635,0.517],[641.1,0.425],[644.9,0.275],[658.1,-0.764],[662.8,-0.998]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 12.72,
+          "diameterUm": 0.4254,
+          "sizeSpread": 0.349,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2024,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0791,
+          "densityPerCrystal": 0.09722
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 54.87,
+          "diameterUm": 0.2745,
+          "sizeSpread": 0.221,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.0681,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.316,
+          "densityPerCrystal": 0.04046
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 132.4,
+          "diameterUm": 0.1771,
+          "sizeSpread": 0.182,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01001,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.27,
+          "densityPerCrystal": 0.01684
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 1.27,
+        "wideUm": 5.42,
+        "wideWeight": 0.568
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "refinal",
+    "minutes": 6,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00108,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e9e6df","#1d1d1f","#b7322c"],
+    "edgeText": "AGFAPAN APX 100"
+  },
+  "provenance": {
+    "datasheets": ["agfapan-apx-100"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by 0.29 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.027
+  }
+}

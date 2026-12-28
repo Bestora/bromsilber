@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e9c77e","#6d2f3f"],
-    "edgeText": "KODAK PORTRA 400"
+    "edgeText": "KODAK PORTRA 400",
+    "dx": "95-13"
   },
   "provenance": {
     "datasheets": ["kodak-portra-400"],

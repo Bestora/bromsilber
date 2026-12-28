@@ -537,7 +537,7 @@
   [730, 0.0935]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "kodak-portra-endura-paper"

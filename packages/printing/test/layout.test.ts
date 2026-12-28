@@ -105,7 +105,7 @@ describe('single print', () => {
 
   it('keeps to the hardware margin of bordered paper', () => {
     const page = layoutPage({ medium: medium('epson-et-8550', 'a4-fine-art-thick'), pictures: [portrait], fit: 'fill' })
-    expect(page.pictures[0]!.window).toEqual({ x: 3, y: 11.5, width: 204, height: 274 })
+    expect(page.pictures[0]!.window).toEqual({ x: 3, y: 3, width: 204, height: 274 })
   })
 
   it('prints a 35 mm frame with rebate and perforation', () => {
@@ -256,5 +256,19 @@ describe('odd input and edge cases', () => {
   it('says what borderless printing cuts when the layout does not keep clear of it', () => {
     expect(layoutPage({ medium: m, pictures: [landscape], overscan: 'none' }).warnings[0]).toMatch(/cuts up to 5\.3 mm/)
     expect(layoutPage({ medium: m, pictures: [landscape] }).warnings.join()).not.toMatch(/borderless/)
+  })
+})
+
+describe('paper that needs more room at one end', () => {
+  // ET-8550 back slot: 3 mm at the leading edge and the sides, 20 mm at the trailing edge (Epson's printable area).
+  it.each(['a4-fine-art-thick', 'a3plus-fine-art-thick'])('%s keeps the trailing 20 mm blank', (id) => {
+    const m = medium('epson-et-8550', id)
+    for (const orientation of ['portrait', 'landscape'] as const) {
+      const layout = layoutPage({ medium: m, pictures: [portrait], orientation, fit: 'fill', border: { style: 'none' } })
+      const { x, y, width, height } = layout.file
+      // Turned for landscape, the sheet's bottom is at the right of what one looks at.
+      const [top, bottom, left] = orientation === 'portrait' ? [y, m.heightMm - y - height, x] : [x, m.heightMm - x - width, layout.heightMm - y - height]
+      expect([top, bottom, left].map((v) => Math.round(v * 10) / 10)).toEqual([3, 20, 3])
+    }
   })
 })

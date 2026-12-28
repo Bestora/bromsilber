@@ -499,7 +499,7 @@
   [730, 0.055]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "ilford-multigrade-rc-deluxe"

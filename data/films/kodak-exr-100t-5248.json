@@ -3,6 +3,7 @@
   "id": "kodak-exr-100t-5248",
   "name": "Kodak EXR 100T 5248",
   "maker": "Kodak",
+  "description": "Fine-grained tungsten-balanced motion picture negative rated ISO 100, from Kodak’s EXR series.",
   "kind": "color-negative",
   "iso": 100,
   "balanceKelvin": 3200,
@@ -10,7 +11,7 @@
     "material": "acetate",
     "thicknessUm": 127,
     "refractiveIndex": 1.49,
-    "dmin": [[380,0.8796],[390,0.8796],[400,0.8803],[410,0.8999],[420,0.9768],[430,1.049],[440,1.078],[450,1.069],[460,1.03],[470,0.9883],[480,0.9534],[490,0.8988],[500,0.8638],[510,0.8336],[520,0.7511],[530,0.6329],[540,0.562],[550,0.5296],[560,0.5347],[570,0.5285],[580,0.4782],[590,0.3722],[600,0.2808],[610,0.2264],[620,0.2006],[630,0.1961],[640,0.1921],[650,0.1933],[660,0.1932],[670,0.1921],[680,0.1921],[690,0.1818],[700,0.1808],[710,0.1808],[720,0.1808],[730,0.1808]]
+    "dmin": [[380,0.8796],[390,0.8796],[400,0.8803],[410,0.8999],[420,0.9768],[430,1.049],[440,1.078],[450,1.069],[460,1.03],[470,0.9884],[480,0.9534],[490,0.8988],[500,0.8638],[510,0.8336],[520,0.7511],[530,0.6329],[540,0.562],[550,0.5296],[560,0.5347],[570,0.5285],[580,0.4782],[590,0.3722],[600,0.2808],[610,0.2264],[620,0.2006],[630,0.1961],[640,0.1921],[650,0.1933],[660,0.1932],[670,0.1921],[680,0.1921],[690,0.1818],[700,0.1808],[710,0.1808],[720,0.1808],[730,0.1808]]
   },
   "emulsions": [
     {
@@ -22,49 +23,49 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.665,
-          "diameterUm": 0.48,
-          "sizeSpread": 0.233,
-          "aspectRatio": 4.36,
+          "coveragePerUm2": 2.672,
+          "diameterUm": 0.576,
+          "sizeSpread": 0.232,
+          "aspectRatio": 5.24,
           "habit": "tabular",
-          "quantumEfficiency": 0.3686,
+          "quantumEfficiency": 0.257,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.431
+          "densityPerCrystal": 1.427
         },
         {
           "label": "medium",
-          "coveragePerUm2": 7.268,
-          "diameterUm": 0.3097,
+          "coveragePerUm2": 7.287,
+          "diameterUm": 0.3716,
           "sizeSpread": 0.275,
-          "aspectRatio": 2.82,
+          "aspectRatio": 3.38,
           "habit": "tabular",
-          "quantumEfficiency": 0.05567,
+          "quantumEfficiency": 0.0386,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.5645
+          "densityPerCrystal": 0.5648
         },
         {
           "label": "slow",
-          "coveragePerUm2": 13.32,
-          "diameterUm": 0.1998,
-          "sizeSpread": 0.278,
-          "aspectRatio": 2,
+          "coveragePerUm2": 13.36,
+          "diameterUm": 0.2398,
+          "sizeSpread": 0.277,
+          "aspectRatio": 2.18,
           "habit": "tabular",
-          "quantumEfficiency": 0.02559,
+          "quantumEfficiency": 0.01769,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.166
+          "densityPerCrystal": 0.1649
         }
       ],
       "image": {
         "type": "dye",
         "name": "yellow dye",
         "density": [[380,0.3664],[390,0.4165],[400,0.4992],[410,0.633],[420,0.7798],[430,0.9057],[440,0.9823],[450,0.9954],[460,0.9382],[470,0.8088],[480,0.6398],[490,0.4904],[500,0.3677],[510,0.2724],[520,0.2175],[530,0.1788],[540,0.1402],[550,0.12],[560,0.1002],[570,0.08301],[580,0.07442],[590,0.06583],[600,0.05796],[610,0.06063],[620,0.0633],[630,0.06597],[640,0.06865],[650,0.07135],[660,0.07405],[670,0.07675],[680,0.07944],[690,0.07825],[700,0.07498],[710,0.07172],[720,0.06845],[730,0.06098]],
-        "cloudUm": 0.458,
+        "cloudUm": 0.48,
         "couplerRatio": 2.6
       },
       "scatter": {
@@ -82,42 +83,42 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 3.27,
+          "coveragePerUm2": 3.279,
           "diameterUm": 0.48,
-          "sizeSpread": 0.24,
+          "sizeSpread": 0.241,
           "aspectRatio": 4.36,
           "habit": "tabular",
-          "quantumEfficiency": 0.1335,
+          "quantumEfficiency": 0.1332,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.292
+          "densityPerCrystal": 1.288
         },
         {
           "label": "medium",
-          "coveragePerUm2": 10.17,
+          "coveragePerUm2": 10.2,
           "diameterUm": 0.3097,
           "sizeSpread": 0.273,
           "aspectRatio": 2.82,
           "habit": "tabular",
-          "quantumEfficiency": 0.0256,
+          "quantumEfficiency": 0.02558,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.4408
+          "densityPerCrystal": 0.4401
         },
         {
           "label": "slow",
-          "coveragePerUm2": 23.01,
+          "coveragePerUm2": 23.07,
           "diameterUm": 0.1998,
           "sizeSpread": 0.277,
           "aspectRatio": 2,
           "habit": "tabular",
-          "quantumEfficiency": 0.01004,
+          "quantumEfficiency": 0.01001,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.111
+          "densityPerCrystal": 0.1106
         }
       ],
       "image": {
@@ -142,33 +143,33 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 2.665,
+          "coveragePerUm2": 2.672,
           "diameterUm": 0.576,
           "sizeSpread": 0.251,
           "aspectRatio": 5.24,
           "habit": "tabular",
-          "quantumEfficiency": 0.04215,
+          "quantumEfficiency": 0.04213,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 1.383
+          "densityPerCrystal": 1.382
         },
         {
           "label": "medium",
-          "coveragePerUm2": 9.811,
+          "coveragePerUm2": 9.837,
           "diameterUm": 0.3716,
           "sizeSpread": 0.278,
           "aspectRatio": 3.38,
           "habit": "tabular",
-          "quantumEfficiency": 0.02235,
+          "quantumEfficiency": 0.022,
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.06683
+          "densityPerCrystal": 0.06605
         },
         {
           "label": "slow",
-          "coveragePerUm2": 20.59,
+          "coveragePerUm2": 20.65,
           "diameterUm": 0.2398,
           "sizeSpread": 0.255,
           "aspectRatio": 2.18,
@@ -177,7 +178,7 @@
           "efficiencySpread": 1,
           "threshold": 4,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.251
+          "densityPerCrystal": 0.2502
         }
       ],
       "image": {
@@ -206,7 +207,7 @@
     "inductionMinutes": 0.75
   },
   "interimage": {
-    "inhibition": [[0.5569,0.854,0.4952,0],[0.9653,0.5569,1.073,0],[0.4456,0.854,0.6188,0],[0,0,0,0]],
+    "inhibition": [[0.5569,0.854,0.4952,0],[0.9652,0.5569,1.073,0],[0.4456,0.854,0.6189,0],[0,0,0,0]],
     "diffusionUm": 44,
     "lifetime": 0.6
   },
@@ -224,6 +225,6 @@
     "origin": "fitted",
     "notes": "Exposure axis moved by 0.29 log H so that the curves give the box speed. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.00849
+    "fitError": 0.00848
   }
 }

@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "polaroid-55-negative",
+  "name": "Polaroid 55 negative",
+  "maker": "Polaroid",
+  "description": "The reusable negative of Polaroid Type 55: fine-grained and very sharp (160 to 180 lines/mm), with gentle contrast and a base density of 0.18.",
+  "kind": "bw-negative",
+  "iso": 50,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1557],[390,0.1557],[400,0.1557],[410,0.1557],[420,0.1557],[430,0.1557],[440,0.1557],[450,0.1557],[460,0.1557],[470,0.1557],[480,0.1557],[490,0.1557],[500,0.1557],[510,0.1557],[520,0.1557],[530,0.1557],[540,0.1557],[550,0.1557],[560,0.1557],[570,0.1557],[580,0.1557],[590,0.1557],[600,0.1557],[610,0.1557],[620,0.1557],[630,0.1557],[640,0.1557],[650,0.1557],[660,0.1557],[670,0.1557],[680,0.1557],[690,0.1557],[700,0.1557],[710,0.1557],[720,0.1557],[730,0.1557]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 15.3,
+      "sensitivity": [[350.3,0.592],[354.4,0.685],[366.7,0.892],[374.2,0.967],[381.8,1],[385.2,1],[392.1,0.958],[398.1,0.873],[401.3,0.812],[407.2,0.657],[409.6,0.566],[410.7,0.559],[412.6,0.512],[414.6,0.499],[416.6,0.511],[419.1,0.565],[428.3,0.648],[433.6,0.653],[436.6,0.647],[441.1,0.593],[453.9,0.518],[466.7,0.441],[483.3,0.033],[485,0.019],[492.6,0.063],[501.3,0.178],[519.8,0.474],[527.4,0.526],[540.3,0.545],[544.7,0.535],[556.6,0.465],[561.2,0.489],[567.3,0.575],[570.7,0.591],[573.7,0.577],[576.2,0.537],[591.6,0.516],[607.6,0.497],[610.7,0.473],[614.2,0.411],[626,0.14],[636.6,-0.094],[638.1,-0.094],[650,-0.371]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 1.675,
+          "diameterUm": 0.5357,
+          "sizeSpread": 0.332,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.4991,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.95,
+          "densityPerCrystal": 0.07742
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 55.79,
+          "diameterUm": 0.3456,
+          "sizeSpread": 0.324,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1125,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.488,
+          "densityPerCrystal": 0.03223
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 151.7,
+          "diameterUm": 0.223,
+          "sizeSpread": 0.326,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.03466,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.122,
+          "densityPerCrystal": 0.01341
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "instant",
+    "minutes": 0.333,
+    "celsius": 21,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.167
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0324,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#2a2b2e","#efece4"],
+    "edgeText": "POLAROID 55 NEGATIVE",
+    "format": "4x5"
+  },
+  "provenance": {
+    "datasheets": ["polaroid-55-negative"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.15 log H so that the curves give the box speed. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00445
+  }
+}

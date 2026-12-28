@@ -266,3 +266,37 @@ So dye per crystal saturates there and does not grow with grain volume.
     https://resources.culturalheritage.org/pmgtopics/2009-volume-thirteen/13_13_Weaver.html
 13. EP 0 255 085 B2 (Eastman Kodak), couplers with two timing groups.
     https://data.epo.org/publication-server/rest/v1.2/patents/EP0255085NWB2/document.xml
+
+## Slide films: state of the fit (2026-12-28)
+
+Mean chroma of the 18 coloured ColorChecker patches relative to the original, simulated with the profiled scan (model
+output, not a measurement of film):
+
+| Film | before | after | interimage shift R / G at D 0.5, after |
+|---|---|---|---|
+| Velvia 100 | 1.20 | 1.36 | 0.16 / 0.26 |
+| Provia 100F | 0.80 | 0.91 | 0.12 / 0.15 |
+| Kodachrome 64 | 0.89 | 1.00 | 0.12 / 0.18 |
+
+The cause of the low values: the reversal films in `data/films` were fitted with the first film model. In today's engine their
+inhibitor gives a shift of only 0.01 to 0.08 log H, against class targets of 0.07 to 0.25. A refit reaches the targets.
+
+Still with the old fit, because the refit does not meet the datasheet: Velvia 50 (density RMS 0.026, but speed 34 instead of
+ISO 50), Astia 100F (RMS 0.21), Ektachrome 100D (RMS 0.07). The other slide films (FP-100C, Instax, Aerochrome) are old too.
+
+No published per-patch chroma of these films was found or searched for in depth; what each film should reach is an estimate
+from its reputation. Provia should end slightly above 1.
+
+What the refit costs (measured against the datasheet curves with `measureFit`, and `filmCurves` for the speed):
+
+| Film | density RMS before / after | largest error after | measured ISO before / after | box |
+|---|---|---|---|---|
+| Velvia 100 | 0.014 / 0.025 | about 0.08 | 108 / 78 | 100 |
+| Provia 100F | 0.007 / 0.028 | about 0.10 (red) | 107 / 93 | 100 |
+| Kodachrome 64 | 0.009 / 0.016 | about 0.07 (blue) | 69 / 57 | 64 |
+
+The new curves ripple around the published ones; the old ones followed them more closely. Both are inside the limits of
+`fit.test.ts`. The refits also put quantum efficiency at its bound and contain populations that form almost no dye, so the
+crystals of these three films are less believable than their curves. On Kodachrome 64 the green patch gains chroma (0.92 to
+1.13), against its reputation for restrained greens, and on Velvia 100 the dark skin patch reaches 1.88. Zweiklang 100 is
+made from Provia 100F and was made again.

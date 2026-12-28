@@ -1,0 +1,99 @@
+{
+  "schema": "datasheet/1",
+  "id": "polaroid-55",
+  "name": "Polaroid 55",
+  "manufacturer": "Polaroid",
+  "kind": "bw-reversal",
+  "process": "instant",
+  "iso": 50,
+  "years": [1961,2008],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-2.345,1.869],[-2.22,1.861],[-2.093,1.849],[-1.95,1.828],[-1.826,1.8],[-1.672,1.747],[-1.554,1.673],[-1.47,1.601],[-1.429,1.56],[-1.385,1.514],[-1.3,1.414],[-1.172,1.236],[-0.979,0.99],[-0.826,0.803],[-0.683,0.632],[-0.593,0.535],[-0.477,0.427],[-0.349,0.322],[-0.149,0.182],[-0.023,0.128],[0.044,0.108],[0.111,0.09],[0.254,0.067],[0.403,0.054],[0.483,0.054],[0.609,0.063],[0.729,0.077]]
+  },
+  "curvesNote": "exposure axis relative: the sheet plots \"relative log exposure\", here shifted by +0.70 so that the print reaches a reflection density of 0.75 (18 % grey, the density the sheet states its spectral sensitivity for) at the metered mid grey of the box speed, log10(8.125 / ISO) lux s. Density is the reflection density of the print including its paper. Curve for normal processing at 21 C (70 F).",
+  "spectralSensitivity": {
+    "pan": [[350.3,0.592],[354.4,0.685],[366.7,0.892],[374.2,0.967],[381.8,1],[385.2,1],[392.1,0.958],[398.1,0.873],[401.3,0.812],[407.2,0.657],[409.6,0.566],[410.7,0.559],[412.6,0.512],[414.6,0.499],[416.6,0.511],[419.1,0.565],[428.3,0.648],[433.6,0.653],[436.6,0.647],[441.1,0.593],[453.9,0.518],[466.7,0.441],[483.3,0.033],[485,0.019],[492.6,0.063],[501.3,0.178],[519.8,0.474],[527.4,0.526],[540.3,0.545],[544.7,0.535],[556.6,0.465],[561.2,0.489],[567.3,0.575],[570.7,0.591],[573.7,0.577],[576.2,0.537],[591.6,0.516],[607.6,0.497],[610.7,0.473],[614.2,0.411],[626,0.14],[636.6,-0.094],[638.1,-0.094],[650,-0.371]]
+  },
+  "mtf": {
+    "visual": [[0.5,95.9],[0.578,94.7],[0.671,93.5],[0.79,92],[0.92,90.3],[1.057,88.6],[1.201,86.8],[1.46,83.4],[1.756,79.9],[2.001,76.9],[2.266,74],[2.676,69.5],[3.143,64.7],[3.531,61.1],[4,56.7]]
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.01,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 0.1,
+      "stops": 0.02,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0.29,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 0.79,
+      "filter": null
+    }
+  ],
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": null,
+    "note": "not published"
+  },
+  "physical": {
+    "baseMaterial": null,
+    "baseThicknessUm": null,
+    "antihalation": "unknown",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null,
+      "publishedLinesPerMm": 22
+    }
+  },
+  "character": "The print of the 4x5 positive/negative film: medium contrast, a black of about 1.9 in the published curve and finely detailed (20 to 25 lines/mm). Used for proofs, copy work and fine art photography.",
+  "sources": [
+    {
+      "title": "Polaroid Film Data Sheet 55fds, Polaroid Corporation technical data sheet (1999), copy hosted by 125px.com",
+      "url": "https://125px.com/docs/film/polaroid/55fds.pdf",
+      "usedFor": ["curves","spectralSensitivity","mtf","reciprocity","physical","character","developers"]
+    },
+    {
+      "title": "Harvard Business School, Baker Library, Polaroid: research in black and white (Type 55 introduced 1961)",
+      "url": "https://www.library.hbs.edu/special-collections-and-archives/exhibits/polaroid-from-concept-to-product/research-in-black-and-white",
+      "usedFor": ["years"]
+    },
+    {
+      "title": "Wikipedia, Polaroid type 55 (end of instant film production announced 2008, fine grain)",
+      "url": "https://en.wikipedia.org/wiki/Polaroid_type_55",
+      "usedFor": ["years","character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "missing",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "curveFamily": "missing",
+    "physical": "datasheet",
+    "notes": "Curves and spectral sensitivity are the vector paths of the PDF, axes calibrated on its tick marks and grid lines and checked by overlay. The exposure axis is only relative on the sheet (see curvesNote). The hot and cold curves of the sheet were not taken. Spectral sensitivity: reciprocal of the energy in erg/cm2 that gives a neutral density of 0.75. No granularity is published. Resolving power 20 to 25 lines/mm (print). The sheet prints \"D-max 1.65\" for the print below the graph, while the plotted curve reaches 1.86; the curve was used."
+  },
+  "developers": [
+    {
+      "name": "processing fluid sealed in the film",
+      "dilution": null,
+      "celsius": 21,
+      "minutes": 0.333,
+      "iso": 50
+    }
+  ]
+}

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#efd9a7","#7c4a3a"],
-    "edgeText": "KODAK PORTRA 160"
+    "edgeText": "KODAK PORTRA 160",
+    "dx": "95-14"
   },
   "provenance": {
     "datasheets": ["kodak-portra-160"],

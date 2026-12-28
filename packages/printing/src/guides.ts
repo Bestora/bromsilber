@@ -89,7 +89,8 @@ const PRINTERS: Record<string, PrinterGuide> = {
       ['Share > Print, choose Canon SELPHY CP1500 (AirPrint). The paper size follows the cassette. The SELPHY Photo Layout app works too.', 'Teilen > Drucken, Canon SELPHY CP1500 wählen (AirPrint). Die Papiergröße richtet sich nach der Kassette. Auch die App SELPHY Photo Layout funktioniert.'],
     ],
     windows: [
-      ['Connect by Wi-Fi (same router) or USB-C (Windows 10 22H2 or later): Settings > Printers & scanners > Add printer > Canon SELPHY CP1500.', 'Per WLAN (selber Router) oder USB-C (ab Windows 10 22H2) verbinden: Einstellungen > Drucker und Scanner > Drucker hinzufügen > Canon SELPHY CP1500.'],
+      ['Connect by Wi-Fi (same router) or USB-C: Settings > Bluetooth & devices > Printers & scanners > Add device > Canon SELPHY CP1500.', 'Per WLAN (selber Router) oder USB-C verbinden: Einstellungen > Bluetooth und Geräte > Drucker und Scanner > Gerät hinzufügen > Canon SELPHY CP1500.'],
+      ['If Windows offers only Letter or A4 in greyscale: users report that updating the printer\'s firmware (1.0.7.0 or later, from Canon\'s support pages) and then removing and adding the printer again in Windows helps.', 'Bietet Windows nur Letter oder A4 in Graustufen an: Laut Nutzerberichten hilft es, die Firmware des Druckers zu aktualisieren (1.0.7.0 oder neuer, von Canons Support-Seiten) und den Drucker dann in Windows zu entfernen und neu hinzuzufügen.'],
       ['In the print dialog choose the paper size of the loaded cassette, borderless, and "fill"; no colour adjustments in the application.', 'Im Druckdialog die Papiergröße der eingelegten Kassette, Randlos und "Ausfüllen" wählen; keine Farbkorrektur im Programm.'],
     ],
     macos: [

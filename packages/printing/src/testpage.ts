@@ -6,7 +6,7 @@
  * It carries numbers and units only, so it needs no language; the interface explains how to read it.
  */
 import { composePage } from './compose.ts'
-import { textUnits, type Colour, type Element, type PageLayout } from './layout.ts'
+import { layoutPage, textUnits, type Colour, type Element, type PageLayout } from './layout.ts'
 import type { Medium } from './printers.ts'
 import type { OutputImage } from '@bromsilber/engine/types/image'
 
@@ -48,6 +48,19 @@ function plan(medium: Medium): Plan {
 export function testRulers(medium: Medium): { across: number; down: number } {
   const { across, down } = plan(medium)
   return { across, down }
+}
+
+/**
+ * What the trim gauges should show if the printer behaves like the model the layouts compensate for: the number reached on
+ * each side, on average over left and right (`sides`) and top and bottom (`ends`). The gauges are enlarged together with
+ * the page, so this is the cut on paper divided by the enlargement, not the cut on paper.
+ */
+export function expectedTrim(medium: Medium): { sides: number; ends: number } {
+  const { printWidthMm: width, printHeightMm: height } = medium
+  const orientation = width > height ? 'landscape' : 'portrait'
+  const { trimmedMm: t, file } = layoutPage({ medium, orientation, pictures: [{ width, height }], border: { style: 'none' } })
+  const enlargement = file.width / width
+  return { sides: (t.left + t.right) / 2 / enlargement, ends: (t.top + t.bottom) / 2 / enlargement }
 }
 
 /**

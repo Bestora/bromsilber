@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-plus-x-125",
+  "name": "Kodak Plus-X 125",
+  "maker": "Kodak",
+  "description": "A classic medium-speed panchromatic black-and-white film with very fine grain, high sharpness and a gentle, evenly rising tonal scale, used for decades outdoors and in the studio.",
+  "kind": "bw-negative",
+  "iso": 125,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2539],[390,0.2539],[400,0.2539],[410,0.2539],[420,0.2539],[430,0.2539],[440,0.2539],[450,0.2539],[460,0.2539],[470,0.2539],[480,0.2539],[490,0.2539],[500,0.2539],[510,0.2539],[520,0.2539],[530,0.2539],[540,0.2539],[550,0.2539],[560,0.2539],[570,0.2539],[580,0.2539],[590,0.2539],[600,0.2539],[610,0.2539],[620,0.2539],[630,0.2539],[640,0.2539],[650,0.2539],[660,0.2539],[670,0.2539],[680,0.2539],[690,0.2539],[700,0.2539],[710,0.2539],[720,0.2539],[730,0.2539]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,-0.401],[381.3,-0.401],[387.9,0.581],[395.2,1.397],[398.9,1.648],[402,1.782],[404.9,1.856],[406.2,1.875],[408.8,1.891],[413.8,1.873],[420.9,1.828],[428,1.79],[435.1,1.747],[445.2,1.661],[455.2,1.57],[464,1.502],[472.7,1.433],[482.8,1.337],[492.8,1.244],[499.7,1.191],[506.6,1.14],[512.8,1.108],[517.8,1.101],[525.3,1.116],[532.9,1.144],[540.4,1.172],[546.6,1.189],[552.9,1.209],[561.1,1.246],[569.2,1.283],[575.5,1.297],[584.2,1.283],[591.8,1.249],[599.3,1.214],[605.5,1.193],[614.3,1.187],[620.6,1.198],[626.8,1.209],[629.3,1.203],[631.8,1.186],[635.7,1.128],[638.3,1.062],[642.7,0.912],[646.1,0.767],[652.5,0.404],[661.9,-0.251]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 5.781,
+          "diameterUm": 0.4639,
+          "sizeSpread": 0.33,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2316,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.068,
+          "densityPerCrystal": 0.128
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 20.96,
+          "diameterUm": 0.2993,
+          "sizeSpread": 0.317,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04395,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.272,
+          "densityPerCrystal": 0.05326
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 39.34,
+          "diameterUm": 0.1931,
+          "sizeSpread": 0.31,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.09,
+          "densityPerCrystal": 0.02217
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 5,
+    "celsius": 20,
+    "completion": [1,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0303,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#f0a92a","#63307a"],
+    "edgeText": "KODAK PLUS-X 125"
+  },
+  "provenance": {
+    "datasheets": ["kodak-plus-x-125"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00338
+  }
+}

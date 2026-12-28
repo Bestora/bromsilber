@@ -537,7 +537,7 @@
   [730, 0.0841]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "kodak-supra-endura-paper"

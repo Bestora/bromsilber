@@ -12,8 +12,9 @@ import type { CompiledFilm, Region } from '../contracts.ts'
 import type { Field, Gpu, UniformEntry } from '../gpu/gpu.ts'
 import { couplerOf, populationMaximum } from '../film/neutral.ts'
 import { COMMON, groups8 } from '../gpu/wgsl.ts'
-import { LANES, POPULATIONS_PER_LANE } from '../types/common.ts'
-import { CRYSTAL_WGSL, countBound, crystalsPerUm2, populationsOf, sizeTable } from './crystal-wgsl.ts'
+import { LANES, POPULATIONS_PER_LANE, type Vec4 } from '../types/common.ts'
+import { gaussianWeights } from './blur.ts'
+import { CRYSTAL_WGSL, MANY_GRAINS, countBound, crystalsPerUm2, populationsOf, sizeTable } from './crystal-wgsl.ts'
 
 const POPULATIONS = LANES * POPULATIONS_PER_LANE
 
@@ -26,6 +27,39 @@ export const EXPLICIT_LIMIT = 2000
 export function resolveMode(film: CompiledFilm, region: Region, mode: CrystalMode): 'explicit' | 'statistical' | 'mean' {
   if (mode !== 'auto') return mode
   return crystalsPerUm2(film) * (region.scale * region.umPerPixel) ** 2 <= EXPLICIT_LIMIT ? 'explicit' : 'statistical'
+}
+
+/**
+ * Variance of the mean of n neighbouring pixels of white noise blurred by these Gaussians (sigma in pixels), along one axis and
+ * relative to the same without blur: Σ (1 − |d|/n)·R(d) over |d| < n, with R the autocorrelation of the whole kernel.
+ */
+function blockShare(sigmas: number[], n: number): number {
+  let kernel = [1]
+  for (const sigma of sigmas) {
+    const half = gaussianWeights(sigma)
+    const next = new Array<number>(kernel.length + 2 * (half.length - 1)).fill(0)
+    for (let k = 1 - half.length; k < half.length; k++) kernel.forEach((v, i) => (next[i + k + half.length - 1] += v * half[Math.abs(k)]))
+    kernel = next
+  }
+  let sum = 0
+  for (let d = 1 - kernel.length; d < kernel.length; d++) {
+    const overlap = kernel.reduce((s, v, i) => s + v * (kernel[i + d] ?? 0), 0)
+    sum += Math.max(0, 1 - Math.abs(d) / n) * overlap
+  }
+  return sum
+}
+
+/**
+ * Area (µm²) over which one field pixel averages its grain. In a picture made smaller, dye clouds and scanner spot reach into the
+ * neighbours before the pixels are put together, which takes grain away (a factor 0.84 in sigma for a 6 µm spot and 42 µm pixels).
+ * The blurs that follow on the coarse grid are too narrow to do that, so the pixel collects its grain over a larger area instead.
+ */
+export function grainArea(cloudUm: number, spotUm: number, umPerPixel: number, scale: number): number {
+  const side = scale * umPerPixel
+  if (scale <= 1) return side ** 2
+  const wanted = blockShare([cloudUm / umPerPixel, spotUm / umPerPixel], scale)
+  const followsAnyway = blockShare([cloudUm / side, spotUm / side], 1)
+  return ((side * followsAnyway) / wanted) ** 2
 }
 
 /** Start every lane at minus the mean fog, so that the populations can simply add to it. */
@@ -118,7 +152,8 @@ struct Params {
   reversal: u32,
   partial: u32,
   noise: u32,
-  pixelArea: f32,
+  /** µm² over which a pixel averages the grain of each lane. */
+  pixelArea: vec4f,
   fog: vec4f,
   offset: vec4f,
   /** Per population: potential and variance × area with every crystal developed, coupler capacity. */
@@ -155,8 +190,8 @@ struct Params {
     q[lane] = mean;
     if (p.noise == 1u && mean > 0.0 && spread > 0.0) {
       // Poisson number of equal grains with the same mean and variance: exact in both, never negative.
-      let grains = mean * mean * p.pixelArea / spread;
-      q[lane] = f32(poissonCount(cellKey(p.seed, cell, 16u + lane), grains, 0xffffff00u)) * mean / grains;
+      let grains = mean * mean * p.pixelArea[lane] / spread;
+      if (grains < ${MANY_GRAINS}.0) { q[lane] = f32(poissonCount(cellKey(p.seed, cell, 16u + lane), grains, 0xffffff00u)) * mean / grains; }
     }
   }
   amount[i] = q - p.offset;
@@ -167,21 +202,30 @@ export class CrystalStage {
   private gpu: Gpu
   /** Expected crystals per explicit dispatch. Keeps each one well below a second on a phone. */
   dispatchBudget = 2 ** 27
+  /**
+   * Expected crystals per command buffer, for callers that let this stage submit: a small photo or a large film format holds so
+   * many crystals per pixel that even a small tile is far more than a phone may work on at a time.
+   */
+  submitBudget = 2 ** 28
 
   constructor(gpu: Gpu) {
     this.gpu = gpu
   }
 
-  encode(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, p: { seed: number; mode: CrystalMode }): Field {
+  /**
+   * `spotUm`: sigma of the scanner's spot, which averages grain together with the dye clouds in a picture made smaller. `next` submits what
+   * has been recorded and returns a new encoder; the caller submits the one it was given last.
+   */
+  encode(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, p: { seed: number; mode: CrystalMode; spotUm?: number; next?: () => GPUCommandEncoder }): Field {
     const { width, height } = exposure
     const amount = this.gpu.field(width, height)
     const mode = resolveMode(film, region, p.mode)
-    if (mode === 'explicit') this.explicit(enc, exposure, developed, region, film, p.seed, amount)
-    else this.statistical(enc, exposure, developed, region, film, p.seed, mode === 'statistical', amount)
+    if (mode === 'explicit') this.explicit(enc, exposure, developed, region, film, p.seed, amount, p.next)
+    else this.statistical(enc, exposure, developed, region, film, p.seed, mode === 'statistical', amount, p.spotUm ?? 0)
     return amount
   }
 
-  private explicit(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, seed: number, amount: Field): void {
+  private explicit(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, seed: number, amount: Field, next?: () => GPUCommandEncoder): void {
     const { gpu } = this
     const { width, height } = amount
     const offset = gpu.uniform([['vec4f', film.development.fogOffset], ['vec2u', [width, height]]])
@@ -189,12 +233,21 @@ export class CrystalStage {
     const sizes = gpu.constant(sizeTable(film))
     const latent = gpu.constant(film.populationLatent)
     const cellArea = region.umPerPixel ** 2
+    let recorded = 0
     for (const pop of populationsOf(film)) {
       const mean = pop.coveragePerUm2 * cellArea
       const perRow = width * Math.max(1, mean * region.scale ** 2)
-      const band = Math.max(8, Math.floor(this.dispatchBudget / perRow / 8) * 8)
+      // Whole workgroups where the budget allows them, single rows where eight of them would already be too much.
+      const fit = Math.floor(this.dispatchBudget / perRow)
+      const band = fit >= 8 ? fit - (fit % 8) : Math.max(1, fit)
       for (let row = 0; row < height; row += band) {
         const rows = Math.min(band, height - row)
+        // Before the uniform is made: a submit destroys the uniforms of everything recorded so far.
+        if (next && recorded > 0 && recorded + perRow * rows > this.submitBudget) {
+          enc = next()
+          recorded = 0
+        }
+        recorded += perRow * rows
         const params = gpu.uniform([
           ['vec2u', [width, height]], ['vec2f', [region.x, region.y]], ['f32', region.scale], ['u32', seed], ['u32', row], ['u32', rows],
           ['u32', pop.index], ['u32', pop.lane], ['u32', film.reversal ? 1 : 0], ['u32', countBound(mean)],
@@ -207,7 +260,7 @@ export class CrystalStage {
     }
   }
 
-  private statistical(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, seed: number, noise: boolean, amount: Field): void {
+  private statistical(enc: GPUCommandEncoder, exposure: Field, developed: Field, region: Region, film: CompiledFilm, seed: number, noise: boolean, amount: Field, spotUm: number): void {
     const { gpu } = this
     const { width, height } = amount
     const d = film.development
@@ -217,7 +270,7 @@ export class CrystalStage {
     })
     const params = gpu.uniform([
       ['vec2u', [width, height]], ['vec2f', [region.x, region.y]], ['f32', region.scale], ['u32', seed], ['u32', film.reversal ? 1 : 0], ['u32', d.partial ? 1 : 0],
-      ['u32', noise ? 1 : 0], ['f32', (region.scale * region.umPerPixel) ** 2], ['vec4f', d.fog], ['vec4f', d.fogOffset], ...limits,
+      ['u32', noise ? 1 : 0], ['vec4f', film.cloudUm.map(um => grainArea(um, spotUm, region.umPerPixel, region.scale)) as Vec4], ['vec4f', d.fog], ['vec4f', d.fogOffset], ...limits,
     ])
     const tables = [gpu.constant(film.populationLatent), gpu.constant(film.populationVariance)]
     gpu.compute(enc, STATISTICAL, [params, exposure, developed, ...tables, amount], groups8(width, height))

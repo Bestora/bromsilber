@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK PRO IMAGE 100"
+    "edgeText": "KODAK PRO IMAGE 100",
+    "dx": "78-9"
   },
   "provenance": {
     "datasheets": ["kodak-proimage-100"],

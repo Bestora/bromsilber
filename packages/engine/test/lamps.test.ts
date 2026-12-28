@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sourceColorFromSpace } from '../src/color/camera.ts'
 import { hash, unit } from '../src/math/rng.ts'
+import { createPlan, exposeParams } from '../src/render/plan.ts'
 import { createSession } from '../src/render/session.ts'
 import { frameGeometry } from '../src/source/geometry.ts'
 import { lampShare, suggestLamps } from '../src/source/lamps.ts'
@@ -61,6 +62,37 @@ describe('light sources in finished pictures', () => {
       lamps = Math.max(lamps, sum / 16)
     }
     expect(lamps).toBeGreaterThan(0.2)
+  })
+
+  it('keep what a gain map holds and add only what lies above it', async () => {
+    // A lamp at the ceiling of a file with 3 stops of its own, a wall the map has raised to twice white.
+    const look = (x: number, y: number): Vec3 => (Math.hypot(x - 48, y - 36) < 4 ? [1, 1, 1] : x < 2 ? [0.25, 0.25, 0.25] : [GREY[0] / 8, GREY[1] / 8, GREY[2] / 8])
+    const source = picture(96, 72, look, { white: [8192, 8192, 8192, 8192], headroom: 8, highlightsRestored: true })
+    const suggested = suggestLamps(source)!
+    expect(suggested).toBe(6)
+    // By day the estimate is the file's own 3 stops, and nothing is added to them.
+    expect(suggestLamps(picture(48, 36, () => [0.1, 0.1, 0.1], { white: [8192, 8192, 8192, 8192], headroom: 8 }))).toBe(3)
+    const plan = createPlan(setup({}, stock), 0)
+    expect(exposeParams(plan, source, suggested).lamps).toBe(2 ** 3 - 1)
+    expect(exposeParams(plan, source, 3).lamps).toBe(0)
+
+    const gpu = await testGpu()
+    const geometry = frameGeometry(source, { format: '35mm' })
+    const encoder = gpu.encoder()
+    const field = new SourceTiles(gpu, source, geometry).encode(encoder, { x: 0, y: 0, width: 96, height: 72 })
+    gpu.submit(encoder)
+    const full = await gpu.read(field)
+    const small = buildProxy(source, geometry, 96)
+    for (const data of [full, small.data]) {
+      const at = (x: number, y: number) => Array.from(data.subarray(4 * (y * 96 + x), 4 * (y * 96 + x) + 4))
+      // The lamp is 8 times white and all light source; times 2³ that makes it 6 stops above white, as from a plain JPEG.
+      const lamp = at(48, 36)
+      expect(lamp[0]).toBeCloseTo(8, 2)
+      expect(lamp[3]).toBeCloseTo(24, 1)
+      // Twice white, but far below the ceiling: the map has measured it.
+      expect(at(1, 5)[0]).toBeCloseTo(2, 2)
+      expect(at(1, 5)[3]).toBeCloseTo(0, 6)
+    }
   })
 
   it('make halation, which the same picture taken at face value does not', async () => {

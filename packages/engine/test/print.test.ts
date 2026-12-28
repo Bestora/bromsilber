@@ -11,6 +11,8 @@ import { balancePrint, midGreyAmounts, negativeTransmittance } from '../src/prin
 import { compilePrint, type CompiledPrint } from '../src/print/compile.ts'
 import { colourHead, enlargerLamp, gradeFilters } from '../src/print/light.ts'
 import { develop, exposeThrough, paperModel, viewPaper } from '../src/print/model.ts'
+import { film as stock } from '../src/film/library.ts'
+import { usualPaper } from '../src/print/pairing.ts'
 import { paper, papers } from '../src/print/papers.ts'
 import { enlargeReference, localStops } from '../src/stages/enlarge.reference.ts'
 import { EnlargeStage } from '../src/stages/enlarge.ts'
@@ -137,8 +139,27 @@ describe('balance', () => {
       const model = paperModel(p)
       const white = lab(viewPaper(model, [0, 0, 0]))
       expect(white[0], p.id).toBeCloseTo(100, 1)
-      if (p.kind === 'print-film') expect(chroma(white)).toBeLessThan(0.1)
+      // The eye adapts to the white it sees: no base tint is left in it.
+      expect(chroma(white), p.id).toBeLessThan(0.1)
     }
+  })
+
+  it('gives glossy paper the black of its published densities, without the surface counted twice', () => {
+    for (const p of papers.filter(p => p.surface === 'glossy')) {
+      const model = paperModel(p)
+      // Visual density of the darkest tone the emulsions can make, base included: what the densitometer would read.
+      const most = p.emulsions.map(e => Math.max(...e.curve.map(v => v[1])))
+      const density = model.baseDensity - Math.log10(viewPaper(model, most)[1])
+      expect(density, p.id).toBeGreaterThan(2)
+    }
+  })
+
+  it('prints a negative on the material of its maker', () => {
+    const on = (id: string) => usualPaper(stock(id), papers)?.id
+    expect(on('kodak-vision3-250d-5207')).toBe('kodak-vision-2383')
+    expect(on('fuji-eterna-500')).toBe('fuji-eterna-cp-type-3513di')
+    expect(on('kodak-portra-400')).toBe('kodak-portra-endura-paper')
+    expect(on('fuji-pro-400h')).toBe('fuji-crystal-archive-dpii')
   })
 
   it('says why when a print is impossible', () => {

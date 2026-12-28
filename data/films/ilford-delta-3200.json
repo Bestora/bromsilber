@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 1.714,
+          "coveragePerUm2": 1.761,
           "diameterUm": 1.919,
           "sizeSpread": 0.195,
           "aspectRatio": 12.8,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 0.223,
-          "densityPerCrystal": 0.5734
+          "densityPerCrystal": 0.5582
         },
         {
           "label": "medium",
-          "coveragePerUm2": 3.832,
+          "coveragePerUm2": 3.262,
           "diameterUm": 1.238,
           "sizeSpread": 0.206,
           "aspectRatio": 8.25,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 0.0557,
-          "densityPerCrystal": 0.1978
+          "densityPerCrystal": 0.2323
         },
         {
           "label": "slow",
-          "coveragePerUm2": 4.538,
+          "coveragePerUm2": 7.095,
           "diameterUm": 0.7988,
           "sizeSpread": 0.195,
           "aspectRatio": 5.33,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 0.0139,
-          "densityPerCrystal": 0.1512
+          "densityPerCrystal": 0.09671
         }
       ],
       "image": {
@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD DELTA 3200 PROFESSIONAL"
+    "edgeText": "ILFORD DELTA 3200 PROFESSIONAL",
+    "dx": "108-10"
   },
   "provenance": {
     "datasheets": ["ilford-delta-3200"],

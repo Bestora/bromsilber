@@ -3,6 +3,7 @@
   "id": "kodak-vision-320t-5277",
   "name": "Kodak Vision 320T 5277",
   "maker": "Kodak",
+  "description": "Tungsten-balanced motion picture negative rated ISO 320, known for its soft, flat rendering.",
   "kind": "color-negative",
   "iso": 320,
   "balanceKelvin": 3200,

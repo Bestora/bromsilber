@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#b8232f","#f3e9d8","#1e1a18"],
-    "edgeText": "KODAK EKTAR 100"
+    "edgeText": "KODAK EKTAR 100",
+    "dx": "95-12"
   },
   "provenance": {
     "datasheets": ["kodak-ektar-100"],

@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 48.91,
+          "coveragePerUm2": 51.82,
           "diameterUm": 0.2041,
           "sizeSpread": 0.138,
           "aspectRatio": 1,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.0641
+          "densityPerCrystal": 0.06049
         },
         {
           "label": "medium",
-          "coveragePerUm2": 109.3,
+          "coveragePerUm2": 27.12,
           "diameterUm": 0.1316,
           "sizeSpread": 0.177,
           "aspectRatio": 1,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.006247
+          "densityPerCrystal": 0.02518
         },
         {
           "label": "slow",
-          "coveragePerUm2": 129.5,
+          "coveragePerUm2": 173.4,
           "diameterUm": 0.08493,
           "sizeSpread": 0.16,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.01403
+          "densityPerCrystal": 0.01048
         }
       ],
       "image": {

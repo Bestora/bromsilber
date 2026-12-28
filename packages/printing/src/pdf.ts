@@ -4,7 +4,7 @@
 
 import { concatTransformationMatrix, drawObject, Duplex, PDFDocument, popGraphicsState, PrintScaling, pushGraphicsState } from 'pdf-lib'
 import type { PDFContext, PDFRef } from 'pdf-lib'
-import type { PaperSize } from './printers.ts'
+import { printOrigin, type PaperSize } from './printers.ts'
 
 /**
  * 8 bit pixels (stored lossless) or a finished JPEG (encode it with quality 95 or better). The JPEG is not
@@ -30,7 +30,7 @@ export interface PdfPage extends PaperSize {
    * calibration charts that must reach a driver with colour management switched off.
    */
   icc: Uint8Array | null
-  /** Where the picture lies. Default: the printed size, centred. May reach beyond the page (bleed). */
+  /** Where the picture lies. Default: the printed area of the paper. May reach beyond the page (bleed). */
   area?: PdfArea
 }
 
@@ -55,7 +55,7 @@ export async function makePdf(pages: PdfPage[], info: PdfInfo = {}): Promise<Uin
   const profiles = new Map<Uint8Array, PDFRef>()
   for (const page of pages) {
     const { widthMm, heightMm, icc } = page
-    const area = page.area ?? centred(page)
+    const area = page.area ?? printedArea(page)
     checkSizes(widthMm, heightMm, area.widthMm, area.heightMm)
     if (!Number.isFinite(area.xMm) || !Number.isFinite(area.yMm)) throw new Error('The picture position must be given in millimetres.')
 
@@ -102,8 +102,9 @@ export async function makePdf(pages: PdfPage[], info: PdfInfo = {}): Promise<Uin
   return doc.save()
 }
 
-function centred({ widthMm, heightMm, printWidthMm = widthMm, printHeightMm = heightMm }: PdfPage): PdfArea {
-  return { xMm: (widthMm - printWidthMm) / 2, yMm: (heightMm - printHeightMm) / 2, widthMm: printWidthMm, heightMm: printHeightMm }
+function printedArea(page: PdfPage): PdfArea {
+  const { printWidthMm: widthMm = page.widthMm, printHeightMm: heightMm = page.heightMm } = page
+  return { ...printOrigin(page), widthMm, heightMm }
 }
 
 function describe(doc: PDFDocument, info: PdfInfo): void {

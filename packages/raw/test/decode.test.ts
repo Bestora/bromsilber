@@ -4,8 +4,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Worker } from 'node:worker_threads'
 import { describe, expect, it } from 'vitest'
+import { adaptationMatrix, BRADFORD } from '@bromsilber/engine/color/cat'
 import { iccProfile } from '@bromsilber/engine/color/icc'
-import { decodeTransfer, SPACES } from '@bromsilber/engine/color/spaces'
+import { D65_XY, decodeTransfer, SPACES } from '@bromsilber/engine/color/spaces'
+import { inv3, mul3 } from '@bromsilber/engine/math/linalg'
 import { writeJpeg } from '@bromsilber/engine/export/jpeg'
 import { writePng } from '@bromsilber/engine/export/png'
 import { writeTiff } from '@bromsilber/engine/export/tiff'
@@ -173,6 +175,8 @@ function dng(extra: Partial<RawSpec> = {}, tags: Tag[] = []): Uint8Array {
   })
 }
 
+const maxOf = (a: ArrayLike<number>, b: ArrayLike<number>) => Math.max(...Array.from(a, (v, i) => Math.abs(v - b[i])))
+
 describe('DNG', () => {
   it('assembles samples, colour, mid grey and orientation', async () => {
     const image = await decode(dng({ extra: [[50714, SHORT, [100]], [50717, LONG, [1100]]] }))
@@ -181,6 +185,18 @@ describe('DNG', () => {
     expect(image.midGrey).toBeCloseTo(0.064, 6)
     expect(image.color.neutral).toEqual([1, 1, 1])
     expect(image.color.whiteXy[0]).toBeCloseTo(0.3127, 3)
+  })
+
+  it('borrows the colour separation of a phone sensor where a mosaic only has sRGB matrices', async () => {
+    const d65 = [3.2406, -1.5372, -0.4986, -0.9689, 1.8758, 0.0415, 0.0557, -0.204, 1.057]
+    const a = mul3(inv3(SPACES.srgb.toXyz), adaptationMatrix([0.44757, 0.40745], D65_XY, BRADFORD))
+    const tags: Tag[] = [[50722, SRATIONAL, d65], [50721, SRATIONAL, [...a]], [50778, SHORT, [17]], [50779, SHORT, [21]], [50728, RATIONAL, [0.45, 1, 0.68]]]
+    const mosaic = await decode(dng({}, tags))
+    expect(mosaic.warnings.join()).toContain('only those of sRGB')
+    // Demosaiced samples may really be in sRGB.
+    const rgb = await decode(dng({ samplesPerPixel: 3, chunks: [pack(new Uint16Array(12 * 8 * 3), 36, 16)] }, tags))
+    expect(rgb.warnings.join()).not.toContain('only those of sRGB')
+    expect(maxOf(mosaic.color.toXyz, rgb.color.toXyz)).toBeGreaterThan(0.1)
   })
 
   it('crops to DefaultCrop on even coordinates and moves the gain maps with it', async () => {

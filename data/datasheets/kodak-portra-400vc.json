@@ -1,0 +1,79 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-portra-400vc",
+  "name": "Kodak Portra 400VC",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 400,
+  "years": [1998, 2010],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-3.4399, 0.2198], [-3.2395, 0.2263], [-2.9401, 0.2355], [-2.7892, 0.2511], [-2.6891, 0.2707], [-2.6142, 0.2929], [-2.4898, 0.3464], [-2.3908, 0.3946], [-2.0395, 0.5864], [-1.8403, 0.6947], [-1.6399, 0.8056], [-1.4395, 0.9178], [-1.1401, 1.0887], [-0.7405, 1.3209], [-0.4399, 1.4997], [-0.0403, 1.7397], [0.1601, 1.8624], [0.5597, 2.1089]],
+    "green": [[-3.4399, 0.6464], [-3.0403, 0.6569], [-2.8399, 0.6725], [-2.6891, 0.7038], [-2.6395, 0.7195], [-2.4898, 0.7834], [-2.3401, 0.8643], [-2.0395, 1.0417], [-1.6399, 1.2753], [-1.4395, 1.39], [-1.0399, 1.6223], [-0.6403, 1.8519], [-0.4399, 1.968], [-0.2407, 2.0828], [-0.0403, 2.1963], [0.1601, 2.3099], [0.3594, 2.4234], [0.5597, 2.5368]],
+    "blue": [[-3.4399, 0.8669], [-3.0898, 0.8773], [-2.9401, 0.8982], [-2.7892, 0.9426], [-2.6395, 1.0156], [-2.3401, 1.2035], [-2.0395, 1.4018], [-1.8403, 1.5336], [-1.6399, 1.6666], [-1.4395, 1.7997], [-1.1401, 1.9993], [-0.8407, 2.2016], [-0.6403, 2.3359], [-0.4399, 2.4703], [-0.1405, 2.6751], [0.1601, 2.8786], [0.3594, 3.0143], [0.5597, 3.1539]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), daylight, process C-41, Status M, Log H Ref -1.44. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[485.0, 0.405], [502.6, 0.656], [518.7, 0.858], [525.0, 0.882], [539.6, 0.85], [544.0, 0.891], [551.9, 1.089], [569.8, 1.463], [579.4, 1.935], [589.0, 2.166], [609.0, 2.437], [620.0, 2.484], [631.8, 2.45], [634.5, 2.411], [637.7, 2.298], [640.6, 2.148], [645.6, 1.8], [660.0, 0.617]],
+    "green": [[385.0, 1.174], [393.8, 1.473], [400.3, 1.55], [414.6, 1.477], [421.3, 1.388], [440.3, 1.258], [468.4, 1.307], [472.5, 1.385], [483.7, 1.765], [499.0, 2.009], [510.0, 2.075], [539.9, 2.405], [550.4, 2.425], [564.0, 2.306], [574.9, 2.056], [576.5, 1.968], [579.4, 1.748], [588.7, 0.926], [595.0, 0.458]],
+    "blue": [[375.0, 1.62], [379.7, 1.755], [386.9, 2.136], [393.1, 2.418], [398.5, 2.545], [408.7, 2.573], [419.7, 2.504], [439.0, 2.532], [450.3, 2.452], [466.9, 2.584], [470.1, 2.581], [471.9, 2.538], [474.9, 2.405], [483.8, 1.738], [486.9, 1.556], [498.7, 1.023], [504.7, 0.719], [515.0, 0.273]]
+  },
+  "dyeDensity": {
+    "midscale": [[400.0, 1.5606], [404.6, 1.4452], [408.5, 1.3711], [410.5, 1.3508], [412.6, 1.3422], [415.6, 1.3537], [422.8, 1.4226], [440.6, 1.6921], [448.8, 1.7937], [452.6, 1.8232], [460.7, 1.8557], [465.0, 1.8599], [473.8, 1.8473], [482.5, 1.8104], [489.3, 1.7702], [494.2, 1.7262], [516.8, 1.4884], [521.8, 1.4501], [526.8, 1.4277], [531.1, 1.4216], [540.8, 1.4446], [549.9, 1.4532], [570.6, 1.4475], [577.5, 1.4549], [586.3, 1.442], [593.7, 1.4021], [599.9, 1.3463], [607.5, 1.2513], [614.7, 1.1392], [625.3, 0.9556], [633.2, 0.8365], [643.1, 0.7286], [649.5, 0.6884], [659.0, 0.6708], [668.7, 0.6872], [682.5, 0.7458], [700.0, 0.8502]],
+    "dmin": [[400.1, 1.1005], [404.3, 0.9541], [408.1, 0.8511], [409.9, 0.8145], [411.6, 0.792], [415.7, 0.7673], [423.1, 0.7615], [442.5, 0.8528], [447.5, 0.8669], [455.0, 0.8704], [472.5, 0.8423], [522.4, 0.6992], [530.5, 0.6935], [539.9, 0.7115], [548.1, 0.7142], [570.0, 0.6255], [587.5, 0.6], [602.5, 0.593], [610.6, 0.5729], [620.6, 0.5092], [645.0, 0.2832], [650.6, 0.2472], [657.5, 0.2183], [675.0, 0.1866], [700.0, 0.1849]]
+  },
+  "mtf": {
+    "red": [[2.501, 108.2], [8.954, 111.5], [11.712, 110.84], [14.654, 108.59], [17.15, 104.48], [20.01, 97.92], [25.597, 82.55], [32.706, 65.37], [36.569, 57.96], [40.02, 52.65], [44.947, 47.25], [49.96, 42.4], [54.682, 37.01], [59.974, 31.93], [65.388, 28.27], [69.089, 26.19], [75.013, 23.34], [80.047, 21.36]],
+    "green": [[2.501, 106.52], [8.019, 116.79], [9.899, 119.27], [13.192, 120.37], [17.908, 118.66], [21.255, 113.94], [25.597, 103.74], [29.986, 93.77], [34.617, 84.47], [41.283, 73.55], [47.497, 65.06], [51.197, 60.53], [54.604, 56.6], [59.974, 51.64], [65.346, 47.98], [69.007, 45.81], [74.958, 42.76], [80.047, 40.51]],
+    "blue": [[2.501, 105.63], [6.875, 108.33], [9.899, 112.04], [13.426, 111.6], [18.861, 109.31], [20.64, 107.03], [24.979, 96.98], [29.166, 89.37], [34.614, 81.5], [38.673, 76.43], [42.51, 72.15], [47.497, 67.29], [52.876, 62.78], [57.411, 59.77], [61.861, 56.45], [69.076, 51.25], [74.997, 47.6], [80.047, 44.92]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "135 (24x36 mm): 42 at 4x6 in (4.4X), 64 at 8x10 in (8.8X), 93 at 16x20 in (17.8X). 120 (6x6 cm): 30 at 4x6 in (2.6X), 42 at 8x10 in (4.4X), 64 at 16x20 in (8.8X).",
+    "note": "E-4040 publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "The more vivid version of Portra 400NC: strong colours and slightly higher contrast, for flat or overcast light.",
+  "sources": [
+    {
+      "title": "KODAK PROFESSIONAL PORTRA 160NC, 160VC, 400NC, 400VC, and 800 Films, Kodak publication E-4040, 2009",
+      "url": "https://125px.com/docs/film/kodak/e4040-Portra-2009.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "mtf", "granularity", "reciprocity", "physical", "character"]
+    },
+    {"title": "KODAK PROFESSIONAL PORTRA Films, Kodak publication E-190, November 1998", "url": "https://125px.com/docs/unsorted/kodak/e190.pdf", "usedFor": ["years"]},
+    {"title": "Wikipedia: Kodak Portra", "url": "https://en.wikipedia.org/wiki/Kodak_Portra", "usedFor": ["years"]}
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "vector",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "datasheet except antihalation (estimated)",
+    "notes": "All curves are the vector paths of E-4040 (2009), calibrated on the tick marks and grid frames of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/50 s, daylight; red, green and blue are the cyan-, magenta- and yellow-forming layers. E-4040 prints the same spectral sensitivity curves for the NC and the VC film of one speed. Only D-min and midscale neutral spectra are published, no single dye curves. Base: 135 film 0.13 mm acetate (120: 0.10 mm). Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. Years: introduced 1998 (publication E-190), replaced 2010 (400) and 2011 (160) by the single Portra 400 and Portra 160; the first is from E-190 (November 1998), the second from the Wikipedia article on Portra."
+  }
+}

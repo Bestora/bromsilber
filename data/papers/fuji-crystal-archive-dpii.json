@@ -504,7 +504,7 @@
   [730, 0.1085]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "fuji-crystal-archive-dpii"

@@ -181,13 +181,21 @@
   },
   "howToPrint": {
     "android": "Wi-Fi only. Option A: Canon SELPHY Photo Layout app; follow the QR code on the printer monitor to connect (Wi-Fi settings > Display Wi-Fi status), then choose the 'Photos' (unmodified original photo) layout. Option B: on the printer set Wi-Fi settings > Connection Settings > Other > Direct Connection (or connect both to the same router), enable Mopria Print Service, open the image, Print, select Canon SELPHY CP1500, paper size matching the cassette, switch Borderless on. Without a phone connection: copy an Exif JPEG to a USB-C flash drive (FAT/exFAT) or SD card and print from the printer. USB cable from a phone is not a documented path.",
-    "windows": "Wi-Fi (same router) or USB-C cable (Windows 10 22H2 or later). Settings > Printers and scanners > Add printer > Canon SELPHY CP1500. In the print dialog choose the paper size of the loaded cassette, borderless or bordered, scale to fill, no application colour adjustments.",
+    "windows": "Wi-Fi (same router) or USB-C cable (Canon names Windows 10 22H2 or later). Windows 11: Settings > Bluetooth & devices > Printers & scanners > Add device > Canon SELPHY CP1500. Users report that Windows may offer only Letter/A4 in greyscale until the printer's firmware is updated (1.0.7.0) and the printer is removed and added again. In the print dialog choose the paper size of the loaded cassette, borderless or bordered, scale to fill, no application colour adjustments.",
     "macos": "Wi-Fi or USB-C. System Settings > Printers and Scanners > add Canon SELPHY CP1500. Choose Postcard (borderless), 89 x 119 mm or 54 x 86 mm.",
     "linux": "Wi-Fi (untested by this project): lpadmin -p selphy -E -v 'ipps://Canon%20SELPHY%20CP1500._ipps._tcp.local/' -m everywhere, then pick the borderless page size (e.g. Postcard.Borderless). Borderless sizes need a CUPS/cups-filters version that copes with this printer's margin list (fixed in cups-filters in January 2023). USB: driverless IPP-over-USB fails on this model; use Gutenprint 5.3.5 or later.",
     "ios": "Wi-Fi (direct or router). Share > Print (AirPrint), choose Canon SELPHY CP1500 and the number of copies. Alternative: SELPHY Photo Layout app."
   },
   "disableEnhancements": "On the printer: Setup > Print settings: Image Optimize OFF (default is On), Brightness 0, Color Adjustment all 0, Filter Off, Smooth Skin Off, Correct Red-Eye Off, Date Off, File Number Off, Page Layout 1-up, Borders as wanted. Then Setup > Printer Setup > Keep Print Settings ON (set per item), otherwise the settings reset at power off. Canon documents these settings for memory card and USB flash drive printing; whether they affect Wi-Fi or computer jobs is not documented by Canon (farbenwerk says to switch Image Optimize off for computer prints too). On the sending device, switch off auto-enhance filters in the print app.",
   "sources": [
+    {
+      "title": "Canon support: SELPHY CP1500 firmware update 1.0.7.0 (Windows)",
+      "url": "https://asia.canon/en/support/0401137902"
+    },
+    {
+      "title": "Canon Community: CP1500 Windows driver availability (paper sizes and greyscale on Windows 11)",
+      "url": "https://community.usa.canon.com/t5/Mobile-Compact-Printers/SELPHY-CP1500-Windows-driver-availability/td-p/481177/page/2"
+    },
     {
       "title": "Canon CP1500 Advanced User Guide: Specifications",
       "url": "https://cam.start.canon/en/P001/manual/html/UG-07_Reference_0070.html"

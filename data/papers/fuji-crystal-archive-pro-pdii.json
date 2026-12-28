@@ -489,7 +489,7 @@
   [730, 0.1166]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "fuji-crystal-archive-pro-pdii"

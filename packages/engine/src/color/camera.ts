@@ -9,7 +9,7 @@ import type { Mat3, Vec3, Xy } from '../types/common.ts'
 import type { OutputSpace, SourceColor, SourceImage } from '../types/image.ts'
 import type { ExposureSettings } from '../types/recipe.ts'
 import { adaptationMatrix, BRADFORD, cctToXy, xyToCct, xyToXyz, xyzToXy } from './cat.ts'
-import { D50_XY, SPACES } from './spaces.ts'
+import { D50_XY, D65_XY, SPACES } from './spaces.ts'
 
 export interface CameraProfile {
   /** XYZ → camera RGB, 9 values row by row (DNG ColorMatrix; LibRaw cam_xyz with illuminant 21). */
@@ -60,6 +60,54 @@ function calibrationRepeatsWhite(p: CameraProfile): boolean {
     const white = apply3(asMat3(matrix), xyToXyz(cctToXy(kelvin)))
     return cast(gains) > Math.log(1.25) && cast([gains[0] / white[0], gains[1] / white[1], gains[2] / white[2]]) < Math.log(1.35)
   })
+}
+
+/**
+ * The colour separation of a phone's Bayer sensor, for files that carry none (see `standInForSrgbMatrices`): the matrices
+ * Google wrote into a Pixel 8 Pro DNG (raw.pixls.us sample 7751, CC0; illuminants A and D65). An estimate for any other
+ * sensor: on a 24-patch chart, reading that sensor with Samsung's S22 or S23 matrices instead moves it 1.3 to 2.0 dE00 (mean).
+ */
+const PHONE_SENSOR = {
+  colorMatrix1: [1.1648, -0.6376, 0.0243, -0.3076, 1.1736, 0.1491, 0.0019, 0.1399, 0.6466],
+  illuminant1: 17,
+  colorMatrix2: [0.849, -0.2014, -0.1226, -0.585, 1.4801, 0.1018, -0.186, 0.3981, 0.4547],
+  illuminant2: 21,
+  forwardMatrix1: [0.5537, 0.3071, 0.1035, 0.1179, 0.9242, -0.042, -0.0822, -0.5486, 1.4559],
+  forwardMatrix2: [0.6528, 0.1466, 0.1649, 0.2572, 0.7861, -0.0433, 0.0293, -0.4764, 1.2722],
+}
+
+/** CIE standard illuminant A; D65 is in `spaces.ts`. */
+const A_XY: Xy = [0.44757, 0.40745]
+
+/**
+ * A profile to use instead of one that only holds sRGB: Google's HDR+ writes, for the Pixel 6 Pro and 7 Pro, matrices that
+ * are XYZ → linear sRGB times the sensor's white response. A colour filter array cannot see the sRGB primaries, so these are
+ * placeholders, and followed as the specification says they leave the colours of the sensor unconverted: about half the
+ * chroma. The white response is measured and kept, as a per-unit calibration of `PHONE_SENSOR`; only the separation of the
+ * colours is borrowed, and the response too where the file has none. Returns
+ * undefined for every other profile. Only meant for mosaic data: an RGB image may well be sRGB.
+ */
+export function standInForSrgbMatrices(given: CameraProfile): CameraProfile | undefined {
+  const codes = [given.illuminant1, given.illuminant2]
+  if (!given.colorMatrix2 || !codes.includes(17) || !codes.includes(21)) return undefined
+  const profile = calibrationRepeatsWhite(given) ? { ...given, calibration1: undefined, calibration2: undefined } : given
+  const sets = ([[2850, A_XY], [6500, D65_XY]] as const).map(([kelvin, xy]) => {
+    const { xyzToCamera } = profileAt(profile, kelvin)
+    const response = apply3(xyzToCamera, xyToXyz(xy))
+    // White balanced camera → linear sRGB, inverted: the identity for a placeholder. Measured matrices are 0.3 or more off.
+    const toSrgb = mul3(diag3(response.map(v => 1 / v)), mul3(xyzToCamera, mul3(adaptationMatrix(D65_XY, xy, BRADFORD), SPACES.srgb.toXyz)))
+    return { xy, response, placeholder: toSrgb.every((v, i) => Math.abs(v - IDENTITY[i]) < 0.01) }
+  })
+  if (!sets.every(set => set.placeholder)) return undefined
+  const [calibration1, calibration2] = sets.map(({ xy, response }, i) => {
+    const reference = apply3(asMat3(i ? PHONE_SENSOR.colorMatrix2 : PHONE_SENSOR.colorMatrix1), xyToXyz(xy))
+    // Green is the most sensitive filter of any Bayer sensor, so R = G = B says nothing about it: keep the stand-in's own.
+    return cast(response) < Math.log(1.1) ? IDENTITY : diag3(response.map((v, c) => v / reference[c]))
+  })
+  // A white given as a chromaticity means camera values through the file's own matrices.
+  const { asShotWhiteXy } = profile
+  const asShotNeutral = profile.asShotNeutral ?? (asShotWhiteXy && apply3(profileAt(profile, xyToCct(asShotWhiteXy).cct).xyzToCamera, xyToXyz(asShotWhiteXy)))
+  return { ...PHONE_SENSOR, calibration1, calibration2, asShotNeutral }
 }
 
 /** The profile for a scene white of `kelvin`: the two calibrations are interpolated linearly in 1/T and clamped outside. */

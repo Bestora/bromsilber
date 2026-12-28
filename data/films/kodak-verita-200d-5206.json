@@ -3,6 +3,7 @@
   "id": "kodak-verita-200d-5206",
   "name": "Kodak Verita 200D 5206",
   "maker": "Kodak",
+  "description": "A newer daylight motion picture negative from Kodak, rated ISO 200.",
   "kind": "color-negative",
   "iso": 200,
   "balanceKelvin": 5500,

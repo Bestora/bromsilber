@@ -11,7 +11,7 @@
     "material": "acetate",
     "thicknessUm": 127,
     "refractiveIndex": 1.49,
-    "dmin": [[380,0.05471],[390,0.05471],[400,0.05471],[410,0.05471],[420,0.05471],[430,0.05471],[440,0.05471],[450,0.05471],[460,0.04891],[470,0.04311],[480,0.03732],[490,0.03152],[500,0.02582],[510,0.02002],[520,0.01422],[530,0.00842],[540,0.002721],[550,0.003498],[560,0.01085],[570,0.01831],[580,0.02566],[590,0.03302],[600,0.04047],[610,0.04782],[620,0.05518],[630,0.06263],[640,0.06999],[650,0.06999],[660,0.06999],[670,0.06999],[680,0.06999],[690,0.06999],[700,0.06999],[710,0.06999],[720,0.06999],[730,0.06999]]
+    "dmin": [[380,0.1025],[390,0.1025],[400,0.1025],[410,0.1025],[420,0.1025],[430,0.1025],[440,0.1025],[450,0.1025],[460,0.09866],[470,0.09478],[480,0.09091],[490,0.08704],[500,0.08327],[510,0.07939],[520,0.07552],[530,0.07165],[540,0.06788],[550,0.06807],[560,0.07233],[570,0.07668],[580,0.08094],[590,0.08519],[600,0.08955],[610,0.09381],[620,0.09806],[630,0.1024],[640,0.1067],[650,0.1067],[660,0.1067],[670,0.1067],[680,0.1067],[690,0.1067],[700,0.1067],[710,0.1067],[720,0.1067],[730,0.1067]]
   },
   "emulsions": [
     {
@@ -23,39 +23,55 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 7.877,
-          "diameterUm": 0.6697,
-          "sizeSpread": 0.353,
-          "aspectRatio": 6.7,
-          "habit": "tabular",
-          "quantumEfficiency": 0.15,
+          "coveragePerUm2": 0.6107,
+          "diameterUm": 0.6336,
+          "sizeSpread": 0.198,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.3709,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 72.6,
-          "densityPerCrystal": 0.247
+          "stateLifetimeS": 4.33,
+          "densityPerCrystal": 3.855
         },
         {
           "label": "medium",
-          "coveragePerUm2": 4.941,
-          "diameterUm": 0.472,
-          "sizeSpread": 0.326,
-          "aspectRatio": 4.72,
-          "habit": "tabular",
-          "quantumEfficiency": 0.06159,
+          "coveragePerUm2": 1.644,
+          "diameterUm": 0.4088,
+          "sizeSpread": 0.178,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2916,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 18.2,
-          "densityPerCrystal": 0.1741
+          "stateLifetimeS": 17.3,
+          "densityPerCrystal": 0.6338
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.576,
+          "diameterUm": 0.2637,
+          "sizeSpread": 0.165,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2633,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 69.2,
+          "densityPerCrystal": 0.09104
         }
       ],
       "image": {
         "type": "dye",
         "name": "yellow dye",
         "density": [[380,0.6028],[390,0.6028],[400,0.6361],[410,0.7332],[420,0.8317],[430,0.9224],[440,0.9871],[450,0.9887],[460,0.909],[470,0.7619],[480,0.57],[490,0.377],[500,0.2409],[510,0.1407],[520,0.08338],[530,0.04609],[540,0.02361],[550,0.0115],[560,0.004814],[570,0.003424],[580,0.002755],[590,0.002086],[600,0.002006],[610,0.002006],[620,0.002006],[630,0.001428],[640,0.001003],[650,0.001003],[660,0.0004196],[670,0],[680,0],[690,0],[700,0],[710,0],[720,0],[730,0]],
-        "cloudUm": 0.539
+        "cloudUm": 0.493,
+        "couplerRatio": 0.42
       },
       "scatter": {
-        "coreUm": 1.37,
-        "wideUm": 5.25,
-        "wideWeight": 0.55
+        "coreUm": 1.54,
+        "wideUm": 6.42,
+        "wideWeight": 0.549
       }
     },
     {
@@ -67,39 +83,55 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 8.746,
-          "diameterUm": 0.7364,
-          "sizeSpread": 0.235,
-          "aspectRatio": 7.36,
-          "habit": "tabular",
-          "quantumEfficiency": 0.15,
+          "coveragePerUm2": 0.6107,
+          "diameterUm": 0.6336,
+          "sizeSpread": 0.131,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.3092,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 72.6,
-          "densityPerCrystal": 0.2696
+          "stateLifetimeS": 4.33,
+          "densityPerCrystal": 5.82
         },
         {
           "label": "medium",
-          "coveragePerUm2": 7.105,
-          "diameterUm": 0.4755,
-          "sizeSpread": 0.34,
-          "aspectRatio": 4.75,
-          "habit": "tabular",
-          "quantumEfficiency": 0.04926,
+          "coveragePerUm2": 1.644,
+          "diameterUm": 0.4088,
+          "sizeSpread": 0.152,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2315,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 18.2,
-          "densityPerCrystal": 0.1741
+          "stateLifetimeS": 17.3,
+          "densityPerCrystal": 0.5528
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.576,
+          "diameterUm": 0.2637,
+          "sizeSpread": 0.16,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2416,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 69.2,
+          "densityPerCrystal": 0.1209
         }
       ],
       "image": {
         "type": "dye",
         "name": "magenta dye",
         "density": [[380,0.04119],[390,0.04119],[400,0.03592],[410,0.02786],[420,0.02518],[430,0.02816],[440,0.036],[450,0.05275],[460,0.07915],[470,0.1256],[480,0.1949],[490,0.2881],[500,0.4172],[510,0.5659],[520,0.708],[530,0.8323],[540,0.9285],[550,0.9952],[560,0.9754],[570,0.8502],[580,0.645],[590,0.4386],[600,0.2751],[610,0.168],[620,0.1079],[630,0.07],[640,0.04378],[650,0.02279],[660,0.01082],[670,0.00441],[680,0.001936],[690,0.001266],[700,0.0006584],[710,0.00009082],[720,0],[730,0]],
-        "cloudUm": 0.54
+        "cloudUm": 0.493,
+        "couplerRatio": 0.6
       },
       "scatter": {
-        "coreUm": 1.72,
-        "wideUm": 6.56,
-        "wideWeight": 0.55
+        "coreUm": 2.11,
+        "wideUm": 9.46,
+        "wideWeight": 0.537
       }
     },
     {
@@ -111,39 +143,55 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 6.378,
-          "diameterUm": 0.8053,
-          "sizeSpread": 0.164,
-          "aspectRatio": 8.05,
-          "habit": "tabular",
-          "quantumEfficiency": 0.15,
+          "coveragePerUm2": 0.6107,
+          "diameterUm": 0.7603,
+          "sizeSpread": 0.129,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2035,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 72.6,
-          "densityPerCrystal": 0.2713
+          "stateLifetimeS": 4.33,
+          "densityPerCrystal": 5.03
         },
         {
           "label": "medium",
-          "coveragePerUm2": 8.278,
-          "diameterUm": 0.5167,
-          "sizeSpread": 0.384,
-          "aspectRatio": 5.17,
-          "habit": "tabular",
-          "quantumEfficiency": 0.04848,
+          "coveragePerUm2": 1.644,
+          "diameterUm": 0.4905,
+          "sizeSpread": 0.18,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.1354,
+          "efficiencySpread": 0,
           "threshold": 4,
-          "stateLifetimeS": 18.2,
-          "densityPerCrystal": 0.1741
+          "stateLifetimeS": 17.3,
+          "densityPerCrystal": 0.6131
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.576,
+          "diameterUm": 0.3165,
+          "sizeSpread": 0.159,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.1413,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 69.2,
+          "densityPerCrystal": 0.09904
         }
       ],
       "image": {
         "type": "dye",
         "name": "cyan dye",
         "density": [[380,0.08734],[390,0.08734],[400,0.07964],[410,0.06713],[420,0.05575],[430,0.04478],[440,0.03433],[450,0.02624],[460,0.02187],[470,0.02028],[480,0.0223],[490,0.02591],[500,0.03084],[510,0.03887],[520,0.04972],[530,0.0634],[540,0.08853],[550,0.1265],[560,0.1745],[570,0.2365],[580,0.3174],[590,0.4256],[600,0.5448],[610,0.6596],[620,0.7607],[630,0.8451],[640,0.9137],[650,0.9685],[660,1],[670,0.9649],[680,0.8666],[690,0.724],[700,0.538],[710,0.2881],[720,0.2881],[730,0.2881]],
-        "cloudUm": 0.557
+        "cloudUm": 0.522,
+        "couplerRatio": 0.6
       },
       "scatter": {
-        "coreUm": 2.14,
-        "wideUm": 8.21,
-        "wideWeight": 0.55
+        "coreUm": 2.47,
+        "wideUm": 10.4,
+        "wideWeight": 0.546
       }
     }
   ],
@@ -151,30 +199,33 @@
     "id": "E-6",
     "minutes": 6,
     "celsius": 38,
-    "completion": [7,7,7,0],
+    "completion": [2.5,2.5,2.5,0],
     "q10": 2.6,
     "fog": [0.008,0.008,0.008,0],
-    "thresholdGain": 2,
-    "exhaustion": 0.08
+    "thresholdGain": 1.5,
+    "exhaustion": 0.0701,
+    "inductionMinutes": 1,
+    "exposureGain": 2
   },
   "interimage": {
-    "inhibition": [[0.18,0.276,0.144,0],[0.312,0.18,0.312,0],[0.144,0.276,0.18,0],[0,0,0,0]],
-    "diffusionUm": 15,
+    "inhibition": [[0.228,0.3494,0.1632,0],[0.3953,0.228,0.3535,0],[0.1824,0.3494,0.2039,0],[0,0,0,0]],
+    "diffusionUm": 80,
     "lifetime": 0.6
   },
   "halation": {
     "layer": "undercoat",
-    "transmittance": 0.15,
-    "gain": [0.014,0.0035,0.0006,0]
+    "transmittance": 0.2,
+    "gain": [0.00151,0.000173,6.91e-8,0]
   },
   "packaging": {
     "colors": ["#146c5a","#e2734a"],
-    "edgeText": "FUJICHROME VELVIA 100 (RVP100)"
+    "edgeText": "FUJI RVP100"
   },
   "provenance": {
     "datasheets": ["fuji-velvia-100"],
     "origin": "fitted",
-    "notes": "Crystal sizes, development constants and inhibitor strength follow from the film class, not from measurements.",
-    "fitError": 0.014
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0176
   }
 }

@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 3.122,
+          "coveragePerUm2": 2.812,
           "diameterUm": 0.672,
           "sizeSpread": 0.271,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.068,
-          "densityPerCrystal": 0.3648
+          "densityPerCrystal": 0.4049
         },
         {
           "label": "medium",
-          "coveragePerUm2": 6.978,
+          "coveragePerUm2": 8.544,
           "diameterUm": 0.4335,
           "sizeSpread": 0.295,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.272,
-          "densityPerCrystal": 0.2063
+          "densityPerCrystal": 0.1685
         },
         {
           "label": "slow",
-          "coveragePerUm2": 8.264,
+          "coveragePerUm2": 18.36,
           "diameterUm": 0.2797,
           "sizeSpread": 0.274,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 1.09,
-          "densityPerCrystal": 0.1559
+          "densityPerCrystal": 0.07015
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e6b422","#1b1b1b"],
-    "edgeText": "KODAK TRI-X 400"
+    "edgeText": "KODAK 400TX",
+    "dx": "64-5"
   },
   "provenance": {
     "datasheets": ["kodak-tri-x-400"],
     "origin": "fitted",
     "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "high",
-    "fitError": 0.0034
+    "fitError": 0.00337
   }
 }

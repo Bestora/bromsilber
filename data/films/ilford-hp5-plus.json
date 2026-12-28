@@ -11,7 +11,7 @@
     "material": "acetate",
     "thicknessUm": 125,
     "refractiveIndex": 1.49,
-    "dmin": [[380,0.1753],[390,0.1753],[400,0.1753],[410,0.1753],[420,0.1753],[430,0.1753],[440,0.1753],[450,0.1753],[460,0.1753],[470,0.1753],[480,0.1753],[490,0.1753],[500,0.1753],[510,0.1753],[520,0.1753],[530,0.1753],[540,0.1753],[550,0.1753],[560,0.1753],[570,0.1753],[580,0.1753],[590,0.1753],[600,0.1753],[610,0.1753],[620,0.1753],[630,0.1753],[640,0.1753],[650,0.1753],[660,0.1753],[670,0.1753],[680,0.1753],[690,0.1753],[700,0.1753],[710,0.1753],[720,0.1753],[730,0.1753]]
+    "dmin": [[380,0.1739],[390,0.1739],[400,0.1739],[410,0.1739],[420,0.1739],[430,0.1739],[440,0.1739],[450,0.1739],[460,0.1739],[470,0.1739],[480,0.1739],[490,0.1739],[500,0.1739],[510,0.1739],[520,0.1739],[530,0.1739],[540,0.1739],[550,0.1739],[560,0.1739],[570,0.1739],[580,0.1739],[590,0.1739],[600,0.1739],[610,0.1739],[620,0.1739],[630,0.1739],[640,0.1739],[650,0.1739],[660,0.1739],[670,0.1739],[680,0.1739],[690,0.1739],[700,0.1739],[710,0.1739],[720,0.1739],[730,0.1739]]
   },
   "emulsions": [
     {
@@ -23,42 +23,42 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 3.445,
+          "coveragePerUm2": 4.858,
           "diameterUm": 0.672,
-          "sizeSpread": 0.125,
+          "sizeSpread": 0.288,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.4656,
+          "quantumEfficiency": 0.3132,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.444,
-          "densityPerCrystal": 0.4879
+          "densityPerCrystal": 0.3239
         },
         {
           "label": "medium",
-          "coveragePerUm2": 7.701,
+          "coveragePerUm2": 11.81,
           "diameterUm": 0.4335,
-          "sizeSpread": 0.125,
+          "sizeSpread": 0.292,
           "aspectRatio": 1.2,
           "habit": "irregular",
-          "quantumEfficiency": 0.11,
+          "quantumEfficiency": 0.07523,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.444,
-          "densityPerCrystal": 0.2446
+          "densityPerCrystal": 0.1348
         },
         {
           "label": "slow",
-          "coveragePerUm2": 9.12,
+          "coveragePerUm2": 37.2,
           "diameterUm": 0.2797,
-          "sizeSpread": 0.124,
+          "sizeSpread": 0.236,
           "aspectRatio": 1,
           "habit": "cubic",
-          "quantumEfficiency": 0.02118,
+          "quantumEfficiency": 0.01748,
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.444,
-          "densityPerCrystal": 0.2503
+          "densityPerCrystal": 0.05612
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD HP5 PLUS"
+    "edgeText": "ILFORD HP5 PLUS",
+    "dx": "109-9"
   },
   "provenance": {
     "datasheets": ["ilford-hp5-plus"],
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.00578
+    "fitError": 0.0043
   }
 }

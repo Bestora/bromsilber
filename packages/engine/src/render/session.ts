@@ -11,15 +11,15 @@ import type {
 import { encodeTransfer, SPACES } from '../color/spaces.ts'
 import { filmCurves } from '../film/curves.ts'
 import { suggestEv } from '../film/metering.ts'
-import type { Field, Gpu } from '../gpu/gpu.ts'
+import { GpuError, type Field, type Gpu } from '../gpu/gpu.ts'
 import { scanners } from '../scan/scanners.ts'
 import { frameGeometry, type FrameGeometry, type Rect } from '../source/geometry.ts'
-import { suggestLamps } from '../source/lamps.ts'
+import { heldStops, suggestLamps } from '../source/lamps.ts'
 import { buildProxy, type Proxy } from '../source/proxy.ts'
 import { SourceTiles } from '../source/tiles.ts'
 import { crystalsPerUm2 } from '../stages/crystal-wgsl.ts'
 import { resolveMode, type CrystalMode } from '../stages/crystals.ts'
-import { microscopeLayout } from '../stages/microscope.ts'
+import { microscopeBytes, microscopeLayout } from '../stages/microscope.ts'
 import type { OutputImage, OutputSpace, SourceImage } from '../types/image.ts'
 import { Pipeline, Slots, type Coarse } from './pipeline.ts'
 import { createPlan, exposeParams, luminanceOf, shutterOf, type Plan } from './plan.ts'
@@ -92,11 +92,16 @@ class Session implements FilmSession {
 
   /** Run after everything asked before has finished. */
   private queue<T>(job: () => T | Promise<T>): Promise<T> {
-    const result = this.tail.then(() => {
+    const result = this.tail.then(async () => {
       if (this.disposed) throw new Error('The session has been disposed')
-      return job()
+      const failures = this.gpu.failures
+      const value = await job()
+      this.gpu.soundSince(failures)
+      return value
     })
-    this.tail = result.catch(() => {})
+    this.tail = result.catch(error => {
+      if (error instanceof GpuError) this.discard()
+    })
     return result
   }
 
@@ -118,6 +123,7 @@ class Session implements FilmSession {
         height: turned ? source.width : source.height,
         suggestedEv: source.finished ? 0 : suggestEv(luminanceOf(data.data, source), this.plan?.film.reversal),
         suggestedLamps,
+        ...(source.headroom ? { heldStops: heldStops(source) } : {}),
       }
     })
   }
@@ -135,15 +141,24 @@ class Session implements FilmSession {
 
   private forget(): void {
     this.slots.clear()
-    this.gpu.release(this.picture?.proxy?.field)
+    // Uploaded in one piece for this photo: not for the pool, whose uploads would only pile up.
+    this.picture?.proxy?.field.buffer.destroy()
     this.picture = undefined
     this.shown = undefined
+  }
+
+  /** Forget everything computed for the photo: after a failure none of it can be trusted. */
+  private discard(): void {
+    this.slots.clear()
+    this.gpu.release(this.picture?.proxy?.field)
+    if (this.picture) this.picture.proxy = this.picture.tiles = undefined
+    this.gpu.trim()
   }
 
   private proxyOf(picture: Picture, geometry: FrameGeometry, key: string): { data: Proxy; field: Field } {
     if (picture.proxy?.key !== key) {
       const data = buildProxy(picture.source, geometry, PROXY_SIDE)
-      this.gpu.release(picture.proxy?.field)
+      picture.proxy?.field.buffer.destroy()
       picture.proxy = { key, data, field: this.gpu.upload(data.data, data.width, data.height) }
     }
     return picture.proxy
@@ -234,7 +249,9 @@ class Session implements FilmSession {
   /** The finished picture or the film itself for the field of a preview. The negative behind them is kept for the next call. */
   private async finalView(scene: Scene, coarse: Coarse, { region, width, height }: PreviewField, view: 'final' | 'negative', mode: CrystalMode, current: () => Promise<void>): Promise<Field> {
     const { plan, key } = scene
-    const negativeKey = JSON.stringify([key, plan.filmKey, plan.setup.recipe.seed, mode, region.x, region.y, region.scale, width, height])
+    // The scanner's spot is part of it: it averages the grain of a picture made smaller.
+    const spotUm = plan.output.mode === 'scan' ? plan.output.program.blurUm : 0
+    const negativeKey = JSON.stringify([key, plan.filmKey, plan.setup.recipe.seed, mode, region.x, region.y, region.scale, width, height, spotUm])
     let amount = this.slots.find('negative', negativeKey)
     if (!amount) {
       this.slots.drop('negative')
@@ -403,9 +420,16 @@ class Session implements FilmSession {
       const { film } = scene.plan
       const { frameWidth, frameHeight, umPerPixel } = scene.geometry
       const coarse = this.coarse(scene, this.slots)
+      // A phone's screen can ask for more than its graphics processor takes in one buffer (128 MiB without asking for more):
+      // then the view is computed with fewer pixels and magnified to the size asked for.
+      const { maxBufferSize, maxStorageBufferBindingSize } = this.gpu.device.limits
+      let shot = view
+      while (microscopeBytes(film, shot) > Math.min(maxBufferSize, maxStorageBufferBindingSize)) {
+        shot = { ...shot, outputWidth: Math.floor(shot.outputWidth * 0.9), outputHeight: Math.floor(shot.outputHeight * 0.9) }
+      }
       const heightUm = (view.widthUm * view.outputHeight) / view.outputWidth
       // Every negative pixel whose crystals can reach into the view, and the surroundings development needs.
-      const around = microscopeLayout(film, view).marginUm / umPerPixel + apronFor(film, umPerPixel, 0)
+      const around = microscopeLayout(film, shot).marginUm / umPerPixel + apronFor(film, umPerPixel, 0)
       const x = Math.floor((view.centerXUm - view.widthUm / 2) / umPerPixel - around)
       const y = Math.floor((view.centerYUm - heightUm / 2) / umPerPixel - around)
       const width = Math.ceil((view.centerXUm + view.widthUm / 2) / umPerPixel + around) - x
@@ -416,13 +440,12 @@ class Session implements FilmSession {
       const light = this.pipeline.light(rgb, region, scene.plan, scene.params, coarse)
       this.gpu.release(rgb)
       const developed = this.pipeline.developed(light, region, scene.plan, coarse)
-      const linear = this.pipeline.submit(enc => this.pipeline.microscope.encode(enc, light, developed, region, film, view))
+      const linear = this.pipeline.submit(enc => this.pipeline.microscope.encode(enc, light, developed, region, film, shot))
       this.gpu.release(light, developed)
       const values = await this.gpu.read(linear)
       this.gpu.release(linear)
 
-      const data = new Uint8ClampedArray(view.outputWidth * view.outputHeight * 4)
-      for (let i = 0; i < data.length; i++) data[i] = i % 4 === 3 ? 255 : Math.round(255 * encodeTransfer(SPACES.srgb.trc, values[i]))
+      const data = screenPixels(values, shot, view)
       const image: OutputImage = { width: view.outputWidth, height: view.outputHeight, channels: 4, data, colorSpace: 'srgb' }
       const crystals = crystalsPerUm2(film) * view.widthUm * heightUm
       return { image, stats: { milliseconds: performance.now() - start, crystals, mode: 'explicit' } }
@@ -437,6 +460,8 @@ class Session implements FilmSession {
     const plan = this.plan
     const start = performance.now()
     const slots = new Slots(this.gpu)
+    // Between the steps of a development other sessions read, and may be told of a failure of ours.
+    const failures = this.gpu.failures
     try {
       const { scene, coarse } = await this.queue(() => {
         signal?.throwIfAborted()
@@ -488,6 +513,7 @@ class Session implements FilmSession {
         }
       }
       signal?.throwIfAborted()
+      this.gpu.soundSince(failures)
       const image: OutputImage = { width, height, channels: bits === 8 ? 4 : 3, data: result, colorSpace }
       const crystals = crystalsPerUm2(film) * frameWidth * frameHeight * umPerPixel ** 2
       return { image, stats: { milliseconds: performance.now() - start, crystals, mode } }
@@ -552,6 +578,29 @@ class Session implements FilmSession {
     this.tail = this.tail.then(() => this.forget())
     this.disposed = true
   }
+}
+
+/** Linear RGBA of the microscope → sRGB bytes of the size asked for, bilinear where it was computed smaller. */
+function screenPixels(values: Float32Array, from: MicroscopeView, to: MicroscopeView): Uint8ClampedArray {
+  const { outputWidth: width, outputHeight: height } = to
+  const [w, h] = [from.outputWidth, from.outputHeight]
+  const data = new Uint8ClampedArray(width * height * 4)
+  for (let y = 0, i = 0; y < height; y++) {
+    const v = Math.min(h - 1, Math.max(0, ((y + 0.5) * h) / height - 0.5))
+    const top = Math.floor(v)
+    const below = Math.min(h - 1, top + 1)
+    for (let x = 0; x < width; x++) {
+      const u = Math.min(w - 1, Math.max(0, ((x + 0.5) * w) / width - 0.5))
+      const left = Math.floor(u)
+      const right = Math.min(w - 1, left + 1)
+      for (let c = 0; c < 4; c++, i++) {
+        const upper = values[4 * (top * w + left) + c] * (1 - u + left) + values[4 * (top * w + right) + c] * (u - left)
+        const lower = values[4 * (below * w + left) + c] * (1 - u + left) + values[4 * (below * w + right) + c] * (u - left)
+        data[i] = c === 3 ? 255 : Math.round(255 * encodeTransfer(SPACES.srgb.trc, upper * (1 - v + top) + lower * (v - top)))
+      }
+    }
+  }
+  return data
 }
 
 /* ------------------------------------------------------------------ geometry of a preview */

@@ -18,7 +18,7 @@ const session = createSession(await testGpu())
 const stock = film(filmId)
 const { suggestedEv } = await session.load(source)
 const recipe: Recipe = {
-  schema: 'recipe/1', filmId, seed: 7, frame: { format: '35mm' },
+  schema: 'recipe/1', filmId, seed: 7, frame: { format: stock.packaging?.format ?? '35mm' },
   exposure: { ev: suggestedEv + Number(values.ev ?? 0), white: stock.balanceKelvin < 4000 || input.startsWith('night') ? 'film' : 'corrected' },
   development: { pushStops: 0, celsiusOffset: 0, agitation: 'normal', developerId: stock.process.developer },
   output: values.print

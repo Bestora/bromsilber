@@ -3,6 +3,8 @@
  * some writers leave junk behind the stream, which the strict web API would report as an error.
  */
 export async function inflate(data: Uint8Array, length: number): Promise<Uint8Array> {
+  // Deflate cannot pack tighter than about 1032 : 1: a header that asks for more gets no memory.
+  if (length / 1032 > data.length) throw new Error('truncated deflate data')
   const stream = new DecompressionStream('deflate')
   const writer = stream.writable.getWriter()
   // Errors surface on the reading side.

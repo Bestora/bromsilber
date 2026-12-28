@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#b7322c","#efe7da"],
-    "edgeText": "AGFA VISTA 100"
+    "edgeText": "AGFA VISTA 100 3.0",
+    "dx": "113-11"
   },
   "provenance": {
     "datasheets": ["agfa-vista-100"],

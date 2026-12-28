@@ -1,0 +1,231 @@
+{
+  "schema": "film/1",
+  "id": "agfachrome-rsx-ii-100",
+  "name": "Agfachrome RSX II 100",
+  "maker": "Agfa",
+  "description": "Agfa's professional daylight slide film, known for natural rather than loud colour, with fine but visible grain.",
+  "kind": "color-reversal",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 120,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1372],[390,0.1372],[400,0.1372],[410,0.1372],[420,0.1372],[430,0.1372],[440,0.1372],[450,0.1372],[460,0.1372],[470,0.1372],[480,0.1371],[490,0.1371],[500,0.1372],[510,0.1372],[520,0.1371],[530,0.1371],[540,0.1371],[550,0.1375],[560,0.1386],[570,0.1395],[580,0.1405],[590,0.1415],[600,0.1424],[610,0.1434],[620,0.1444],[630,0.1454],[640,0.1464],[650,0.1464],[660,0.1464],[670,0.1464],[680,0.1464],[690,0.1464],[700,0.1464],[710,0.1464],[720,0.1464],[730,0.1464]]
+  },
+  "emulsions": [
+    {
+      "id": "blue",
+      "label": "Blue-sensitive",
+      "lane": 2,
+      "thicknessUm": 5,
+      "sensitivity": [[380,0.217],[391.9,0.217],[397.2,0.553],[403.4,0.906],[406.4,1.056],[409.9,1.208],[411.8,1.275],[413.8,1.335],[415.9,1.375],[417.5,1.388],[419.9,1.386],[422.4,1.372],[428.9,1.325],[433.3,1.295],[440.2,1.263],[447.2,1.248],[459.2,1.248],[462.2,1.238],[464.3,1.224],[466.1,1.206],[468,1.181],[471,1.126],[474,1.05],[477,0.961],[484.2,0.71],[489.7,0.509],[493.4,0.391],[502.9,0.093],[512,-0.203],[515.7,-0.323],[522.6,-0.601],[530.5,-0.968]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.3173,
+          "diameterUm": 0.7603,
+          "sizeSpread": 0.324,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.4998,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 14.2,
+          "densityPerCrystal": 2.277
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 0.8542,
+          "diameterUm": 0.4905,
+          "sizeSpread": 0.218,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.4226,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 3.54,
+          "densityPerCrystal": 1.402
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 3.417,
+          "diameterUm": 0.3165,
+          "sizeSpread": 0.237,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2084,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 0.885,
+          "densityPerCrystal": 0.276
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "yellow dye",
+        "density": [[380,0.3932],[390,0.4196],[400,0.4965],[410,0.6327],[420,0.793],[430,0.9287],[440,0.9942],[450,0.9974],[460,0.9601],[470,0.8318],[480,0.6451],[490,0.4503],[500,0.3107],[510,0.2065],[520,0.1444],[530,0.09979],[540,0.06746],[550,0.04746],[560,0.03411],[570,0.02641],[580,0.02036],[590,0.01792],[600,0.01551],[610,0.01365],[620,0.01293],[630,0.01282],[640,0.01282],[650,0.01282],[660,0.0132],[670,0.01367],[680,0.01414],[690,0.01461],[700,0.01484],[710,0.01437],[720,0.0139],[730,0.01389]],
+        "cloudUm": 0.522,
+        "couplerRatio": 0.42
+      },
+      "scatter": {
+        "coreUm": 2.75,
+        "wideUm": 9.46,
+        "wideWeight": 0.484
+      }
+    },
+    {
+      "id": "green",
+      "label": "Green-sensitive",
+      "lane": 1,
+      "thicknessUm": 6,
+      "sensitivity": [[461.3,-0.622],[471,-0.339],[481.2,-0.073],[492.8,0.228],[501,0.453],[508.7,0.666],[516.6,0.847],[522.6,0.96],[530.5,1.093],[537.4,1.197],[541.6,1.247],[545.4,1.283],[552.3,1.334],[556.3,1.355],[559.2,1.363],[561.5,1.362],[564.2,1.352],[566.2,1.337],[568.2,1.313],[570.1,1.28],[574.1,1.182],[576.1,1.116],[578.1,1.03],[583,0.743],[588.5,0.347],[593.2,-0.028],[596.4,-0.251],[602.1,-0.594],[606.8,-0.835],[609.8,-0.968]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.3173,
+          "diameterUm": 0.7603,
+          "sizeSpread": 0.345,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.4995,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 14.2,
+          "densityPerCrystal": 6.071
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 0.8542,
+          "diameterUm": 0.4905,
+          "sizeSpread": 0.292,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.1833,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 3.54,
+          "densityPerCrystal": 1.702
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 3.417,
+          "diameterUm": 0.3165,
+          "sizeSpread": 0.223,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.1352,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 0.885,
+          "densityPerCrystal": 0.1811
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "magenta dye",
+        "density": [[380,0.0614],[390,0.07525],[400,0.0891],[410,0.1051],[420,0.1214],[430,0.1337],[440,0.1468],[450,0.1616],[460,0.1807],[470,0.2157],[480,0.3013],[490,0.409],[500,0.5329],[510,0.668],[520,0.8003],[530,0.9223],[540,0.998],[550,0.9879],[560,0.9279],[570,0.8061],[580,0.6536],[590,0.4855],[600,0.3406],[610,0.2414],[620,0.174],[630,0.1166],[640,0.07984],[650,0.05494],[660,0.03727],[670,0.0275],[680,0.02226],[690,0.01867],[700,0.0154],[710,0.01366],[720,0.01293],[730,0.01293]],
+        "cloudUm": 0.522,
+        "couplerRatio": 0.6
+      },
+      "scatter": {
+        "coreUm": 3.57,
+        "wideUm": 12.9,
+        "wideWeight": 0.48
+      }
+    },
+    {
+      "id": "red",
+      "label": "Red-sensitive",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[510.5,-0.731],[523.7,-0.605],[535.3,-0.483],[539.3,-0.437],[546,-0.335],[554,-0.199],[561,-0.071],[568.1,0.071],[573.9,0.218],[581.5,0.432],[586.7,0.561],[593.5,0.716],[599.6,0.846],[606.6,0.964],[619.5,1.159],[622.6,1.199],[629.3,1.28],[634.5,1.332],[639.4,1.373],[642.1,1.389],[644.3,1.394],[646.1,1.394],[648.3,1.383],[650.1,1.364],[653.2,1.312],[656.2,1.226],[659.3,1.108],[661.1,1.013],[666,0.714],[675.2,0.06],[682.6,-0.413],[688.1,-0.72],[690.8,-0.849],[693.9,-0.968]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.3173,
+          "diameterUm": 0.7603,
+          "sizeSpread": 0.31,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.4987,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 14.2,
+          "densityPerCrystal": 2.102
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 0.8542,
+          "diameterUm": 0.4905,
+          "sizeSpread": 0.258,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.3394,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 3.54,
+          "densityPerCrystal": 2.347
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 3.417,
+          "diameterUm": 0.3165,
+          "sizeSpread": 0.314,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.1373,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 0.885,
+          "densityPerCrystal": 0.3696
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "cyan dye",
+        "density": [[380,0.1844],[390,0.1572],[400,0.1282],[410,0.09926],[420,0.07808],[430,0.06351],[440,0.05167],[450,0.04333],[460,0.03647],[470,0.03329],[480,0.03397],[490,0.04012],[500,0.05122],[510,0.0638],[520,0.07978],[530,0.1056],[540,0.1367],[550,0.1744],[560,0.2258],[570,0.2867],[580,0.3567],[590,0.445],[600,0.5472],[610,0.6503],[620,0.751],[630,0.841],[640,0.9221],[650,0.9756],[660,1],[670,0.9898],[680,0.9491],[690,0.8898],[700,0.8095],[710,0.7147],[720,0.6085],[730,0.6031]],
+        "cloudUm": 0.522,
+        "couplerRatio": 0.6
+      },
+      "scatter": {
+        "coreUm": 4.35,
+        "wideUm": 15.2,
+        "wideWeight": 0.482
+      }
+    }
+  ],
+  "process": {
+    "id": "E-6",
+    "minutes": 6,
+    "celsius": 38,
+    "completion": [2.5,2.5,2.5,0],
+    "q10": 2.6,
+    "fog": [0.008,0.008,0.008,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.0701,
+    "inductionMinutes": 1,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.271,0.4156,0.194,0],[0.47,0.271,0.4201,0],[0.2169,0.4156,0.2425,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00151,0.000169,5.37e-8,0]
+  },
+  "packaging": {
+    "colors": ["#24508c","#efe7da","#b7322c"],
+    "edgeText": "AGFACHROME RSX II 100"
+  },
+  "provenance": {
+    "datasheets": ["agfachrome-rsx-ii-100"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0164
+  }
+}

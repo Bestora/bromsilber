@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 3.901,
+          "coveragePerUm2": 3.709,
           "diameterUm": 0.5786,
           "sizeSpread": 0.226,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.2784
+          "densityPerCrystal": 0.2928
         },
         {
           "label": "medium",
-          "coveragePerUm2": 8.719,
+          "coveragePerUm2": 9.85,
           "diameterUm": 0.3733,
           "sizeSpread": 0.3,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.1377
+          "densityPerCrystal": 0.1219
         },
         {
           "label": "slow",
-          "coveragePerUm2": 10.33,
+          "coveragePerUm2": 13.03,
           "diameterUm": 0.2408,
           "sizeSpread": 0.318,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 60,
-          "densityPerCrystal": 0.06399
+          "densityPerCrystal": 0.05072
         }
       ],
       "image": {
@@ -98,7 +98,7 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "EASTMAN DOUBLE-X 5222"
+    "edgeText": "EASTMAN 5222"
   },
   "provenance": {
     "datasheets": ["kodak-5222"],

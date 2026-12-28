@@ -1,0 +1,94 @@
+{
+  "schema": "datasheet/1",
+  "id": "polaroid-667",
+  "name": "Polaroid 667",
+  "manufacturer": "Polaroid",
+  "kind": "bw-reversal",
+  "process": "instant",
+  "iso": 3000,
+  "years": [null,2008],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-4.13,1.659],[-4.039,1.671],[-3.918,1.681],[-3.796,1.69],[-3.634,1.692],[-3.475,1.69],[-3.284,1.666],[-3.184,1.639],[-3.101,1.608],[-3.037,1.57],[-3.004,1.543],[-2.97,1.509],[-2.948,1.478],[-2.866,1.343],[-2.834,1.286],[-2.821,1.257],[-2.792,1.208],[-2.785,1.19],[-2.766,1.16],[-2.759,1.141],[-2.745,1.116],[-2.721,1.064],[-2.688,1.005],[-2.682,0.987],[-2.667,0.962],[-2.628,0.883],[-2.553,0.72],[-2.514,0.641],[-2.507,0.623],[-2.5,0.613],[-2.458,0.524],[-2.421,0.467],[-2.386,0.421],[-2.307,0.349],[-2.209,0.286],[-2.103,0.237],[-1.945,0.192],[-1.807,0.168],[-1.712,0.158],[-1.523,0.151],[-1.391,0.153],[-1.216,0.165]]
+  },
+  "curvesNote": "exposure axis relative: the sheet plots \"relative log exposure\", here shifted by -1.17 so that the print reaches a reflection density of 0.75 (18 % grey, the density the sheet states its spectral sensitivity for) at the metered mid grey of the box speed, log10(8.125 / ISO) lux s. Density is the reflection density of the print including its paper. Curve for normal processing at 21 C (70 F).",
+  "spectralSensitivity": {
+    "pan": [[347.6,1.824],[353.9,2.009],[360,2.163],[362.8,2.222],[369,2.31],[374.3,2.328],[379.1,2.3],[382.8,2.251],[389,2.108],[402.2,2.006],[405.4,2.036],[410.7,2.115],[421.9,2.339],[429.8,2.373],[436.6,2.358],[446.7,2.311],[466.2,2.177],[473.1,1.977],[474.7,1.9],[475.7,1.819],[476.2,1.802],[481.5,1.706],[483.9,1.68],[493.8,1.663],[505.4,1.663],[511.6,1.68],[518,1.723],[529.6,1.862],[540,1.933],[545.3,1.994],[550.7,1.966],[553.7,1.928],[556.9,1.866],[564.5,1.937],[571.7,1.938],[581.2,1.861],[599.1,1.772],[618.4,1.889],[637.6,2.015],[642.1,2.059],[645.3,2.067],[647.9,2.053],[650.5,2.016],[654.5,1.864],[663.9,1.589]]
+  },
+  "mtf": {
+    "visual": [[0.5,91.9],[0.542,91],[0.608,89.3],[0.693,87.4],[0.789,85.4],[0.896,83.3],[1.026,80.6],[1.188,77.7],[1.429,73.6],[1.701,69.3],[2.01,64.6],[2.375,59.6],[2.774,54.3],[3.233,48.8],[3.583,44.7],[4,40]]
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.01,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 0.1,
+      "stops": 0.05,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0.56,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 1.46,
+      "filter": null
+    }
+  ],
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": null,
+    "note": "not published"
+  },
+  "physical": {
+    "baseMaterial": null,
+    "baseThicknessUm": null,
+    "antihalation": "unknown",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null,
+      "publishedLinesPerMm": 17
+    }
+  },
+  "character": "Very fast black and white pack film that needs no print coating: medium contrast, medium grain and a black of only about 1.7. Made for scientific and document work, also in low light.",
+  "sources": [
+    {
+      "title": "Polaroid Film Data Sheet 667fds, Polaroid Corporation technical data sheet (1999), copy hosted by 125px.com",
+      "url": "https://125px.com/docs/film/polaroid/667fds.pdf",
+      "usedFor": ["curves","spectralSensitivity","mtf","reciprocity","physical","character","developers"]
+    },
+    {
+      "title": "Wikipedia, Polaroid Corporation (instant film production ended in 2008)",
+      "url": "https://en.wikipedia.org/wiki/Polaroid_Corporation",
+      "usedFor": ["years"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "missing",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "curveFamily": "missing",
+    "physical": "datasheet",
+    "notes": "Curves and spectral sensitivity are the vector paths of the PDF, axes calibrated on its tick marks and grid lines and checked by overlay. The exposure axis is only relative on the sheet (see curvesNote). The hot and cold curves of the sheet were not taken. Spectral sensitivity: reciprocal of the energy in erg/cm2 that gives a neutral density of 0.75. No granularity is published. One sheet covers T-87, T-667 and Viva 3000. The green curve (21 C) runs into the other two below density 0.3, where they are printed on top of each other. Resolving power 14 to 20 lines/mm."
+  },
+  "developers": [
+    {
+      "name": "processing fluid sealed in the film",
+      "dilution": null,
+      "celsius": 21,
+      "minutes": 0.75,
+      "iso": 3000
+    }
+  ]
+}

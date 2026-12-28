@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-high-speed-infrared",
+  "name": "Kodak High-Speed Infrared",
+  "maker": "Kodak",
+  "description": "Black-and-white infrared film without antihalation layer: coarse grain and a glow around bright things. Camera files hold no infrared, so leaves do not turn white here. A red filter darkens the sky.",
+  "kind": "bw-negative",
+  "iso": 80,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 102,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.1187],[390,0.1187],[400,0.1187],[410,0.1187],[420,0.1187],[430,0.1187],[440,0.1187],[450,0.1187],[460,0.1187],[470,0.1187],[480,0.1187],[490,0.1187],[500,0.1187],[510,0.1187],[520,0.1187],[530,0.1187],[540,0.1187],[550,0.1187],[560,0.1187],[570,0.1187],[580,0.1187],[590,0.1187],[600,0.1187],[610,0.1187],[620,0.1187],[630,0.1187],[640,0.1187],[650,0.1187],[660,0.1187],[670,0.1187],[680,0.1187],[690,0.1187],[700,0.1187],[710,0.1187],[720,0.1187],[730,0.1187]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[279.9,2.044],[299,2.053],[318.2,2.072],[336.8,2.1],[355.5,2.12],[376,2.129],[396.3,2.084],[416.5,2.025],[433.9,1.943],[445.2,1.862],[455.4,1.764],[471.5,1.538],[481.4,1.365],[486.3,1.247],[491.2,0.922],[495.6,0.789],[504.8,0.649],[512.2,0.58],[516.5,0.558],[520.8,0.569],[527.2,0.615],[539.8,0.784],[550.6,0.878],[569.8,0.962],[582.9,1.003],[595.9,1.036],[617.1,1.07],[638.3,1.09],[659.1,1.142],[679.9,1.194],[700.7,1.246],[721.5,1.298],[735.6,1.319],[749.8,1.335],[774.3,1.351],[798.8,1.374],[821.2,1.363],[843.5,1.351],[868,1.317],[876.2,1.285],[883.1,1.24],[893.6,1.093],[902.3,0.902],[919.8,0.414],[929.8,0.194]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 1.419,
+          "diameterUm": 0.4611,
+          "sizeSpread": 0.309,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3071,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 7.83,
+          "densityPerCrystal": 0.5084
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 9.4,
+          "diameterUm": 0.2975,
+          "sizeSpread": 0.312,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1192,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 7.83,
+          "densityPerCrystal": 0.2116
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 14.64,
+          "diameterUm": 0.1919,
+          "sizeSpread": 0.304,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.04411,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 7.83,
+          "densityPerCrystal": 0.08809
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 5.39,
+        "wideUm": 119,
+        "wideWeight": 0.247
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 9,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "none",
+    "transmittance": 1,
+    "gain": [0.245,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8ad2e","#7d1022"],
+    "edgeText": "KODAK HIGH-SPEED INFRARED"
+  },
+  "provenance": {
+    "datasheets": ["kodak-high-speed-infrared"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.33 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00338
+  }
+}

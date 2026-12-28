@@ -1,4 +1,5 @@
 import type { Points, Vec4 } from './common.ts'
+import type { FilmFormat } from './recipe.ts'
 
 /**
  * A film described by how it is built (`film/1`). Everything the user sees (contrast, speed, grain, halation, colour)
@@ -143,6 +144,10 @@ export interface Packaging {
   colors: string[]
   /** Printed along the film edge, e.g. "KODAK 5063 TX". */
   edgeText?: string
+  /** DX number of a 135 film, "part 1-part 2" as in "95-13": printed along the edge as a barcode. */
+  dx?: string
+  /** The one size an instant film is sold in: its picture is not enlarged. */
+  format?: FilmFormat
 }
 
 export interface Provenance {

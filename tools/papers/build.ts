@@ -32,7 +32,12 @@ const OVERRIDES: Record<string, Partial<Pick<PaperStock, 'kind' | 'process' | 's
   'kodak-ektachrome-radiance-iii-paper': { process: 'R-3' },
   'kodak-5381': { warning: 'The source of the converted data calls it unreliable.' },
 }
-const FLARE = { glossy: 0.003, luster: 0.006, matte: 0.03, film: 0.001 }
+/**
+ * Stray light on top of the published densities (PaperStock.flare). Glossy paper: none, the status A curves are read at
+ * 45°/0° with the surface in place. Luster and matte scatter more than the glossy sheet measured (estimates, unused so far).
+ * Film: veiling light of projector and cinema, contrast about 1000:1 (estimate).
+ */
+const FLARE = { glossy: 0, luster: 0.003, matte: 0.027, film: 0.001 }
 /** Base density of glossy fibre paper for sheets that publish densities without it (reflectance 0.89). */
 const PAPER_BASE = 0.05
 const FILM_BASE = 0.04

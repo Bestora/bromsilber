@@ -14,6 +14,12 @@ export interface ScannerDefinition extends Scanner {
    * Rows sum to 1, so greys stay grey. Fitted once over several films (scan/optimise.run.ts). Without it: identity.
    */
   matrix?: Mat3
+  /**
+   * A lab machine: scan density per log10 exposure of the colour negative it is set up for. It reads every colour negative with
+   * this one slope, so a film's own contrast, toe and shoulder stay in the picture, and it takes black from the unexposed film.
+   * Without it the scanner undoes each film's own curve.
+   */
+  gamma?: number
 }
 
 export const scanners = [minilab, filmScanner, drum, flatbed, cameraScan] as unknown as ScannerDefinition[]

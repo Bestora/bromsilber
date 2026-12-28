@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 6.213,
+          "coveragePerUm2": 5.795,
           "diameterUm": 0.5389,
           "sizeSpread": 0.257,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.167,
-          "densityPerCrystal": 0.2517
+          "densityPerCrystal": 0.2698
         },
         {
           "label": "medium",
-          "coveragePerUm2": 13.89,
+          "coveragePerUm2": 16.01,
           "diameterUm": 0.3477,
           "sizeSpread": 0.297,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.167,
-          "densityPerCrystal": 0.1295
+          "densityPerCrystal": 0.1123
         },
         {
           "label": "slow",
-          "coveragePerUm2": 16.45,
+          "coveragePerUm2": 35.87,
           "diameterUm": 0.2243,
           "sizeSpread": 0.257,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.167,
-          "densityPerCrystal": 0.102
+          "densityPerCrystal": 0.04675
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD SFX 200"
+    "edgeText": "ILFORD SFX 200",
+    "dx": "108-7"
   },
   "provenance": {
     "datasheets": ["ilford-sfx-200"],
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.00538
+    "fitError": 0.00544
   }
 }

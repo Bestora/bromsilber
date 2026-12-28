@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-technical-pan",
+  "name": "Kodak Technical Pan",
+  "maker": "Kodak",
+  "description": "An extremely fine-grained and sharp black-and-white film with extended red sensitivity: smooth, almost grainless tones, darker blue skies and pale skin. Used for scientific work, copying and very large prints.",
+  "kind": "bw-negative",
+  "iso": 25,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 102,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.147],[390,0.147],[400,0.147],[410,0.147],[420,0.147],[430,0.147],[440,0.147],[450,0.147],[460,0.147],[470,0.147],[480,0.147],[490,0.147],[500,0.147],[510,0.147],[520,0.147],[530,0.147],[540,0.147],[550,0.147],[560,0.147],[570,0.147],[580,0.147],[590,0.147],[600,0.147],[610,0.147],[620,0.147],[630,0.147],[640,0.147],[650,0.147],[660,0.147],[670,0.147],[680,0.147],[690,0.147],[700,0.147],[710,0.147],[720,0.147],[730,0.147]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[310.2,1.181],[324.2,1.2],[335.3,1.2],[346.5,1.2],[354,1.188],[360.3,1.167],[373.5,1.101],[386.7,1.034],[398,0.99],[406,0.968],[414.1,0.945],[421.6,0.91],[435.5,0.825],[445.5,0.745],[455.4,0.66],[465.4,0.585],[475.5,0.53],[486.8,0.503],[497.5,0.5],[508.1,0.502],[519.4,0.527],[530.6,0.557],[538.1,0.566],[549.4,0.56],[560.7,0.551],[569.4,0.551],[578.1,0.559],[585.7,0.579],[593.2,0.61],[600.7,0.642],[610.2,0.696],[619.6,0.751],[627,0.785],[634.5,0.815],[645.8,0.844],[650.8,0.844],[655.8,0.832],[659.6,0.813],[669.7,0.734],[680.2,0.713],[683.3,0.69],[685.1,0.663],[689,0.551],[691.4,0.448],[697.1,0.119],[700.5,-0.124]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 52.86,
+          "diameterUm": 0.2259,
+          "sizeSpread": 0.211,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1879,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.32,
+          "densityPerCrystal": 0.03655
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 90.71,
+          "diameterUm": 0.1458,
+          "sizeSpread": 0.292,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.03541,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 5.26,
+          "densityPerCrystal": 0.01521
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 140.8,
+          "diameterUm": 0.09404,
+          "sizeSpread": 0.294,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01697,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 21.1,
+          "densityPerCrystal": 0.006332
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 0.0809,
+        "wideUm": 1.99,
+        "wideWeight": 0.879
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "technidol",
+    "minutes": 9,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0398,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8b02c","#2c3f55"],
+    "edgeText": "KODAK TECHNICAL PAN"
+  },
+  "provenance": {
+    "datasheets": ["kodak-technical-pan"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0065
+  }
+}

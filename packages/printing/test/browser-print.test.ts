@@ -101,6 +101,11 @@ describe('printPage', () => {
     expect(frames[0]!.css).toContain('left: 2.5mm; top: 3.7mm; width: 95mm; height: 140.6mm')
   })
 
+  it('puts the picture printTopMm below the top edge', async () => {
+    await printPage(jpeg, { widthMm: 210, heightMm: 297, printWidthMm: 204, printHeightMm: 274, printTopMm: 3 })
+    expect(frames[0]!.css).toContain('left: 3mm; top: 3mm; width: 204mm; height: 274mm')
+  })
+
   it('turns the page for a landscape picture', async () => {
     browser.width = 1748
     browser.height = 1181

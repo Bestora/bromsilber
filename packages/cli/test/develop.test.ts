@@ -48,6 +48,13 @@ describe('develop', () => {
     expect(readFileSync(again.out).equals(readFileSync(picture))).toBe(true)
   })
 
+  it('keeps the grain statistical with --fast when the picture is developed at its own size', async () => {
+    const result = await run('develop', photo, ...small(), '--fast', '--type', 'png', '--out', join(directory, 'fast'))
+    expect(result.code).toBe(0)
+    expect(result.err).toContain('48×32 in')
+    expect(result.err).toContain('grain statistical')
+  })
+
   it('meters, and counts --ev from there', async () => {
     const out = join(directory, 'ev')
     const ev = async (...more: string[]) => {

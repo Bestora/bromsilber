@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { cctToXy, xyToCct, xyToXyz, xyzToXy } from '../src/color/cat.ts'
-import { exposeMatrix, sourceColorFromMatrices, sourceColorFromSpace, type CameraProfile } from '../src/color/camera.ts'
-import { apply3, inv3 } from '../src/math/linalg.ts'
+import { exposeMatrix, sourceColorFromMatrices, sourceColorFromSpace, standInForSrgbMatrices, type CameraProfile } from '../src/color/camera.ts'
+import { adaptationMatrix, BRADFORD } from '../src/color/cat.ts'
+import { D65_XY, SPACES } from '../src/color/spaces.ts'
+import { apply3, diag3, inv3, mul3 } from '../src/math/linalg.ts'
 import { balanceIlluminant } from '../src/spectral/tables.ts'
 import { chromaticity } from '../src/spectral/upsample.ts'
 import { maxDiff } from '../src/testing/index.ts'
@@ -157,5 +159,48 @@ describe('expose matrix', () => {
     expect(magenta.cct / neutral.cct).toBeCloseTo(1, 4)
     // Both are ignored when the film keeps the colour of the light.
     expect(exposeMatrix(source, settings('film', { warmth: 40, tint: 30 }), 5500)).toEqual(exposeMatrix(source, settings('film'), 5500))
+  })
+})
+
+describe('matrices that only hold sRGB (Google HDR+, Pixel 6 Pro and 7 Pro)', () => {
+  const A: Xy = [0.44757, 0.40745]
+  // A sensor's response to illuminant A and to D65, and XYZ → linear sRGB as the placeholder has it for each.
+  const whites: Vec3[] = [[0.52, 0.87, 0.39], [0.37, 1.02, 0.76]]
+  const srgb = [A, D65_XY].map(xy => mul3(inv3(SPACES.srgb.toXyz), adaptationMatrix(xy, D65_XY, BRADFORD)))
+  const [cm1, cm2] = srgb.map((m, i) => mul3(diag3(whites[i]), m))
+  const file: CameraProfile = { colorMatrix1: cm1, illuminant1: 17, colorMatrix2: cm2, illuminant2: 21, asShotNeutral: [0.45, 1, 0.68] }
+
+  it.each([
+    ['the matrix holds the response and the calibration repeats it', file],
+    ['the calibration holds the response', { ...file, colorMatrix1: srgb[0], colorMatrix2: srgb[1] }],
+  ])('keeps the measured white response where %s', (_, profile) => {
+    const out = standInForSrgbMatrices({ ...profile, calibration1: diag3(whites[0]), calibration2: diag3(whites[1]) })!
+    const response = (calibration: ArrayLike<number>, matrix: ArrayLike<number>, xy: Xy) => apply3(mul3(Array.from(calibration) as Mat3, Array.from(matrix) as Mat3), xyToXyz(xy))
+    expect(maxDiff(response(out.calibration1!, out.colorMatrix1, A), whites[0])).toBeLessThan(5e-3)
+    expect(maxDiff(response(out.calibration2!, out.colorMatrix2!, D65_XY), whites[1])).toBeLessThan(5e-3)
+    const color = sourceColorFromMatrices(out)
+    expect(maxDiff(color.neutral, file.asShotNeutral!)).toBeLessThan(1e-9)
+    expect(seen(color.toXyz, color.neutral).Y).toBeCloseTo(1, 9)
+  })
+
+  it('takes the response of the stand-in where the file has none', () => {
+    const out = standInForSrgbMatrices({ ...file, colorMatrix1: srgb[0], colorMatrix2: srgb[1] })!
+    expect(maxDiff(Array.from(out.calibration1!), diag3([1, 1, 1]))).toBe(0)
+    expect(maxDiff(Array.from(out.calibration2!), diag3([1, 1, 1]))).toBe(0)
+  })
+
+  it('separates the colours: a red of the sensor comes out redder than through the placeholder', () => {
+    const red: Vec3 = [0.45, 0.4, 0.3]
+    const chromaOf = (profile: CameraProfile) => {
+      const color = sourceColorFromMatrices(profile)
+      const rgb = apply3(mul3(inv3(SPACES.srgb.toXyz), adaptationMatrix(color.whiteXy, D65_XY, BRADFORD)), apply3(color.toXyz, red))
+      return (Math.max(...rgb) - Math.min(...rgb)) / Math.max(...rgb)
+    }
+    expect(chromaOf(standInForSrgbMatrices(file)!)).toBeGreaterThan(chromaOf(file) * 1.2)
+  })
+
+  it('leaves measured matrices alone, and profiles with a single matrix', () => {
+    expect(standInForSrgbMatrices({ ...R5, asShotNeutral: DAYLIGHT })).toBeUndefined()
+    expect(standInForSrgbMatrices({ ...file, colorMatrix2: undefined })).toBeUndefined()
   })
 })

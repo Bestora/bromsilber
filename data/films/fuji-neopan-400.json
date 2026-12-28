@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "fuji-neopan-400",
+  "name": "Fujifilm Neopan 400 Presto",
+  "maker": "Fujifilm",
+  "description": "Classic ISO 400 black-and-white reportage film with smooth, long gradation, moderately fine grain and good sharpness; it pushes to EI 800-3200. Used for street, portrait, stage and night sports.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 122,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.213],[390,0.213],[400,0.213],[410,0.213],[420,0.213],[430,0.213],[440,0.213],[450,0.213],[460,0.213],[470,0.213],[480,0.213],[490,0.213],[500,0.213],[510,0.213],[520,0.213],[530,0.213],[540,0.213],[550,0.213],[560,0.213],[570,0.213],[580,0.213],[590,0.213],[600,0.213],[610,0.213],[620,0.213],[630,0.213],[640,0.213],[650,0.213],[660,0.213],[670,0.213],[680,0.213],[690,0.213],[700,0.213],[710,0.213],[720,0.213],[730,0.213]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0],[391.2,0],[400,-0.13],[410,-0.15],[420,-0.178],[430,-0.158],[440,-0.237],[448.8,-0.284],[457.5,-0.32],[469,-0.401],[480.1,-0.498],[489.5,-0.545],[498.7,-0.596],[510.6,-0.564],[522.2,-0.518],[531.6,-0.523],[541,-0.523],[550,-0.505],[559.7,-0.465],[569.4,-0.427],[579.1,-0.405],[588.6,-0.372],[602.2,-0.449],[615.5,-0.521],[620.3,-0.526],[630,-0.496],[635.7,-0.507],[640.6,-0.551],[644.1,-0.65],[645.7,-0.732],[647,-0.831],[648.2,-0.947],[648.9,-1.064]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 2.935,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.306,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3283,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.424,
+          "densityPerCrystal": 0.2767
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 7.291,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.321,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.06007,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.7,
+          "densityPerCrystal": 0.1152
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 14.27,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.27,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 6.79,
+          "densityPerCrystal": 0.04794
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 2,
+    "celsius": 20,
+    "completion": [1.4,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 0,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.04
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0317,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e9e6de","#1f7a5c"],
+    "edgeText": "FUJI 400PR"
+  },
+  "provenance": {
+    "datasheets": ["fuji-neopan-400"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.13 log H so that the curves give the box speed. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00511
+  }
+}

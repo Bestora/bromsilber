@@ -22,14 +22,14 @@ import { filter } from '../../packages/engine/src/spectral/library.ts'
 import { validateFilm } from '../../packages/engine/src/film/validate.ts'
 import type { Points } from '../../packages/engine/src/types/common.ts'
 import type { FilmStock } from '../../packages/engine/src/types/film.ts'
-import { DESCRIPTIONS, DYE_FAMILY, RMS_ESTIMATES, SENSITIVITY_FAMILY, TAKING_FILTERS, packagingFor } from './catalogue.ts'
+import { DESCRIPTIONS, DYE_FAMILY, HELD_BACK, RMS_ESTIMATES, SENSITIVITY_FAMILY, TAKING_FILTERS, packagingFor } from './catalogue.ts'
 import { DESIGNS } from './design.ts'
 
 const root = join(import.meta.dirname, '..', '..')
 const sheets = join(root, 'data', 'datasheets')
 const films = join(root, 'data', 'films')
 const out = join(process.env.SP ?? tmpdir(), 'out', 'fit')
-const CAMERA = ['color-negative', 'color-reversal', 'bw-negative']
+const CAMERA = ['color-negative', 'color-reversal', 'bw-negative', 'bw-reversal']
 
 interface Report {
   id: string
@@ -169,7 +169,7 @@ if (first === '--worker') {
   const measured = readdirSync(sheets)
     .filter(f => f.endsWith('.json'))
     .map(f => f.slice(0, -5))
-    .filter(id => CAMERA.includes(sheetOf(id).kind))
+    .filter(id => CAMERA.includes(sheetOf(id).kind) && !(id in HELD_BACK))
   const wanted = process.argv.slice(2)
   const ids = wanted.length ? wanted : [...measured, ...DESIGNS.map(d => d.id)]
   const jobs = Number(process.env.JOBS ?? 4)

@@ -475,7 +475,7 @@
   [730, 0.0793]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "fuji-crystal-archive-super-type-c"

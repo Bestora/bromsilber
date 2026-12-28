@@ -1,0 +1,94 @@
+{
+  "schema": "datasheet/1",
+  "id": "polaroid-664",
+  "name": "Polaroid 664",
+  "manufacturer": "Polaroid",
+  "kind": "bw-reversal",
+  "process": "instant",
+  "iso": 100,
+  "years": [null,2008],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-2.712,1.704],[-2.486,1.7],[-2.383,1.692],[-2.195,1.678],[-2.032,1.656],[-1.894,1.626],[-1.852,1.612],[-1.784,1.581],[-1.71,1.535],[-1.634,1.471],[-1.557,1.391],[-1.48,1.299],[-1.36,1.131],[-1.279,1],[-1.111,0.776],[-1,0.65],[-0.847,0.493],[-0.746,0.405],[-0.652,0.338],[-0.559,0.284],[-0.468,0.25],[-0.356,0.224],[-0.198,0.201],[-0.049,0.183],[0.122,0.171],[0.27,0.167]]
+  },
+  "curvesNote": "exposure axis relative: the sheet plots \"relative log exposure\", here shifted by +0.28 so that the print reaches a reflection density of 0.75 (18 % grey, the density the sheet states its spectral sensitivity for) at the metered mid grey of the box speed, log10(8.125 / ISO) lux s. Density is the reflection density of the print including its paper. Curve for normal processing at 21 C (70 F).",
+  "spectralSensitivity": {
+    "pan": [[350,0.858],[358.5,1.086],[364.6,1.181],[372.4,1.232],[377.6,1.217],[385.2,1.131],[387.8,1.078],[402.8,0.609],[407.3,0.514],[410.4,0.499],[413.4,0.547],[415.6,0.607],[421.7,0.666],[425.8,0.671],[432.5,0.626],[446.2,0.409],[461.3,0.251],[464.8,0.072],[467.4,-0.006],[468.5,-0.055],[470.5,-0.115],[474.9,-0.191],[484.9,-0.162],[500,-0.043],[513.1,0.09],[525.3,0.217],[540,0.409],[547.2,0.455],[553.7,0.433],[559.4,0.338],[566.2,0.424],[572.4,0.429],[581.1,0.289],[588.3,0.209],[605.7,0.248],[613.5,0.319],[631.6,0.683],[635.1,0.783],[638.1,0.816],[639.7,0.798],[649.5,0.564],[650,0.471],[650.5,0.362],[651.5,0.212],[653.5,0.067],[657.9,-0.17]]
+  },
+  "mtf": {
+    "visual": [[0.5,99.4],[0.587,98.7],[0.666,98],[0.752,97.3],[0.846,96.6],[0.959,95.8],[1.138,94.2],[1.338,92.3],[1.557,89.4],[1.684,87.2],[1.982,82.4],[2.154,79.3],[2.556,72.4],[2.789,68.3],[3.326,59.4],[4,50]]
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.01,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 0.1,
+      "stops": 0.32,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 1.04,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 2.15,
+      "filter": null
+    }
+  ],
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": null,
+    "note": "not published"
+  },
+  "physical": {
+    "baseMaterial": null,
+    "baseThicknessUm": null,
+    "antihalation": "unknown",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null,
+      "publishedLinesPerMm": 22
+    }
+  },
+  "character": "Medium speed black and white pack film that needs no print coating (Polapan Pro 100): medium contrast, a wide grey scale and a black of about 1.7. Used for proofs, test shots and scientific pictures.",
+  "sources": [
+    {
+      "title": "Polaroid Film Data Sheet 664fds, Polaroid Corporation technical data sheet (1999), copy hosted by 125px.com",
+      "url": "https://125px.com/docs/film/polaroid/664fds.pdf",
+      "usedFor": ["curves","spectralSensitivity","mtf","reciprocity","physical","character","developers"]
+    },
+    {
+      "title": "Wikipedia, Polaroid Corporation (instant film production ended in 2008)",
+      "url": "https://en.wikipedia.org/wiki/Polaroid_Corporation",
+      "usedFor": ["years"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "missing",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "curveFamily": "missing",
+    "physical": "datasheet",
+    "notes": "Curves and spectral sensitivity are the vector paths of the PDF, axes calibrated on its tick marks and grid lines and checked by overlay. The exposure axis is only relative on the sheet (see curvesNote). The hot and cold curves of the sheet were not taken. Spectral sensitivity: reciprocal of the energy in erg/cm2 that gives a neutral density of 0.75. No granularity is published. Resolving power 20 to 25 lines/mm."
+  },
+  "developers": [
+    {
+      "name": "processing fluid sealed in the film",
+      "dilution": null,
+      "celsius": 21,
+      "minutes": 0.75,
+      "iso": 100
+    }
+  ]
+}

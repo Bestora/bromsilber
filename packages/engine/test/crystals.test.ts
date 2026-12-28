@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CompiledFilm, CompileOptions, Region } from '../src/contracts.ts'
 import { compileFilm } from '../src/film/compile.ts'
 import { laneMoments } from '../src/film/neutral.ts'
+import { film as stockFilm } from '../src/film/library.ts'
 import { maxDiff, meanAndVariance, testGpu } from '../src/testing/index.ts'
 import { SAMPLE_FILMS, sampleBlackAndWhite, sampleNegative, sampleReversal } from '../src/testing/sample-films.ts'
 import type { FilmStock } from '../src/types/film.ts'
@@ -261,6 +262,21 @@ describe('statistics', () => {
   })
 })
 
+describe('pixels that hold billions of grains', () => {
+  // Large formats in a small picture: one pixel is most of a square millimetre, and in the highlights the number of
+  // equal grains that would give the noise passes what a u32 can count.
+  it('keep their density in the highlights instead of turning thin', async () => {
+    const film = compile(stockFilm('kodak-ektar-100'))
+    const quiet = await uniform(film, 800, 8, 2.5, 1, 'mean')
+    const noisy = await uniform(film, 800, 8, 2.5, 1, 'statistical')
+    expect(Math.max(...quiet)).toBeGreaterThan(0.5)
+    expect(maxDiff(noisy, quiet)).toBeLessThan(0.005)
+    const H = [0, 1, 2, 3].map(() => film.midExposure * 10 ** 2.5)
+    const reference = statisticalPixel(film, region(800), 1, 0, 0, H, [1, 1, 1, 1])
+    expect(maxDiff(reference, statisticalPixel(film, region(800), 1, 0, 0, H, [1, 1, 1, 1], false))).toBeLessThan(0.005)
+  })
+})
+
 describe('coupler and partial development', () => {
   /** Mean dye (with the fog) and variance × pixel area of the green lane, every crystal simulated, on `size`² pixels. */
   async function measure(film: CompiledFilm, um: number, size: number, logE: number, g = 0.9) {
@@ -328,6 +344,29 @@ describe('tiles', () => {
         expect(maxDiff(a.subarray(start, start + 27 * 4), b.subarray(j * 32 * 4, j * 32 * 4 + 27 * 4))).toBe(0)
       }
     }
+  })
+
+  it('splits a picture with very many crystals per pixel into several submits, with the same grain', async () => {
+    const film = compile(sampleNegative)
+    const gpu = await testGpu()
+    const stage = new CrystalStage(gpu)
+    const exposure = gpu.upload(fill(24, 24, () => film.midExposure), 24, 24), developed = gpu.upload(fill(24, 24, () => 0.9), 24, 24)
+    const develop = async (split: boolean) => {
+      let submits = 1
+      let enc = gpu.encoder()
+      const next = () => (gpu.submit(enc), submits++, (enc = gpu.encoder()))
+      const out = stage.encode(enc, exposure, developed, region(3), film, { seed: 5, mode: 'explicit', ...(split && { next }) })
+      gpu.submit(enc)
+      const data = await gpu.read(out)
+      gpu.release(out)
+      return { data, submits }
+    }
+    const whole = await develop(false)
+    // Less than one row of one population: every row of every population goes on its own.
+    stage.dispatchBudget = stage.submitBudget = 1
+    const split = await develop(true)
+    expect(split.submits).toBe(24 * populationsOf(film).length)
+    expect(maxDiff(split.data, whole.data)).toBe(0)
   })
 
   it('auto simulates single crystals only while a pixel holds few enough of them', async () => {

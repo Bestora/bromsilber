@@ -3,6 +3,7 @@
   "id": "kodak-vericolor-iii",
   "name": "Kodak Vericolor III",
   "maker": "Kodak",
+  "description": "Professional portrait film rated ISO 160, the predecessor of Portra.",
   "kind": "color-negative",
   "iso": 160,
   "balanceKelvin": 5500,
@@ -217,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK VERICOLOR III"
+    "edgeText": "KODAK VERICOLOR III",
+    "dx": "112-1"
   },
   "provenance": {
     "datasheets": ["kodak-vericolor-iii"],

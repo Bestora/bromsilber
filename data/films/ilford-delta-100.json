@@ -18,12 +18,12 @@
       "id": "pan",
       "label": "Panchromatic",
       "lane": 0,
-      "thicknessUm": 7,
+      "thicknessUm": 8.64,
       "sensitivity": [[355,-0.155],[358,-0.146],[362,-0.13],[367,-0.104],[372,-0.076],[378,-0.043],[385,-0.014],[392,0],[400,-0.002],[410,-0.025],[420,-0.065],[430,-0.116],[440,-0.171],[450,-0.225],[460,-0.279],[470,-0.333],[480,-0.392],[490,-0.457],[500,-0.517],[510,-0.553],[520,-0.563],[530,-0.559],[540,-0.556],[550,-0.559],[560,-0.571],[570,-0.594],[580,-0.631],[590,-0.688],[600,-0.742],[608,-0.764],[616,-0.765],[622,-0.767],[627,-0.794],[630,-0.843],[633,-0.956],[637,-1.108],[641,-1.255],[645,-1.395],[649,-1.525],[653,-1.639]],
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 12.98,
+          "coveragePerUm2": 10.85,
           "diameterUm": 0.784,
           "sizeSpread": 0.218,
           "aspectRatio": 7.13,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 0.401,
-          "densityPerCrystal": 0.09717
+          "densityPerCrystal": 0.1163
         },
         {
           "label": "medium",
-          "coveragePerUm2": 29.02,
+          "coveragePerUm2": 33.82,
           "diameterUm": 0.5058,
           "sizeSpread": 0.233,
           "aspectRatio": 4.6,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 1.6,
-          "densityPerCrystal": 0.0564
+          "densityPerCrystal": 0.0484
         },
         {
           "label": "slow",
-          "coveragePerUm2": 34.37,
+          "coveragePerUm2": 111.7,
           "diameterUm": 0.3263,
           "sizeSpread": 0.216,
           "aspectRatio": 2.97,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 4,
           "stateLifetimeS": 6.41,
-          "densityPerCrystal": 0.06546
+          "densityPerCrystal": 0.02015
         }
       ],
       "image": {
@@ -98,13 +98,14 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD DELTA 100 PROFESSIONAL"
+    "edgeText": "ILFORD DELTA 100 PROFESSIONAL",
+    "dx": "109-15"
   },
   "provenance": {
     "datasheets": ["ilford-delta-100"],
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "medium",
-    "fitError": 0.0041
+    "fitError": 0.00412
   }
 }

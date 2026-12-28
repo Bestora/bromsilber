@@ -7,7 +7,7 @@
  *  2. crystals    size and number of three log-normal populations per lane, from the film's class and speed
  *  3. curves      sensitivity, size spread and dye per crystal of every population, so that compileFilm + developEven give q(log H)
  *  4. interimage  strength of the inhibitor: gamma ratio (negative), interimage shift (reversal)
- *  5. grain       coupler ratio of each lane (colour), size spread and crystal number (black and white)
+ *  5. grain       coupler ratio of each lane (colour), crystal numbers with silver per crystal ∝ area (black and white)
  *  6. kinetics    rate, induction and threshold gain, where a sheet publishes other development times
  *  7. the rest    reciprocity, inhibitor diffusion and scatter (MTF), layers, base, halation
  */
@@ -123,17 +123,28 @@ const BLACK_AND_WHITE: FilmClass = {
   efficiency: 0.15, interimage: 0.3, couplerShape: [1, 1, 1], habit: 'irregular', rms: 12,
 }
 
-const VIVID = /ektar|velvia|vivid/
-const PORTRAIT = /portra|pro-160|pro-400|vericolor|astia|verita/
+const VIVID = /ektar|velvia|vivid|e100vs|agfa-ultra/
+/** Kodak's Portra VC ("vivid color") is left out: its sheets print the sensitivities of the NC, so the interimage effect has to make the difference. */
+const PORTRAIT = /portra(?!-\d+vc)|pro-160|pro-400|vericolor|astia|verita/
+/** More than this and the published curves of Velvia 50 and E100VS cannot be met: their RMS error grows from 0.016 to 0.026 at 0.25. */
+const VIVID_SLIDE = 0.18
 const TABULAR_BW = /t-max|delta|acros|xp2/
-const INSTANT = /instax|fp-100/
+const INSTANT = /instax|fp-100|polaroid/
+/**
+ * Black-and-white instant print (diffusion transfer): the silver halide that the negative leaves undeveloped makes the positive.
+ * As in any reversal film the development runs far, so the densest black is what was left unexposed.
+ */
+const DIFFUSION_TRANSFER: FilmClass = {
+  ...BLACK_AND_WHITE, completion: 2.5, exposureGain: 2, fog: 0.008, sigma: [0.15, 0.25, 0.45], efficiencySpread: 0,
+}
 
 export function filmClass(sheet: Pick<Datasheet, 'id' | 'kind' | 'process'>): FilmClass {
   const { id, kind, process } = sheet
   if (kind === 'color-reversal') {
-    const interimage = INSTANT.test(id) ? 0.08 : VIVID.test(id) ? 0.25 : PORTRAIT.test(id) ? 0.07 : 0.15
+    const interimage = INSTANT.test(id) ? 0.08 : VIVID.test(id) ? VIVID_SLIDE : PORTRAIT.test(id) ? 0.07 : /aerochrome/.test(id) ? 0.05 : 0.15
     return { ...REVERSAL, interimage, efficiency: INSTANT.test(id) ? 0.12 : REVERSAL.efficiency }
   }
+  if (kind === 'bw-reversal') return DIFFUSION_TRANSFER
   if (kind === 'bw-negative') {
     const cls: FilmClass = TABULAR_BW.test(id) ? { ...BLACK_AND_WHITE, habit: 'tabular', efficiency: 0.2, threshold: 4, sigma: [0.15, 0.25, 0.5] } : BLACK_AND_WHITE
     // Chromogenic black and white runs in the colour negative process and forms dye in coupler-limited layers.
@@ -218,6 +229,9 @@ function publishedRange(sheet: Datasheet): [number, number] {
  * than a third of a stop off, the axis is moved so that it agrees: metering uses the box speed. Returns the shift in log H.
  */
 export function axisShift(sheet: Datasheet): number {
+  // The slide standard does not give the speed of an instant print. Polaroid plots relative exposures, which its datasheets
+  // here place by the print density of mid grey instead.
+  if (sheet.id.startsWith('polaroid-') && sheet.kind.endsWith('reversal')) return 0
   const [min, max] = publishedRange(sheet)
   const logH = Array.from({ length: 400 }, (_, i) => min + ((max - min) * i) / 399)
   const density = channelsOf(sheet).map(c => logH.map(monotoneCubic(sheet.curves[c]!)))
@@ -296,7 +310,7 @@ function fitDyes(family: [Points, Points, Points], midscale: Points, dmin: Point
 /** Dye or silver curves of the lanes. */
 function imageSpectra(sheet: Datasheet, options: FitOptions): Points[] {
   const d = sheet.dyeDensity ?? {}
-  if (sheet.kind === 'bw-negative') {
+  if (sheet.kind.startsWith('bw')) {
     // Chromogenic black and white forms a brownish neutral dye; silver is nearly flat and slightly stronger in the blue.
     return [sheet.process === 'C-41' ? normalised([[380, 0.8], [450, 1], [550, 0.95], [650, 0.85], [730, 0.72]]) : normalised([[380, 1], [550, 0.96], [730, 0.92]])]
   }
@@ -406,6 +420,9 @@ const INHIBITOR_LIFETIME = 0.6
 /** Lifetime in seconds as long as nothing is known about reciprocity: no speed loss at exposures of a second. */
 const LIFETIME_UNKNOWN = 60
 const EFFICIENCY_RANGE: [number, number] = [0.01, 0.5]
+/** Efficiency from which a population counts as held back by the size of its crystals, and the step in diameter that helps. */
+const STARVED = 0.42
+const ENLARGE = 1.2
 /** Sensitisation of the medium and slow population relative to the fast one (docs/research/crystals.md). */
 const EFFICIENCY_SHARE = [1, 0.35, 0.12]
 /** A layer with every crystal developed should not form more density than this. */
@@ -414,6 +431,22 @@ const neutral = (lanes: number, H: number): Vec4 => [0, 1, 2, 3].map(c => (c < l
 
 const response = (m: Model, p: Population, H: number) =>
   populationResponse({ coverage: p.amplitude, medianUm: 1, spread: p.sigma, efficiencySpread: m.cls.efficiencySpread, scale: p.speed, threshold: m.cls.threshold, ratio: m.shutterS / p.lifetime, density: 1 }, H).mean
+
+/**
+ * `response` on the LOG_H axis, remembered: a step of the least squares changes one population at a time, and this is by far the
+ * most expensive part of a trial.
+ */
+const RESPONSES = new Map<string, Float64Array>()
+function responseAt(m: Model, p: Population, k: number): number {
+  const key = `${p.amplitude} ${p.speed} ${p.sigma} ${p.lifetime} ${m.cls.threshold} ${m.cls.efficiencySpread} ${m.shutterS}`
+  let table = RESPONSES.get(key)
+  if (!table) {
+    if (RESPONSES.size > 20000) RESPONSES.clear()
+    RESPONSES.set(key, (table = new Float64Array(LOG_H.count).fill(NaN)))
+  }
+  if (Number.isNaN(table[k])) table[k] = response(m, p, 10 ** logHAt(k))
+  return table[k]
+}
 
 const developable = (m: Model, pops: Population[], H: number): number => pops.reduce((s, p) => s + response(m, p, H), 0)
 const potential = (p: Population): number => p.amplitude * Math.exp(2 * p.sigma * p.sigma)
@@ -491,9 +524,8 @@ function simulation(m: Model): (exposure: Vec4) => { developed: Vec4; amount: Ve
       for (const k of [i, i + 1]) {
         if (done[k * LANES + c]) continue
         done[k * LANES + c] = 1
-        const H = 10 ** logHAt(k)
         m.lanes[c].pops.forEach((p, s) => {
-          const value = response(m, p, H)
+          const value = responseAt(m, p, k)
           populationLatent[k * columns + c * POPULATIONS_PER_LANE + s] = value
           latent[k * LANES + c] += value
         })
@@ -790,6 +822,11 @@ function grainMisfit(film: CompiledFilm, sheet: Datasheet, channel: number, poin
 
 /** How far the number of crystals may leave the research value of the class to meet a granularity. */
 const CRYSTAL_RANGE: [number, number] = [0.4, 6]
+/**
+ * A measured RMS value or curve outranks the class value: the number of crystals follows it this far. Fast films with very fine grain need it
+ * (Fuji Eterna 500 Vivid about 12 times the research value, T-Max 400 8 times). More crystals carry the same curve.
+ */
+const MEASURED_RANGE: [number, number] = [0.1, 16]
 const MAX_COUPLER_RATIO = 6
 const RATIOS = [0, 0.8, 1.5, 2.2, 3, 3.8, 4.6, 5.5]
 
@@ -850,14 +887,16 @@ function chooseRatios(m: Model, samples: Sample[], sheet: Datasheet, target: Gra
   const trial = (base: number) => {
     const t = copy(m)
     t.lanes.forEach((_, c) => setRatio(t, c, Math.min(MAX_COUPLER_RATIO, base * m.cls.couplerShape[c])))
-    t.lanes.forEach((_, c) => refitLane(t, samples, c))
-    return { t, base, grain: granularityOf(build(t)) }
+    const error = Math.max(...t.lanes.map((_, c) => refitLane(t, samples, c)))
+    return { t, base, error, grain: granularityOf(build(t)) }
   }
   let previous = trial(0.6)
   let chosen = previous
   for (const base of [1.4, 2.2, 3, 3.8, 4.6, 5.5]) {
     if (previous.grain <= target.rms) break
     const next = trial(base)
+    // Finer grain at the price of the characteristic curve is no use; the number of crystals has to do the rest.
+    if (next.error > previous.error + 0.02) break
     chosen = next
     if (next.grain <= target.rms) {
       const t = Math.log(previous.grain / target.rms) / Math.log(previous.grain / next.grain)
@@ -882,6 +921,24 @@ function matchCrystals(m: Model, sheet: Datasheet, target: GrainTarget, build: (
   if (target.curves && target.curveLevel) return
   const factor = (granularityOf(build(m)) / target.rms) ** 2
   m.lanes.forEach((lane, c) => limited(lane, c, factor))
+}
+
+/**
+ * Silver: what a developed crystal covers goes with its area (w ∝ δ², as within a population). The curve fixes crystals × w of
+ * every population, so their numbers are known but for one common factor, and the published granularity fixes that one.
+ * Without this law the fit can give small crystals more silver than large ones.
+ */
+function sizeSilver(m: Model, rms: number, build: (m: Model) => CompiledFilm): void {
+  const lane = m.lanes[0]
+  const area = lane.slots.map(s => (s.diameterUm / lane.slots[0].diameterUm) ** 2)
+  /** `fast` is w of the fast population, density·µm². */
+  const set = (fast: number): void => {
+    lane.slots = lane.slots.map((s, k) => ({ ...s, coveragePerUm2: lane.pops[k].amplitude / (fast * area[k]) }))
+  }
+  const first = lane.pops[0].amplitude / lane.slots[0].coveragePerUm2
+  set(first)
+  // The mean stays as it is, and σ_D goes with √w.
+  set(first * (rms / granularityOf(build(m))) ** 2)
 }
 
 /* ------------------------------------------------------------------ development times */
@@ -1084,9 +1141,9 @@ const roundScatter = (s: Scatter, depth = 1): Scatter => ({ coreUm: round(s.core
 /** Published MTF of a lane as [cycles/mm, percent] and how much the layer's depth scales it if it is not the lane's own. */
 function mtfCurve(sheet: Datasheet, lane: number): { curve?: Points; depth: number } {
   const own = sheet.mtf?.[COLOURS[lane]]
-  if (sheet.kind !== 'bw-negative' && own?.length) return { curve: own, depth: 1 }
+  if (!sheet.kind.startsWith('bw') && own?.length) return { curve: own, depth: 1 }
   const shared = sheet.mtf?.visual ?? sheet.mtf?.green
-  return { curve: shared?.length ? shared : undefined, depth: sheet.kind === 'bw-negative' ? 1 : DEPTH[lane] }
+  return { curve: shared?.length ? shared : undefined, depth: sheet.kind.startsWith('bw') ? 1 : DEPTH[lane] }
 }
 
 /** Modulation transfer of a film as a whole: scatter of the light and adjacency effect of development. */
@@ -1104,7 +1161,7 @@ function fitSharpness(sheet: Datasheet, film: CompiledFilm): { diffusionUm: numb
   const lanes = film.stock.emulsions.length === 1 ? [0] : [0, 1, 2]
   const fallback = DEFAULT_DIFFUSION[sheet.kind]
   const curves = lanes.map(c => mtfCurve(sheet, c))
-  const plain = lanes.map(c => SCATTER[sheet.kind === 'bw-negative' ? 1 : c])
+  const plain = lanes.map(c => SCATTER[sheet.kind.startsWith('bw') ? 1 : c])
   if (!curves.every(({ curve }) => curve && curve.length >= 3)) return { diffusionUm: fallback, scatter: plain.map(s => roundScatter(s)) }
 
   const candidates = DIFFUSION.map(diffusionUm => {
@@ -1145,8 +1202,8 @@ function makeRoom(stock: FilmStock): void {
 
 function halationOf(sheet: Datasheet, stock: Pick<FilmStock, 'base' | 'emulsions'>): Halation {
   // An instant print is exposed in front of an opaque sheet: on its paper base nothing comes back.
-  const stated = INSTANT.test(sheet.id) ? 'none' : sheet.physical?.antihalation
-  const layer = (['undercoat', 'remjet', 'dyed-base', 'none'] as const).find(l => l === stated) ?? (sheet.kind === 'bw-negative' ? 'dyed-base' : 'undercoat')
+  const stated = INSTANT.test(sheet.id) && sheet.kind.endsWith('reversal') ? 'none' : sheet.physical?.antihalation
+  const layer = (['undercoat', 'remjet', 'dyed-base', 'none'] as const).find(l => l === stated) ?? (sheet.kind.startsWith('bw') ? 'dyed-base' : 'undercoat')
   const halation = defaultHalation(stock, layer)
   return { ...halation, gain: halation.gain.map(v => round(v, 3)) as Vec4 }
 }
@@ -1160,6 +1217,9 @@ const DEVELOPERS: Record<string, string> = {
 /** Time, temperature and developer of the published curves. */
 function processNumbers(sheet: Datasheet): { minutes: number; celsius: number; developer?: string; developerName?: string } {
   const colour: Record<string, [number, number]> = { 'C-41': [3.25, 37.8], 'ECN-2': [3, 41.1], 'E-6': [6, 38], 'K-14': [6, 38], instant: [1.5, 25] }
+  // Polaroid sheets state the time the print is left in the camera; it differs from film to film.
+  const inside = sheet.id.startsWith('polaroid-') ? sheet.developers?.[0] : undefined
+  if (inside?.minutes && inside.celsius) return { minutes: inside.minutes, celsius: inside.celsius }
   if (sheet.process !== 'BW') {
     const [minutes, celsius] = colour[sheet.process] ?? colour['C-41']
     return { minutes, celsius }
@@ -1188,7 +1248,7 @@ export function rmsFromPrintGrainIndex(text: string): number | undefined {
 
 function baseOf(sheet: Datasheet, dmin: Points): FilmStock['base'] {
   const stated = (sheet.physical?.baseMaterial ?? '').toLowerCase()
-  const material = INSTANT.test(sheet.id) ? 'paper' : /pet|estar|polyester/.test(stated) ? 'pet' : 'acetate'
+  const material = INSTANT.test(sheet.id) && sheet.kind.endsWith('reversal') ? 'paper' : /pet|estar|polyester/.test(stated) ? 'pet' : 'acetate'
   return {
     material,
     thicknessUm: sheet.physical?.baseThicknessUm ?? (material === 'pet' ? 100 : 127),
@@ -1209,16 +1269,15 @@ export function confidenceOf(sheet: Datasheet): Confidence {
   if (WEAK_SHEETS.test(sheet.id) || unknown('curves') || unknown('spectralSensitivity')) return 'low'
   const exact = (block: string) => quality[block] === 'vector' || quality[block] === 'dataset'
   const grain = sheet.granularity?.rms != null || !!sheet.granularity?.printGrainIndex
-  return exact('curves') && exact('spectralSensitivity') && (sheet.kind === 'bw-negative' || exact('dyeDensity')) && grain ? 'high' : 'medium'
+  return exact('curves') && exact('spectralSensitivity') && (sheet.kind.startsWith('bw') || exact('dyeDensity')) && grain ? 'high' : 'medium'
 }
 
 /* ------------------------------------------------------------------ fit */
 
 export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
-  if (sheet.kind === 'bw-reversal') throw new Error(`${sheet.id}: black and white reversal film cannot be fitted yet`)
   const cls = { ...filmClass(sheet), ...options.filmClass }
-  const colour = sheet.kind !== 'bw-negative'
-  const reversal = sheet.kind === 'color-reversal'
+  const colour = !sheet.kind.startsWith('bw')
+  const reversal = sheet.kind.endsWith('reversal')
   // Black and white grain follows from the crystals; dye images are limited by their coupler.
   const dye = colour || sheet.process === 'C-41'
   const lanes = colour ? 3 : 1
@@ -1312,7 +1371,7 @@ export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
         fog: perLane(m.cls.fog),
         thresholdGain: m.cls.thresholdGain,
         exhaustion: round(m.cls.exhaustion * share, 3),
-        inductionMinutes: round(Math.min(m.cls.induction, (sheet.process === 'BW' ? 0.5 : 0.8) * minutes), 3),
+        inductionMinutes: round(Math.min(m.cls.induction, (dye ? 0.8 : 0.5) * minutes), 3),
         ...(m.cls.exposureGain ? { exposureGain: m.cls.exposureGain } : {}),
       },
       interimage: { inhibition: m.inhibition, diffusionUm: sharpness?.diffusionUm ?? DEFAULT_DIFFUSION[sheet.kind], lifetime: INHIBITOR_LIFETIME },
@@ -1323,10 +1382,27 @@ export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
     return stock
   }
 
+  const misfit = (m: Model, clear: Points): number => measureFit(stockOf(m, clear), sheet).rms
   const solve = (m: Model, rounds: number): Points => {
     fitCrystals(m, samples, rounds)
     fitInterimage(m, samples, midLogH)
-    return polish(m, samples, sheet, dmin, dyes)
+    let clear = polish(m, samples, sheet, dmin, dyes)
+    // A layer at the limit of what its crystals can catch has larger ones in reality. They stay only if the curves gain by it.
+    for (let i = 0; i < 3; i++) {
+      const starved = m.lanes.map(lane => lane.pops.some((p, k) => p.speed / lane.unitSpeed[k] > STARVED))
+      if (!starved.includes(true)) break
+      const trial = copy(m)
+      trial.lanes.filter((_, c) => starved[c]).forEach(lane => {
+        lane.slots = lane.slots.map(slot => ({ ...slot, diameterUm: slot.diameterUm * ENLARGE }))
+        lane.unitSpeed = lane.unitSpeed.map(u => u * ENLARGE ** 2)
+      })
+      fitCrystals(trial, samples, 2)
+      const trialClear = polish(trial, samples, sheet, dmin, dyes)
+      if (misfit(trial, trialClear) > misfit(m, clear)) break
+      m.lanes = trial.lanes
+      clear = trialClear
+    }
+    return clear
   }
 
   // Rate, induction and threshold gain, where the sheet shows more than one development time.
@@ -1348,31 +1424,20 @@ export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
   const build = (m: Model) => compileAsMeasured(stockOf(m, clear), shutterS)
   const curves = grainCurves(sheet, shift)
   const target: GrainTarget = { rms, curves, curveLevel: !reversal }
-  // A published grain curve fixes more than the level, so the number of crystals can stay closer to what is known about them.
-  const range: [number, number] = curves ? [0.6, 1.7] : CRYSTAL_RANGE
+  const measured = sheet.granularity?.rms != null
+  const range: [number, number] = curves || measured ? MEASURED_RANGE : CRYSTAL_RANGE
   if (dye) {
     chooseRatios(model, samples, sheet, target, build)
     clear = solve(model, 3)
   }
-  matchCrystals(model, sheet, target, build, dye ? range : [0.5, 4], recipe)
-  if (!dye) {
-    // Where the number of crystals cannot carry the grain within its range, the spread of their sizes does (V/X ∝ e^{6σ²}).
-    const short = (granularityOf(build(model)) / rms) ** 2
-    if (Math.abs(short - 1) > 0.05) {
-      const sigma = Math.sqrt(Math.max(0.12 ** 2, model.lanes[0].pops[1].sigma ** 2 - Math.log(short) / 6))
-      const bounded = clamp(sigma, 0.12, 0.6)
-      model.cls = { ...model.cls, sigma: [bounded - 0.01, bounded, bounded + 0.01] }
-      model.lanes[0].pops = model.lanes[0].pops.map(p => ({ ...p, sigma: bounded }))
-      clear = solve(model, 4)
-      matchCrystals(model, sheet, target, build, [0.4, 5], recipe)
-    }
-  }
+  const grain = (): void => dye ? matchCrystals(model, sheet, target, build, range, recipe) : sizeSilver(model, rms, build)
+  grain()
 
   // A short lifetime costs speed already at the sensitometric exposure time, so the crystals are corrected once more with it.
   const lifetimes = fitReciprocity(sheet, model, 10 ** midLogH)
   for (const lane of model.lanes) lane.pops = lane.pops.map((p, k) => ({ ...p, lifetime: lifetimes[k] }))
   clear = polish(model, samples, sheet, dmin, dyes)
-  matchCrystals(model, sheet, target, build, dye ? range : [0.4, 5], recipe)
+  grain()
 
   const sharpness = fitSharpness(sheet, compileAsMeasured(stockOf(model, clear), shutterS))
   const stock = stockOf(model, clear, sharpness)
@@ -1386,7 +1451,7 @@ export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
 /** Spectral sensitivity per lane. Curves that start just inside the grid are held flat down to 380 nm. */
 function sensitivities(sheet: Datasheet, options: FitOptions): Points[] {
   const s = sheet.spectralSensitivity ?? {}
-  const curves = sheet.kind === 'bw-negative' ? [s.pan ?? options.sensitivity] : COLOURS.map(c => s[c])
+  const curves = sheet.kind.startsWith('bw') ? [s.pan ?? options.sensitivity] : COLOURS.map(c => s[c])
   return curves.map((curve, lane) => {
     if (!curve?.length) throw new Error(`${sheet.id}: no spectral sensitivity for lane ${lane}`)
     const [first, value] = curve[0]
@@ -1399,10 +1464,11 @@ function notesOf(sheet: Datasheet, shift: number): string {
   const notes: string[] = []
   const d = sheet.dyeDensity ?? {}
   if (d.dmin && !publishedDminFits(sheet)) notes.push('The published D-min spectrum does not agree with the curves and was not used.')
-  if (sheet.kind !== 'bw-negative' && !(d.cyan && d.magenta && d.yellow)) {
+  if (!sheet.kind.startsWith('bw') && d.cyan && sheet.quality?.dyeDensity === 'estimated') notes.push('Dye curves taken from a related product.')
+  if (!sheet.kind.startsWith('bw') && !(d.cyan && d.magenta && d.yellow)) {
     notes.push(d.midscale && publishedDminFits(sheet) ? 'Dye curves of a related product, shifted and widened to match the published midscale neutral.' : 'Dye curves taken from a related product.')
   }
-  if (!sheet.spectralSensitivity?.pan && sheet.kind === 'bw-negative') notes.push('Spectral sensitivity not published; taken from a related product.')
+  if (!sheet.spectralSensitivity?.pan && sheet.kind.startsWith('bw')) notes.push('Spectral sensitivity not published; taken from a related product.')
   if (shift) notes.push(`Exposure axis moved by ${shift.toFixed(2)} log H so that the curves give the box speed.`)
   if (sheet.granularity?.rms == null) notes.push(sheet.granularity?.printGrainIndex ? 'Granularity converted from the print grain index.' : 'Granularity is an estimate.')
   notes.push('Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.')

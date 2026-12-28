@@ -21,8 +21,9 @@ export interface PaperModel {
   dyes: Float64Array[]
   dmin: Float64Array
   /**
-   * Weights for X, Y, Z: XYZ = ∫ weight·(10^−D + flare). Paper is seen under D50 with its white at Y = 1; a print film is
-   * projected, and its clear film is adapted to the D50 white.
+   * Weights for X, Y, Z: XYZ = ∫ weight·(10^−D + flare), relative to the media white: paper seen under D50, print film
+   * projected with xenon light. The eye adapts to the white it sees (the paper's base, the clear film on the screen), so
+   * that white is adapted to the D50 white (CAT16).
    */
   view: [Float64Array, Float64Array, Float64Array]
   /** Visual density of the unexposed, processed material. */
@@ -37,13 +38,11 @@ export function paperModel(paper: PaperStock): PaperModel {
   const cmf = [observer.x, observer.y, observer.z]
   const raw = cmf.map(c => light.map((v, i) => v * c[i]))
   const white = raw.map(w => integrate(w, seen))
-  let view = raw.map(w => w.map(v => v / white[1])) as PaperModel['view']
-  if (film) {
-    const M = adaptationMatrix(xyzToXy(white as Vec3), D50_XY)
-    const adapted = [0, 1, 2].map(k => GRID.map((_, i) => M[k * 3] * view[0][i] + M[k * 3 + 1] * view[1][i] + M[k * 3 + 2] * view[2][i]))
-    // Scaled so that the clear film is exactly the D50 white on this grid.
-    view = adapted.map((w, k) => Float64Array.from(w, v => (v * D50_XYZ[k]) / integrate(w, seen))) as PaperModel['view']
-  }
+  const relative = raw.map(w => w.map(v => v / white[1]))
+  const M = adaptationMatrix(xyzToXy(white as Vec3), D50_XY)
+  const adapted = [0, 1, 2].map(k => GRID.map((_, i) => M[k * 3] * relative[0][i] + M[k * 3 + 1] * relative[1][i] + M[k * 3 + 2] * relative[2][i]))
+  // Scaled so that the unexposed material is exactly the D50 white on this grid.
+  const view = adapted.map((w, k) => Float64Array.from(w, v => (v * D50_XYZ[k]) / integrate(w, seen))) as PaperModel['view']
   const { emulsions } = paper
   return {
     paper,

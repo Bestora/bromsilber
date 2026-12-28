@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 32.13,
+          "coveragePerUm2": 30.76,
           "diameterUm": 0.31,
           "sizeSpread": 0.245,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.344,
-          "densityPerCrystal": 0.04984
+          "densityPerCrystal": 0.05206
         },
         {
           "label": "medium",
-          "coveragePerUm2": 71.82,
+          "coveragePerUm2": 62.76,
           "diameterUm": 0.2,
           "sizeSpread": 0.303,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 1.38,
-          "densityPerCrystal": 0.01894
+          "densityPerCrystal": 0.02167
         },
         {
           "label": "slow",
-          "coveragePerUm2": 85.06,
+          "coveragePerUm2": 241.5,
           "diameterUm": 0.129,
           "sizeSpread": 0.264,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 5.51,
-          "densityPerCrystal": 0.0256
+          "densityPerCrystal": 0.00902
         }
       ],
       "image": {
@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#e8e6e1","#22262c"],
-    "edgeText": "ILFORD PAN F PLUS 50"
+    "edgeText": "ILFORD PAN F PLUS 50",
+    "dx": "109-13"
   },
   "provenance": {
     "datasheets": ["ilford-pan-f-plus"],

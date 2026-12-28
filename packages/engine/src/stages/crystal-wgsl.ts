@@ -29,6 +29,11 @@ export const MAX_GAP = 11.79
 export const SURE_GAPS = 80
 /** Poisson terms beyond the mean that are smaller than this no longer change an f32 sum near 1. */
 export const NEGLIGIBLE_TERM = 6e-8
+/**
+ * From this many grains on a pixel their noise (1/√n, below 0.04 %) is invisible, and the mean is taken as it is. Without the
+ * limit the count of a large, dense pixel (large format in a small picture) would not fit in a u32 and the highlights turn thin.
+ */
+export const MANY_GRAINS = 1e7
 /** Exposure time / state lifetime below which the single atom practically never decays in time to matter (as in film/latent.ts). */
 export const NO_DECAY = 1e-9
 

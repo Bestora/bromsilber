@@ -64,6 +64,8 @@ export function decodeLosslessJpeg(data: Uint8Array, maxSamples = 1 << 28): Loss
       if (predictor < 1 || predictor > 7 || precision < 2 || precision > 16 || pointTransform >= precision) fail('unsupported scan')
       const total = width * height * count
       if (!(total > 0 && total <= maxSamples)) fail('bad size')
+      // Every sample takes at least one bit; a frame header alone must not get memory and time for millions of them.
+      if (total > (data.length - pos) * 8) fail('truncated data')
       const samples = decodeScan(data, pos, { width, height, huffman, predictor, restartInterval, initial: 1 << (precision - pointTransform - 1) })
       if (pointTransform) for (let i = 0; i < samples.length; i++) samples[i] <<= pointTransform
       return { width, height, components: count, precision, samples }

@@ -1,6 +1,6 @@
 // Any picture a photographer hands in → SourceImage. RAW files of all makers go through LibRaw; DNG is read by our own
 // reader, which knows the colour tags, lens shading maps and JPEG XL; finished pictures are only linearised.
-import { sourceColorFromMatrices, sourceColorFromSpace, type CameraProfile } from '@bromsilber/engine/color/camera'
+import { sourceColorFromMatrices, sourceColorFromSpace, standInForSrgbMatrices, type CameraProfile } from '@bromsilber/engine/color/camera'
 import { D65_XY, SPACES } from '@bromsilber/engine/color/spaces'
 import { diag3, mul3 } from '@bromsilber/engine/math/linalg'
 import type { Mat3, Vec3, Vec4 } from '@bromsilber/engine/types/common'
@@ -30,14 +30,27 @@ export interface DecodeOptions {
 
 export type FileInput = Uint8Array | ArrayBuffer | Blob
 
+/** No photo comes near 2 GiB; such a file is a video or a disk image, and reading it would only end the tab. */
+const MOST_BYTES = 2 ** 31
+
 export async function readBytes(file: FileInput): Promise<Uint8Array> {
   if (file instanceof Uint8Array) return file
-  return new Uint8Array(file instanceof ArrayBuffer ? file : await file.arrayBuffer())
+  if (file instanceof ArrayBuffer) return new Uint8Array(file)
+  // Not `memory`: closing other programs or exporting smaller would not help.
+  if (file.size >= MOST_BYTES) throw new DecodeError('unsupported-format', 'the file is larger than 2 GB')
+  try {
+    return new Uint8Array(await file.arrayBuffer())
+  } catch (cause) {
+    // A card that was pulled out, a cloud file that is not there, a file changed after it was chosen.
+    const message = cause instanceof Error ? cause.message : String(cause)
+    throw new DecodeError(cause instanceof RangeError ? 'memory' : 'damaged', `the file could not be read: ${message}`, { cause })
+  }
 }
 
 /** ISO 12232 (saturation based speed): an 18 % card under metered exposure reaches 12.8 % of saturation. */
 const ISO_MID_GREY = 0.128
 const JPEG_XL = 52546
+const CFA = 32803
 
 /**
  * Canon (docs/research/camera-colour.md, sections 5 to 7): `baseline` is the exposure shift Adobe applies, `linearWhite`
@@ -91,6 +104,7 @@ function assumedColor(neutral: Vec3): SourceColor {
 
 const NO_PROFILE = 'There is no colour profile for this camera yet; colours are approximate'
 const BROKEN_PROFILE = 'The colour profile in this file is broken; colours are approximate'
+const PLACEHOLDER_PROFILE = 'The matrices in this file are only those of sRGB, not of its sensor; colours are those of a similar phone sensor and approximate'
 
 /**
  * The colour model rejects matrices and whites that make no sense (all zero, singular). The samples are still good, so
@@ -114,7 +128,7 @@ function usableNeutral(neutral: Vec3 | undefined): Vec3 {
   return neutral.map((v) => v / top) as Vec3
 }
 
-function dngColor({ color }: DngInfo, warnings: string[]): SourceColor {
+function dngColor({ color, photometric }: DngInfo, warnings: string[]): SourceColor {
   if (!color.colorMatrix1) {
     warnings.push(NO_PROFILE)
     return assumedColor(usableNeutral(color.asShotNeutral))
@@ -133,7 +147,10 @@ function dngColor({ color }: DngInfo, warnings: string[]): SourceColor {
     // Without either tag daylight is the only reasonable guess.
     asShotWhiteXy: color.asShotWhiteXy ?? (color.asShotNeutral ? undefined : D65_XY),
   }
-  return colorOrAssumed(profile, warnings)
+  // Only a colour filter array proves that sRGB matrices are not meant: demosaiced samples could be in sRGB.
+  const standIn = photometric === CFA ? standInForSrgbMatrices(profile) : undefined
+  if (standIn) warnings.push(PLACEHOLDER_PROFILE)
+  return colorOrAssumed(standIn ?? profile, warnings)
 }
 
 /** LibRaw's matrix for D65 with the multipliers as shot. */

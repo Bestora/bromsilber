@@ -3,6 +3,7 @@
   "id": "fuji-pro-160s",
   "name": "Fuji Pro 160S",
   "maker": "Fujifilm",
+  "description": "Professional colour negative film rated ISO 160 for portraits: soft rendering, natural skin tones.",
   "kind": "color-negative",
   "iso": 160,
   "balanceKelvin": 5500,
@@ -217,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#1f7a5c","#eef0ea"],
-    "edgeText": "FUJI PRO 160S"
+    "edgeText": "FUJI PRO 160S",
+    "dx": "10-0"
   },
   "provenance": {
     "datasheets": ["fuji-pro-160s"],

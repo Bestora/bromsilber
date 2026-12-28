@@ -31,6 +31,8 @@ export interface Medium {
   /** The area the file covers. Smaller than the sheet for bordered media and sheets with tear-off ends. */
   printWidthMm: number
   printHeightMm: number
+  /** White above the printed area where it differs from the white below; default: centred on the sheet. */
+  printTopMm?: number
   /** Native resolution and the file size in pixels that belongs to it. */
   dpi: number
   pxWidth: number
@@ -41,8 +43,13 @@ export interface Medium {
   surface: Surface
 }
 
-/** The paper and the printed area centred on it (default: the whole sheet). A `Medium` is one; PDF export and browser printing need no more. */
-export type PaperSize = Pick<Medium, 'widthMm' | 'heightMm'> & Partial<Pick<Medium, 'printWidthMm' | 'printHeightMm'>>
+/** The paper and the printed area on it (default: the whole sheet). A `Medium` is one; PDF export and browser printing need no more. */
+export type PaperSize = Pick<Medium, 'widthMm' | 'heightMm'> & Partial<Pick<Medium, 'printWidthMm' | 'printHeightMm' | 'printTopMm'>>
+
+/** Top left corner of the printed area on the sheet, mm: centred, unless the paper feed needs more room at one end. */
+export function printOrigin({ widthMm, heightMm, printWidthMm = widthMm, printHeightMm = heightMm, printTopMm }: PaperSize): { xMm: number; yMm: number } {
+  return { xMm: (widthMm - printWidthMm) / 2, yMm: printTopMm ?? (heightMm - printHeightMm) / 2 }
+}
 
 export interface Printer {
   schema: 'printer/1'

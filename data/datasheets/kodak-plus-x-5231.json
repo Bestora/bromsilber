@@ -1,0 +1,101 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-plus-x-5231",
+  "name": "Kodak Plus-X 5231",
+  "manufacturer": "Kodak",
+  "kind": "bw-negative",
+  "process": "BW",
+  "iso": 80,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-2.8, 0.21], [-2.682, 0.223], [-2.564, 0.24], [-2.449, 0.264], [-2.336, 0.295], [-2.227, 0.334], [-2.123, 0.38], [-2.022, 0.431], [-1.925, 0.486], [-1.83, 0.544], [-1.738, 0.604], [-1.647, 0.666], [-1.556, 0.728], [-1.465, 0.789], [-1.375, 0.851], [-1.286, 0.915], [-1.199, 0.979], [-1.11, 1.043], [-1.021, 1.106], [-0.933, 1.17], [-0.845, 1.235], [-0.757, 1.299], [-0.668, 1.362], [-0.577, 1.423], [-0.485, 1.484], [-0.392, 1.543], [-0.297, 1.6], [-0.199, 1.655], [-0.1, 1.708], [0.0, 1.76]]
+  },
+  "curvesNote": "exposure axis absolute (lux seconds) as printed. Daylight 1/50 s, D-96 at 21 C for 5 min (gamma 0.70).",
+  "curveFamily": [
+    {
+      "label": "4 min",
+      "process": "BW",
+      "minutes": 4,
+      "celsius": 21,
+      "curves": {
+        "visual": [[-2.8, 0.21], [-2.686, 0.212], [-2.572, 0.219], [-2.459, 0.234], [-2.348, 0.258], [-2.24, 0.289], [-2.134, 0.324], [-2.031, 0.363], [-1.932, 0.409], [-1.837, 0.46], [-1.743, 0.511], [-1.649, 0.564], [-1.556, 0.617], [-1.465, 0.672], [-1.374, 0.728], [-1.285, 0.785], [-1.197, 0.843], [-1.111, 0.902], [-1.025, 0.962], [-0.939, 1.022], [-0.852, 1.082], [-0.763, 1.14], [-0.673, 1.195], [-0.581, 1.249], [-0.487, 1.302], [-0.393, 1.353], [-0.298, 1.405], [-0.201, 1.453], [-0.101, 1.497], [0.0, 1.54]]
+      }
+    },
+    {
+      "label": "6 min",
+      "process": "BW",
+      "minutes": 6,
+      "celsius": 21,
+      "curves": {
+        "visual": [[-2.8, 0.21], [-2.68, 0.229], [-2.561, 0.253], [-2.444, 0.282], [-2.331, 0.32], [-2.222, 0.365], [-2.118, 0.416], [-2.019, 0.473], [-1.924, 0.535], [-1.832, 0.599], [-1.741, 0.665], [-1.652, 0.731], [-1.563, 0.798], [-1.473, 0.865], [-1.384, 0.932], [-1.295, 0.998], [-1.206, 1.065], [-1.117, 1.132], [-1.028, 1.199], [-0.939, 1.266], [-0.85, 1.332], [-0.76, 1.399], [-0.671, 1.466], [-0.579, 1.53], [-0.486, 1.593], [-0.391, 1.655], [-0.296, 1.716], [-0.199, 1.776], [-0.1, 1.833], [0.0, 1.89]]
+      }
+    }
+  ],
+  "spectralSensitivity": {
+    "pan": [[400.418, 1.56], [410.411, 1.53], [420.407, 1.5], [430.316, 1.467], [439.879, 1.424], [449.498, 1.383], [458.968, 1.338], [468.276, 1.289], [476.933, 1.229], [485.06, 1.16], [493.596, 1.098], [503.389, 1.063], [506.892, 1.061], [513.738, 1.067], [523.893, 1.09], [533.803, 1.123], [543.434, 1.164], [552.953, 1.208], [562.652, 1.247], [572.052, 1.268], [572.768, 1.268], [580.812, 1.26], [583.109, 1.261], [593.33, 1.281], [603.537, 1.269], [612.539, 1.215], [621.392, 1.158], [631.427, 1.131], [640.934, 1.092], [646.784, 1.002], [650.536, 0.899], [653.341, 0.794], [655.643, 0.687], [657.655, 0.579], [659.466, 0.471], [661.15, 0.362], [662.753, 0.254], [664.288, 0.145], [665.772, 0.036], [667.212, -0.073], [668.604, -0.181], [669.935, -0.29], [671.019, -0.4]]
+  },
+  "dyeDensity": {
+    
+  },
+  "mtf": {
+    "visual": [[2.44, 102.8], [2.96, 103.75], [3.59, 104.54], [4.36, 105.06], [4.7, 105.22], [5.3, 105.2], [6.43, 104.81], [7.81, 103.47], [9.47, 101.12], [11.47, 97.52], [13.84, 92.49], [16.63, 86.32], [19.89, 79.58], [23.7, 72.67], [28.15, 65.91], [33.32, 59.36], [39.3, 53.14], [46.21, 47.31], [54.18, 41.92], [63.37, 37.02], [73.9, 32.55], [86.0, 28.54], [99.96, 24.98]]
+  },
+  "granularity": {
+    "rms": 10,
+    "printGrainIndex": null,
+    "note": "Printed: diffuse rms granularity 10 at net diffuse visual density 1.0, 48 um aperture."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 0.1,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0.5,
+      "filter": null
+    }
+  ],
+  "developers": [
+    {
+      "name": "D-96",
+      "dilution": "stock",
+      "celsius": 21,
+      "minutes": 5,
+      "iso": 80,
+      "contrastIndex": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "antihalation": "dyed-base",
+    "resolvingPower": {
+      "tocLow": 32,
+      "tocHigh": 100
+    }
+  },
+  "character": "The classic black-and-white cinema negative for studio and exteriors: fine grain, a long smooth grey scale and crisp detail, on a grey base.",
+  "sources": [
+    {
+      "title": "Eastman Kodak: EASTMAN PLUS-X Negative Film 5231 / 7231, technical data H-1-5231, February 1999 (mirror copy)",
+      "url": "https://raw.githubusercontent.com/juneleung/juneleung.github.io/HEAD/filmdoc/Kodak/BW/5231-PLUS-X.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "mtf", "granularity", "developers", "physical", "reciprocity"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "datasheet",
+    "notes": "Vector paths of the sheet. Kodak measured the sensitometric curves with Status M blue; they are used as visual density (silver is nearly neutral). Spectral sensitivity: the curve for density 0.3 above gross fog. Base density 0.19."
+  }
+}

@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 11.73,
+          "coveragePerUm2": 11.75,
           "diameterUm": 0.4254,
           "sizeSpread": 0.255,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.157,
-          "densityPerCrystal": 0.1221
+          "densityPerCrystal": 0.1218
         },
         {
           "label": "medium",
-          "coveragePerUm2": 26.22,
+          "coveragePerUm2": 26.2,
           "diameterUm": 0.2745,
           "sizeSpread": 0.28,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.157,
-          "densityPerCrystal": 0.05066
+          "densityPerCrystal": 0.0507
         },
         {
           "label": "slow",
-          "coveragePerUm2": 31.05,
+          "coveragePerUm2": 19.75,
           "diameterUm": 0.1771,
           "sizeSpread": 0.293,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.157,
-          "densityPerCrystal": 0.01342
+          "densityPerCrystal": 0.0211
         }
       ],
       "image": {
@@ -105,6 +105,6 @@
     "origin": "fitted",
     "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "low",
-    "fitError": 0.00372
+    "fitError": 0.0037
   }
 }

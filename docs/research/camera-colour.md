@@ -63,6 +63,24 @@ Both routes give Y = 1 for a neutral at the clipping level.
 
 Highlights: where a channel clipped, colour is unreliable. Simplest safe rule: clip `cam_i / n_i` to 1.
 
+### 3.1 Matrices that are only sRGB (Pixel 6 Pro, 7 Pro)
+
+The specification cannot help where the matrices are not measurements. In the Pixel 6 Pro and 7 Pro samples (HDR+ 1.0.47x), `ColorMatrix1/2` are XYZ to linear sRGB (Bradford-adapted to A and D65) times the sensor's white response, equal to 0.0002 per element (measured). Only that response is real: in the matrix on the 6 Pro, in `CameraCalibration` on the 7 Pro. A colour filter array cannot have the sRGB primaries, so following the tags leaves sensor colours unconverted.
+
+- Detection: a mosaic (CFA) file with matrices for A and D65 whose white-balanced form, at its own illuminant, is within 0.01 of sRGB. Measured matrices (Pixel 8 Pro, S22, S23) are 0.36 to 0.55 off (largest element).
+- Replacement (estimate): `ColorMatrix1/2` and `ForwardMatrix1/2` of the Pixel 8 Pro sample [S9], with the file's white response as a per-unit calibration, `CC = diag(response_file / response_8Pro)` at A and at D65 (identity if the file's response is flat, R = G = B within 10 %: no Bayer sensor is, so there is nothing to keep). The person is told that the colours are approximate.
+- What the response changes: with a `ForwardMatrix` the colours follow from `AsShotNeutral` alone. The response only moves the estimate of the light's colour, which shows where the film keeps it: the 6 Pro landscape reads 4674 K with the file's response and 6384 K with the 8 Pro's. The file's is kept because it is the only measurement of that sensor (the 7 Pro sample, a telephoto module, would read an implausible 3683 K with the 8 Pro's).
+- How sure: on the 24-patch chart (18 coloured patches), a Pixel 8 Pro sensor read with the S22 or S23 matrices differs by 1.3 to 2.0 dE00 (mean, D65 and A). Read with sRGB matrices it keeps 49 to 54 % of the chroma, 8 to 10 dE00 off.
+- Against the embedded JPEG (which carries the phone's own saturation and local tone mapping), median chroma ratio and median hue error, before and after on the same patches:
+
+| File | Chroma, ours / JPEG | Hue error |
+|---|---|---|
+| Pixel 6 Pro | 0.25 to 0.55 | 5.4° to 2.6° |
+| Pixel 7 Pro | 0.35 to 0.70 | 7.5° to 1.3° |
+| Unchanged: Pixel 8 Pro, R5, S23, S22 (S901U) | 0.78, 0.70, 0.84, 0.96 | 1.2° to 4.8° |
+
+No Pixel 6 or 7 file from other software versions was available, and no chart was photographed with these phones.
+
 Not scene data, do not apply: `ProfileToneCurve`, `ProfileLookTable`, `ProfileHueSatMap` (a colour look, optional), `ProfileGainTableMap` (Pixel 8 Pro local tone mapping). This is a design recommendation.
 
 Triple illuminant (DNG 1.6, Pixel 8 Pro): first version may use calibrations 1 and 2 only, as pre-1.6 readers do [S1].
@@ -78,7 +96,7 @@ Triple illuminant (DNG 1.6, Pixel 8 Pro): first version may use calibrations 1 a
 | SM-S901U (listed as "S22 Ultra" in [S9]) | LinearRaw 12 bit | 0 / 4095 | 0.0 | 1.0 | yes | |
 | SM-S901E | LinearRaw 16 bit, **JPEG XL** (compression 52546) | 0 / 65535 | 0.0 | 1.0 | yes | needs a DNG 1.7 decoder |
 
-CC sanity check on the as-shot white: Pixel 7 Pro is plausible with CC (Duv +0.003) and clearly green without it (+0.030). Pixel 6 Pro is the opposite (Duv -0.032 with CC, -0.003 without). One sample each; follow the spec and test with more files.
+CC sanity check on the as-shot white: Pixel 7 Pro is plausible with CC (Duv +0.003) and clearly green without it (+0.030). Pixel 6 Pro is the opposite (Duv -0.032 with CC, -0.003 without). One sample each; follow the spec and test with more files. The matrices of both turned out to be placeholders (section 3.1), which is why the two store the white response in different places; with the stand-in of 3.1 the white is 4674 K, Duv -0.003 (6 Pro) and 6031 K, Duv +0.002 (7 Pro).
 
 ## 5. Canon CR3 levels (R5, R5 Mark II)
 
@@ -187,7 +205,7 @@ Virtual film camera: `H_film = q * L * t_film / N_film^2`. Without EXIF, assume 
 - No Adobe-converted R5 or R5 II DNG was available: CM1 of the R5 II, ForwardMatrix and Adobe's WhiteLevel are unverified.
 - BE 0.52 refers to Adobe's WhiteLevel. If that differs from NormalWhiteLevel, `x_mid` for CR3 shifts by the log ratio (0.14 EV if Adobe used the R5 SpecularWhiteLevel).
 - The mid-grey anchor should be validated: photograph a grey card with the R5 and compare the raw level with section 7.
-- Pixel 6 Pro CameraCalibration behaviour (section 4).
+- Pixel 6 Pro and 7 Pro: no measured matrices of their sensors (section 3.1); a chart shot would replace the estimate.
 - R5 levels at other ISO values and with HTP.
 
 ## Sources

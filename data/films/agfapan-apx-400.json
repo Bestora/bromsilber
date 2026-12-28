@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "agfapan-apx-400",
+  "name": "Agfapan APX 400",
+  "maker": "Agfa",
+  "description": "Agfa's fast black and white film for available light and reportage: visible grain and an even, nearly straight curve with much latitude. These are the data of the 2003 version, the last one from Leverkusen.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 120,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1555],[390,0.1555],[400,0.1555],[410,0.1555],[420,0.1555],[430,0.1555],[440,0.1555],[450,0.1555],[460,0.1555],[470,0.1555],[480,0.1555],[490,0.1555],[500,0.1555],[510,0.1555],[520,0.1555],[530,0.1555],[540,0.1555],[550,0.1555],[560,0.1555],[570,0.1555],[580,0.1555],[590,0.1555],[600,0.1555],[610,0.1555],[620,0.1555],[630,0.1555],[640,0.1555],[650,0.1555],[660,0.1555],[670,0.1555],[680,0.1555],[690,0.1555],[700,0.1555],[710,0.1555],[720,0.1555],[730,0.1555]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 26.9,
+      "sensitivity": [[379.9,1.678],[386.1,1.629],[392.3,1.561],[399,1.472],[420.9,1.164],[429,1.074],[440.4,0.989],[456.2,0.898],[467.1,0.831],[475.2,0.793],[481.4,0.786],[489,0.808],[496.6,0.849],[513.3,0.961],[525.2,1.032],[534.8,1.073],[543.8,1.093],[555.2,1.092],[566.7,1.077],[575.2,1.053],[592.9,0.987],[599.1,0.975],[608.6,0.971],[613.4,0.947],[618.6,0.871],[625.7,0.705],[633.4,0.487],[640.5,0.242],[646.7,-0.012],[659.6,-0.742],[665.3,-0.989]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 9.543,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.401,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3544,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0828,
+          "densityPerCrystal": 0.1586
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 34.65,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.231,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.07495,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0828,
+          "densityPerCrystal": 0.06601
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 105.2,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.168,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0828,
+          "densityPerCrystal": 0.02748
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 1.29,
+        "wideUm": 5.44,
+        "wideWeight": 0.565
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "refinal",
+    "minutes": 5,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00105,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#2a2b2e","#e9e6df","#b7322c"],
+    "edgeText": "AGFAPAN APX 400"
+  },
+  "provenance": {
+    "datasheets": ["agfapan-apx-400"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0354
+  }
+}

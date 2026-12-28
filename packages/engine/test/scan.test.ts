@@ -183,15 +183,35 @@ describe('inversion', () => {
   })
 })
 
+describe('lab machine', () => {
+  const lab = scanner('minilab')
+  const Y = (f: Film, stops: number, device = lab) => render(f, grey(f, stops), {}, device)[1]
+
+  it('keeps the contrast of the film: one slope for every colour negative', () => {
+    // The same film read by a machine set up for a much softer negative and by one set up for a much harder one.
+    const soft = { ...lab, gamma: 0.45 }, hard = { ...lab, gamma: 0.9 }
+    expect(Y(negative, 2, soft)).toBeGreaterThan(Y(negative, 2, hard))
+    expect(Y(negative, -2, soft)).toBeLessThan(Y(negative, -2, hard))
+    for (const device of [soft, hard]) expect(Y(negative, 0, device)).toBeCloseTo(0.18, 2)
+  })
+
+  it('takes black from the unexposed film, in both inversions', () => {
+    for (const inversion of INVERSIONS) expect(render(negative, [0, 0, 0, 0], { inversion })[1]).toBeLessThan(0.004)
+  })
+})
+
 describe('highlights and saturated colours', () => {
   it('gets the highlights of an overexposed negative back when it is rendered darker again', () => {
+    // Exact only where each film's own curve is undone, so without the lab machine's one slope.
+    const device = { ...scanner('minilab'), gamma: undefined }
     for (const f of negatives) {
       // Exact when profiled: the three extra stops of exposure and of darkening cancel.
       for (const stops of [2, 4, 5]) {
-        expect(render(f, grey(f, stops + 3), { brightness: -3 })[1], `${f.film.stock.id} ${stops}`).toBeCloseTo(render(f, grey(f, stops))[1], 2)
+        const darkened = render(f, grey(f, stops + 3), { brightness: -3 }, device)[1]
+        expect(darkened, `${f.film.stock.id} ${stops}`).toBeCloseTo(render(f, grey(f, stops), {}, device)[1], 2)
       }
       // A flat rendering still reaches white.
-      expect(render(f, grey(f, 9), { contrast: 0.5 })[1]).toBeGreaterThan(0.93)
+      expect(render(f, grey(f, 9), { contrast: 0.5 }, device)[1]).toBeGreaterThan(0.93)
     }
   })
 
@@ -217,7 +237,9 @@ describe('tone controls', () => {
   const Y = (change: Partial<ScanSettings>, stops = 0) => render(negative, grey(negative, stops), change)[1]
 
   it('brightens with brightness like a brighter scene', () => {
-    expect(Y({ brightness: 1 })).toBeCloseTo(Y({}, 1), 3)
+    const device = scanner('film-scanner')
+    const at = (brightness: number, stops: number) => render(negative, grey(negative, stops), { brightness }, device)[1]
+    expect(at(1, 0)).toBeCloseTo(at(0, 1), 3)
   })
 
   it('turns contrast around mid grey', () => {

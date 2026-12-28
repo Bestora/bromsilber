@@ -21,7 +21,7 @@ export interface FrameSettings {
 }
 
 /** Long side × short side of the image on the film decides how big the grain is in the picture. */
-export type FilmFormat = '35mm' | 'half-frame' | 'super-35' | 'super-16' | 'super-8' | '645' | '6x6' | '6x7' | '6x9' | '4x5' | '8x10' | '110' | 'instax-mini'
+export type FilmFormat = '35mm' | 'half-frame' | 'super-35' | 'super-16' | 'super-8' | '645' | '6x6' | '6x7' | '6x9' | '4x5' | '8x10' | '110' | 'instax-mini' | 'polaroid' | 'pack-film'
 
 export interface ExposureSettings {
   /** Exposure compensation in stops relative to normal metering at the film's box speed. */
@@ -127,9 +127,11 @@ export interface Developer {
   times?: Record<string, number>
 }
 
+/** Picture area. Polaroid: integral film (SX-70, 600) and peel-apart pack film (3¼ × 4¼ inch). */
 export const FORMAT_MM: Record<FilmFormat, [number, number]> = {
   '35mm': [36, 24], 'half-frame': [24, 18], 'super-35': [24.89, 18.66], 'super-16': [12.52, 7.41], 'super-8': [5.79, 4.01],
   '645': [56, 41.5], '6x6': [56, 56], '6x7': [69.5, 56], '6x9': [84, 56], '4x5': [120, 95], '8x10': [245, 194], '110': [17, 13], 'instax-mini': [62, 46],
+  polaroid: [79, 79], 'pack-film': [95, 73],
 }
 
 export type LaneValues = Vec4

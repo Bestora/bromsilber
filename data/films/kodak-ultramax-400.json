@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#27457d","#f0b63a"],
-    "edgeText": "KODAK ULTRAMAX 400"
+    "edgeText": "KODAK ULTRAMAX 400",
+    "dx": "95-7"
   },
   "provenance": {
     "datasheets": ["kodak-ultramax-400"],

@@ -480,7 +480,7 @@
   [730, 0.1019]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "fujiflex-crystal-archive-new-version"

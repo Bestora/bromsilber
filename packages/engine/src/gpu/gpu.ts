@@ -45,6 +45,19 @@ export function packUniform(entries: UniformEntry[]): ArrayBuffer {
   return buffer
 }
 
+/** The graphics processor refused an allocation or a command. Whatever was computed since is not to be used. */
+export class GpuError extends Error {
+  constructor(failure: GPUError) {
+    super(failure.constructor.name === 'GPUOutOfMemoryError' ? `Not enough memory: ${failure.message}` : failure.message)
+  }
+}
+
+/**
+ * Released fields are kept for reuse up to this much memory. Sizes follow the window and the zoom, so most of them are never
+ * asked for again; this is enough to drag a slider without allocating, and little enough for a phone.
+ */
+export const IDLE_BYTES = 256 * 2 ** 20
+
 /**
  * Thin helper around a GPUDevice: cached pipelines, pooled fields, constants uploaded once.
  * Works in browsers (window or worker) and in Node (Dawn).
@@ -52,28 +65,45 @@ export function packUniform(entries: UniformEntry[]): ArrayBuffer {
 export class Gpu {
   readonly device: GPUDevice
   private pipelines = new Map<string, GPUComputePipeline>()
-  private pool = new Map<string, GPUBuffer[]>()
+  private pool = new Map<number, GPUBuffer[]>()
+  /** What is in the pool, longest unused first. */
+  private idle = new Set<GPUBuffer>()
+  private idleBytes = 0
   private constants = new WeakMap<object, GPUBuffer>()
   private garbage: GPUBuffer[] = []
+  /** WebGPU reports a failed allocation or command on the side: the work goes on and its results are all zeros. */
+  private failure: GPUError | undefined
+  private latest: GPUError | undefined
+  /** How many there were. Sessions share this object: the read that is told of a failure may not be the one it spoiled. */
+  failures = 0
 
   constructor(device: GPUDevice) {
     this.device = device
+    device.addEventListener?.('uncapturederror', event => {
+      this.failures++
+      this.latest = (event as GPUUncapturedErrorEvent).error
+      this.failure ??= this.latest
+    })
   }
 
   /** Uninitialised field from the pool. Give it back with `release` once its last reader is encoded. */
   field(width: number, height: number, channels: 1 | 4 = 4): Field {
     const size = Math.max(16, width * height * channels * 4)
-    const buffer = this.pool.get(String(size))?.pop() ?? this.device.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST })
+    let buffer = this.pool.get(size)?.pop()
+    if (buffer) this.forget(buffer)
+    else buffer = this.device.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST })
     return { buffer, width, height, channels }
   }
 
   release(...fields: (Field | undefined | null)[]): void {
     for (const f of fields) {
-      if (!f) continue
-      const key = String(f.buffer.size)
-      const list = this.pool.get(key) ?? []
-      if (!list.includes(f.buffer)) list.push(f.buffer)
-      this.pool.set(key, list)
+      if (!f || this.idle.has(f.buffer)) continue
+      const size = f.buffer.size
+      const list = this.pool.get(size) ?? []
+      list.push(f.buffer)
+      this.pool.set(size, list)
+      this.idle.add(f.buffer)
+      this.idleBytes += size
     }
   }
 
@@ -141,6 +171,15 @@ export class Gpu {
     this.garbage = []
     // Destroying after submit is allowed: the queue keeps the memory until the work is done.
     for (const b of old) b.destroy()
+    // Only now: a field may be released while the commands that use it are still being recorded.
+    for (const b of this.idle) {
+      if (this.idleBytes <= IDLE_BYTES) break
+      const list = this.pool.get(b.size)!
+      list.splice(list.indexOf(b), 1)
+      if (!list.length) this.pool.delete(b.size)
+      this.forget(b)
+      b.destroy()
+    }
   }
 
   async read(field: Field): Promise<Float32Array> {
@@ -152,16 +191,46 @@ export class Gpu {
     const e = this.encoder()
     e.copyBufferToBuffer(source, 0, staging, 0, size)
     this.device.queue.submit([e.finish()])
-    await staging.mapAsync(GPUMapMode.READ)
-    const copy = staging.getMappedRange().slice(0)
-    staging.destroy()
-    return copy
+    try {
+      await staging.mapAsync(GPUMapMode.READ).catch(error => {
+        this.check()
+        throw error
+      })
+      this.check()
+      return staging.getMappedRange().slice(0)
+    } finally {
+      // Also after a failure: a large picture's staging buffer is memory a phone is short of.
+      staging.destroy()
+    }
+  }
+
+  /** Throw what went wrong since the last check, instead of handing out a black picture. */
+  private check(): void {
+    const { failure } = this
+    if (!failure) return
+    this.failure = undefined
+    // Buffers made meanwhile may not exist: upload constants and fields again.
+    this.constants = new WeakMap()
+    this.trim()
+    throw new GpuError(failure)
+  }
+
+  /** Throws if anything failed since `failures` was this, whoever has been told of it already. */
+  soundSince(failures: number): void {
+    if (this.failures !== failures) throw new GpuError(this.latest!)
   }
 
   /** Destroy pooled memory, e.g. when the app goes to the background. */
   trim(): void {
-    for (const list of this.pool.values()) for (const b of list) b.destroy()
+    for (const b of this.idle) b.destroy()
     this.pool.clear()
+    this.idle.clear()
+    this.idleBytes = 0
+  }
+
+  private forget(buffer: GPUBuffer): void {
+    this.idle.delete(buffer)
+    this.idleBytes -= buffer.size
   }
 
   private create(data: ArrayBufferView, usage: GPUBufferUsageFlags): GPUBuffer {

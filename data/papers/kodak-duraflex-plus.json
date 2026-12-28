@@ -470,7 +470,7 @@
   [730, 0.1029]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "kodak-duraflex-plus"

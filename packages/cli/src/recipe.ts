@@ -3,6 +3,7 @@
  * The usual way is the same as in the app (apps/web/src/stores/recipe.ts).
  */
 import { developers } from '@bromsilber/engine/film/developers'
+import { usualPaper } from '@bromsilber/engine/print/pairing'
 import { papers } from '@bromsilber/engine/print/papers'
 import { scanners } from '@bromsilber/engine/scan/scanners'
 import { listFilters } from '@bromsilber/engine/spectral/library'
@@ -98,23 +99,18 @@ export const paperFits = (film: FilmStock, paper: PaperStock): boolean =>
 
 const multigrade = (paper: PaperStock) => paper.kind === 'bw-paper' && paper.emulsions.length > 1
 
-/** Motion picture negative is printed on print film, stills negative on paper. Slides are not printed unless asked for. */
-function usualPaper(film: FilmStock): PaperStock | undefined {
-  if (isReversal(film)) return undefined
-  const fitting = papers.filter(p => paperFits(film, p))
-  const cine = film.process.id.startsWith('ECN')
-  return fitting.find(p => (p.kind === 'print-film') === cine) ?? fitting[0]
-}
+/** Slides are not printed unless asked for. */
+const printedOn = (film: FilmStock): PaperStock | undefined => (isReversal(film) ? undefined : usualPaper(film, papers.filter(p => paperFits(film, p))))
 
 function usualMode(film: FilmStock): 'scan' | 'print' | 'direct' {
   if (isReversal(film)) return 'direct'
-  const paper = usualPaper(film)
+  const paper = printedOn(film)
   return paper && (isBw(film) || paper.kind === 'print-film') ? 'print' : 'scan'
 }
 
 function defaultOutput(mode: 'scan' | 'print' | 'direct', film: FilmStock): Record<string, unknown> {
   if (mode === 'direct') return { mode, view: 'lightbox', brightness: 0 }
-  if (mode === 'print') return { mode, paperId: usualPaper(film)?.id ?? '', exposure: 0, filters: [0, 0, 0] }
+  if (mode === 'print') return { mode, paperId: printedOn(film)?.id ?? '', exposure: 0, filters: [0, 0, 0] }
   return { mode, scannerId: 'minilab', inversion: 'profiled', brightness: 0, contrast: 1, balance: [0, 0, 0], black: 0, white: 1 }
 }
 
@@ -186,7 +182,7 @@ export function buildRecipe(film: FilmStock, file: RecipeFile, choices: Choices,
   return {
     schema: 'recipe/1',
     filmId: film.id,
-    frame: { format: '35mm', ...(file.frame as Partial<Recipe['frame']>), ...(choices.format ? { format: choices.format } : {}) },
+    frame: { format: film.packaging?.format ?? '35mm', ...(file.frame as Partial<Recipe['frame']>), ...(choices.format ? { format: choices.format } : {}) },
     exposure,
     development,
     output: outputOf(film, { ...file, output }, choices),

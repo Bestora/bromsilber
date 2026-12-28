@@ -1,0 +1,124 @@
+{
+  "schema": "datasheet/1",
+  "id": "agfapan-apx-400",
+  "name": "Agfapan APX 400",
+  "manufacturer": "Agfa",
+  "kind": "bw-negative",
+  "process": "BW",
+  "iso": 400,
+  "years": [null,2005],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-3.956,0.156],[-3.558,0.155],[-3.359,0.158],[-3.17,0.165],[-3.041,0.177],[-2.881,0.211],[-2.722,0.256],[-2.573,0.308],[-2.434,0.366],[-2.245,0.46],[-1.936,0.63],[-1.528,0.878],[-1.12,1.151],[-0.782,1.392],[-0.404,1.661],[0.103,2.008],[0.432,2.221],[0.74,2.404],[0.969,2.521],[1.277,2.649],[1.416,2.702],[1.556,2.748],[1.705,2.79],[1.844,2.822],[2.003,2.852]]
+  },
+  "curvesNote": "Exposure axis absolute as printed (lg exposure in lux-seconds; F-PF-E4 gives daylight 1/100 s as the exposure of its density curves and names no developer for the black and white ones). Not shifted.",
+  "spectralSensitivity": {
+    "pan": [[379.9,1.678],[386.1,1.629],[392.3,1.561],[399.0,1.472],[420.9,1.164],[429.0,1.074],[440.4,0.989],[456.2,0.898],[467.1,0.831],[475.2,0.793],[481.4,0.786],[489.0,0.808],[496.6,0.849],[513.3,0.961],[525.2,1.032],[534.8,1.073],[543.8,1.093],[555.2,1.092],[566.7,1.077],[575.2,1.053],[592.9,0.987],[599.1,0.975],[608.6,0.971],[613.4,0.947],[618.6,0.871],[625.7,0.705],[633.4,0.487],[640.5,0.242],[646.7,-0.012],[659.6,-0.742],[665.3,-0.989]]
+  },
+  "mtf": {
+    "visual": [[2.04,108.2],[3.95,110.2],[5.18,110.7],[6.27,110.8],[8.73,109.8],[12.27,106.9],[15.68,101.8],[18.41,97.1],[25.09,85.2],[29.32,78.0],[31.1,75.4],[34.78,70.7],[37.51,67.6],[40.24,64.7],[46.24,59.1],[51.01,55.0],[55.92,51.1],[63.15,46.2],[67.38,43.7],[73.25,40.7],[78.29,38.5],[83.75,36.3]]
+  },
+  "granularity": {
+    "rms": 14,
+    "printGrainIndex": null,
+    "note": "RMS x1000 = 14.0 (F-PF-E4: diffuse density 1.0, 48 um aperture, visual filter)."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.5,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 1,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 2,
+      "filter": null
+    },
+    {
+      "seconds": 100,
+      "stops": 3,
+      "filter": null
+    }
+  ],
+  "developers": [
+    {
+      "name": "Refinal",
+      "dilution": "stock",
+      "celsius": 20,
+      "minutes": 5,
+      "iso": null,
+      "contrastIndex": 0.65
+    },
+    {
+      "name": "Rodinal",
+      "dilution": "1+25",
+      "celsius": 20,
+      "minutes": 10,
+      "iso": null,
+      "contrastIndex": 0.65
+    },
+    {
+      "name": "Rodinal",
+      "dilution": "1+50",
+      "celsius": 20,
+      "minutes": 30,
+      "iso": null,
+      "contrastIndex": 0.65
+    },
+    {
+      "name": "Rodinal Special",
+      "dilution": "1+15",
+      "celsius": 20,
+      "minutes": 6,
+      "iso": null,
+      "contrastIndex": 0.65
+    },
+    {
+      "name": "Studional Liquid",
+      "dilution": "1+15",
+      "celsius": 20,
+      "minutes": 6,
+      "iso": null,
+      "contrastIndex": 0.65
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 120,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": 10,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": 110
+    }
+  },
+  "character": "Agfa's fast black and white film for available light and reportage: visible grain and an even, nearly straight curve with much latitude. These are the data of the 2003 version, the last one from Leverkusen.",
+  "sources": [
+    {
+      "title": "Agfa Technical Data F-PF-E4, Agfa Professional Films, 4th edition (07/2003)",
+      "url": "https://125px.com/docs/unsorted/agfa/F-PF-E4_en.pdf",
+      "usedFor": ["curves","spectralSensitivity","mtf","granularity","reciprocity","developers","physical","iso"]
+    },
+    {
+      "title": "Wikipedia: AgfaPhoto (insolvency May 2005)",
+      "url": "https://en.wikipedia.org/wiki/AgfaPhoto",
+      "usedFor": ["years"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "mtf": "vector",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "physical": "datasheet",
+    "notes": "Curves are the vector paths of F-PF-E4, calibrated on the grid lines and checked by overlay. F-PF-E4 marks APX 400 as 'new generation (as of 2003)': these data are that last Agfa-Gevaert version, not the APX 400 of the 1990s. Spectral sensitivity: equal-energy spectrum, density 1.0 above minimum, unit not stated. No development condition is printed for the density curve; development times aim at gamma 0.65. Reciprocity: the sheet also asks for 10, 25 and 35 % less development at 1, 10 and 100 s."
+  }
+}

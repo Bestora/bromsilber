@@ -45,6 +45,7 @@ export function unknown(what: string, id: string, ids: readonly string[], list: 
   const parts = id.toLowerCase().split(/[^a-z0-9]+/).filter(p => p.length > 1)
   const score = (candidate: string) => parts.filter(p => candidate.includes(p)).length
   const best = Math.max(0, ...ids.map(score))
-  const close = best > 0 ? ids.filter(c => score(c) === best).slice(0, 5) : []
+  // Short names first: "portra" means Portra 160 before 160NC.
+  const close = best > 0 ? ids.filter(c => score(c) === best).sort((a, b) => a.length - b.length).slice(0, 5) : []
   return usage(`Unknown ${what} "${id}".${close.length ? ` Did you mean ${close.join(', ')}?` : ''} \`bromsilber ${list}\` lists them.`)
 }

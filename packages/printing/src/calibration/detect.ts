@@ -214,6 +214,8 @@ export function detectChart(capture: ChartCapture, chart: Chart, options: Detect
   if (darkest[darkest.length >> 1] * 2 > brightest[brightest.length >> 1]) {
     throw new ChartError('mismatch', 'The black and white patches are not where this chart has them.')
   }
+  // Charts of one and of several pages share their corners, whites and blacks; only the colours in between tell them apart.
+  if (follows(patches, raw) < 0.5) throw new ChartError('mismatch', 'The colours are not where this chart has them.')
   if (darkest[darkest.length >> 1] < 0.0005) warnings.push('The black patches are pure black in the file: shadows are cut off, switch off enhancements.')
   const light = lightField(patches, raw, usable, chart)
   const at = patches.map(p => light(p.x + p.size / 2, p.y + p.size / 2))
@@ -249,6 +251,21 @@ export function detectChart(capture: ChartCapture, chart: Chart, options: Detect
     paperLab: options.greyCard && paperAgainstGrey(capture, read, options.greyCard, map, light, chart, toXyz),
     warnings,
   }
+}
+
+/** Correlation between how light the colour patches were sent and how light they read: near 1 for this chart, near 0 for another. */
+function follows(patches: ChartPatch[], raw: Vec3[]): number {
+  const pairs = patches.flatMap((p, i) => (p.role === 'white' || p.role === 'black'
+    ? []
+    : [[0.25 * p.rgb[0] + 0.65 * p.rgb[1] + 0.1 * p.rgb[2], Math.sqrt(Math.max(0, 0.25 * raw[i][0] + 0.65 * raw[i][1] + 0.1 * raw[i][2]))]]))
+  const mean = [0, 1].map(k => pairs.reduce((s, v) => s + v[k], 0) / pairs.length)
+  let xy = 0, xx = 0, yy = 0
+  for (const [x, y] of pairs) {
+    xy += (x - mean[0]) * (y - mean[1])
+    xx += (x - mean[0]) ** 2
+    yy += (y - mean[1]) ** 2
+  }
+  return xy / Math.sqrt(xx * yy)
 }
 
 /** Absolute paper colour: the bare paper (as lit where the card lies) against an 18 % grey card. */

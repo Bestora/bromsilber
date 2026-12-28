@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 20.98,
+          "coveragePerUm2": 19.88,
           "diameterUm": 0.2041,
           "sizeSpread": 0.296,
           "aspectRatio": 1.2,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 0.269,
-          "densityPerCrystal": 0.06532
+          "densityPerCrystal": 0.06893
         },
         {
           "label": "medium",
-          "coveragePerUm2": 46.9,
+          "coveragePerUm2": 52.66,
           "diameterUm": 0.1316,
           "sizeSpread": 0.312,
           "aspectRatio": 1.2,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 1.08,
-          "densityPerCrystal": 0.03222
+          "densityPerCrystal": 0.02869
         },
         {
           "label": "slow",
-          "coveragePerUm2": 55.53,
+          "coveragePerUm2": 81.36,
           "diameterUm": 0.08493,
           "sizeSpread": 0.307,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0.8,
           "threshold": 3.5,
           "stateLifetimeS": 4.31,
-          "densityPerCrystal": 0.0175
+          "densityPerCrystal": 0.01194
         }
       ],
       "image": {
@@ -105,6 +105,6 @@
     "origin": "fitted",
     "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "low",
-    "fitError": 0.00236
+    "fitError": 0.00234
   }
 }

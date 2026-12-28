@@ -71,7 +71,7 @@
   [730, 0.0368]
  ],
  "surface": "glossy",
- "flare": 0.003,
+ "flare": 0,
  "provenance": {
   "datasheets": [
    "kodak-professional-polymax-fine-art-paper"

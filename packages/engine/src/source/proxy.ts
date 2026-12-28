@@ -158,16 +158,20 @@ function bayerRaiser(source: SourceImage): Raiser {
   }
 }
 
-/** Adds the light of the lamps in one row of a finished picture (black 0, one white) to the fourth sum of each block. */
-function addLampRow(sums: Float32Array, samples: SourceImage['data'], i: number, side: number, white: number): void {
+/**
+ * Adds the light of the lamps in one row of a finished picture (black 0, one white) to the fourth sum of each block. `ceiling` is the
+ * brightest value the file holds, in units of white.
+ */
+function addLampRow(sums: Float32Array, samples: SourceImage['data'], i: number, side: number, white: number, ceiling: number): void {
+  const top = white * ceiling
   for (let bx = 0; bx * 4 < sums.length; bx++) {
     for (const stop = i + 3 * side; i < stop; i += 3) {
-      const g = samples[i + 1] / white
+      const g = samples[i + 1] / top
       // Most pixels are far from white: with less green than this even full red and blue are not enough.
       if (g < 0.3) continue
-      const r = samples[i] / white
-      const b = samples[i + 2] / white
-      sums[bx * 4 + 3] += lampShare(r, g, b) * (r + g + b)
+      const r = samples[i] / top
+      const b = samples[i + 2] / top
+      sums[bx * 4 + 3] += lampShare(r, g, b) * (r + g + b) * ceiling
     }
   }
 }
@@ -302,7 +306,7 @@ export function buildProxy(source: SourceImage, geometry: FrameGeometry, maxSide
       const top = area.y + by * sideY
       for (let y = top; y < top + sideY; y++) {
         addRgbRow(sums, clipped, samples, 3 * (y * imageWidth + area.x), sideX, thresholds)
-        if (source.finished) addLampRow(sums, samples, 3 * (y * imageWidth + area.x), sideX, white[0])
+        if (source.finished) addLampRow(sums, samples, 3 * (y * imageWidth + area.x), sideX, white[0], source.headroom ?? 1)
       }
       finish(by, sums, clipped)
     }

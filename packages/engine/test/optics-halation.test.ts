@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { RadialKernel, Region } from '../src/contracts.ts'
 import type { Gpu } from '../src/gpu/gpu.ts'
 import { hash, unit } from '../src/math/rng.ts'
+import { film as shipped, films } from '../src/film/library.ts'
 import { besselI0Scaled, besselJ0 } from '../src/optics/bessel.ts'
 import {
   backReflectance, defaultGain, defaultHalation, EMULSION_SIGMA_UM, halationKernel, returnedFraction, ringRadiusUm, transferAt, transferFunction,
@@ -169,6 +170,20 @@ describe('halation geometry', () => {
     expect(blue[2]).toBeLessThan(red[0] / 100) // yellow dye of the blue lamp against cyan dye of the red one
     expect(Math.max(...blue)).toBeLessThan(red[0] / 20) // nor much halo of any other colour
     expect(white[0]).toBeGreaterThan(3 * white[1]) // a white lamp rings red-orange
+  })
+})
+
+describe('the shipped films', () => {
+  // A film file keeps the numbers computed when it was fitted: without this they can go stale when the estimate changes.
+  it('carry the halation that their construction gives', () => {
+    for (const { id } of films) {
+      const stock = shipped(id)
+      if (stock.base.material === 'paper') continue // opaque: nothing comes back
+      const { layer, transmittance, gain } = defaultHalation(stock, stock.halation.layer)
+      expect(stock.halation.layer, id).toBe(layer)
+      expect(stock.halation.transmittance, id).toBe(transmittance)
+      gain.forEach((g, lane) => expect(Math.abs(stock.halation.gain[lane] - g), `${id}, lane ${lane}`).toBeLessThanOrEqual(0.01 * g + 1e-7))
+    }
   })
 })
 

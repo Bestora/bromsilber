@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "orwo-un-54",
+  "name": "ORWO UN 54",
+  "maker": "ORWO",
+  "description": "Panchromatic ISO 100 black-and-white negative from Wolfen, made as a cine camera film, on a grey base: soft gradation with a long shoulder and medium grain (RMS 12). It can also be reversed to slides.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 135,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2817],[390,0.2817],[400,0.2817],[410,0.2817],[420,0.2817],[430,0.2817],[440,0.2817],[450,0.2817],[460,0.2817],[470,0.2817],[480,0.2817],[490,0.2817],[500,0.2817],[510,0.2817],[520,0.2817],[530,0.2817],[540,0.2817],[550,0.2817],[560,0.2817],[570,0.2817],[580,0.2817],[590,0.2817],[600,0.2817],[610,0.2817],[620,0.2817],[630,0.2817],[640,0.2817],[650,0.2817],[660,0.2817],[670,0.2817],[680,0.2817],[690,0.2817],[700,0.2817],[710,0.2817],[720,0.2817],[730,0.2817]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,1.743],[399.4,1.743],[405.3,1.783],[411.9,1.806],[419,1.793],[425.8,1.773],[432.8,1.757],[439.7,1.742],[446.2,1.711],[452.3,1.675],[458.1,1.633],[463.5,1.586],[468.3,1.533],[472.9,1.479],[477.4,1.423],[482.6,1.375],[488.5,1.336],[495.5,1.332],[502.2,1.357],[507.9,1.4],[512.9,1.45],[517.5,1.504],[523.1,1.549],[529.4,1.583],[536.3,1.597],[543.3,1.614],[550.1,1.635],[556.9,1.657],[563.9,1.67],[571,1.671],[578,1.655],[585.1,1.649],[592.1,1.634],[598.6,1.605],[605.7,1.597],[612.2,1.621],[617.9,1.662],[624,1.631],[628.1,1.573],[630.5,1.507],[632.3,1.438],[633.8,1.368],[635.2,1.298],[636.4,1.228],[637.6,1.158],[638.8,1.088],[640,1.017],[641.1,0.947],[642.3,0.877],[643.4,0.806],[644.2,0.736],[645.2,0.665],[646.3,0.595],[647.3,0.524],[648.3,0.454],[649.4,0.383]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 7.688,
+          "diameterUm": 0.4254,
+          "sizeSpread": 0.277,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1282,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.1981
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 16.77,
+          "diameterUm": 0.2745,
+          "sizeSpread": 0.271,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04674,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.08246
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 23.94,
+          "diameterUm": 0.1771,
+          "sizeSpread": 0.265,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.03432
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "orwo-1182-d96-",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0337,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#1b2a63","#f2efe6"],
+    "edgeText": "ORWO UN 54"
+  },
+  "provenance": {
+    "datasheets": ["orwo-un-54"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00631
+  }
+}

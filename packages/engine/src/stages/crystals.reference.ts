@@ -5,7 +5,8 @@ import { reciprocityStretch } from '../film/latent.ts'
 import { laneMoments, potentialMoments } from '../film/neutral.ts'
 import { hash, pcg, unit } from '../math/rng.ts'
 import type { Vec4 } from '../types/common.ts'
-import { LIGHT_BINS, LIGHT_OFFSET, MAX_GAP, NEGLIGIBLE_TERM, NO_DECAY, POISSON_EXACT_BELOW, SALT_COUNT, SALT_SHAPE, SIZE_BINS, SURE_GAPS, countBound, populationsOf, sizeTable, type Population } from './crystal-wgsl.ts'
+import { grainArea } from './crystals.ts'
+import { LIGHT_BINS, LIGHT_OFFSET, MANY_GRAINS, MAX_GAP, NEGLIGIBLE_TERM, NO_DECAY, POISSON_EXACT_BELOW, SALT_COUNT, SALT_SHAPE, SIZE_BINS, SURE_GAPS, countBound, populationsOf, sizeTable, type Population } from './crystal-wgsl.ts'
 
 export const cellKey = (seed: number, cellX: number, cellY: number, population: number): number => hash(seed, cellX, cellY, population)
 
@@ -127,17 +128,16 @@ export function explicitPixel(film: CompiledFilm, region: Region, seed: number, 
 }
 
 /** Lane amounts of one field pixel from the first two moments; `noise` false gives the mean. */
-export function statisticalPixel(film: CompiledFilm, region: Region, seed: number, col: number, row: number, H: ArrayLike<number>, g: ArrayLike<number>, noise = true): Vec4 {
+export function statisticalPixel(film: CompiledFilm, region: Region, seed: number, col: number, row: number, H: ArrayLike<number>, g: ArrayLike<number>, noise = true, spotUm = 0): Vec4 {
   const { mean, variance } = laneMoments(film, H, g)
-  const area = (region.scale * region.umPerPixel) ** 2
   const x = Math.floor(region.x + (col + 0.5) * region.scale)
   const y = Math.floor(region.y + (row + 0.5) * region.scale)
   return mean.map((m, lane) => {
     let q = m
     if (noise && m > 0 && variance[lane] > 0) {
       // Poisson number of equal grains with the same mean and variance: exact in both, never negative.
-      const grains = (m * m * area) / variance[lane]
-      q = (poissonCount(hash(seed, x, y, 16 + lane), grains, 0xffffff00) * m) / grains
+      const grains = (m * m * grainArea(film.cloudUm[lane], spotUm, region.umPerPixel, region.scale)) / variance[lane]
+      if (grains < MANY_GRAINS) q = (poissonCount(hash(seed, x, y, 16 + lane), grains, 0xffffff00) * m) / grains
     }
     return q - film.development.fogOffset[lane]
   }) as Vec4

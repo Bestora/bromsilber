@@ -3,6 +3,7 @@
   "id": "fuji-eterna-500",
   "name": "Fuji Eterna 500",
   "maker": "Fujifilm",
+  "description": "Tungsten-balanced motion picture negative from Fuji, rated ISO 500, with restrained colour and contrast, for interiors and night.",
   "kind": "color-negative",
   "iso": 500,
   "balanceKelvin": 3200,

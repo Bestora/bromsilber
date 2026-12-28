@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Vec3 } from '../../engine/src/types/common.ts'
 import { captureFromSource } from '../src/calibration/capture.ts'
-import { createChart } from '../src/calibration/chart.ts'
+import { createChart, renderChartPage } from '../src/calibration/chart.ts'
 import { deltaE2000, xyzToLab } from '../src/calibration/color.ts'
 import { ChartError, detectChart } from '../src/calibration/detect.ts'
 import { matchCode, markerCode, MAX_PAGES, rotateCode } from '../src/calibration/markers.ts'
@@ -80,4 +80,13 @@ describe('captureFromSource', () => {
     expect([capture.width, capture.height]).toEqual([2, 1])
     expect([...capture.data.slice(0, 3)]).toEqual([1, 0.5, 0.25])
   })
+})
+
+it('refuses a page of a two-page chart read as a one-page chart', () => {
+  // Same markers, whites and blacks; without a look at the colours this fitted nonsense in silence.
+  const media = { printWidthMm: 100, printHeightMm: 148, pxWidth: 591, pxHeight: 874, dpi: 150 }
+  const image = renderChartPage(createChart(media, { pages: 2 }), 0)
+  const capture = { ...image, data: image.data.map((v) => 8 + 0.9 * v) as Uint8ClampedArray, transfer: 'srgb' as const }
+  expect(() => detectChart(capture, createChart(media))).toThrow(/colours are not where/)
+  expect(detectChart(capture, createChart(media, { pages: 2 })).page).toBe(0)
 })

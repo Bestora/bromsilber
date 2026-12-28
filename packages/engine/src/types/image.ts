@@ -24,6 +24,13 @@ export interface SourceImage {
    * and light sources are plain white, however much brighter they were (source/lamps.ts).
    */
   finished?: boolean
+  /**
+   * Finished pictures with a gain map (Ultra HDR, ISO 21496-1) only: the brightest value the file can hold, as a factor of
+   * `white`. `white` is still the white of the picture; samples above it are light that the file has recorded.
+   */
+  headroom?: number
+  /** With `headroom`: the estimate of the light sources (source/lamps.ts) made from the picture before the map was applied. */
+  lampsAsShown?: number
   /** Lens shading correction from the file. Multiply after subtracting black. */
   gainMaps?: GainMap[]
   color: SourceColor

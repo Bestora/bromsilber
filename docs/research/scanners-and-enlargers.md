@@ -40,6 +40,20 @@ With raw data: `T = (S - S_dark) / (S_open_gate - S_dark)`. Veiling flare: `S' =
 
 The same integral with the Academy Printing Density responsivities gives APD, a standard "what a motion-picture print film sees" density [8]. Narrow LED bands read the three dyes with less cross-talk than broad filters [6], but they are not the same as printing density [8].
 
+**How lab scans look.** Only descriptions were found, no measurements on grey scales or colour charts:
+
+| Source | Frontier SP-3000 | Noritsu HS-1800 |
+|---|---|---|
+| A lab that runs both [22] | cooler, cyan and blue shadows, rich blacks, more saturated, golden skin, grain suppressed | warmer and flatter, muted blacks, softer colours, peach or pink skin, sharper grain |
+| A photographer's comparison [23] | more contrast, deep and sometimes crushed blacks, warm and saturated, golden skin | flatter, more shadow detail, softer hues |
+| A second lab [24] | "the slightest of differences", mostly in magentas; neither warmer nor greener | |
+
+They agree on contrast, disagree on warmth, and give no amounts. So there is one minilab scanner here, not two.
+
+That a lab machine keeps a hard film hard unless the operator steps in shows with Harman Phoenix 200: Harman advises against the SP-3000's default
+settings and suggests gradation −4 in the shadows, −2 in the mid tones and saturation −3 (in the machine's own, unpublished units), which still give
+"high contrast, high saturation scans" [25].
+
 ## 2. Inversion maths
 
 **1. Remove the base and orange mask**, per channel, using Dmin from unexposed film: `d_c = D_c - Dmin_c`.
@@ -199,3 +213,7 @@ CIE tables (A, D50, FL2, HP1, LED-B4) are CC BY-SA 4.0: keep the attribution, an
 19. Kodak E-4070, Endura Premier: https://business.kodakmoments.com/sites/default/files/files/products/e4070.pdf ; other RA-4 papers: `data/datasheets/*.json`
 20. `data/datasheets/kodak-professional-polymax-fine-art-paper.json` (from https://github.com/JanLohse/spectral_film_lut)
 21. Hebert and Hersch (2005), Extending the Clapper-Yule model to rough printing supports: https://lspwww.epfl.ch/publications/colour/etcymtrps_05.pdf
+22. Carmencita Film Lab, Frontier vs Noritsu: https://carmencitafilmlab.com/?p=35292
+23. J. B. Flanc, The art of film scanning, Frontier vs. Noritsu: https://jbflanc.substack.com/p/the-art-of-film-scanning-frontier
+24. Richard Photo Lab, It's back: Noritsu vs. Frontier: https://www.richardphotolab.com/blog/post/its-back-noritsu-vs-frontier
+25. HARMAN, Recommended scanning parameters, Phoenix 200 (October 2024): https://harmanphoto.co.uk/wp/wp-content/uploads/sites/3/2024/10/Phoenix-Scanning-Parameters-011024.pdf

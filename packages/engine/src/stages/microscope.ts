@@ -764,6 +764,9 @@ export class MicroscopeStage {
   }
 }
 
+/** Size of the largest buffer a view needs, the planes of the crystals: four numbers of four bytes per texel. */
+export const microscopeBytes = (film: CompiledFilm, view: MicroscopeView): number => 16 * poolSize(microscopeLayout(film, view).texels)
+
 /** Zooming changes the plane sizes all the time: round up to two steps per octave so that the buffer pool stays small. */
 const poolSize = (texels: number): number => Math.ceil(2 ** (Math.ceil(2 * Math.log2(texels)) / 2))
 

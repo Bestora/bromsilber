@@ -65,8 +65,24 @@ export function laneMoments(film: CompiledFilm, exposure: ArrayLike<number>, dev
 
 /** Mean lane amounts of the picture: what forms, without the fog that D-min already contains. */
 export function laneAmount(film: CompiledFilm, exposure: ArrayLike<number>, developed: ArrayLike<number>): Vec4 {
-  const { mean } = laneMoments(film, exposure, developed)
-  return mean.map((q, c) => (film.reversal ? q : Math.max(0, q - film.development.fogOffset[c]))) as Vec4
+  // The means of `laneMoments` without its variances and objects: the film fit runs this millions of times.
+  const d = film.development
+  const p = film.populations
+  const columns = LANES * POPULATIONS_PER_LANE
+  const q: Vec4 = [0, 0, 0, 0]
+  for (let s = 0; s < columns; s++) {
+    const lane = Math.floor(s / POPULATIONS_PER_LANE)
+    const at = s * POPULATION_STRIDE
+    // An empty slot: no crystals, no dye.
+    if (p[at] === 0) continue
+    const fog = d.fog[lane]
+    const X = atExposure(film.populationLatent, exposure[lane], s, columns)
+    const max = p[at] * p[at + 6] * Math.exp(2 * p[at + 2] * p[at + 2])
+    const S = film.reversal ? (1 - fog) * (max - developed[lane] * X) : (1 - fog) * developed[lane] * X + fog * max
+    q[lane] += dyeAmount(S, p[at + 13])
+  }
+  if (!film.reversal) for (let c = 0; c < LANES; c++) q[c] = Math.max(0, q[c] - d.fogOffset[c])
+  return q
 }
 
 /* ------------------------------------------------------------------ kinetics */
@@ -109,14 +125,35 @@ export function developStep(d: CompiledDevelopment, X: ArrayLike<number>, kdt: A
   }
 }
 
-/** Development of an even area: docs/PHYSICS.md section 4 without sideways diffusion. */
+/**
+ * Development of an even area: docs/PHYSICS.md section 4 without sideways diffusion. The steps of `developStep` written out
+ * without allocations: the film fit runs this millions of times.
+ */
 export function developEven(film: CompiledFilm, exposure: Vec4, tau: Vec4 = [1, 1, 1, 1], steps = DEVELOP_STEPS): { developed: Vec4; amount: Vec4 } {
   const d = film.development
+  const B = d.inhibition
   const X = [0, 1, 2, 3].map(c => atExposure(film.latent, exposure[c], c))
   const k = [0, 1, 2, 3].map(c => d.rate[c] * tau[c] * atExposure(d.rateFactor, exposure[c], c))
   const g: Vec4 = [0, 0, 0, 0]
   const inhibitor = [0, 0, 0, 0]
-  for (const dt of developStepLengths(d.time, steps)) developStep(d, X, k.map(v => v * dt), dt, g, inhibitor)
+  const middle = [0, 0, 0, 0]
+  for (const dt of developStepLengths(d.time, steps)) {
+    const keep = Math.exp(-dt / d.inhibitorLifetime)
+    const half = Math.sqrt(keep)
+    for (let c = 0; c < LANES; c++) {
+      const b = B[c]
+      const slow = 1 + b[0] * inhibitor[0] + b[1] * inhibitor[1] + b[2] * inhibitor[2] + b[3] * inhibitor[3]
+      const guess = 1 - (1 - g[c]) * Math.exp((-k[c] * dt) / slow)
+      middle[c] = (inhibitor[c] + (inhibitor[c] * keep + X[c] * (guess - g[c]) * half)) / 2
+    }
+    for (let c = 0; c < LANES; c++) {
+      const b = B[c]
+      const slow = 1 + b[0] * middle[0] + b[1] * middle[1] + b[2] * middle[2] + b[3] * middle[3]
+      const now = 1 - (1 - g[c]) * Math.exp((-k[c] * dt) / slow)
+      inhibitor[c] = inhibitor[c] * keep + X[c] * (now - g[c]) * half
+      g[c] = now
+    }
+  }
   return { developed: g, amount: laneAmount(film, exposure, g) }
 }
 

@@ -4,8 +4,10 @@ Develops RAW photos on simulated film in Node, with the same physics as the app.
 
 ```sh
 npm install                                    # once, at the root of the repository
-npx bromsilber help                            # or: node packages/cli/src/bin.ts help
+node packages/cli/src/bin.ts help
 ```
+
+Below, `bromsilber` stands for `node packages/cli/src/bin.ts`. The package is not on npm: do not fetch something of that name from there.
 
 It needs Node 22.18 or newer and a graphics device that WebGPU can use (Vulkan, Metal or Direct3D 12; without a GPU, Mesa's lavapipe
 works, slowly).
@@ -43,11 +45,12 @@ second run writes `IMG_0001 Kodak Portra 400 2.tif`.
 **Film format.** The whole picture, cropped or not, fills the negative. `--format` decides how large that negative is and therefore how
 large the grain looks: `35mm` is the default, `6x7` is finer, `super-8` much coarser.
 
-**Time.** A full development simulates every crystal of the frame: about 170 thousand million for Portra 400 on 35 mm, whatever the size
+**Time.** A full development simulates every crystal of the frame: about 28 thousand million for Portra 400 on 35 mm, whatever the size
 of the output. How long that takes depends on the graphics device; on a software rasteriser a large picture takes hours.
-`bromsilber bench` measures this computer. `--fast` computes at the output size instead, like the preview of the app: grain is drawn statistically where an output
-pixel holds more than 2000 crystals, and the result has 8 bit. `--size` without `--fast` develops at full resolution and then averages
-down.
+`bromsilber bench` measures this computer. `--fast` computes at the output size instead, like the preview of the app: grain is
+drawn statistically where an output pixel holds more than 2000 crystals, and the result has 8 bit. A picture that is not larger than
+the output size is developed at its own size, with statistical grain throughout. `--size` without `--fast` develops at full
+resolution and then averages down.
 
 Ctrl-C stops at once; no half-written file is left.
 

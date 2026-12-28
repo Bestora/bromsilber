@@ -1,0 +1,96 @@
+{
+  "schema": "datasheet/1",
+  "id": "polaroid-55-negative",
+  "name": "Polaroid 55 negative",
+  "manufacturer": "Polaroid",
+  "kind": "bw-negative",
+  "process": "instant",
+  "iso": 50,
+  "years": [1961,2008],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-2.612,0.156],[-2.484,0.164],[-2.363,0.172],[-2.25,0.181],[-2.124,0.19],[-1.933,0.208],[-1.742,0.231],[-1.631,0.259],[-1.506,0.304],[-1.394,0.354],[-1.285,0.406],[-1.153,0.478],[-1.027,0.55],[-0.871,0.682],[-0.723,0.806],[-0.574,0.934],[-0.431,1.054],[-0.259,1.204],[-0.087,1.355],[0.126,1.524],[0.286,1.629],[0.378,1.676],[0.462,1.712]]
+  },
+  "curvesNote": "exposure axis relative: shifted by +0.44 so that the negative gives the box speed of 50 by the ISO 6 criterion (0.1 above base and fog). Transmission density including the base. Curve for processing at 21 C (70 F).",
+  "spectralSensitivity": {
+    "pan": [[350.3,0.592],[354.4,0.685],[366.7,0.892],[374.2,0.967],[381.8,1],[385.2,1],[392.1,0.958],[398.1,0.873],[401.3,0.812],[407.2,0.657],[409.6,0.566],[410.7,0.559],[412.6,0.512],[414.6,0.499],[416.6,0.511],[419.1,0.565],[428.3,0.648],[433.6,0.653],[436.6,0.647],[441.1,0.593],[453.9,0.518],[466.7,0.441],[483.3,0.033],[485,0.019],[492.6,0.063],[501.3,0.178],[519.8,0.474],[527.4,0.526],[540.3,0.545],[544.7,0.535],[556.6,0.465],[561.2,0.489],[567.3,0.575],[570.7,0.591],[573.7,0.577],[576.2,0.537],[591.6,0.516],[607.6,0.497],[610.7,0.473],[614.2,0.411],[626,0.14],[636.6,-0.094],[638.1,-0.094],[650,-0.371]]
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.01,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 0.1,
+      "stops": 0.02,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0.29,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 0.79,
+      "filter": null
+    }
+  ],
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": null,
+    "note": "not published"
+  },
+  "physical": {
+    "baseMaterial": null,
+    "baseThicknessUm": null,
+    "antihalation": "dyed-base",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null,
+      "publishedLinesPerMm": 170
+    }
+  },
+  "character": "The reusable negative of Polaroid Type 55: fine-grained and very sharp (160 to 180 lines/mm), with gentle contrast and a base density of 0.18.",
+  "sources": [
+    {
+      "title": "Polaroid Film Data Sheet 55fds, Polaroid Corporation technical data sheet (1999), copy hosted by 125px.com",
+      "url": "https://125px.com/docs/film/polaroid/55fds.pdf",
+      "usedFor": ["curves","spectralSensitivity","reciprocity","physical","character","developers"]
+    },
+    {
+      "title": "Harvard Business School, Baker Library, Polaroid: research in black and white (Type 55 introduced 1961)",
+      "url": "https://www.library.hbs.edu/special-collections-and-archives/exhibits/polaroid-from-concept-to-product/research-in-black-and-white",
+      "usedFor": ["years"]
+    },
+    {
+      "title": "Wikipedia, Polaroid type 55 (end of instant film production announced 2008, fine grain)",
+      "url": "https://en.wikipedia.org/wiki/Polaroid_type_55",
+      "usedFor": ["years","character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "missing",
+    "granularity": "missing",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "curveFamily": "missing",
+    "physical": "datasheet",
+    "notes": "Curves and spectral sensitivity are the vector paths of the PDF, axes calibrated on its tick marks and grid lines and checked by overlay. The exposure axis is only relative on the sheet (see curvesNote). The hot and cold curves of the sheet were not taken. Spectral sensitivity: reciprocal of the energy in erg/cm2 that gives a neutral density of 0.75. No granularity is published. The negative curve of the same graph as the print. The sheet tells to wash anti-halation dyes out of the negative. The sheet's MTF graph is the print's and was not used here; the negative is stated to resolve 160 to 180 lines/mm."
+  },
+  "developers": [
+    {
+      "name": "processing fluid sealed in the film",
+      "dilution": null,
+      "celsius": 21,
+      "minutes": 0.333,
+      "iso": 50
+    }
+  ]
+}

@@ -160,7 +160,14 @@ export class Pipeline {
   negative(rgb: Field, region: Region, plan: Plan, params: ExposeParams, coarse: Coarse, mode: CrystalMode): Field {
     const light = this.light(rgb, region, plan, params, coarse)
     const developed = this.developed(light, region, plan, coarse)
-    const amount = this.submit(enc => this.crystals.encode(enc, light, developed, region, plan.film, { seed: plan.setup.recipe.seed, mode }))
+    const spotUm = plan.output.mode === 'scan' ? plan.output.program.blurUm : 0
+    let enc = this.gpu.encoder()
+    const next = () => {
+      this.gpu.submit(enc)
+      return (enc = this.gpu.encoder())
+    }
+    const amount = this.crystals.encode(enc, light, developed, region, plan.film, { seed: plan.setup.recipe.seed, mode, spotUm, next })
+    this.gpu.submit(enc)
     this.gpu.release(light, developed)
     const pitch = region.scale * region.umPerPixel
     const clouds = this.submit(enc => this.blur.encode(enc, amount, plan.film.cloudUm.map(um => um / pitch) as Vec4))

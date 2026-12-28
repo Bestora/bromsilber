@@ -342,6 +342,8 @@ export interface LoadedImage {
   suggestedEv: number
   /** Finished pictures only: how much brighter than white the light sources probably were, in stops. */
   suggestedLamps?: number
+  /** HDR photos only: stops above white that their gain map holds; the light sources are at least this bright. */
+  heldStops?: number
 }
 
 /** render/session.ts: `createSession(gpu)`. One photo at a time. Safe to call from a worker. */

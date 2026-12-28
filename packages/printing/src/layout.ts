@@ -3,7 +3,7 @@
  * at it, origin top left. The result is a drawing list that compose.ts turns into pixels.
  */
 import { FORMAT_MM, type FilmFormat } from '@bromsilber/engine/types/recipe'
-import type { Medium, Sides } from './printers.ts'
+import { printOrigin, type Medium, type Sides } from './printers.ts'
 
 export interface Rect { x: number; y: number; width: number; height: number }
 /** sRGB, 0..255. */
@@ -183,7 +183,9 @@ function page(medium: Medium, orientation: 'portrait' | 'landscape', overscan: '
   // Borderless media: what is left in the hand is the printed area (tear-off ends are gone).
   const width = medium.borderless ? medium.printWidthMm : medium.widthMm
   const height = medium.borderless ? medium.printHeightMm : medium.heightMm
-  let printable = rect((width - medium.printWidthMm) / 2, (height - medium.printHeightMm) / 2, medium.printWidthMm, medium.printHeightMm)
+  // Borderless media are their own sheet, so the printed area starts at its corner.
+  const origin = medium.borderless ? { xMm: 0, yMm: 0 } : printOrigin(medium)
+  let printable = rect(origin.xMm, origin.yMm, medium.printWidthMm, medium.printHeightMm)
   let file = printable
 
   if (medium.borderless && overscan === 'compensate') {
