@@ -25,7 +25,8 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   timeout: 90_000,
   expect: { timeout: 15_000 },
-  reporter: process.env.CI ? [['list'], ['html', { outputFolder: 'e2e/.report', open: 'never' }]] : 'list',
+  // 'github' writes what failed onto the page of the run, where it can be read without downloading the report.
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { outputFolder: 'e2e/.report', open: 'never' }]] : 'list',
   use: {
     baseURL: running ?? address,
     launchOptions: {
