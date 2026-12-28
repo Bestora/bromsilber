@@ -1,0 +1,72 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-royal-gold-25",
+  "name": "Kodak Royal Gold 25",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 25,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-2.0001, 0.2519], [-1.7762, 0.263], [-1.59, 0.2833], [-1.44, 0.3142], [-1.3399, 0.3492], [-1.14, 0.445], [-0.965, 0.5373], [-0.615, 0.7374], [-0.44, 0.8393], [-0.265, 0.9391], [0.0849, 1.1409], [0.4101, 1.3284], [0.61, 1.4417], [0.835, 1.5655], [0.985, 1.6267], [1.167, 1.6782], [1.3746, 1.7202], [1.61, 1.75]],
+    "green": [[-2.0001, 0.6121], [-1.8067, 0.6225], [-1.615, 0.6484], [-1.465, 0.6834], [-1.3149, 0.7396], [-1.1649, 0.8148], [-0.99, 0.9133], [-0.69, 1.0999], [-0.415, 1.2661], [-0.0901, 1.47], [0.0599, 1.5631], [0.2349, 1.6738], [0.51, 1.8402], [0.81, 2.0216], [0.985, 2.0978], [1.167, 2.1549], [1.3746, 2.2013], [1.61, 2.24]],
+    "blue": [[-2.0, 0.9002], [-1.7762, 0.9047], [-1.6402, 0.9178], [-1.49, 0.952], [-1.365, 1.0016], [-1.165, 1.1173], [-0.9651, 1.2462], [-0.7899, 1.3616], [-0.44, 1.605], [-0.265, 1.7275], [-0.065, 1.8675], [0.285, 2.1124], [0.6349, 2.3575], [0.8101, 2.4716], [0.9851, 2.5565], [1.1961, 2.6318], [1.3745, 2.6783], [1.6101, 2.72]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), daylight, 1/100 s, process C-41, Status M. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[570.0, 0.15], [581.8, 0.475], [587.6, 0.59], [593.5, 0.683], [601.2, 0.784], [610.0, 0.885], [618.7, 0.972], [626.3, 1.056], [635.0, 1.165], [643.3, 1.262], [651.7, 1.348], [659.3, 1.431], [662.0, 1.413], [664.6, 1.31], [665.9, 1.185], [667.2, 1.001], [668.6, 0.78], [669.9, 0.485]],
+    "green": [[490.0, 0.08], [496.6, 0.289], [501.8, 0.431], [507.6, 0.564], [514.9, 0.701], [520.0, 0.783], [525.0, 0.854], [535.0, 0.981], [540.0, 1.047], [545.0, 1.121], [550.0, 1.198], [555.0, 1.273], [563.8, 1.357], [570.8, 1.328], [576.1, 1.212], [580.6, 0.997], [583.4, 0.825], [590.0, 0.31]],
+    "blue": [[410.0, 1.01], [416.6, 1.067], [421.8, 1.106], [425.8, 1.132], [432.1, 1.163], [437.5, 1.182], [443.8, 1.202], [450.0, 1.24], [458.7, 1.365], [465.0, 1.511], [469.5, 1.623], [473.9, 1.635], [478.0, 1.568], [479.4, 1.503], [482.4, 1.303], [485.6, 0.997], [487.2, 0.79], [489.7, 0.361]]
+  },
+  "dyeDensity": {
+    "midscale": [[400.0, 2.31], [404.4, 1.9676], [408.2, 1.7487], [409.9, 1.6669], [411.4, 1.6184], [413.0, 1.6024], [416.3, 1.6167], [429.4, 1.7972], [437.6, 1.8725], [441.4, 1.8918], [446.8, 1.9029], [454.4, 1.8851], [459.4, 1.852], [464.4, 1.8002], [469.4, 1.734], [484.4, 1.5105], [489.4, 1.4499], [494.4, 1.4069], [499.4, 1.3807], [514.4, 1.3515], [521.9, 1.3474], [529.4, 1.3615], [549.4, 1.4306], [556.9, 1.4273], [561.9, 1.4003], [571.9, 1.3019], [576.9, 1.2408], [581.9, 1.1486], [589.4, 0.9704], [594.4, 0.8794], [599.4, 0.8206], [606.9, 0.7758], [616.9, 0.7683], [629.4, 0.7995], [639.4, 0.8416], [664.4, 0.9961], [677.2, 1.064], [688.2, 1.0993], [700.0, 1.1]],
+    "dmin": [[400.0, 1.71], [402.5, 1.4923], [404.9, 1.2938], [406.8, 1.1584], [408.5, 1.0599], [410.0, 0.9746], [411.6, 0.9095], [413.3, 0.8685], [415.1, 0.8487], [420.2, 0.8453], [430.0, 0.89], [436.6, 0.8999], [443.9, 0.8993], [449.2, 0.8883], [461.9, 0.8369], [486.9, 0.6741], [494.4, 0.6384], [509.4, 0.6064], [531.9, 0.54], [539.4, 0.5334], [556.9, 0.5388], [566.9, 0.5239], [576.9, 0.4769], [594.4, 0.3496], [609.4, 0.2947], [634.4, 0.2705], [684.2, 0.2892], [700.0, 0.28]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "25 (135 negative, 4x6 in print, 4.4X magnification); printed as \"Less than 25\"",
+    "note": "Kodak publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 100,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "A very slow daylight colour film with micro-fine grain, extremely high sharpness and an extremely high degree of enlargement, the successor of Ektar 25.",
+  "sources": [
+    {
+      "title": "KODAK ROYAL GOLD 25 Film, Kodak publication E-40, December 1996",
+      "url": "https://125px.com/docs/film/kodak/kodak_e40-1996_12.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "estimated",
+    "notes": "All curves are the vector paths of the sheet, calibrated on the tick marks of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/50 s; red, green and blue are the cyan-, magenta- and yellow-forming layers. Only midscale neutral and minimum density spectra are published, no single dye curves. MTF is not published. The sheet states no base: acetate as usual for 135 film of this family (estimated). Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. E-40 says the film has the same characteristics as KODAK EKTAR 25, which it replaces. The print grain index is printed as \"Less than 25\"; the fit takes it as 25, which is an upper bound."
+  }
+}

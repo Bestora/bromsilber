@@ -1,0 +1,69 @@
+{
+  "schema": "datasheet/1",
+  "id": "fuji-npz-800",
+  "name": "Fuji NPZ 800",
+  "manufacturer": "Fujifilm",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 800,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-3.579, 0.192], [-3.281, 0.197], [-3.002, 0.209], [-2.703, 0.222], [-2.422, 0.243], [-2.06, 0.318], [-1.748, 0.435], [-1.576, 0.526], [-1.388, 0.65], [-1.203, 0.786], [-1.046, 0.903], [-0.706, 1.154], [-0.52, 1.286], [-0.361, 1.398], [-0.019, 1.643], [0.168, 1.767], [0.341, 1.888], [0.678, 2.117]],
+    "green": [[-3.579, 0.635], [-3.299, 0.636], [-3.037, 0.638], [-2.632, 0.659], [-2.283, 0.707], [-1.964, 0.797], [-1.718, 0.926], [-1.444, 1.092], [-1.238, 1.226], [-1.046, 1.35], [-0.852, 1.472], [-0.675, 1.587], [-0.468, 1.722], [-0.291, 1.839], [-0.099, 1.964], [0.08, 2.076], [0.369, 2.239], [0.678, 2.382]],
+    "blue": [[-3.579, 0.915], [-3.246, 0.919], [-2.949, 0.926], [-2.702, 0.939], [-2.474, 0.954], [-2.196, 1.007], [-1.931, 1.09], [-1.57, 1.272], [-1.342, 1.403], [-1.145, 1.522], [-0.933, 1.648], [-0.737, 1.766], [-0.524, 1.891], [-0.325, 2.005], [-0.111, 2.129], [0.084, 2.245], [0.392, 2.411], [0.694, 2.555]]
+  },
+  "curvesNote": "Exposure axis absolute as printed on the sheet (log H in lux-seconds; daylight, 1/125 s, C-41, Status M), not shifted.",
+  "spectralSensitivity": {
+    "blue": [[398.8, 1.629], [400.9, 1.854], [404.3, 2.092], [408.9, 2.257], [414.2, 2.362], [417.1, 2.396], [420.4, 2.41], [439.8, 2.398], [446.9, 2.409], [450.8, 2.425], [454.1, 2.445], [456.7, 2.472], [467.8, 2.635], [470.0, 2.648], [472.4, 2.637], [475.7, 2.568], [479.1, 2.415], [488.0, 1.756], [490.8, 1.617], [491.0, 1.56], [501.6, 1.063], [510.0, 0.735], [520.5, 0.402]],
+    "green": [[466.3, 0.757], [474.6, 0.919], [491.4, 1.62], [496.7, 1.767], [501.8, 1.882], [518.1, 2.195], [523.4, 2.281], [528.8, 2.348], [534.1, 2.394], [541.6, 2.44], [547.0, 2.459], [552.7, 2.461], [555.3, 2.45], [558.7, 2.421], [564.9, 2.32], [570.8, 2.174], [575.8, 1.984], [582.0, 1.607], [582.2, 1.522], [584.4, 1.382], [595.1, 0.415]],
+    "red": [[550.8, 0.416], [560.5, 0.681], [566.7, 0.87], [578.3, 1.423], [581.6, 1.532], [582.4, 1.602], [591.2, 1.842], [594.4, 1.905], [598.6, 1.964], [601.5, 1.993], [607.3, 2.031], [613.6, 2.053], [629.2, 2.065], [633.2, 2.057], [635.0, 2.047], [641.1, 1.987], [643.7, 1.939], [647.3, 1.832], [655.4, 1.414], [661.2, 0.951], [669.9, 0.358]],
+    "cyanLayer": [[473.7, 0.897], [476.0, 0.949], [479.3, 0.995], [490.0, 1.192], [494.4, 1.264], [497.8, 1.309], [503.0, 1.356], [507.6, 1.388], [512.6, 1.411], [515.4, 1.419], [518.2, 1.423], [519.5, 1.423], [522.4, 1.418], [525.2, 1.408], [529.0, 1.39], [532.3, 1.363], [538.3, 1.297], [542.2, 1.237], [545.7, 1.158], [549.4, 1.051], [551.4, 0.981]]
+  },
+  "dyeDensity": {
+    "midscale": [[399.7, 1.762], [403.6, 1.632], [405.7, 1.618], [409.5, 1.613], [412.9, 1.639], [423.7, 1.783], [431.3, 1.86], [440.6, 1.906], [444.7, 1.913], [448.7, 1.911], [455.6, 1.894], [461.2, 1.861], [470.7, 1.769], [487.1, 1.57], [496.3, 1.506], [503.0, 1.495], [510.3, 1.5], [527.9, 1.562], [536.1, 1.581], [541.2, 1.579], [546.2, 1.563], [553.9, 1.505], [562.4, 1.4], [570.0, 1.274], [586.0, 0.958], [592.8, 0.854], [601.0, 0.774], [608.0, 0.741], [616.4, 0.747], [623.6, 0.775], [632.1, 0.831], [660.7, 1.054], [670.0, 1.112], [678.2, 1.15], [688.8, 1.184], [697.5, 1.194], [707.0, 1.184], [716.2, 1.154]],
+    "dmin": [[398.8, 1.332], [401.4, 1.171], [405.3, 1.071], [408.8, 1.031], [414.4, 1.017], [425.4, 1.032], [432.3, 1.034], [447.3, 1.009], [465.8, 0.944], [488.1, 0.841], [509.8, 0.777], [523.7, 0.719], [534.0, 0.693], [553.7, 0.663], [561.1, 0.643], [569.6, 0.599], [578.7, 0.529], [589.9, 0.382], [595.2, 0.325], [602.9, 0.272], [611.3, 0.232], [618.0, 0.219], [625.3, 0.216], [654.0, 0.235], [664.0, 0.234], [716.4, 0.193]]
+  },
+  "mtf": {
+    "visual": [[2.61, 114.3], [3.52, 112.6], [4.27, 110.7], [5.07, 108.9], [6.65, 105.1], [9.29, 98.7], [12.94, 91.8], [17.53, 84.0], [21.67, 77.9], [30.57, 67.3], [38.03, 59.3], [45.82, 52.1], [53.51, 45.3], [60.48, 39.5], [72.85, 31.1], [86.72, 24.8], [102.25, 19.0], [111.18, 15.7]]
+  },
+  "granularity": {
+    "rms": 5,
+    "printGrainIndex": null,
+    "note": "Diffuse RMS granularity 5 (48 um aperture, density 1.0 above minimum, Fujifilm measurement; not comparable with reversal film)."
+  },
+  "reciprocity": [
+    {"seconds": 0.00025, "stops": 0, "filter": null},
+    {"seconds": 2, "stops": 0, "filter": null},
+    {"seconds": 4, "stops": 0.667, "filter": null},
+    {"seconds": 16, "stops": 1.5, "filter": null}
+  ],
+  "developers": [],
+  "physical": {
+    "baseMaterial": "cellulose triacetate",
+    "baseThicknessUm": 122,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": 50,
+      "tocHigh": 115
+    }
+  },
+  "character": "Professional ISO 800 daylight colour negative film for portraits and weddings in available light: soft gradation, natural skin tones and fine grain for its speed. Predecessor of Pro 800Z. The predecessor of Pro 800Z and by Fujifilm's data almost the same.",
+  "sources": [
+    {
+      "title": "Fujifilm Data Sheet, FUJICOLOR PORTRAIT FILM NPZ 800 PROFESSIONAL [NPZ], copy at 125px.com",
+      "url": "https://125px.com/docs/film/fuji/NPZ.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "mtf", "granularity", "reciprocity", "physical", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "raster",
+    "spectralSensitivity": "raster",
+    "dyeDensity": "raster",
+    "mtf": "raster",
+    "granularity": "datasheet",
+    "notes": "The graphs are one-bit pictures inside the PDF: axes calibrated on the printed grid lines, the drawn lines followed by ink centre along hand-set waypoints, checked by overlay. Reading accuracy about 0.02 density, 0.03 log sensitivity, 2 nm. Spectral sensitivity is published only as RELATIVE log sensitivity with a 1.0 scale bar: the lower reference line is set to 1.0 and the upper to 2.0, so only differences are meaningful. The dashed curve of the fourth (cyan-sensitive) layer is stored as spectralSensitivity.cyanLayer. Dye density: only mid-scale neutral and minimum density are published. MTF: a single visual curve. Antihalation layer as drawn in the film structure diagram."
+  }
+}

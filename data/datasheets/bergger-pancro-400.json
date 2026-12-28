@@ -1,0 +1,499 @@
+{
+ "schema": "datasheet/1",
+ "id": "bergger-pancro-400",
+ "name": "Bergger Pancro 400",
+ "manufacturer": "Bergger",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 400,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -4.175,
+    0.375
+   ],
+   [
+    -3.922,
+    0.377
+   ],
+   [
+    -3.67,
+    0.383
+   ],
+   [
+    -3.418,
+    0.385
+   ],
+   [
+    -3.166,
+    0.395
+   ],
+   [
+    -2.924,
+    0.423
+   ],
+   [
+    -2.71,
+    0.476
+   ],
+   [
+    -2.545,
+    0.548
+   ],
+   [
+    -2.408,
+    0.629
+   ],
+   [
+    -2.288,
+    0.713
+   ],
+   [
+    -2.172,
+    0.799
+   ],
+   [
+    -2.058,
+    0.885
+   ],
+   [
+    -1.939,
+    0.97
+   ],
+   [
+    -1.81,
+    1.057
+   ],
+   [
+    -1.684,
+    1.142
+   ],
+   [
+    -1.562,
+    1.224
+   ],
+   [
+    -1.426,
+    1.308
+   ],
+   [
+    -1.286,
+    1.391
+   ],
+   [
+    -1.153,
+    1.472
+   ],
+   [
+    -1.013,
+    1.553
+   ],
+   [
+    -0.864,
+    1.632
+   ],
+   [
+    -0.711,
+    1.711
+   ],
+   [
+    -0.556,
+    1.786
+   ],
+   [
+    -0.39,
+    1.862
+   ],
+   [
+    -0.233,
+    1.94
+   ],
+   [
+    -0.087,
+    2.016
+   ],
+   [
+    0.07,
+    2.095
+   ],
+   [
+    0.224,
+    2.174
+   ],
+   [
+    0.363,
+    2.252
+   ],
+   [
+    0.512,
+    2.331
+   ],
+   [
+    0.671,
+    2.406
+   ],
+   [
+    0.843,
+    2.475
+   ],
+   [
+    1.053,
+    2.533
+   ],
+   [
+    1.261,
+    2.586
+   ],
+   [
+    1.491,
+    2.627
+   ],
+   [
+    1.732,
+    2.657
+   ]
+  ]
+ },
+ "curvesNote": "Exposure axis relative on the sheet (relative log exposure 0 to 7); shifted by -4.302 so that base+fog+0.10 falls at H = 0.8/400 lux s. Kodak D-76 stock, gamma 0.7.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    418.4,
+    1.845
+   ],
+   [
+    426.3,
+    1.879
+   ],
+   [
+    435.1,
+    1.874
+   ],
+   [
+    441.5,
+    1.828
+   ],
+   [
+    449.1,
+    1.793
+   ],
+   [
+    458.3,
+    1.783
+   ],
+   [
+    466.6,
+    1.752
+   ],
+   [
+    474.5,
+    1.718
+   ],
+   [
+    482.8,
+    1.689
+   ],
+   [
+    488.7,
+    1.641
+   ],
+   [
+    492.9,
+    1.585
+   ],
+   [
+    496.0,
+    1.525
+   ],
+   [
+    498.9,
+    1.465
+   ],
+   [
+    502.3,
+    1.406
+   ],
+   [
+    505.9,
+    1.347
+   ],
+   [
+    510.6,
+    1.292
+   ],
+   [
+    516.8,
+    1.245
+   ],
+   [
+    524.9,
+    1.262
+   ],
+   [
+    531.3,
+    1.309
+   ],
+   [
+    539.0,
+    1.345
+   ],
+   [
+    546.9,
+    1.38
+   ],
+   [
+    555.0,
+    1.413
+   ],
+   [
+    564.1,
+    1.419
+   ],
+   [
+    573.7,
+    1.416
+   ],
+   [
+    582.8,
+    1.402
+   ],
+   [
+    591.5,
+    1.376
+   ],
+   [
+    600.3,
+    1.351
+   ],
+   [
+    609.6,
+    1.349
+   ],
+   [
+    617.8,
+    1.379
+   ],
+   [
+    625.1,
+    1.419
+   ],
+   [
+    632.7,
+    1.457
+   ],
+   [
+    641.6,
+    1.478
+   ],
+   [
+    650.4,
+    1.502
+   ],
+   [
+    657.8,
+    1.467
+   ],
+   [
+    661.4,
+    1.409
+   ],
+   [
+    663.4,
+    1.347
+   ],
+   [
+    665.1,
+    1.285
+   ],
+   [
+    666.8,
+    1.223
+   ],
+   [
+    668.3,
+    1.161
+   ],
+   [
+    669.4,
+    1.098
+   ],
+   [
+    670.3,
+    1.035
+   ],
+   [
+    671.1,
+    0.972
+   ],
+   [
+    671.9,
+    0.909
+   ],
+   [
+    672.7,
+    0.846
+   ],
+   [
+    673.4,
+    0.783
+   ],
+   [
+    674.1,
+    0.72
+   ],
+   [
+    674.9,
+    0.657
+   ],
+   [
+    675.5,
+    0.594
+   ],
+   [
+    676.2,
+    0.531
+   ],
+   [
+    676.9,
+    0.468
+   ],
+   [
+    677.5,
+    0.405
+   ],
+   [
+    678.1,
+    0.342
+   ],
+   [
+    678.7,
+    0.278
+   ],
+   [
+    679.4,
+    0.215
+   ],
+   [
+    680.7,
+    0.153
+   ]
+  ]
+ },
+ "dyeDensity": {},
+ "mtf": {},
+ "granularity": {
+  "rms": null,
+  "printGrainIndex": null,
+  "note": ""
+ },
+ "reciprocity": [
+  {
+   "seconds": 0.5,
+   "stops": 0,
+   "filter": null
+  },
+  {
+   "seconds": 1,
+   "stops": 0.5,
+   "filter": null
+  },
+  {
+   "seconds": 10,
+   "stops": 1,
+   "filter": null
+  },
+  {
+   "seconds": 60,
+   "stops": 2,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "Kodak D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 400,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "Kodak D-76",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 400,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "Kodak XTOL",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 400,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "Kodak HC-110",
+   "dilution": "B",
+   "celsius": 20,
+   "minutes": 9,
+   "iso": 400,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "Bergger BER49",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 14,
+   "iso": 400,
+   "contrastIndex": 0.7
+  },
+  {
+   "name": "R09 / Rodinal",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 400,
+   "contrastIndex": 0.7
+  }
+ ],
+ "physical": {
+  "baseMaterial": "acetate (135), polyester (120 and sheet)",
+  "baseThicknessUm": 135,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null
+  }
+ },
+ "character": "Panchromatic black-and-white negative film with two emulsions of different grain size, for a large exposure latitude (ISO 100 to 1600) and an extended grey scale; fine grain and high resolution.",
+ "sources": [
+  {
+   "title": "BERGGER Pancro400 datasheet, January 2017",
+   "url": "https://www.macodirect.de/media/pdf/c4/84/24/BPA4011_Datenblatt_e.pdf",
+   "usedFor": [
+    "curves",
+    "spectralSensitivity",
+    "reciprocity",
+    "developers",
+    "base"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "raster",
+  "spectralSensitivity": "raster",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "missing",
+  "notes": "Graphs are raster images, traced (about 0.02 density, 0.03 log sensitivity). The sheet gives no RMS granularity, MTF or resolving power; grain is an estimate."
+ }
+}

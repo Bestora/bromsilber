@@ -1,0 +1,837 @@
+{
+ "schema": "datasheet/1",
+ "id": "rollei-superpan-200",
+ "name": "Rollei Superpan 200",
+ "manufacturer": "Rollei",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 200,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -2.996,
+    0.1
+   ],
+   [
+    -2.865,
+    0.112
+   ],
+   [
+    -2.735,
+    0.126
+   ],
+   [
+    -2.607,
+    0.147
+   ],
+   [
+    -2.486,
+    0.175
+   ],
+   [
+    -2.368,
+    0.21
+   ],
+   [
+    -2.254,
+    0.251
+   ],
+   [
+    -2.145,
+    0.299
+   ],
+   [
+    -2.047,
+    0.355
+   ],
+   [
+    -1.965,
+    0.414
+   ],
+   [
+    -1.891,
+    0.479
+   ],
+   [
+    -1.823,
+    0.544
+   ],
+   [
+    -1.754,
+    0.612
+   ],
+   [
+    -1.682,
+    0.68
+   ],
+   [
+    -1.606,
+    0.75
+   ],
+   [
+    -1.536,
+    0.811
+   ],
+   [
+    -1.456,
+    0.877
+   ],
+   [
+    -1.378,
+    0.939
+   ],
+   [
+    -1.293,
+    1.007
+   ],
+   [
+    -1.218,
+    1.067
+   ],
+   [
+    -1.137,
+    1.133
+   ],
+   [
+    -1.055,
+    1.198
+   ],
+   [
+    -0.98,
+    1.258
+   ],
+   [
+    -0.9,
+    1.323
+   ],
+   [
+    -0.821,
+    1.388
+   ],
+   [
+    -0.742,
+    1.452
+   ],
+   [
+    -0.662,
+    1.515
+   ],
+   [
+    -0.582,
+    1.575
+   ],
+   [
+    -0.497,
+    1.636
+   ],
+   [
+    -0.412,
+    1.692
+   ],
+   [
+    -0.314,
+    1.753
+   ],
+   [
+    -0.229,
+    1.807
+   ],
+   [
+    -0.134,
+    1.865
+   ],
+   [
+    -0.037,
+    1.921
+   ]
+  ]
+ },
+ "curvesNote": "Exposure axis relative on the Agfa sheet (rel. log It); shifted by -3.017 so that base+fog+0.10 of the 10 min curve falls at H = 0.8/200 lux s. Primary curve: G 74 c, 20 C, rewind development, 10 min (the softest Agfa publishes); curveFamily holds 15 and 20 min.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    338.2,
+    0.178
+   ],
+   [
+    340.2,
+    0.254
+   ],
+   [
+    341.2,
+    0.33
+   ],
+   [
+    342.3,
+    0.406
+   ],
+   [
+    343.6,
+    0.482
+   ],
+   [
+    345.6,
+    0.558
+   ],
+   [
+    346.8,
+    0.634
+   ],
+   [
+    351.8,
+    0.707
+   ],
+   [
+    354.1,
+    0.782
+   ],
+   [
+    358.1,
+    0.857
+   ],
+   [
+    362.1,
+    0.932
+   ],
+   [
+    367.4,
+    1.005
+   ],
+   [
+    373.3,
+    1.078
+   ],
+   [
+    379.7,
+    1.15
+   ],
+   [
+    387.2,
+    1.221
+   ],
+   [
+    395.8,
+    1.29
+   ],
+   [
+    407.7,
+    1.346
+   ],
+   [
+    425.9,
+    1.375
+   ],
+   [
+    445.4,
+    1.369
+   ],
+   [
+    463.9,
+    1.344
+   ],
+   [
+    482.9,
+    1.32
+   ],
+   [
+    502.3,
+    1.309
+   ],
+   [
+    518.5,
+    1.351
+   ],
+   [
+    530.7,
+    1.411
+   ],
+   [
+    538.2,
+    1.482
+   ],
+   [
+    544.8,
+    1.554
+   ],
+   [
+    554.1,
+    1.618
+   ],
+   [
+    567.0,
+    1.676
+   ],
+   [
+    583.1,
+    1.719
+   ],
+   [
+    600.5,
+    1.693
+   ],
+   [
+    619.5,
+    1.676
+   ],
+   [
+    633.2,
+    1.621
+   ],
+   [
+    650.7,
+    1.588
+   ],
+   [
+    666.5,
+    1.62
+   ],
+   [
+    678.5,
+    1.663
+   ],
+   [
+    696.7,
+    1.641
+   ],
+   [
+    709.8,
+    1.689
+   ],
+   [
+    719.5,
+    1.756
+   ],
+   [
+    732.8,
+    1.802
+   ],
+   [
+    740.6,
+    1.733
+   ],
+   [
+    743.8,
+    1.658
+   ],
+   [
+    745.7,
+    1.582
+   ],
+   [
+    746.7,
+    1.506
+   ],
+   [
+    748.1,
+    1.43
+   ],
+   [
+    752.0,
+    1.356
+   ],
+   [
+    752.7,
+    1.28
+   ],
+   [
+    753.9,
+    1.204
+   ],
+   [
+    755.3,
+    1.128
+   ],
+   [
+    756.7,
+    1.052
+   ],
+   [
+    758.1,
+    0.976
+   ],
+   [
+    759.6,
+    0.9
+   ],
+   [
+    760.9,
+    0.824
+   ],
+   [
+    762.2,
+    0.747
+   ],
+   [
+    763.6,
+    0.671
+   ],
+   [
+    764.9,
+    0.595
+   ],
+   [
+    766.3,
+    0.519
+   ],
+   [
+    767.6,
+    0.443
+   ],
+   [
+    769.0,
+    0.367
+   ],
+   [
+    770.4,
+    0.291
+   ],
+   [
+    772.7,
+    0.216
+   ]
+  ]
+ },
+ "dyeDensity": {},
+ "mtf": {},
+ "granularity": {
+  "rms": 14,
+  "printGrainIndex": null,
+  "note": "RMS (x1000) 14 as printed on Rollei's data sheet. The Agfa sheet's graph reads about 19 at density 1.0 (50 um spot, gamma 1.2 aerial processing)."
+ },
+ "reciprocity": [
+  {
+   "seconds": 0.5,
+   "stops": 0.0,
+   "filter": null
+  },
+  {
+   "seconds": 1,
+   "stops": 0.58,
+   "filter": null
+  },
+  {
+   "seconds": 2,
+   "stops": 0.81,
+   "filter": null
+  },
+  {
+   "seconds": 4,
+   "stops": 1.0,
+   "filter": null
+  },
+  {
+   "seconds": 8,
+   "stops": 1.58,
+   "filter": null
+  },
+  {
+   "seconds": 15,
+   "stops": 2.0,
+   "filter": null
+  },
+  {
+   "seconds": 30,
+   "stops": 2.58,
+   "filter": null
+  }
+ ],
+ "developers": [
+  {
+   "name": "Rollei Supergrain",
+   "dilution": "1+12",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 200,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "R09 / Rodinal",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 200,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "R09 / Rodinal",
+   "dilution": "1+50",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 200,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "ILFORD ID-11 / Kodak D-76",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 200,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak XTOL",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 14,
+   "iso": 200,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak HC-110",
+   "dilution": "B (1+31)",
+   "celsius": 20,
+   "minutes": 8,
+   "iso": 200,
+   "contrastIndex": 0.65
+  }
+ ],
+ "physical": {
+  "baseMaterial": "polyester (PET), clear",
+  "baseThicknessUm": 100,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": 10,
+  "resolvingPower": {
+   "tocLow": 51,
+   "tocHigh": 181
+  }
+ },
+ "character": "Panchromatic black-and-white negative film from Agfa aerial stock with sensitivity far into the red (to about 750 nm) on a clear polyester base. Lower blue sensitivity, good haze penetration, wide exposure latitude; can be reversed to slides.",
+ "sources": [
+  {
+   "title": "Agfa-Gevaert, AVIPHOT PAN 200 technical data sheet, January 2009",
+   "url": "https://web.archive.org/web/20201127112944/https://www.agfa.com/specialty-products/wp-content/uploads/sites/8/2017/06/AVIPHOT-PAN-200.pdf",
+   "usedFor": [
+    "curves",
+    "curveFamily",
+    "spectralSensitivity",
+    "resolving power"
+   ]
+  },
+  {
+   "title": "Rollei Superpan 200 data sheet EN, R210701",
+   "url": "https://www.rolleianalog.com/wp-content/uploads/2021/07/SUPERPAN200_Data-Sheet_EN_R210701.pdf",
+   "usedFor": [
+    "granularity",
+    "reciprocity",
+    "developers",
+    "base",
+    "speed"
+   ]
+  },
+  {
+   "title": "Freestyle Photographic files the Agfa Aviphot Pan 200 sheet as the Rollei Superpan data sheet",
+   "url": "https://www.freestylephoto.com/static/pdf/product_pdfs/rollei/Rollei_Superpan_Agfa_Aviphot_pan200_en.pdf",
+   "usedFor": [
+    "relation between the two names"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "raster",
+  "spectralSensitivity": "raster",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "datasheet",
+  "notes": "Agfa's graphs are raster images, traced along guide points (about 0.02 density, 0.03 log sensitivity). Curves and spectrum describe Agfa Aviphot Pan 200 in Agfa's aerial processing; Rollei publishes no curve. The relation rests on a distributor's file name and on Rollei's own spectral graph having the same shape. No MTF taken (the graph has only one printed value on its axis)."
+ },
+ "curveFamily": [
+  {
+   "label": "G 74 c 15 min",
+   "process": "BW",
+   "minutes": 15,
+   "celsius": 20,
+   "curves": {
+    "visual": [
+     [
+      -2.996,
+      0.103
+     ],
+     [
+      -2.872,
+      0.13
+     ],
+     [
+      -2.745,
+      0.156
+     ],
+     [
+      -2.621,
+      0.188
+     ],
+     [
+      -2.503,
+      0.231
+     ],
+     [
+      -2.398,
+      0.289
+     ],
+     [
+      -2.301,
+      0.358
+     ],
+     [
+      -2.215,
+      0.429
+     ],
+     [
+      -2.13,
+      0.506
+     ],
+     [
+      -2.047,
+      0.581
+     ],
+     [
+      -1.965,
+      0.654
+     ],
+     [
+      -1.877,
+      0.732
+     ],
+     [
+      -1.792,
+      0.808
+     ],
+     [
+      -1.709,
+      0.886
+     ],
+     [
+      -1.626,
+      0.965
+     ],
+     [
+      -1.546,
+      1.042
+     ],
+     [
+      -1.468,
+      1.118
+     ],
+     [
+      -1.387,
+      1.199
+     ],
+     [
+      -1.309,
+      1.279
+     ],
+     [
+      -1.231,
+      1.359
+     ],
+     [
+      -1.152,
+      1.44
+     ],
+     [
+      -1.072,
+      1.519
+     ],
+     [
+      -0.995,
+      1.595
+     ],
+     [
+      -0.914,
+      1.673
+     ],
+     [
+      -0.83,
+      1.751
+     ],
+     [
+      -0.745,
+      1.829
+     ],
+     [
+      -0.66,
+      1.904
+     ],
+     [
+      -0.569,
+      1.981
+     ],
+     [
+      -0.489,
+      2.05
+     ],
+     [
+      -0.406,
+      2.123
+     ],
+     [
+      -0.316,
+      2.198
+     ],
+     [
+      -0.224,
+      2.271
+     ],
+     [
+      -0.133,
+      2.341
+     ],
+     [
+      -0.037,
+      2.411
+     ]
+    ]
+   }
+  },
+  {
+   "label": "G 74 c 20 min",
+   "process": "BW",
+   "minutes": 20,
+   "celsius": 20,
+   "curves": {
+    "visual": [
+     [
+      -2.996,
+      0.174
+     ],
+     [
+      -2.878,
+      0.193
+     ],
+     [
+      -2.765,
+      0.226
+     ],
+     [
+      -2.661,
+      0.276
+     ],
+     [
+      -2.569,
+      0.335
+     ],
+     [
+      -2.482,
+      0.398
+     ],
+     [
+      -2.394,
+      0.465
+     ],
+     [
+      -2.308,
+      0.534
+     ],
+     [
+      -2.225,
+      0.607
+     ],
+     [
+      -2.147,
+      0.681
+     ],
+     [
+      -2.068,
+      0.758
+     ],
+     [
+      -1.993,
+      0.834
+     ],
+     [
+      -1.922,
+      0.911
+     ],
+     [
+      -1.851,
+      0.992
+     ],
+     [
+      -1.78,
+      1.076
+     ],
+     [
+      -1.713,
+      1.16
+     ],
+     [
+      -1.649,
+      1.245
+     ],
+     [
+      -1.586,
+      1.33
+     ],
+     [
+      -1.528,
+      1.405
+     ],
+     [
+      -1.457,
+      1.491
+     ],
+     [
+      -1.385,
+      1.571
+     ],
+     [
+      -1.31,
+      1.651
+     ],
+     [
+      -1.235,
+      1.729
+     ],
+     [
+      -1.157,
+      1.805
+     ],
+     [
+      -1.076,
+      1.88
+     ],
+     [
+      -0.996,
+      1.952
+     ],
+     [
+      -0.917,
+      2.021
+     ],
+     [
+      -0.832,
+      2.091
+     ],
+     [
+      -0.743,
+      2.161
+     ],
+     [
+      -0.658,
+      2.225
+     ],
+     [
+      -0.571,
+      2.291
+     ],
+     [
+      -0.485,
+      2.355
+     ],
+     [
+      -0.394,
+      2.419
+     ],
+     [
+      -0.299,
+      2.481
+     ]
+    ]
+   }
+  }
+ ]
+}

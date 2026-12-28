@@ -1,0 +1,455 @@
+{
+ "schema": "datasheet/1",
+ "id": "rollei-infrared-400",
+ "name": "Rollei Infrared 400",
+ "manufacturer": "Rollei",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 400,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -3.896,
+    0.154
+   ],
+   [
+    -3.622,
+    0.154
+   ],
+   [
+    -3.348,
+    0.155
+   ],
+   [
+    -3.075,
+    0.161
+   ],
+   [
+    -2.802,
+    0.174
+   ],
+   [
+    -2.544,
+    0.203
+   ],
+   [
+    -2.294,
+    0.246
+   ],
+   [
+    -2.068,
+    0.304
+   ],
+   [
+    -1.867,
+    0.372
+   ],
+   [
+    -1.685,
+    0.445
+   ],
+   [
+    -1.514,
+    0.519
+   ],
+   [
+    -1.363,
+    0.59
+   ],
+   [
+    -1.189,
+    0.677
+   ],
+   [
+    -1.034,
+    0.754
+   ],
+   [
+    -0.854,
+    0.84
+   ],
+   [
+    -0.685,
+    0.927
+   ],
+   [
+    -0.554,
+    1.0
+   ],
+   [
+    -0.388,
+    1.092
+   ],
+   [
+    -0.242,
+    1.18
+   ],
+   [
+    -0.109,
+    1.269
+   ],
+   [
+    0.026,
+    1.366
+   ],
+   [
+    0.133,
+    1.446
+   ],
+   [
+    0.265,
+    1.551
+   ],
+   [
+    0.377,
+    1.643
+   ],
+   [
+    0.47,
+    1.718
+   ],
+   [
+    0.614,
+    1.823
+   ],
+   [
+    0.747,
+    1.905
+   ],
+   [
+    0.908,
+    1.992
+   ]
+  ]
+ },
+ "curvesNote": "Exposure axis absolute (lg lux s), used as printed. Development of the curve is not stated on the sheet; its base+fog+0.10 point gives about ISO 180, below the box speed of 400, so the fit moves the axis to agree with the box. The sheet draws the curve on to lg H +1.9 (D 2.46); the part above lg H +1.0, more than 3 decades above the speed point, is left out because the crystal model cannot follow that long shoulder.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    382.5,
+    1.324
+   ],
+   [
+    396.9,
+    1.314
+   ],
+   [
+    411.1,
+    1.296
+   ],
+   [
+    425.0,
+    1.265
+   ],
+   [
+    439.3,
+    1.244
+   ],
+   [
+    451.7,
+    1.197
+   ],
+   [
+    462.7,
+    1.131
+   ],
+   [
+    474.1,
+    1.062
+   ],
+   [
+    484.4,
+    0.993
+   ],
+   [
+    494.7,
+    0.917
+   ],
+   [
+    508.7,
+    0.923
+   ],
+   [
+    519.2,
+    0.997
+   ],
+   [
+    530.4,
+    1.06
+   ],
+   [
+    543.7,
+    1.099
+   ],
+   [
+    558.1,
+    1.11
+   ],
+   [
+    571.5,
+    1.152
+   ],
+   [
+    584.8,
+    1.195
+   ],
+   [
+    598.7,
+    1.178
+   ],
+   [
+    612.9,
+    1.165
+   ],
+   [
+    627.4,
+    1.167
+   ],
+   [
+    641.7,
+    1.189
+   ],
+   [
+    654.8,
+    1.226
+   ],
+   [
+    667.8,
+    1.273
+   ],
+   [
+    680.5,
+    1.25
+   ],
+   [
+    685.9,
+    1.148
+   ],
+   [
+    688.8,
+    1.04
+   ],
+   [
+    692.3,
+    0.933
+   ],
+   [
+    695.4,
+    0.826
+   ],
+   [
+    706.4,
+    0.772
+   ],
+   [
+    719.5,
+    0.736
+   ],
+   [
+    726.2,
+    0.639
+   ],
+   [
+    730.7,
+    0.534
+   ],
+   [
+    733.9,
+    0.427
+   ],
+   [
+    736.3,
+    0.318
+   ],
+   [
+    738.3,
+    0.209
+   ],
+   [
+    740.0,
+    0.1
+   ],
+   [
+    741.5,
+    -0.01
+   ],
+   [
+    743.1,
+    -0.12
+   ],
+   [
+    744.7,
+    -0.229
+   ],
+   [
+    746.1,
+    -0.339
+   ],
+   [
+    747.5,
+    -0.448
+   ],
+   [
+    753.9,
+    -0.541
+   ],
+   [
+    757.0,
+    -0.646
+   ],
+   [
+    759.5,
+    -0.755
+   ],
+   [
+    763.6,
+    -0.86
+   ],
+   [
+    767.6,
+    -0.966
+   ],
+   [
+    771.7,
+    -1.072
+   ],
+   [
+    776.0,
+    -1.177
+   ],
+   [
+    780.5,
+    -1.282
+   ],
+   [
+    784.7,
+    -1.387
+   ],
+   [
+    789.0,
+    -1.492
+   ],
+   [
+    793.0,
+    -1.598
+   ],
+   [
+    795.4,
+    -1.707
+   ],
+   [
+    803.6,
+    -1.79
+   ],
+   [
+    807.4,
+    -1.896
+   ]
+  ]
+ },
+ "dyeDensity": {},
+ "mtf": {},
+ "granularity": {
+  "rms": 11,
+  "printGrainIndex": null,
+  "note": "RMS (x1000) 11.0 with Refinal, 5 min, 20 C (2005 sheet; the 2025 sheet also says 11)."
+ },
+ "reciprocity": [],
+ "developers": [
+  {
+   "name": "Rollei Supergrain",
+   "dilution": "1+12",
+   "celsius": 20,
+   "minutes": 11,
+   "iso": 400,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "R09 / Rodinal",
+   "dilution": "1+25",
+   "celsius": 20,
+   "minutes": 10.5,
+   "iso": 400,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "R09 / Rodinal",
+   "dilution": "1+50",
+   "celsius": 20,
+   "minutes": 22,
+   "iso": 400,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak D-76 / ID-11",
+   "dilution": "stock",
+   "celsius": 20,
+   "minutes": 10,
+   "iso": 400,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak XTOL",
+   "dilution": "1+1",
+   "celsius": 20,
+   "minutes": 17,
+   "iso": 400,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak HC-110",
+   "dilution": "B (1+31)",
+   "celsius": 20,
+   "minutes": 5,
+   "iso": 400,
+   "contrastIndex": 0.65
+  }
+ ],
+ "physical": {
+  "baseMaterial": "polyester (PET), clear",
+  "baseThicknessUm": 100,
+  "antihalation": "unknown",
+  "emulsionThicknessUm": 7.5,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": 160
+  }
+ },
+ "character": "Black-and-white negative film sensitised into the near infrared (to about 750 nm) on a clear polyester base, fine-grained and sharp. Used with red and infrared filters and for general photography; behind an infrared filter it needs several stops more exposure.",
+ "sources": [
+  {
+   "title": "Rollei GmbH, ROLLEI INFRARED data sheet, October 2005",
+   "url": "https://125px.com/docs/film/rollei/Rollei_Infrared.pdf",
+   "usedFor": [
+    "curves",
+    "spectralSensitivity",
+    "granularity",
+    "base",
+    "resolving power"
+   ]
+  },
+  {
+   "title": "Rollei Infrared data sheet EN, 2025 (rolleianalog.com)",
+   "url": "https://www.rolleianalog.com/wp-content/uploads/2025/06/230821_INFRARED_Datenblatt_EN_2025.pdf",
+   "usedFor": [
+    "developers",
+    "speed",
+    "granularity"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "raster",
+  "spectralSensitivity": "raster",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "datasheet",
+  "notes": "Graphs are a small raster image in the 2005 sheet, traced along guide points; reading accuracy about 0.03 density and 0.05 log sensitivity. The sheet names no developer for the curve and gives no MTF. No reciprocity data ('N/A'). Camera files hold no infrared: the simulation behaves like a red-sensitive panchromatic film."
+ }
+}

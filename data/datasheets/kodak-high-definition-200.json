@@ -1,0 +1,72 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-high-definition-200",
+  "name": "Kodak High Definition 200",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 200,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-3.14, 0.3011], [-2.7888, 0.3036], [-2.5904, 0.3192], [-2.3899, 0.3618], [-2.19, 0.433], [-1.99, 0.5258], [-1.765, 0.644], [-1.565, 0.7543], [-1.365, 0.8655], [-1.2399, 0.9347], [-0.94, 1.1], [-0.6399, 1.2646], [-0.4149, 1.3885], [-0.165, 1.527], [0.11, 1.6737], [0.4171, 1.8172], [0.6245, 1.9023], [0.86, 1.9934]],
+    "green": [[-3.14, 0.7141], [-2.7888, 0.7173], [-2.5904, 0.7335], [-2.49, 0.7518], [-2.3899, 0.7783], [-2.19, 0.854], [-2.0149, 0.9393], [-1.8149, 1.0495], [-1.4149, 1.2836], [-1.1899, 1.4157], [-0.99, 1.5329], [-0.765, 1.6648], [-0.54, 1.7959], [-0.14, 2.0308], [0.085, 2.1579], [0.4171, 2.3235], [0.6245, 2.4142], [0.86, 2.5106]],
+    "blue": [[-3.14, 1.0008], [-2.7888, 1.0047], [-2.669, 1.013], [-2.565, 1.0279], [-2.4651, 1.0512], [-2.365, 1.0833], [-2.165, 1.1722], [-2.0149, 1.2559], [-1.8149, 1.3806], [-1.4399, 1.6288], [-1.0399, 1.8941], [-0.79, 2.0601], [-0.565, 2.2094], [-0.165, 2.4745], [0.085, 2.6347], [0.389, 2.8075], [0.6245, 2.9245], [0.86, 3.0339]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), daylight, process C-41, Status M. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[494.0, -0.0], [510.9, 0.373], [517.2, 0.479], [527.2, 0.574], [540.9, 0.578], [545.9, 0.629], [555.9, 0.872], [569.7, 1.097], [573.4, 1.241], [582.8, 1.719], [590.3, 1.957], [604.1, 2.198], [617.8, 2.288], [627.8, 2.241], [636.6, 2.101], [641.6, 1.959], [656.0, 1.449], [659.1, 1.37], [672.8, 1.247], [682.5, 1.242], [685.7, 1.184], [687.2, 1.119], [688.6, 1.015], [695.0, 0.333]],
+    "green": [[395.0, 0.298], [403.3, 0.746], [406.4, 0.854], [410.3, 0.919], [421.6, 0.916], [438.4, 0.711], [443.4, 0.681], [470.9, 0.817], [473.4, 0.867], [475.9, 0.959], [483.4, 1.375], [485.9, 1.485], [493.4, 1.673], [500.9, 1.81], [518.4, 1.994], [534.7, 2.249], [544.7, 2.33], [564.7, 2.202], [572.2, 2.069], [575.9, 1.941], [578.4, 1.796], [582.2, 1.489], [592.6, 0.449], [597.4, 0.0]],
+    "blue": [[375.0, 0.634], [383.3, 0.755], [389.1, 0.911], [394.1, 1.162], [405.3, 1.913], [409.1, 2.077], [411.6, 2.144], [417.8, 2.22], [437.8, 2.357], [455.3, 2.247], [470.3, 2.374], [474.1, 2.296], [477.8, 2.095], [480.3, 1.893], [486.6, 1.304], [490.3, 1.043], [501.6, 0.558], [513.7, 0.0]]
+  },
+  "dyeDensity": {
+    "midscale": [[380.0, 2.872], [385.3, 2.66], [387.5, 2.5638], [391.2, 2.3897], [396.1, 2.1373], [401.0, 1.9179], [403.2, 1.8342], [405.4, 1.7669], [407.4, 1.7155], [409.5, 1.6798], [411.6, 1.6596], [413.7, 1.6546], [415.9, 1.6631], [426.5, 1.7773], [430.5, 1.8112], [434.5, 1.8299], [440.9, 1.8379], [449.5, 1.8188], [457.9, 1.7683], [464.4, 1.7174], [485.5, 1.5106], [489.5, 1.4809], [493.5, 1.4642], [499.9, 1.4721], [510.5, 1.5257], [525.5, 1.5641], [538.2, 1.616], [542.5, 1.6202], [546.8, 1.6065], [554.4, 1.5506], [559.1, 1.4922], [562.7, 1.4196], [567.7, 1.2901], [573.7, 1.1501], [580.2, 1.0214], [586.5, 0.9181], [592.9, 0.847], [601.5, 0.7986], [609.9, 0.7952], [618.5, 0.8258], [631.2, 0.8964], [658.7, 1.0884], [671.5, 1.1632], [683.7, 1.2114], [694.4, 1.2237], [702.9, 1.2125], [709.4, 1.1903], [724.2, 1.0971], [734.7, 0.9941], [750.0, 0.798]],
+    "dmin": [[380.0, 2.549], [382.8, 2.4115], [387.5, 2.167], [391.1, 1.9577], [398.4, 1.5181], [402.6, 1.2947], [404.5, 1.2118], [406.4, 1.147], [408.3, 1.0987], [410.3, 1.0651], [412.4, 1.0441], [417.3, 1.0315], [434.5, 1.0497], [445.2, 1.0319], [462.2, 0.9612], [489.5, 0.824], [495.6, 0.8065], [506.4, 0.7978], [512.6, 0.7781], [531.7, 0.6694], [561.5, 0.6077], [569.5, 0.5572], [590.7, 0.3678], [597.2, 0.3295], [605.6, 0.2999], [614.2, 0.2875], [626.9, 0.2863], [673.5, 0.3372], [694.4, 0.341], [722.1, 0.312], [750.0, 0.2491]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "32 (135 negative, 4x6 in print, 4.4X magnification)",
+    "note": "Kodak publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Multi-purpose colour film with improved sharpness and reduced grain, accurate skin tones and consistent colour over a wide range of exposures.",
+  "sources": [
+    {
+      "title": "KODAK High Definition 200 Film / 3992 / HD2, Kodak publication E-7017, July 2003",
+      "url": "https://125px.com/docs/film/kodak/kodak_e7017-HD200.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "estimated",
+    "notes": "All curves are the vector paths of the sheet, calibrated on the tick marks of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/50 s; red, green and blue are the cyan-, magenta- and yellow-forming layers. Only midscale neutral and minimum density spectra are published, no single dye curves. MTF is not published. The sheet states no base: acetate as usual for 135 consumer film (estimated). Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. E7006 (Royal Gold 200 / RB, 2002, revised 2003) prints identical characteristic, sensitivity and dye curves and the same print grain index 32."
+  }
+}

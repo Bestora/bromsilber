@@ -1,0 +1,523 @@
+{
+ "schema": "datasheet/1",
+ "id": "fomapan-r-100",
+ "name": "Fomapan R 100",
+ "manufacturer": "Foma",
+ "kind": "bw-reversal",
+ "process": "BW",
+ "iso": 100,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -2.628,
+    2.716
+   ],
+   [
+    -2.498,
+    2.69
+   ],
+   [
+    -2.373,
+    2.655
+   ],
+   [
+    -2.254,
+    2.602
+   ],
+   [
+    -2.142,
+    2.54
+   ],
+   [
+    -2.038,
+    2.469
+   ],
+   [
+    -1.942,
+    2.39
+   ],
+   [
+    -1.856,
+    2.303
+   ],
+   [
+    -1.781,
+    2.21
+   ],
+   [
+    -1.712,
+    2.113
+   ],
+   [
+    -1.646,
+    2.015
+   ],
+   [
+    -1.583,
+    1.915
+   ],
+   [
+    -1.522,
+    1.815
+   ],
+   [
+    -1.467,
+    1.718
+   ],
+   [
+    -1.41,
+    1.623
+   ],
+   [
+    -1.352,
+    1.521
+   ],
+   [
+    -1.294,
+    1.419
+   ],
+   [
+    -1.237,
+    1.317
+   ],
+   [
+    -1.179,
+    1.216
+   ],
+   [
+    -1.12,
+    1.115
+   ],
+   [
+    -1.059,
+    1.014
+   ],
+   [
+    -0.997,
+    0.914
+   ],
+   [
+    -0.933,
+    0.815
+   ],
+   [
+    -0.864,
+    0.718
+   ],
+   [
+    -0.787,
+    0.626
+   ],
+   [
+    -0.7,
+    0.54
+   ],
+   [
+    -0.603,
+    0.462
+   ],
+   [
+    -0.501,
+    0.389
+   ],
+   [
+    -0.39,
+    0.334
+   ],
+   [
+    -0.271,
+    0.281
+   ],
+   [
+    -0.148,
+    0.236
+   ],
+   [
+    -0.022,
+    0.198
+   ],
+   [
+    0.107,
+    0.164
+   ],
+   [
+    0.237,
+    0.136
+   ],
+   [
+    0.368,
+    0.112
+   ],
+   [
+    0.501,
+    0.094
+   ]
+  ]
+ },
+ "curvesNote": "Exposure axis relative on the sheet (log rel. exposure); shifted by -2.464 so that the ISO 2240 reversal speed measured on the curve is 100. Process R-100, daylight 5500 K, 1/20 s.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    402.6,
+    0.0
+   ],
+   [
+    405.0,
+    -0.008
+   ],
+   [
+    410.0,
+    -0.019
+   ],
+   [
+    415.0,
+    -0.026
+   ],
+   [
+    420.0,
+    -0.038
+   ],
+   [
+    425.0,
+    -0.053
+   ],
+   [
+    430.0,
+    -0.071
+   ],
+   [
+    435.0,
+    -0.09
+   ],
+   [
+    440.0,
+    -0.108
+   ],
+   [
+    445.0,
+    -0.122
+   ],
+   [
+    450.0,
+    -0.142
+   ],
+   [
+    455.0,
+    -0.163
+   ],
+   [
+    460.0,
+    -0.184
+   ],
+   [
+    465.0,
+    -0.215
+   ],
+   [
+    470.0,
+    -0.251
+   ],
+   [
+    475.0,
+    -0.293
+   ],
+   [
+    480.0,
+    -0.319
+   ],
+   [
+    485.0,
+    -0.328
+   ],
+   [
+    490.0,
+    -0.319
+   ],
+   [
+    495.0,
+    -0.3
+   ],
+   [
+    500.0,
+    -0.279
+   ],
+   [
+    505.0,
+    -0.266
+   ],
+   [
+    510.0,
+    -0.245
+   ],
+   [
+    515.0,
+    -0.237
+   ],
+   [
+    520.0,
+    -0.242
+   ],
+   [
+    525.0,
+    -0.256
+   ],
+   [
+    530.0,
+    -0.286
+   ],
+   [
+    535.0,
+    -0.322
+   ],
+   [
+    540.0,
+    -0.36
+   ],
+   [
+    545.0,
+    -0.386
+   ],
+   [
+    550.0,
+    -0.403
+   ],
+   [
+    555.0,
+    -0.41
+   ],
+   [
+    560.0,
+    -0.4
+   ],
+   [
+    565.0,
+    -0.381
+   ],
+   [
+    570.0,
+    -0.356
+   ],
+   [
+    575.0,
+    -0.341
+   ],
+   [
+    580.0,
+    -0.354
+   ],
+   [
+    585.0,
+    -0.382
+   ],
+   [
+    590.0,
+    -0.406
+   ],
+   [
+    595.0,
+    -0.415
+   ],
+   [
+    600.0,
+    -0.405
+   ],
+   [
+    605.0,
+    -0.402
+   ],
+   [
+    610.0,
+    -0.388
+   ],
+   [
+    615.0,
+    -0.379
+   ],
+   [
+    620.0,
+    -0.369
+   ],
+   [
+    625.0,
+    -0.359
+   ],
+   [
+    630.0,
+    -0.349
+   ],
+   [
+    635.0,
+    -0.34
+   ],
+   [
+    640.0,
+    -0.33
+   ],
+   [
+    645.0,
+    -0.319
+   ],
+   [
+    650.0,
+    -0.31
+   ],
+   [
+    655.0,
+    -0.306
+   ],
+   [
+    660.0,
+    -0.298
+   ],
+   [
+    665.0,
+    -0.294
+   ],
+   [
+    670.0,
+    -0.294
+   ],
+   [
+    675.0,
+    -0.294
+   ],
+   [
+    680.0,
+    -0.3
+   ],
+   [
+    685.0,
+    -0.312
+   ],
+   [
+    690.0,
+    -0.356
+   ],
+   [
+    692.5,
+    -0.382
+   ],
+   [
+    699,
+    -0.732
+   ],
+   [
+    702,
+    -1.182
+   ],
+   [
+    705,
+    -1.582
+   ]
+  ]
+ },
+ "dyeDensity": {},
+ "mtf": {
+  "visual": [
+   [
+    2,
+    100
+   ],
+   [
+    5,
+    100
+   ],
+   [
+    8.6,
+    100.0
+   ],
+   [
+    9.7,
+    97.9
+   ],
+   [
+    13.5,
+    88.1
+   ],
+   [
+    19.7,
+    71.3
+   ],
+   [
+    29.2,
+    52.3
+   ],
+   [
+    38.6,
+    39.5
+   ],
+   [
+    49.3,
+    28.4
+   ],
+   [
+    60.0,
+    19.5
+   ],
+   [
+    66.6,
+    13.7
+   ],
+   [
+    69.4,
+    10.7
+   ]
+  ]
+ },
+ "granularity": {
+  "rms": 13,
+  "printGrainIndex": null,
+  "note": "RMS 13.0, measured at gamma 1.1, process R-100 (the sheet names no aperture)."
+ },
+ "reciprocity": [],
+ "developers": [
+  {
+   "name": "Fomadon LQR (process R-100)",
+   "dilution": "1+10",
+   "celsius": 20,
+   "minutes": 9.5,
+   "iso": 100,
+   "contrastIndex": 1.1
+  }
+ ],
+ "physical": {
+  "baseMaterial": "cellulose triacetate",
+  "baseThicknessUm": 125,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": null,
+   "unspecifiedContrast": 115
+  }
+ },
+ "character": "Panchromatic black-and-white reversal film for projection slides and movie film. Fine differentiation of grey tones in highlights and shadows, good sharpness; a strong antihalation layer that clears in processing.",
+ "sources": [
+  {
+   "title": "Foma Bohemia, FOMAPAN R black-and-white reversal film technical data sheet",
+   "url": "https://foma.cz/en/fomapan-R-100",
+   "usedFor": [
+    "curves",
+    "spectralSensitivity",
+    "mtf",
+    "granularity",
+    "base",
+    "developers"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "vector",
+  "spectralSensitivity": "estimated",
+  "dyeDensity": "missing",
+  "mtf": "vector",
+  "granularity": "datasheet",
+  "notes": "Curve traced from the rendered vector drawing; MTF points read from it. Spectral sensitivity: wedge spectrogram without vertical scale, frame height assumed 1.5 log10 units and a 2850 K source assumed (the sheet does not name it), as for Fomapan 100: estimate."
+ }
+}

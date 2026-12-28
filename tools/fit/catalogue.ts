@@ -17,6 +17,11 @@ export const RMS_ESTIMATES: Record<string, number> = {
   'kodak-verita-200d-5206': 5, 'kodak-vision-320t-5277': 7, 'fuji-neopan-400': 15, 'fuji-neopan-1600': 17, 'konica-impresa-50': 3,
   // Instant prints are seen at their own size: little grain beside their low resolution. The Type 55 negative is very fine.
   'polaroid-55': 8, 'polaroid-55-negative': 6, 'polaroid-600': 14, 'polaroid-664': 10, 'polaroid-667': 16, 'polaroid-669': 12,
+  // Same print grain index as Portra 400BW and T400CN, for which Kodak states 9.
+  'kodak-bw400cn': 9,
+  'bergger-pancro-400': 15, 'foma-retropan-320': 15, 'rollei-ortho-25': 8, 'rollei-pan-25': 8,
+  'konica-professional-160': 4, 'polaroid-52': 11, 'polaroid-53': 13, 'polaroid-64t': 10, 'polaroid-665-negative': 7, 'polaroid-665': 9,
+  'polaroid-690': 12, 'polaroid-72': 10,
 }
 
 /**
@@ -85,6 +90,46 @@ const COLOURS: Record<string, string[]> = {
   'polaroid-669': ['#f2efe8', '#1d1d1f'], 'polaroid-600': ['#1d1d1f', '#f2efe8'],
   'polaroid-667': ['#e9e6de', '#2b2b2e'], 'polaroid-664': ['#dcd9d2', '#3a3d42'], 'polaroid-55': ['#efece4', '#7a1f24'],
   'polaroid-55-negative': ['#2a2b2e', '#efece4'],
+  'kodak-ektachrome-100-plus': ['#1f5fa8', '#e8722c'], 'kodak-ektachrome-100': ['#1f5fa8', '#e8e4da'], 'kodak-ektachrome-160t': ['#23406f', '#5f9e8f'],
+  'kodak-ektachrome-320t': ['#23406f', '#e2a13a'], 'kodak-ektachrome-400x': ['#1f5fa8', '#b83a24', '#f2c744'],
+  'kodak-ektachrome-64t': ['#23406f', '#9fc7e8'], 'kodak-ektachrome-p1600': ['#2a2350', '#e8b23a'], 'kodak-elite-chrome-100': ['#f2b705', '#2456a6'],
+  'kodak-elite-chrome-200': ['#f2b705', '#2f7d4f'], 'kodak-elite-chrome-400': ['#f2b705', '#6a3d8f'],
+  'kodak-elite-chrome-extra-color-100': ['#f2b705', '#c8312f'],
+  'kodak-bw400cn': ['#d9d3c4', '#1b1b1b', '#e8b423'], 'kodak-ektapan': ['#f0b922', '#6b6e72'], 'kodak-elite-color-200': ['#e8ad2e', '#1f4e9a'],
+  'kodak-elite-color-400': ['#e8ad2e', '#a8232b'], 'kodak-portra-400bw': ['#e9c77e', '#2b2b2b'], 'kodak-supra-100': ['#f0c04a', '#1f6f5c'],
+  'kodak-supra-400': ['#f0c04a', '#23407a'], 'kodak-supra-800': ['#f0c04a', '#5a2350'], 'kodak-t400cn': ['#e8b423', '#3f6f8f'],
+  'kodak-tri-x-320': ['#d99a1c', '#4a2a6e', '#1b1b1b'], 'kodak-ultra-color-100uc': ['#e9c77e', '#b3261e'],
+  'kodak-ultra-color-400uc': ['#e9c77e', '#6a2c8a'], 'kodak-verichrome-pan': ['#e9b824', '#2f6b46'],
+  'bergger-pancro-400': ['#7b1d23', '#ffffff'], 'foma-retropan-320': ['#c9b58a', '#4a2e1f'], 'fomapan-r-100': ['#1b4f9c', '#ffffff', '#c8102e'],
+  'orwo-n75': ['#10357a', '#ffffff'], 'rollei-infrared-400': ['#d4116f', '#111111'], 'rollei-ortho-25': ['#ec6b23', '#111111'],
+  'rollei-pan-25': ['#f2c300', '#111111'], 'rollei-retro-400s': ['#e4173e', '#ffffff', '#111111'], 'rollei-superpan-200': ['#5b3d8f', '#ffffff'],
+  'agfa-scala-200x': ['#111111', '#d7262f'], 'agfachrome-rsx-ii-200': ['#e4572e', '#5b2a86'], 'agfachrome-rsx-ii-50': ['#e4572e', '#20242a'],
+  'agfacolor-portrait-160': ['#b5654a', '#efe3d3'],
+  'agfacolor-optima-100': ['#c8102e', '#f2f2ee'], 'agfacolor-optima-200': ['#c8102e', '#f0a81c'], 'agfacolor-optima-400': ['#c8102e', '#1f2a44'],
+  'fuji-64t-type-ii': ['#5a4a9c', '#1a5c4a'], 'fuji-npz-800': ['#3c6e71', '#d8c3a5'], 'fuji-provia-400f': ['#1a5c8a', '#c9ced3'],
+  'fuji-sensia-200': ['#2f7fb5', '#e8a33a'], 'fuji-sensia-400': ['#2f7fb5', '#c8372d'], 'fuji-t64': ['#3b2f6b', '#e9e4da'],
+  'fuji-true-definition-400': ['#1f7a4a', '#1d6fb8'], 'fuji-velvia-100f': ['#0f6b4f', '#b8327a'],
+  'konica-centuria-super-1600': ['#0a2a66', '#9aa0a6', '#f4f4f0'], 'konica-centuria-super-200': ['#0a4ea2', '#2e9e48', '#f4f4f0'],
+  'konica-centuria-super-800': ['#0a4ea2', '#6a2c91', '#f4f4f0'], 'konica-chrome-centuria-100': ['#0d2f6e', '#2e9e48'],
+  'konica-chrome-centuria-200': ['#0d2f6e', '#e8b800'], 'konica-chrome-r-100': ['#14539a', '#c2272d'],
+  'konica-professional-160': ['#1c78c0', '#8a5a3c', '#111111'], 'konica-vx-100': ['#1565c0', '#2e9e48'], 'konica-vx-super-400': ['#1565c0', '#e8641b'],
+  'polaroid-52': ['#111111', '#f2f2ee'], 'polaroid-53': ['#111111', '#d9342b'], 'polaroid-64t': ['#f2f2ee', '#e8861b'],
+  'polaroid-665-negative': ['#111111', '#2e9e48'], 'polaroid-665': ['#f2f2ee', '#111111', '#2e9e48'],
+  'polaroid-690': ['#f2f2ee', '#111111', '#d9342b'], 'polaroid-72': ['#111111', '#e8b800'],
+  'kodak-ektapress-pj100': ['#1d1d1f', '#f2b705', '#c9252d'], 'kodak-ektapress-pj400': ['#1d1d1f', '#f2b705', '#1f6f50'],
+  'kodak-ektapress-pj800': ['#1d1d1f', '#f2b705', '#1f4e9c'], 'kodak-high-definition-200': ['#f6b800', '#0f7c8c'],
+  'kodak-high-definition-400': ['#f6b800', '#b8441f'], 'kodak-portra-100t': ['#f2b705', '#27508f'], 'kodak-pro-100t': ['#f2b705', '#56637a'],
+  'kodak-royal-gold-100': ['#d9a520', '#1f3c88'], 'kodak-royal-gold-1000': ['#d9a520', '#4b2a6b'],
+  'kodak-royal-gold-200': ['#d9a520', '#2f6b3a'], 'kodak-royal-gold-25': ['#d9a520', '#1b1b1b'], 'kodak-royal-gold-400': ['#d9a520', '#a3242c'],
+  'fuji-eterna-250d-8563': ['#d9801f', '#111111'], 'fuji-eterna-vivid-160-8543': ['#c8102e', '#f39800'], 'fuji-f-125-8532': ['#00965e', '#d0006f'],
+  'fuji-f-250d-8562': ['#00965e', '#e60012'], 'fuji-f-250t-8552': ['#00965e', '#f39800'], 'fuji-f-64d-8522': ['#00965e', '#0057b8'],
+  'kodak-500t-5230': ['#f2b300', '#333f48'], 'kodak-ektachrome-64t-7280': ['#f2b300', '#0067a5'], 'kodak-exr-200t-5293': ['#c8102e', '#f2b300'],
+  'kodak-exr-500t-5298': ['#c8102e', '#111111'], 'kodak-plus-x-reversal-7265': ['#f2b300', '#111111'],
+  'kodak-tri-x-reversal-7266': ['#f2b300', '#c8102e'], 'kodak-vision-200t-5274': ['#d81f26', '#f2b300'],
+  'kodak-vision-500t-5263': ['#7a8a99', '#f2b300'], 'kodak-vision-800t-5289': ['#111111', '#f2b300'], 'kodak-vision2-100t-5212': ['#f2b300', '#00843d'],
+  'kodak-vision2-200t-5217': ['#f2b300', '#6a2c91'], 'kodak-vision2-250d-5205': ['#f2b300', '#0066b3'],
+  'kodak-vision2-500t-5218': ['#f2b300', '#c8102e'], 'kodak-vision2-500t-5260': ['#f2b300', '#e35205'],
+  'kodak-vision2-50d-5201': ['#f2b300', '#0066b3', '#ffffff'], 'kodak-vision2-expression-500t-5229': ['#f2b300', '#8c8c8c'],
 }
 
 const BY_MAKER: Record<string, string[]> = {
@@ -128,6 +173,8 @@ export const EDGE_TEXT: Record<string, string> = {
   'kodak-tri-x-400': 'KODAK 400TX', // P
   'kodak-vision3-200t-5213': 'KODAK 5213 EO', // K
   'kodak-vision3-500t-5219': 'KODAK 5219 EJ', // K
+  'fuji-64t-type-ii': 'FUJI RTPII', 'fuji-provia-400f': 'FUJI RHPIII', 'fuji-sensia-200': 'FUJI RM', 'fuji-sensia-400': 'FUJI RH',
+  'fuji-true-definition-400': 'FUJI TD400', 'fuji-velvia-100f': 'FUJI RVP100F',
 }
 
 /**
@@ -151,12 +198,16 @@ export const DX_NUMBERS: Record<string, string> = {
   'kodak-portra-160': '95-14', 'kodak-portra-400': '95-13', 'kodak-proimage-100': '78-9', 'kodak-t-max-100': '67-1',
   'kodak-t-max-400': '67-2', 'kodak-t-max-p3200': '67-9', 'kodak-tri-x-400': '64-5', 'kodak-ultramax-400': '95-7',
   'kodak-vericolor-iii': '112-1',
+  'agfacolor-portrait-160': '49-2', 'agfacolor-optima-100': '49-14', 'agfacolor-optima-200': '49-15', 'agfacolor-optima-400': '49-10',
+  'konica-centuria-super-1600': '26-4', 'konica-centuria-super-200': '26-3', 'konica-vx-super-400': '28-7',
 }
 
 /** Picture sizes of the instant films, from their data sheets: 600 integral, 660-type packs, 4 × 5 inch single sheets. */
 const INSTANT_FORMAT: Record<string, Packaging['format']> = {
   'fuji-fp-100c': 'pack-film', 'fuji-instax-color': 'instax-mini', 'polaroid-55': '4x5', 'polaroid-55-negative': '4x5', 'polaroid-600': 'polaroid',
   'polaroid-664': 'pack-film', 'polaroid-667': 'pack-film', 'polaroid-669': 'pack-film',
+  'polaroid-52': '4x5', 'polaroid-53': '4x5', 'polaroid-64t': '4x5', 'polaroid-665-negative': 'pack-film', 'polaroid-665': 'pack-film',
+  'polaroid-690': 'pack-film', 'polaroid-72': '4x5',
 }
 
 export function packagingFor(id: string, name: string, maker = ''): Packaging {

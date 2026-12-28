@@ -1,0 +1,72 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-plus-x-reversal-7265",
+  "name": "Kodak Plus-X Reversal 7265",
+  "manufacturer": "Kodak",
+  "kind": "bw-reversal",
+  "process": "BW",
+  "iso": 100,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-2.869, 2.853], [-2.703, 2.852], [-2.538, 2.842], [-2.372, 2.839], [-2.21, 2.821], [-2.062, 2.783], [-1.939, 2.727], [-1.84, 2.661], [-1.767, 2.586], [-1.706, 2.509], [-1.656, 2.429], [-1.611, 2.349], [-1.573, 2.268], [-1.535, 2.187], [-1.498, 2.106], [-1.465, 2.024], [-1.434, 1.942], [-1.401, 1.861], [-1.367, 1.779], [-1.333, 1.698], [-1.299, 1.616], [-1.264, 1.535], [-1.228, 1.454], [-1.192, 1.372], [-1.157, 1.291], [-1.12, 1.21], [-1.082, 1.129], [-1.04, 1.048], [-0.998, 0.968], [-0.949, 0.888], [-0.893, 0.81], [-0.83, 0.733], [-0.754, 0.659], [-0.668, 0.587], [-0.57, 0.52], [-0.458, 0.459], [-0.319, 0.413], [-0.181, 0.367], [-0.028, 0.334], [0.133, 0.313]]
+  },
+  "curvesNote": "exposure axis absolute (lux seconds) as printed. Recommended reversal process at 24 C.",
+  "spectralSensitivity": {
+    "pan": [[400.189, 0.879], [408.462, 0.862], [416.358, 0.83], [423.91, 0.791], [431.35, 0.748], [438.869, 0.708], [446.658, 0.674], [454.771, 0.649], [463.016, 0.63], [471.234, 0.61], [479.312, 0.585], [487.665, 0.591], [495.757, 0.616], [503.177, 0.658], [510.188, 0.707], [518.294, 0.731], [526.619, 0.745], [535.036, 0.749], [543.418, 0.758], [551.667, 0.776], [559.769, 0.801], [567.558, 0.835], [575.824, 0.847], [584.238, 0.842], [592.601, 0.832], [600.236, 0.794], [606.527, 0.735], [612.749, 0.675], [619.105, 0.618], [623.245, 0.541], [626.348, 0.457], [628.821, 0.372], [630.849, 0.285], [632.512, 0.198], [633.774, 0.109], [635.101, 0.021], [636.415, -0.067], [637.724, -0.156], [638.836, -0.244], [640.215, -0.332]]
+  },
+  "dyeDensity": {
+    
+  },
+  "mtf": {
+    "visual": [[2.51, 92.69], [2.99, 91.28], [3.56, 89.94], [4.24, 88.55], [5.05, 87.7], [6.02, 87.7], [7.17, 87.7], [8.54, 86.48], [10.17, 85.86], [12.06, 90.51], [14.3, 95.54], [17.02, 94.82], [20.17, 89.64], [23.91, 84.83], [28.35, 80.56], [33.3, 73.61], [38.85, 65.93], [45.18, 58.6], [52.82, 52.82], [61.81, 47.98], [70.48, 41.14], [80.09, 35.1]]
+  },
+  "granularity": {
+    "rms": 10.8,
+    "printGrainIndex": null,
+    "note": "Read from the rms granularity curve at diffuse visual density 1.0 (48 um aperture). Kodak prints no single number."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0.5,
+      "filter": null
+    },
+    {
+      "seconds": 0.001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "developers": [],
+  "physical": {
+    "baseMaterial": "acetate",
+    "antihalation": "dyed-base",
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Medium-speed black-and-white reversal film for 16 mm, processed to a positive: for general exterior and interior work with good sharpness.",
+  "sources": [
+    {
+      "title": "Eastman Kodak: KODAK PLUS-X Reversal Film 7265, technical data H-1-7265t, September 2003 (mirror copy)",
+      "url": "https://raw.githubusercontent.com/juneleung/juneleung.github.io/HEAD/filmdoc/Kodak/BW/7265-PLUS-X-rev.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "mtf", "granularity", "reciprocity"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "vector",
+    "granularity": "vector",
+    "notes": "All graphs are vector paths of the sheet. Daylight exposure index 100, tungsten 80. 16 mm film."
+  }
+}

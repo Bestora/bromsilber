@@ -1,0 +1,87 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-bw400cn",
+  "name": "Kodak BW400CN",
+  "manufacturer": "Kodak",
+  "kind": "bw-negative",
+  "process": "C-41",
+  "iso": 400,
+  "years": [2004, null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-3.4388, 0.6942], [-3.2893, 0.6981], [-3.1398, 0.7021], [-3.0149, 0.7093], [-2.89, 0.7179], [-2.7382, 0.7442], [-2.6378, 0.7705], [-2.5887, 0.7863], [-2.5396, 0.8047], [-2.4393, 0.8468], [-2.3389, 0.8941], [-2.2385, 0.9468], [-2.1403, 0.9993], [-2.0399, 1.0572], [-1.8904, 1.1572], [-1.6773, 1.2862], [-1.4642, 1.4158], [-1.2512, 1.5469], [-1.0381, 1.6754], [-0.8395, 1.7991], [-0.6387, 1.9201], [-0.4401, 2.0305], [-0.2393, 2.1489], [-0.0385, 2.2489], [0.0597, 2.3015], [0.1601, 2.3515], [0.2605, 2.3988], [0.3609, 2.4436], [0.5617, 2.5225]]
+  },
+  "curvesNote": "exposure axis absolute as printed (log10 lux seconds), daylight, C-41, Status M, Log H Ref -1.44. Density includes base+fog. The sheet prints red, green and blue records of the one brownish-neutral image; the green record is taken as the visual curve.",
+  "spectralSensitivity": {
+    "pan": [[390.0, 0.577], [399.7, 1.112], [409.4, 1.735], [412.9, 1.843], [418.9, 1.927], [422.5, 1.954], [427.6, 1.958], [431.3, 1.948], [438.6, 1.894], [444.9, 1.867], [453.2, 1.848], [461.6, 1.83], [470.0, 1.801], [480.0, 1.802], [490.0, 1.865], [500.0, 1.899], [507.5, 1.947], [513.1, 2.011], [518.7, 2.093], [526.3, 2.156], [530.7, 2.166], [540.0, 2.107], [550.0, 2.18], [559.4, 2.196], [568.7, 2.349], [571.8, 2.367], [576.2, 2.352], [583.7, 2.297], [591.3, 2.214], [598.7, 2.104], [604.9, 2.058], [611.3, 2.045], [618.5, 2.072], [625.7, 2.107], [629.6, 2.094], [633.8, 1.943], [638.2, 1.684], [644.1, 1.196], [650.0, 0.605]]
+  },
+  "spectralSensitivityNote": "criterion density 0.2 above D-min, effective exposure 1/100 s, Status M, sensitivity = reciprocal of erg/cm2",
+  "dyeDensity": {
+    "midscale": [[400.2, 2.147], [407.1, 1.823], [409.6, 1.745], [411.9, 1.719], [416.0, 1.739], [420.9, 1.795], [429.5, 1.955], [433.9, 2.004], [441.4, 2.052], [449.0, 2.069], [456.6, 2.04], [462.8, 1.979], [474.6, 1.784], [486.4, 1.576], [493.9, 1.484], [499.0, 1.448], [503.9, 1.436], [510.3, 1.451], [519.0, 1.524], [527.7, 1.599], [532.7, 1.626], [539.0, 1.636], [545.2, 1.636], [552.7, 1.606], [559.1, 1.55], [564.1, 1.48], [575.9, 1.255], [587.7, 1.044], [595.2, 0.957], [603.9, 0.903], [612.8, 0.887], [622.8, 0.903], [632.8, 0.949], [642.8, 1.004], [652.8, 1.063], [662.8, 1.117], [672.8, 1.166], [680.2, 1.19], [687.7, 1.207], [699.9, 1.205]],
+    "dmin": [[400.2, 1.491], [409.3, 0.992], [411.7, 0.935], [416.8, 0.899], [420.0, 0.891], [422.1, 0.894], [430.2, 0.949], [437.7, 0.975], [445.2, 0.985], [450.2, 0.98], [457.8, 0.958], [462.8, 0.931], [471.2, 0.868], [479.5, 0.79], [482.0, 0.785], [487.7, 0.798], [490.2, 0.792], [498.4, 0.679], [502.1, 0.651], [510.3, 0.656], [520.3, 0.702], [529.0, 0.717], [535.9, 0.695], [542.7, 0.67], [551.5, 0.655], [560.3, 0.645], [566.6, 0.618], [572.8, 0.576], [584.0, 0.468], [595.2, 0.373], [601.5, 0.335], [607.7, 0.302], [614.0, 0.279], [620.3, 0.262], [626.5, 0.25], [632.7, 0.243], [639.0, 0.24], [645.2, 0.239], [656.2, 0.242], [667.2, 0.249], [678.2, 0.257], [689.2, 0.267], [700.2, 0.273]]
+  },
+  "mtf": {
+    "visual": [[2.51, 104.5], [3.23, 104.7], [4.16, 105.0], [5.35, 105.0], [6.89, 105.0], [8.15, 106.1], [9.64, 108.1], [10.52, 108.1], [12.28, 106.6], [14.34, 105.0], [16.33, 105.0], [17.57, 106.1], [20.08, 105.5], [22.64, 100.1], [25.1, 93.5], [28.59, 88.6], [30.06, 86.1], [35.15, 76.4], [41.12, 67.9], [46.67, 64.1], [50.05, 61.0], [55.31, 56.2], [66.55, 47.8], [80.08, 40.6]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "135 (24x36 mm): less than 25 at 4x6 in (4.4X), 40 at 8x10 in (8.8X), 70 at 16x20 in (17.8X). 120 (6x6 cm): less than 25 at 4x6 in (2.6X), less than 25 at 8x10 in (4.4X), 40 at 16x20 in (8.8X).",
+    "note": "F-4036 page 5 publishes only the print grain index (25 = visual threshold, 4 units = one just noticeable difference)."
+  },
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Chromogenic black-and-white film developed in C-41 and printed on colour paper, with a smooth neutral image; Kodak calls it the finest grained professional chromogenic film of its time, for portraits, weddings, commercial and amateur work.",
+  "sources": [
+    {
+      "title": "Eastman Kodak, KODAK PROFESSIONAL BW400CN Film, Publication F-4036, January 2004 (mirror)",
+      "url": "https://125px.com/docs/film/kodak/f4036-BW400CN.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "physical", "character", "mtf", "years"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "vector",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "physical": "datasheet except antihalation (estimated)",
+    "notes": "Curves are the vector paths of F-4036; the modulation transfer curve is the green record. years: F-4036 is the first edition (New 1-04)."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 1,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 120,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "developers": [
+    {
+      "name": "C-41 (standard process)",
+      "dilution": "working strength",
+      "celsius": 37.8,
+      "minutes": 3.25,
+      "iso": 400
+    }
+  ]
+}

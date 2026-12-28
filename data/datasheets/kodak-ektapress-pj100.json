@@ -1,0 +1,64 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-ektapress-pj100",
+  "name": "Kodak Ektapress PJ100",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 100,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-2.7789, 0.2824], [-2.4324, 0.288], [-2.2148, 0.3036], [-2.0111, 0.3456], [-1.9085, 0.3782], [-1.7805, 0.428], [-1.6012, 0.5103], [-1.3708, 0.6303], [-1.1403, 0.7575], [-0.9101, 0.8861], [-0.6796, 1.0143], [-0.4236, 1.1565], [-0.1932, 1.2843], [0.0372, 1.4123], [0.2932, 1.5544], [0.5237, 1.6788], [0.8638, 1.8391], [1.3175, 2.0216]],
+    "green": [[-2.7789, 0.7184], [-2.3864, 0.7228], [-2.1901, 0.7421], [-1.9852, 0.7916], [-1.7805, 0.8692], [-1.6012, 0.9549], [-1.3708, 1.0799], [-1.1403, 1.2121], [-0.9101, 1.345], [-0.6796, 1.4781], [-0.4236, 1.6259], [-0.1932, 1.7589], [0.0372, 1.8915], [0.2932, 2.0401], [0.5237, 2.1695], [0.8139, 2.314], [1.087, 2.4314], [1.3175, 2.5274]],
+    "blue": [[-2.7789, 0.931], [-2.3694, 0.9319], [-2.1645, 0.9539], [-1.9596, 1.0127], [-1.7549, 1.1066], [-1.5501, 1.2233], [-1.3452, 1.3551], [-1.1403, 1.4916], [-0.9356, 1.6284], [-0.3212, 2.0385], [-0.1163, 2.1763], [0.0886, 2.3129], [0.2932, 2.4507], [0.4981, 2.5873], [0.703, 2.7111], [0.9079, 2.8208], [1.1126, 2.9246], [1.3175, 3.0205]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), daylight, process C-41, Status M. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[550.0, 0.329], [561.3, 0.561], [571.1, 0.738], [580.3, 1.15], [588.2, 1.434], [592.3, 1.534], [599.7, 1.636], [606.9, 1.713], [612.8, 1.75], [620.0, 1.768], [626.2, 1.819], [632.3, 1.88], [643.9, 2.0], [654.6, 2.044], [659.3, 2.012], [660.5, 1.97], [671.0, 1.072], [680.0, 0.185]],
+    "green": [[470.0, 0.394], [479.2, 0.684], [490.0, 1.205], [499.0, 1.484], [509.6, 1.691], [516.0, 1.779], [522.7, 1.874], [528.8, 1.966], [535.3, 2.057], [542.3, 2.124], [549.8, 2.111], [559.8, 2.047], [565.6, 2.019], [571.0, 1.983], [581.3, 1.556], [585.2, 1.339], [588.3, 1.078], [590.1, 0.677]],
+    "blue": [[400.0, 1.312], [405.9, 1.663], [409.8, 1.858], [413.5, 1.965], [419.1, 2.061], [424.0, 2.094], [429.7, 2.129], [435.9, 2.178], [440.5, 2.21], [449.4, 2.192], [457.7, 2.232], [463.6, 2.22], [469.6, 2.119], [474.0, 1.861], [479.7, 1.519], [485.4, 1.17], [490.1, 0.888], [500.0, 0.654]]
+  },
+  "dyeDensity": {
+    "midscale": [[400.6, 2.5], [408.3, 1.87], [410.7, 1.6956], [412.1, 1.6464], [413.8, 1.6219], [415.5, 1.6126], [417.2, 1.6184], [418.9, 1.639], [422.1, 1.708], [425.9, 1.7704], [429.7, 1.8127], [436.8, 1.8727], [445.7, 1.9245], [452.7, 1.9381], [460.1, 1.9204], [468.7, 1.8579], [474.5, 1.8027], [484.4, 1.6712], [491.9, 1.5862], [496.9, 1.5462], [501.9, 1.5234], [519.4, 1.5147], [530.0, 1.5441], [540.6, 1.606], [545.6, 1.614], [550.6, 1.6015], [555.6, 1.5669], [563.1, 1.4782], [573.1, 1.3136], [590.6, 0.9772], [598.1, 0.8765], [603.1, 0.8401], [608.1, 0.8267], [613.1, 0.8313], [623.1, 0.8775], [633.1, 0.9527], [659.4, 1.1734], [676.1, 1.2845], [686.5, 1.3282], [700.1, 1.34]],
+    "dmin": [[400.0, 1.925], [408.5, 1.1496], [410.9, 0.9554], [412.4, 0.8945], [413.9, 0.8618], [417.1, 0.8287], [420.5, 0.8194], [423.7, 0.8247], [440.6, 0.8874], [448.1, 0.9041], [463.1, 0.9055], [478.1, 0.8742], [498.1, 0.7787], [525.6, 0.6919], [533.1, 0.6859], [560.6, 0.7045], [568.1, 0.6968], [575.6, 0.6642], [580.6, 0.6201], [595.6, 0.4149], [603.1, 0.3364], [610.6, 0.2932], [618.1, 0.2752], [628.1, 0.2719], [638.1, 0.281], [678.2, 0.3492], [700.0, 0.3754]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "135 (24x36 mm): 28 at 4x6 in (4.4X), 50 at 8x10 in (8.8X), 79 at 16x20 in (17.8X).",
+    "note": "Kodak publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {"seconds": 0.0001, "stops": 0, "filter": null},
+    {"seconds": 10, "stops": 0, "filter": null}
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Professional press film for 35 mm location work with very fine grain, excellent sharpness and highlight detail, meant to be scanned. By Kodak's data practically the same film as Royal Gold 100.",
+  "sources": [
+    {
+      "title": "KODAK PROFESSIONAL EKTAPRESS Films, Kodak publication E-116, April 2003",
+      "url": "https://125px.com/docs/film/kodak/kodak_e116-Ektapress.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "estimated",
+    "notes": "All curves are the vector paths of the sheet, calibrated on the tick marks of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/25 s; red, green and blue are the cyan-, magenta- and yellow-forming layers. Only midscale neutral and minimum density spectra are published, no single dye curves. MTF is not published. 5-mil acetate as printed. Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. The spectral sensitivity and dye density figures are the same drawings as those of Royal Gold 100 (E-41), and the characteristic curves have the same shape (rms 0.011 after a shift of 0.12 in log exposure): practically the same emulsion, although no sheet says so."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-portra-100t",
+  "name": "Kodak Portra 100T",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 100,
+  "years": [null, 2006],
+  "balanceKelvin": 3200,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-3.14, 0.2], [-2.9045, 0.2009], [-2.642, 0.203], [-2.4651, 0.215], [-2.365, 0.2314], [-2.2651, 0.2575], [-2.0901, 0.3254], [-1.8651, 0.4434], [-1.5899, 0.609], [-1.29, 0.7879], [-1.0399, 0.9331], [-0.765, 1.0926], [-0.49, 1.2523], [-0.2149, 1.4126], [0.035, 1.5574], [0.3103, 1.7171], [0.5818, 1.8748], [0.86, 2.037]],
+    "green": [[-3.14, 0.604], [-2.9045, 0.6049], [-2.6971, 0.607], [-2.49, 0.6213], [-2.315, 0.6593], [-2.2149, 0.6956], [-2.115, 0.7406], [-1.915, 0.8497], [-1.6399, 1.0219], [-1.34, 1.2087], [-1.0651, 1.3754], [-0.8149, 1.5261], [-0.4651, 1.7374], [-0.2399, 1.8735], [0.035, 2.04], [0.3103, 2.2073], [0.5818, 2.3716], [0.86, 2.5401]],
+    "blue": [[-3.14, 0.806], [-2.7888, 0.8107], [-2.5903, 0.8288], [-2.49, 0.8513], [-2.4149, 0.8756], [-2.315, 0.9171], [-2.2149, 0.9685], [-1.99, 1.1085], [-1.74, 1.2832], [-1.4651, 1.4721], [-1.2149, 1.6391], [-0.8901, 1.8562], [-0.565, 2.0732], [-0.29, 2.2575], [-0.0149, 2.4411], [0.285, 2.6417], [0.5818, 2.8406], [0.86, 3.026]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), tungsten, process C-41, Status M. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[540.0, 0.4], [551.8, 0.59], [568.8, 0.934], [572.5, 1.076], [583.7, 1.617], [587.5, 1.756], [592.5, 1.897], [602.5, 2.05], [618.8, 2.152], [626.2, 2.11], [635.0, 1.953], [641.3, 1.77], [655.0, 1.262], [661.3, 1.1], [667.0, 1.057], [678.0, 1.156], [683.2, 1.149], [685.5, 1.09], [687.5, 0.977], [690.0, 0.54]],
+    "green": [[440.0, 0.47], [449.4, 0.513], [460.7, 0.583], [468.8, 0.665], [475.0, 0.823], [490.0, 1.417], [498.7, 1.662], [505.0, 1.766], [520.0, 1.933], [532.5, 2.11], [543.7, 2.178], [562.5, 2.124], [567.9, 2.055], [572.4, 1.942], [576.1, 1.788], [580.6, 1.485], [586.5, 0.955], [590.0, 0.58]],
+    "blue": [[370.0, 0.48], [381.8, 0.694], [389.2, 0.914], [393.5, 1.127], [402.5, 1.679], [406.2, 1.88], [410.0, 2.035], [413.7, 2.132], [418.7, 2.198], [438.0, 2.346], [442.4, 2.345], [451.3, 2.261], [455.1, 2.254], [469.0, 2.382], [471.6, 2.366], [475.6, 2.228], [489.3, 1.317], [510.0, 0.34]]
+  },
+  "dyeDensity": {
+    "midscale": [[400.1, 2.0485], [403.6, 1.8459], [406.7, 1.6913], [409.4, 1.5782], [411.8, 1.5002], [414.0, 1.451], [415.9, 1.4242], [417.6, 1.4133], [421.5, 1.4173], [424.3, 1.4322], [434.4, 1.5172], [441.9, 1.5577], [446.9, 1.5692], [451.9, 1.5683], [456.9, 1.5548], [464.4, 1.5116], [486.9, 1.2995], [491.9, 1.2657], [496.9, 1.2446], [506.9, 1.2426], [528.2, 1.2794], [543.2, 1.3159], [550.7, 1.3044], [558.2, 1.2534], [563.2, 1.1933], [568.2, 1.1148], [581.9, 0.8622], [589.4, 0.7483], [594.4, 0.6924], [601.9, 0.6412], [609.4, 0.6267], [621.9, 0.6569], [631.9, 0.7016], [664.4, 0.8945], [674.5, 0.9455], [688.3, 0.9893], [700.1, 0.9986]],
+    "dmin": [[400.1, 1.6585], [403.6, 1.4019], [406.7, 1.2045], [409.4, 1.058], [411.8, 0.9547], [414.0, 0.8865], [415.9, 0.8453], [419.2, 0.8127], [424.3, 0.8022], [441.9, 0.8485], [451.9, 0.852], [464.4, 0.8204], [489.4, 0.7145], [496.9, 0.6908], [511.9, 0.6883], [534.4, 0.6254], [555.7, 0.6326], [563.2, 0.6229], [568.2, 0.6005], [573.2, 0.5638], [578.2, 0.5145], [590.7, 0.3685], [598.2, 0.3001], [605.7, 0.2574], [615.7, 0.2278], [633.2, 0.2127], [700.1, 0.2585]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "135 (24x36 mm): 33 at 4x6 in (4.4X), 55 at 8x10 in (8.8X), 84 at 16x20 in (17.8X). 120 (6x6 cm): <25 / 33 / 55 (2.6X / 4.4X / 8.8X). 4x5 in sheets: <25 / <25 / 31 (1.2X / 2.1X / 4.2X).",
+    "note": "Kodak publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 5,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 0.333,
+      "filter": null
+    },
+    {
+      "seconds": 30,
+      "stops": 0.667,
+      "filter": null
+    },
+    {
+      "seconds": 60,
+      "stops": 1,
+      "filter": null
+    },
+    {
+      "seconds": 120,
+      "stops": 1.333,
+      "filter": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Tungsten-balanced professional film (3200 K) with accurate colour and natural skin tones, stable in long exposures, for advertising, architecture and copy work.",
+  "sources": [
+    {
+      "title": "KODAK PROFESSIONAL PORTRA 100T Film / Tungsten, Kodak publication E-2468, October 2006",
+      "url": "https://125px.com/docs/film/kodak/kodak_e2468-Portra_100T.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "estimated",
+    "notes": "All curves are the vector paths of the sheet, calibrated on the tick marks of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/25 s; red, green and blue are the cyan-, magenta- and yellow-forming layers. Only midscale neutral and minimum density spectra are published, no single dye curves. MTF is not published. The sheet states no base: acetate (estimated). Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. Reciprocity is the exposure index table for 3200 K (100 up to 5 s, then 80, 64, 50, 40 at 10, 30, 60, 120 s), given as stops."
+  }
+}

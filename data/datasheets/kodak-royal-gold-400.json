@@ -1,0 +1,72 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-royal-gold-400",
+  "name": "Kodak Royal Gold 400",
+  "manufacturer": "Kodak",
+  "kind": "color-negative",
+  "process": "C-41",
+  "iso": 400,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "status-M",
+  "curves": {
+    "red": [[-3.361, 0.3143], [-3.1618, 0.3158], [-2.997, 0.3195], [-2.79, 0.3415], [-2.6649, 0.3691], [-2.565, 0.3994], [-2.44, 0.4469], [-2.315, 0.5038], [-2.165, 0.5822], [-1.965, 0.6982], [-1.665, 0.8807], [-1.3899, 1.0469], [-1.0649, 1.2451], [-0.715, 1.4576], [-0.4149, 1.639], [-0.1149, 1.8223], [0.2088, 2.0194], [0.56, 2.2361]],
+    "green": [[-3.361, 0.7626], [-3.1618, 0.7643], [-2.997, 0.7687], [-2.79, 0.7914], [-2.6901, 0.8131], [-2.565, 0.8508], [-2.44, 0.8992], [-2.315, 0.9571], [-2.09, 1.0782], [-1.79, 1.2571], [-1.515, 1.4269], [-1.2149, 1.6139], [-0.9149, 1.7997], [-0.615, 1.9832], [-0.2901, 2.1835], [-0.015, 2.3555], [0.2819, 2.5397], [0.56, 2.7091]],
+    "blue": [[-3.361, 1.0622], [-3.0261, 1.068], [-2.8149, 1.0926], [-2.6901, 1.1239], [-2.59, 1.1584], [-2.465, 1.2127], [-2.3399, 1.2779], [-2.165, 1.3828], [-1.965, 1.515], [-1.5901, 1.7774], [-1.29, 1.9874], [-1.04, 2.158], [-0.7651, 2.3438], [-0.54, 2.4945], [-0.2649, 2.6808], [0.1462, 2.967], [0.3727, 3.1249], [0.56, 3.2563]]
+  },
+  "curvesNote": "Absolute exposure axis as printed (log10 lux-seconds), daylight, process C-41, Status M. No shift applied.",
+  "spectralSensitivity": {
+    "red": [[569.4, 0.93], [576.1, 1.285], [583.7, 1.606], [590.2, 1.787], [599.2, 1.976], [605.7, 2.082], [611.1, 2.144], [616.8, 2.175], [623.0, 2.203], [633.0, 2.284], [643.0, 2.364], [650.4, 2.388], [655.6, 2.328], [658.5, 2.239], [661.6, 2.09], [667.4, 1.712], [672.5, 1.324], [679.1, 0.8]],
+    "green": [[469.7, 0.8], [476.3, 1.081], [481.5, 1.323], [488.8, 1.683], [495.9, 1.916], [504.6, 2.063], [510.9, 2.139], [518.3, 2.223], [530.8, 2.382], [537.0, 2.434], [544.5, 2.452], [555.7, 2.417], [564.7, 2.35], [573.0, 2.206], [581.2, 1.994], [586.6, 1.781], [593.5, 1.231], [599.4, 0.8]],
+    "blue": [[380.0, 0.8], [389.3, 1.157], [397.5, 1.611], [406.1, 2.092], [412.4, 2.3], [421.1, 2.405], [428.6, 2.436], [436.1, 2.459], [443.5, 2.482], [451.0, 2.525], [459.8, 2.637], [468.5, 2.756], [473.5, 2.7], [477.5, 2.539], [480.5, 2.356], [485.8, 1.952], [493.0, 1.416], [499.6, 1.0]]
+  },
+  "dyeDensity": {
+    "midscale": [[350.0, 2.5953], [363.9, 2.6011], [379.4, 2.6474], [381.1, 2.6305], [390.2, 2.4259], [396.4, 2.2663], [400.1, 2.1501], [409.4, 1.8152], [411.9, 1.7546], [414.4, 1.7189], [416.9, 1.7035], [419.4, 1.7035], [421.9, 1.7141], [434.4, 1.8045], [439.4, 1.8191], [446.9, 1.8137], [454.4, 1.7816], [459.4, 1.7454], [485.6, 1.4708], [493.1, 1.419], [498.1, 1.4084], [511.9, 1.419], [523.1, 1.4054], [540.6, 1.4212], [550.6, 1.3901], [558.1, 1.3376], [565.6, 1.2557], [575.6, 1.1205], [588.1, 0.9345], [595.6, 0.8401], [603.1, 0.7706], [608.1, 0.742], [615.6, 0.7403], [626.9, 0.7884], [631.9, 0.845], [641.9, 1.006], [646.9, 1.0612], [656.9, 1.1491], [661.9, 1.183], [679.4, 1.2707], [689.4, 1.296], [696.9, 1.2982], [704.4, 1.2858], [714.4, 1.2517], [721.9, 1.2139], [729.3, 1.1514], [750.0, 0.8999]],
+    "dmin": [[350.7, 1.9486], [367.7, 1.9588], [372.2, 1.9827], [377.8, 2.0623], [379.4, 2.074], [381.1, 2.0741], [382.7, 2.0599], [384.3, 2.0279], [388.4, 1.9142], [390.3, 1.8755], [394.3, 1.7781], [398.3, 1.6634], [401.8, 1.5356], [408.1, 1.2531], [410.6, 1.1533], [413.1, 1.0791], [415.6, 1.0278], [418.1, 0.9952], [420.6, 0.9769], [425.6, 0.9689], [435.6, 0.9841], [443.1, 0.9783], [453.1, 0.9432], [473.1, 0.8351], [488.1, 0.8045], [510.6, 0.7965], [525.6, 0.7232], [533.1, 0.6992], [543.1, 0.6917], [564.4, 0.6986], [569.4, 0.6888], [574.4, 0.6618], [581.9, 0.5911], [600.6, 0.3488], [605.6, 0.3091], [613.1, 0.2797], [628.1, 0.2728], [659.4, 0.3374], [693.1, 0.3694], [717.5, 0.3518], [750.0, 0.29]]
+  },
+  "granularity": {
+    "rms": null,
+    "printGrainIndex": "39 (135 negative, 4x6 in print, 4.4X magnification)",
+    "note": "Kodak publishes only the Print Grain Index (25 = visual threshold, 4 units = one just noticeable difference), no diffuse RMS granularity."
+  },
+  "reciprocity": [
+    {
+      "seconds": 0.0001,
+      "stops": 0,
+      "filter": null
+    },
+    {
+      "seconds": 10,
+      "stops": 0,
+      "filter": null
+    }
+  ],
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Multi-purpose 400-speed colour film balancing fine grain, sharpness, colour and contrast, with wide exposure latitude.",
+  "sources": [
+    {
+      "title": "KODAK ROYAL GOLD 400 Film, Kodak publication E-2509, January 2000",
+      "url": "https://125px.com/docs/film/kodak/kodak_e2509-2000_01.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "dyeDensity", "granularity", "reciprocity", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "vector",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "physical": "estimated",
+    "notes": "All curves are the vector paths of the sheet, calibrated on the tick marks of its own figures. Spectral sensitivity: log10 of reciprocal erg/cm2 at density 0.2 above D-min, effective exposure 1/50 s; red, green and blue are the cyan-, magenta- and yellow-forming layers. Only midscale neutral and minimum density spectra are published, no single dye curves. MTF is not published. The sheet states no base: acetate as usual for 135 film of this family (estimated). Antihalation is not stated; an undercoat is assumed as usual for C-41 camera films. This is the generation of E-2509 (2000, print grain index 39). The older E-43 (1998, index 41) prints the same spectral sensitivity and dye density drawings as Ektapress PJ400 and nearly the same characteristic curves (rms 0.006). E-2509 states no correction up to 10 s; the shortest time 1/10000 s is carried over from E-43."
+  }
+}

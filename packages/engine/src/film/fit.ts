@@ -290,7 +290,8 @@ function leastSquares(residual: (p: number[]) => number[], start: number[], iter
 function fitDyes(family: [Points, Points, Points], midscale: Points, dmin: Points): [Points, Points, Points] {
   const peaks = family.map(d => d.reduce((a, b) => (b[1] > a[1] ? b : a))[0])
   const shaped = (c: number, shift: number, width: number) => (nm: number) => Math.max(0, lerpPoints(family[c], peaks[c] + (nm - peaks[c] - shift) / width))
-  const nms = Array.from({ length: 31 }, (_, i) => 400 + i * 10)
+  // From 410 nm on: below, both curves rise so steeply that a small error of reading turns skin by ten degrees of hue.
+  const nms = Array.from({ length: 30 }, (_, i) => 410 + i * 10)
   const target = nms.map(nm => lerpPoints(midscale, nm) - lerpPoints(dmin, nm))
   const p = leastSquares(
     p => {
@@ -1237,13 +1238,14 @@ function processNumbers(sheet: Datasheet): { minutes: number; celsius: number; d
 
 /**
  * Print grain index → RMS granularity. Kodak's patents give PGI = 80·log10(visual granularity of the print) + const, so ratios
- * translate. Anchor: Portra 400, PGI 59 at 8×10 (37 at 4×6) from 35 mm ≙ RMS 6 (docs/research/granularity.md, estimate).
+ * translate, but only among colour films: Kodak gives black-and-white dye films of the same index an RMS of 9. Anchor: Portra 400, PGI 59 at 8×10 (37 at 4×6) from 35 mm ≙ RMS 6 (docs/research/granularity.md, estimate).
  */
 export function rmsFromPrintGrainIndex(text: string): number | undefined {
   const big = /(?:\/\s*(\d+)\s*\/)|(\d+) at 8x10/.exec(text)
   if (big) return round(6 * 10 ** ((Number(big[1] ?? big[2]) - 59) / 80), 3)
-  const small = /PGI\s*(\d+)|(\d+) at 4x6|^(\d+) \(/.exec(text)
-  return small ? round(6 * 10 ** ((Number(small[1] ?? small[2] ?? small[3]) - 37) / 80), 3) : undefined
+  // A leading number comes last: "135 (24x36 mm): 42 at 4x6 in" starts with the size of the film.
+  const small = /PGI\s*(\d+)/.exec(text) ?? /(\d+) at 4x6/.exec(text) ?? /^(\d+) \(/.exec(text)
+  return small ? round(6 * 10 ** ((Number(small[1]) - 37) / 80), 3) : undefined
 }
 
 function baseOf(sheet: Datasheet, dmin: Points): FilmStock['base'] {
@@ -1420,7 +1422,7 @@ export function fitFilm(sheet: Datasheet, options: FitOptions = {}): FilmStock {
   let clear = solve(model, 6)
 
   const published = sheet.granularity?.printGrainIndex
-  const rms = sheet.granularity?.rms ?? (published ? rmsFromPrintGrainIndex(published) : undefined) ?? options.rms ?? constants.rms
+  const rms = sheet.granularity?.rms ?? (published && colour ? rmsFromPrintGrainIndex(published) : undefined) ?? options.rms ?? constants.rms
   const build = (m: Model) => compileAsMeasured(stockOf(m, clear), shutterS)
   const curves = grainCurves(sheet, shift)
   const target: GrainTarget = { rms, curves, curveLevel: !reversal }

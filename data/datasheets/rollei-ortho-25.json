@@ -1,0 +1,659 @@
+{
+ "schema": "datasheet/1",
+ "id": "rollei-ortho-25",
+ "name": "Rollei Ortho 25",
+ "manufacturer": "Rollei",
+ "kind": "bw-negative",
+ "process": "BW",
+ "iso": 25,
+ "years": [
+  null,
+  null
+ ],
+ "balanceKelvin": 5500,
+ "densitometry": "visual",
+ "curves": {
+  "visual": [
+   [
+    -3.206,
+    0.084
+   ],
+   [
+    -2.996,
+    0.083
+   ],
+   [
+    -2.786,
+    0.082
+   ],
+   [
+    -2.576,
+    0.081
+   ],
+   [
+    -2.365,
+    0.083
+   ],
+   [
+    -2.156,
+    0.087
+   ],
+   [
+    -1.952,
+    0.092
+   ],
+   [
+    -1.758,
+    0.115
+   ],
+   [
+    -1.582,
+    0.156
+   ],
+   [
+    -1.421,
+    0.208
+   ],
+   [
+    -1.282,
+    0.268
+   ],
+   [
+    -1.15,
+    0.333
+   ],
+   [
+    -1.034,
+    0.4
+   ],
+   [
+    -0.923,
+    0.471
+   ],
+   [
+    -0.815,
+    0.545
+   ],
+   [
+    -0.727,
+    0.615
+   ],
+   [
+    -0.634,
+    0.688
+   ],
+   [
+    -0.531,
+    0.77
+   ],
+   [
+    -0.454,
+    0.836
+   ],
+   [
+    -0.359,
+    0.922
+   ],
+   [
+    -0.289,
+    0.984
+   ],
+   [
+    -0.181,
+    1.066
+   ],
+   [
+    -0.08,
+    1.141
+   ],
+   [
+    0.009,
+    1.21
+   ],
+   [
+    0.112,
+    1.287
+   ],
+   [
+    0.208,
+    1.361
+   ],
+   [
+    0.298,
+    1.426
+   ],
+   [
+    0.436,
+    1.507
+   ],
+   [
+    0.52,
+    1.563
+   ],
+   [
+    0.637,
+    1.636
+   ],
+   [
+    0.767,
+    1.7
+   ],
+   [
+    0.912,
+    1.763
+   ]
+  ]
+ },
+ "curvesNote": "Exposure axis relative on the sheet (log H rel); shifted by -3.259 so that base+fog+0.10 of the 4 min curve falls at H = 0.8/25 lux s. Kodak D-76, 21 C; the 4 min curve is the softest, curveFamily holds 6 and 10 min.",
+ "spectralSensitivity": {
+  "pan": [
+   [
+    355.0,
+    -0.422
+   ],
+   [
+    360.0,
+    -0.345
+   ],
+   [
+    365.0,
+    -0.254
+   ],
+   [
+    370.0,
+    -0.177
+   ],
+   [
+    375.0,
+    -0.109
+   ],
+   [
+    380.0,
+    -0.061
+   ],
+   [
+    385.0,
+    -0.028
+   ],
+   [
+    390.0,
+    -0.008
+   ],
+   [
+    395.0,
+    0.0
+   ],
+   [
+    400.0,
+    -0.004
+   ],
+   [
+    410.0,
+    -0.033
+   ],
+   [
+    420.0,
+    -0.09
+   ],
+   [
+    430.0,
+    -0.16
+   ],
+   [
+    440.0,
+    -0.229
+   ],
+   [
+    450.0,
+    -0.292
+   ],
+   [
+    460.0,
+    -0.354
+   ],
+   [
+    470.0,
+    -0.422
+   ],
+   [
+    480.0,
+    -0.499
+   ],
+   [
+    485.0,
+    -0.542
+   ],
+   [
+    490.0,
+    -0.589
+   ],
+   [
+    495.0,
+    -0.642
+   ],
+   [
+    500.0,
+    -0.692
+   ],
+   [
+    505.0,
+    -0.732
+   ],
+   [
+    510.0,
+    -0.759
+   ],
+   [
+    515.0,
+    -0.765
+   ],
+   [
+    520.0,
+    -0.755
+   ],
+   [
+    525.0,
+    -0.735
+   ],
+   [
+    530.0,
+    -0.713
+   ],
+   [
+    535.0,
+    -0.7
+   ],
+   [
+    540.0,
+    -0.701
+   ],
+   [
+    545.0,
+    -0.722
+   ],
+   [
+    550.0,
+    -0.772
+   ],
+   [
+    553.0,
+    -0.822
+   ],
+   [
+    556.0,
+    -0.893
+   ],
+   [
+    558.0,
+    -0.959
+   ],
+   [
+    560.0,
+    -1.049
+   ],
+   [
+    561.0,
+    -1.112
+   ],
+   [
+    562.0,
+    -1.186
+   ],
+   [
+    563.0,
+    -1.299
+   ],
+   [
+    564.0,
+    -1.486
+   ],
+   [
+    564.7,
+    -1.711
+   ]
+  ]
+ },
+ "dyeDensity": {},
+ "mtf": {},
+ "granularity": {
+  "rms": null,
+  "printGrainIndex": null,
+  "note": ""
+ },
+ "reciprocity": [],
+ "developers": [
+  {
+   "name": "Rollei RLC",
+   "dilution": "1+4",
+   "celsius": 20,
+   "minutes": 8.5,
+   "iso": 25,
+   "contrastIndex": 0.65
+  },
+  {
+   "name": "Kodak D-76",
+   "dilution": "stock",
+   "celsius": 21,
+   "minutes": 4,
+   "iso": 25,
+   "contrastIndex": null
+  }
+ ],
+ "physical": {
+  "baseMaterial": "polyester (PET), clear",
+  "baseThicknessUm": 100,
+  "antihalation": "undercoat",
+  "emulsionThicknessUm": null,
+  "resolvingPower": {
+   "tocLow": null,
+   "tocHigh": 330
+  }
+ },
+ "character": "Very fine-grained, very sharp orthochromatic black-and-white film on a clear polyester base, blind to red. Works steeply; for reproductions and graphic work, and for pictorial use with a soft developer.",
+ "sources": [
+  {
+   "title": "Rollei ORTHO 25 data sheet, September 2009 (MACO)",
+   "url": "https://www.freestylephoto.com/static/pdf/product_pdf/rollei/RF104_Datenblatt_e.pdf",
+   "usedFor": [
+    "curves",
+    "curveFamily",
+    "developers",
+    "base",
+    "resolving power"
+   ]
+  },
+  {
+   "title": "Spectral sensitivity borrowed from ilford-ortho-plus.json (estimate)",
+   "url": "https://www.ilfordphoto.com/",
+   "usedFor": [
+    "spectralSensitivity"
+   ]
+  }
+ ],
+ "quality": {
+  "curves": "raster",
+  "spectralSensitivity": "estimated",
+  "dyeDensity": "missing",
+  "mtf": "missing",
+  "granularity": "missing",
+  "notes": "Curves traced from a raster image (about 0.02 density). The sheet states orthochromatic sensitisation 380 to 610 nm but prints no graph: the spectrum of Ilford Ortho Plus is used instead (estimate; it ends near 570 nm). No RMS granularity or MTF; grain is an estimate. The later Ortho 25 Plus sheet has no curves."
+ },
+ "curveFamily": [
+  {
+   "label": "D-76 6 min",
+   "process": "BW",
+   "minutes": 6,
+   "celsius": 21,
+   "curves": {
+    "visual": [
+     [
+      -3.206,
+      0.084
+     ],
+     [
+      -2.998,
+      0.083
+     ],
+     [
+      -2.789,
+      0.082
+     ],
+     [
+      -2.581,
+      0.081
+     ],
+     [
+      -2.372,
+      0.082
+     ],
+     [
+      -2.164,
+      0.091
+     ],
+     [
+      -1.966,
+      0.118
+     ],
+     [
+      -1.785,
+      0.167
+     ],
+     [
+      -1.61,
+      0.223
+     ],
+     [
+      -1.443,
+      0.288
+     ],
+     [
+      -1.304,
+      0.368
+     ],
+     [
+      -1.186,
+      0.449
+     ],
+     [
+      -1.054,
+      0.538
+     ],
+     [
+      -0.94,
+      0.624
+     ],
+     [
+      -0.824,
+      0.722
+     ],
+     [
+      -0.738,
+      0.808
+     ],
+     [
+      -0.638,
+      0.906
+     ],
+     [
+      -0.531,
+      1.009
+     ],
+     [
+      -0.45,
+      1.096
+     ],
+     [
+      -0.352,
+      1.204
+     ],
+     [
+      -0.27,
+      1.293
+     ],
+     [
+      -0.168,
+      1.4
+     ],
+     [
+      -0.085,
+      1.49
+     ],
+     [
+      0.008,
+      1.585
+     ],
+     [
+      0.112,
+      1.682
+     ],
+     [
+      0.213,
+      1.781
+     ],
+     [
+      0.304,
+      1.87
+     ],
+     [
+      0.412,
+      1.963
+     ],
+     [
+      0.526,
+      2.05
+     ],
+     [
+      0.644,
+      2.136
+     ],
+     [
+      0.768,
+      2.219
+     ],
+     [
+      0.912,
+      2.303
+     ]
+    ]
+   }
+  },
+  {
+   "label": "D-76 10 min",
+   "process": "BW",
+   "minutes": 10,
+   "celsius": 21,
+   "curves": {
+    "visual": [
+     [
+      -3.206,
+      0.084
+     ],
+     [
+      -2.998,
+      0.083
+     ],
+     [
+      -2.789,
+      0.082
+     ],
+     [
+      -2.58,
+      0.081
+     ],
+     [
+      -2.371,
+      0.082
+     ],
+     [
+      -2.162,
+      0.091
+     ],
+     [
+      -1.961,
+      0.122
+     ],
+     [
+      -1.771,
+      0.176
+     ],
+     [
+      -1.599,
+      0.25
+     ],
+     [
+      -1.449,
+      0.344
+     ],
+     [
+      -1.327,
+      0.449
+     ],
+     [
+      -1.213,
+      0.562
+     ],
+     [
+      -1.102,
+      0.678
+     ],
+     [
+      -1.002,
+      0.796
+     ],
+     [
+      -0.909,
+      0.908
+     ],
+     [
+      -0.796,
+      1.036
+     ],
+     [
+      -0.71,
+      1.146
+     ],
+     [
+      -0.616,
+      1.267
+     ],
+     [
+      -0.512,
+      1.391
+     ],
+     [
+      -0.417,
+      1.509
+     ],
+     [
+      -0.326,
+      1.624
+     ],
+     [
+      -0.218,
+      1.755
+     ],
+     [
+      -0.134,
+      1.867
+     ],
+     [
+      -0.044,
+      1.982
+     ],
+     [
+      0.077,
+      2.112
+     ],
+     [
+      0.173,
+      2.221
+     ],
+     [
+      0.283,
+      2.343
+     ],
+     [
+      0.392,
+      2.452
+     ],
+     [
+      0.506,
+      2.56
+     ],
+     [
+      0.626,
+      2.667
+     ],
+     [
+      0.761,
+      2.768
+     ],
+     [
+      0.912,
+      2.866
+     ]
+    ]
+   }
+  }
+ ]
+}

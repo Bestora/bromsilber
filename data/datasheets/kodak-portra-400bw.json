@@ -1,0 +1,63 @@
+{
+  "schema": "datasheet/1",
+  "id": "kodak-portra-400bw",
+  "name": "Kodak Portra 400BW",
+  "manufacturer": "Kodak",
+  "kind": "bw-negative",
+  "process": "C-41",
+  "iso": 400,
+  "years": [null, null],
+  "balanceKelvin": 5500,
+  "densitometry": "visual",
+  "curves": {
+    "visual": [[-3.4396, 0.6919], [-3.2525, 0.6974], [-3.0562, 0.7066], [-2.9155, 0.7183], [-2.8147, 0.7325], [-2.7146, 0.7536], [-2.6147, 0.7821], [-2.5146, 0.8182], [-2.3897, 0.8719], [-2.2396, 0.9462], [-2.1397, 1.0005], [-2.0646, 1.0439], [-1.9146, 1.1369], [-1.7647, 1.2314], [-1.5597, 1.3563], [-1.3547, 1.4811], [-1.1497, 1.6063], [-0.9447, 1.7313], [-0.7396, 1.8567], [-0.6146, 1.9306], [-0.452, 2.0229], [-0.2895, 2.1157], [-0.2146, 2.1571], [-0.0895, 2.2225], [0.0895, 2.3132], [0.1771, 2.3557], [0.325, 2.4231], [0.428, 2.4666], [0.5605, 2.52]]
+  },
+  "curvesNote": "exposure axis absolute as printed (log10 lux seconds), daylight, C-41, Status M, Log H Ref -1.44. Density includes base+fog. The sheet prints red, green and blue records of the one brownish-neutral image; the green record is taken as the visual curve.",
+  "spectralSensitivity": {
+    "pan": [[400.2, 0.578], [409.9, 1.118], [419.5, 1.633], [425.2, 1.83], [427.8, 1.88], [430.3, 1.91], [434.1, 1.936], [439.1, 1.941], [449.1, 1.898], [459.1, 1.859], [466.2, 1.843], [473.3, 1.824], [480.4, 1.806], [489.2, 1.809], [497.6, 1.846], [505.9, 1.884], [514.3, 1.928], [520.5, 1.981], [530.5, 2.094], [535.6, 2.132], [540.6, 2.146], [549.3, 2.129], [554.3, 2.139], [561.2, 2.173], [568.1, 2.205], [573.8, 2.257], [579.4, 2.318], [584.4, 2.338], [589.4, 2.323], [594.4, 2.286], [602.0, 2.207], [609.5, 2.119], [614.5, 2.078], [620.7, 2.058], [626.4, 2.063], [632.0, 2.074], [634.6, 2.071], [637.2, 2.048], [640.1, 1.993], [645.0, 1.817], [649.0, 1.582], [654.9, 1.132], [660.8, 0.606]]
+  },
+  "spectralSensitivityNote": "criterion density 0.2 above D-min, effective exposure 1/100 s, Status M, sensitivity = reciprocal of erg/cm2",
+  "mtf": {},
+  "granularity": {
+    "rms": 9,
+    "printGrainIndex": "135 (24x36 mm): less than 25 at 4x6 in (4.4X), 40 at 8x10 in (8.8X), 70 at 16x20 in (17.8X).",
+    "note": "diffuse rms granularity at net visual density 1.0, 48 um aperture, and print grain index (F-4012 page 5)"
+  },
+  "physical": {
+    "baseMaterial": "acetate",
+    "baseThicknessUm": 127,
+    "antihalation": "undercoat",
+    "emulsionThicknessUm": null,
+    "resolvingPower": {
+      "tocLow": null,
+      "tocHigh": null
+    }
+  },
+  "character": "Professional chromogenic black-and-white film developed in C-41 and printed on colour paper: T-Grain emulsions, extremely fine grain, extremely high sharpness and wide latitude. Its curves are practically those of BW400CN.",
+  "sources": [
+    {
+      "title": "Eastman Kodak, KODAK PROFESSIONAL PORTRA 400BW Film, Publication F-4012, July 2003 (mirror)",
+      "url": "https://125px.com/docs/film/kodak/f4012-Portra_400BW.pdf",
+      "usedFor": ["curves", "spectralSensitivity", "granularity", "reciprocity", "physical", "character"]
+    }
+  ],
+  "quality": {
+    "curves": "vector",
+    "spectralSensitivity": "vector",
+    "dyeDensity": "missing",
+    "mtf": "missing",
+    "granularity": "datasheet",
+    "reciprocity": "datasheet",
+    "developers": "datasheet",
+    "physical": "datasheet except antihalation (estimated)",
+    "notes": "Curves are the vector paths of F-4012. No modulation transfer curve is published. F-4012 says the film has been discontinued and names BW400CN as the alternative; no year is given. The spectral dye density figure is left out: its wavelength axis appears to be printed wrong (midscale minimum at 626 nm, about 10 nm above the figure of BW400CN, which has the same characteristic curves)."
+  },
+  "reciprocity": [
+    {"seconds": 0.0001, "stops": 0, "filter": null},
+    {"seconds": 1, "stops": 0, "filter": null},
+    {"seconds": 120, "stops": 0, "filter": null}
+  ],
+  "developers": [
+    {"name": "C-41 (standard process)", "dilution": "working strength", "celsius": 37.8, "minutes": 3.25, "iso": 400}
+  ]
+}
