@@ -63,7 +63,7 @@ Desktop (from 960 px)                                         Phone
 
 Left aligned throughout. The panel is 340 px wide. The film strip shows perforations, edge print and frame numbers of the loaded film.
 
-Other views: **Roll** (light table with all photos), **Film shelf** (inside the Film station: boxes on shelves), **Emulsion lab** (full screen).
+Other views: **Roll** (light table with all photos), **Film shelf** (inside the Film station: boxes on shelves; the names of the boards stay on top and lead to them), **Emulsion lab** (full screen).
 
 **Film box** (`FilmBox.vue`): drawn as SVG from the film's data. Front panel in the box colour, the ISO number huge and expanded, the name below, and
 three bands whose colours are computed from the emulsion's dye spectra in white light and whose heights follow the maximum density of each layer.

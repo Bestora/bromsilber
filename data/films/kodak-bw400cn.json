@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-bw400cn",
+  "name": "Kodak BW400CN",
+  "maker": "Kodak",
+  "description": "Chromogenic black-and-white film developed in C-41 and printed on colour paper, with a smooth neutral image; Kodak calls it the finest grained professional chromogenic film of its time, for portraits, weddings, commercial and amateur work.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,1.697],[390,1.697],[400,1.697],[410,1.181],[420,1.097],[430,1.154],[440,1.184],[450,1.186],[460,1.152],[470,1.083],[480,0.9953],[490,0.9992],[500,0.8732],[510,0.8621],[520,0.9069],[530,0.9201],[540,0.8862],[550,0.8639],[560,0.8516],[570,0.8013],[580,0.7129],[590,0.6234],[600,0.5503],[610,0.4999],[620,0.4691],[630,0.4523],[640,0.4461],[650,0.4466],[660,0.4507],[670,0.4573],[680,0.4649],[690,0.4737],[700,0.4792],[710,0.4793],[720,0.4793],[730,0.4793]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0.577],[390,0.577],[399.7,1.112],[409.4,1.735],[412.9,1.843],[418.9,1.927],[422.5,1.954],[427.6,1.958],[431.3,1.948],[438.6,1.894],[444.9,1.867],[453.2,1.848],[461.6,1.83],[470,1.801],[480,1.802],[490,1.865],[500,1.899],[507.5,1.947],[513.1,2.011],[518.7,2.093],[526.3,2.156],[530.7,2.166],[540,2.107],[550,2.18],[559.4,2.196],[568.7,2.349],[571.8,2.367],[576.2,2.352],[583.7,2.297],[591.3,2.214],[598.7,2.104],[604.9,2.058],[611.3,2.045],[618.5,2.072],[625.7,2.107],[629.6,2.094],[633.8,1.943],[638.2,1.684],[644.1,1.196],[650,0.605]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 2.445,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.323,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1012,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 1.615
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 5.466,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.237,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.03849,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 0.7393
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.473,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.171,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 0.7798
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "neutral dye",
+        "density": [[380,0.8],[390,0.8286],[400,0.8571],[410,0.8857],[420,0.9143],[430,0.9429],[440,0.9714],[450,1],[460,0.995],[470,0.99],[480,0.985],[490,0.98],[500,0.975],[510,0.97],[520,0.965],[530,0.96],[540,0.955],[550,0.95],[560,0.94],[570,0.93],[580,0.92],[590,0.91],[600,0.9],[610,0.89],[620,0.88],[630,0.87],[640,0.86],[650,0.85],[660,0.8337],[670,0.8175],[680,0.8013],[690,0.785],[700,0.7687],[710,0.7525],[720,0.7362],[730,0.72]],
+        "cloudUm": 1.2,
+        "couplerRatio": 5.5
+      },
+      "scatter": {
+        "coreUm": 0.142,
+        "wideUm": 3.87,
+        "wideWeight": 0.745
+      }
+    }
+  ],
+  "process": {
+    "id": "C-41",
+    "minutes": 3.25,
+    "celsius": 37.8,
+    "completion": [0.56,0,0,0],
+    "q10": 2.6,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.034,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.1789,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 80,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.0013,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#d9d3c4","#1b1b1b","#e8b423"],
+    "edgeText": "KODAK BW400CN"
+  },
+  "provenance": {
+    "datasheets": ["kodak-bw400cn"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.13 log H so that the curves give the box speed. Granularity converted from the print grain index. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0118
+  }
+}

@@ -155,6 +155,23 @@ test('every control has a name and no id is used twice', async ({ page, isMobile
   await audit(page, 'emulsion lab')
 })
 
+test('the names on top of the film shelf lead from board to board', async ({ page }) => {
+  await start(page)
+  await openSample(page)
+  await goTo(page, 'Film')
+  await controls(page).getByRole('button', { name: 'All films' }).click()
+  const shelf = page.getByRole('dialog', { name: 'Film shelf' })
+  const names = shelf.getByRole('navigation', { name: 'Boards of the shelf' })
+  await expect(names.locator('[aria-current]')).toHaveText(/^Classics/)
+  for (const name of ['Black and white', 'Slide']) {
+    await names.getByRole('button', { name }).click()
+    await expect(shelf.getByRole('heading', { name })).toBeInViewport()
+    await expect(names.locator('[aria-current]')).toHaveText(new RegExp(`^${name}`))
+    // Only the shelf moves: the head of the dialog stays.
+    await expect(shelf.getByRole('button', { name: 'Close' })).toBeInViewport()
+  }
+})
+
 /**
  * Walks through the page with Tab and compares the drawing of each control with and without the focus: outline, shadow,
  * border and fill of the control, its neighbours and its box. A control that looks the same both ways leaves someone

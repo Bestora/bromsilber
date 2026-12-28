@@ -12,8 +12,8 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 * **Reads RAW.** Canon CR3, DNG from Google Pixel and Samsung phones, and most other cameras (through LibRaw). JPEG, PNG and TIFF work, too, and
   HEIC in Safari: lamps, which a finished picture shows as plain white, get their brightness back, so that they glow on film as they should. Night
   photos in Ultra HDR bring it with them in their gain map, and then that is what is used.
-* **109 films.** 99 are fitted to the data sheets of their makers: Portra, Ektar, Gold, Superia, Kodachrome, Velvia, Ektachrome, Tri-X, HP5, APX,
-  Neopan, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own.
+* **211 films.** 201 are fitted to the data sheets of their makers: Portra, Ektar, Gold, Superia, Kodachrome, Velvia, Ektachrome, Tri-X, HP5, APX,
+  Neopan, Optima, Centuria, Scala, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own.
 * **Build your own film.** The emulsion lab shows the film as a cross-section to scale. Change crystals, layers, dyes and chemistry,
   and see the result at once. Films are small JSON files that you can share.
 * **Zoom until you see the crystals.** The microscope shows the very crystals the picture is made of.
@@ -65,8 +65,9 @@ This is a young project. Honest limits:
 * The films reproduce published curves (typically within 0.02 density) and speeds (within half a stop), but data sheets do not contain
   everything. Crystal sizes, inhibitor strength and halation are estimates from the literature. Colour interaction between layers is still
   too weak in slide films.
-* A few films have weak sources (Kentmere 400, Adox CMS 20 II, Fomapan).
-* DNG files of the Pixel 6 and 7 come with unusable colour data; their colours turn out pale for now.
+* A few films have weak sources (Kentmere 400, Adox CMS 20 II, Fomapan). Rollei Superpan 200 and Retro 400S use the sheets of the Agfa aerial films
+  they are made of, and colour Polaroids borrow the dyes of Fujifilm's FP-100C. Each film names its sources in the app.
+* DNG files of the Pixel 6 and 7 come with unusable colour data; the app uses that of a similar sensor.
 * Tested on software graphics only so far. Reports from real phones, graphics cards and printers are very welcome.
 
 ## Develop

@@ -23,7 +23,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 0.2262,
+          "coveragePerUm2": 0.1614,
           "diameterUm": 0.7603,
           "sizeSpread": 0.328,
           "aspectRatio": 1,
@@ -32,11 +32,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 8.171
+          "densityPerCrystal": 11.45
         },
         {
           "label": "medium",
-          "coveragePerUm2": 0.609,
+          "coveragePerUm2": 0.4346,
           "diameterUm": 0.4905,
           "sizeSpread": 0.18,
           "aspectRatio": 1,
@@ -45,11 +45,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.00001034
+          "densityPerCrystal": 0.00001448
         },
         {
           "label": "slow",
-          "coveragePerUm2": 2.436,
+          "coveragePerUm2": 1.738,
           "diameterUm": 0.3165,
           "sizeSpread": 0.319,
           "aspectRatio": 1,
@@ -58,7 +58,7 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.2821
+          "densityPerCrystal": 0.3953
         }
       ],
       "image": {
@@ -83,7 +83,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 0.7353,
+          "coveragePerUm2": 0.7412,
           "diameterUm": 0.6336,
           "sizeSpread": 0.261,
           "aspectRatio": 1,
@@ -92,11 +92,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 2.611
+          "densityPerCrystal": 2.59
         },
         {
           "label": "medium",
-          "coveragePerUm2": 1.98,
+          "coveragePerUm2": 1.995,
           "diameterUm": 0.4088,
           "sizeSpread": 0.168,
           "aspectRatio": 1,
@@ -105,11 +105,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.3008
+          "densityPerCrystal": 0.2984
         },
         {
           "label": "slow",
-          "coveragePerUm2": 7.919,
+          "coveragePerUm2": 7.982,
           "diameterUm": 0.2637,
           "sizeSpread": 0.158,
           "aspectRatio": 1,
@@ -118,7 +118,7 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.05589
+          "densityPerCrystal": 0.05545
         }
       ],
       "image": {
@@ -143,7 +143,7 @@
       "crystals": [
         {
           "label": "fast",
-          "coveragePerUm2": 0.5404,
+          "coveragePerUm2": 0.5447,
           "diameterUm": 0.7603,
           "sizeSpread": 0.272,
           "aspectRatio": 1,
@@ -152,11 +152,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 3.2
+          "densityPerCrystal": 3.174
         },
         {
           "label": "medium",
-          "coveragePerUm2": 1.455,
+          "coveragePerUm2": 1.466,
           "diameterUm": 0.4905,
           "sizeSpread": 0.174,
           "aspectRatio": 1,
@@ -165,11 +165,11 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.3776
+          "densityPerCrystal": 0.3746
         },
         {
           "label": "slow",
-          "coveragePerUm2": 5.819,
+          "coveragePerUm2": 5.866,
           "diameterUm": 0.3165,
           "sizeSpread": 0.161,
           "aspectRatio": 1,
@@ -178,7 +178,7 @@
           "efficiencySpread": 0,
           "threshold": 4,
           "stateLifetimeS": 300,
-          "densityPerCrystal": 0.07421
+          "densityPerCrystal": 0.07362
         }
       ],
       "image": {
@@ -226,6 +226,6 @@
     "origin": "fitted",
     "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
     "confidence": "high",
-    "fitError": 0.0114
+    "fitError": 0.0113
   }
 }

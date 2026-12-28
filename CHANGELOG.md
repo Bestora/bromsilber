@@ -6,13 +6,20 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Added
 
-* Classic films, fitted to the data sheets of their makers. Colour negative: Kodak Gold 100, Fujifilm
-  Superia 100, 200, X-TRA 800 and 1600, Pro 800Z, Agfa Ultra 100, Konica Centuria Super 100 and 400 and Impresa 50. Slides: Kodachrome 25
-  and 200, Ektachrome 64, E100G, E100VS and E200, Fujifilm Provia 400X and Sensia 100, Agfachrome RSX II 100. Black and white: Kodak Tri-X
-  Pan, Plus-X 125, Technical Pan and High-Speed Infrared, Agfapan APX 25, 100 and 400, Fujifilm Neopan 400, 1600 and 100 Acros, ORWO UN 54.
-  Cinema: Kodak Vision 500T 5279, Vision 250D 5246, EXR 50D 5245, Plus-X 5231, and CineStill 800T and 50D made from Vision3. Instant:
-  Polaroid 600, 669, 667, 664 and 55 with its negative.
-* The film shelf opens with a board of classics. Instant film and the films we invented have boards of their own.
+* 144 more films, 211 in all, fitted to the data sheets of their makers:
+  * Slides: Kodachrome 25 and 200, Ektachrome 64, 100 (EPN), 100 Plus, 400X, P1600, E100G, E100VS, E200 and, for lamp light, 64T, 160T and 320T;
+    Elite Chrome 100, Extra Color, 200 and 400; Fujifilm Velvia 100F, Provia 400F and 400X, Sensia 100, 200 and 400, T64 and 64T; Agfachrome RSX II
+    50, 100 and 200; Konica Chrome R-100 and Centuria.
+  * Colour negative: Kodak Portra 160 and 400 in NC and VC, 100T, Pro 100T, Royal Gold 25 to 1000, Ektapress, Supra, Ultra Color, Elite Color, High
+    Definition and Gold 100; Fujifilm Superia 100, 200, X-TRA 800 and 1600, Pro 800Z, NPZ 800 and True Definition 400; Agfacolor Optima 100, 200 and
+    400, Portrait 160 and Ultra 100; Konica Centuria, VX, Impresa and Professional 160.
+  * Black and white: Kodak Tri-X Pan, Tri-X 320, Plus-X 125, Verichrome Pan, Ektapan, Technical Pan, High-Speed Infrared, BW400CN, T400CN and Portra
+    400BW; Agfapan APX and Scala; Fujifilm Neopan 400, 1600 and 100 Acros; Rollei Infrared, Superpan, Retro 400S, Ortho 25 and Pan 25; Bergger Pancro
+    400; Foma Retropan and Fomapan R; ORWO UN 54 and N 75; Kodak's reversal films for the cinema.
+  * Cinema: Kodak Vision, Vision2 and EXR, Fujifilm F and Eterna, and CineStill 800T and 50D made from Vision3.
+  * Instant: Polaroid 600, 690, 669, 64T, 52, 53, 55, 664, 665, 667 and 72, two of them with their negatives.
+* The film shelf opens with a board of classics. Instant film and the films we invented have boards of their own, and the names on top lead
+  from board to board.
 * The edge of the film carries what is on real film: the maker's lettering, frame numbers, and the DX barcode on colour and black and white
   negatives. In the app and in the pictures for Instagram.
 * Pictures for Instagram stories and posts: film lying over your photo, one frame on a light table, a print with the edge of a filed-out
@@ -25,6 +32,8 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Changed
 
+* Colours of all films are closer to what real film sees. A camera gives three numbers, a film layer sees every wavelength; the spectrum put in between
+  is now the flattest one. Against measured surfaces the error is less than half of before. Greens and skies lose their turquoise tint.
 * The lab scan keeps the contrast of each film. Before, every colour negative came out with the same grey scale.
 * Slides follow the current film model: more colour, no blue cast. Grain follows the published granularity of each film, and a small preview
   is no grainier than the large picture.
@@ -37,6 +46,7 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Fixed
 
+* Gold 100 was far too grainy, and the skin of ProImage 100 too red: numbers of their data sheets were read wrongly.
 * Eleven ways to lose photos, edits or queued work: reloads during an import, a second tab, a closed database, sharing into the app.
 * Memory: the app keeps about half as much on the graphics processor, and says so when it runs out instead of showing a black picture.
 * Damaged files no longer hang or crash the app. Grey ICC profiles are read.

@@ -15,8 +15,8 @@ import UiSheet from '../ui/UiSheet.vue'
 import { useToasts } from '../ui/useToasts.ts'
 import FilmBox from './FilmBox.vue'
 import FilmDetails from './FilmDetails.vue'
-import { arrange, emptyFilter, firstBoxes, isFiltered, move, type ShelfFilter, type SpeedRange } from './shelf.ts'
-import { TRAITS, type Trait } from './traits.ts'
+import { arrange, emptyFilter, firstBoxes, isFiltered, move, type ShelfFilter, type ShelfGroup, type SpeedRange } from './shelf.ts'
+import { TRAITS, type ShelfId, type Trait } from './traits.ts'
 import { useFilmChoice } from './useFilmChoice.ts'
 
 const emit = defineEmits<{
@@ -64,8 +64,52 @@ const clearFilter = () => (filter.value = emptyFilter())
 /** What the chosen characters mean, in words: tooltips do not exist on a touch screen. */
 const hint = computed(() => filter.value.traits.map(trait => t(`film.traitHint.${trait}`)).join('. '))
 
-/* ---------------------------------------------------------------- one box is in the tab order, arrows walk the rest */
+/* ---------------------------------------------------------------- from board to board: two hundred boxes are a long way down */
 const root = ref<HTMLElement>()
+const boards = ref<HTMLElement>()
+const board = ref<ShelfId>()
+let scroller: HTMLElement | undefined
+/** Where the last jump ended. The last boards are too short to reach the top, so there the board that was asked for counts. */
+let jump: { to: ShelfId; top: number } | undefined
+
+function look() {
+  if (!scroller || !root.value) return
+  if (jump && Math.abs(scroller.scrollTop - jump.top) < 2) return void (board.value = jump.to)
+  jump = undefined
+  const line = scroller.getBoundingClientRect().top + scroller.clientHeight * 0.35
+  const passed = [...root.value.querySelectorAll<HTMLElement>('.group')].filter(group => group.getBoundingClientRect().top < line)
+  board.value = (passed.at(-1)?.dataset.board as ShelfId | undefined) ?? groups.value[0]?.id
+}
+
+async function goTo(group: ShelfGroup) {
+  shown.value = Infinity
+  active.value = group.films[0]!.id
+  await nextTick()
+  const target = root.value?.querySelector(`[data-board="${group.id}"]`)
+  if (!scroller || !target) return
+  // Not scrollIntoView: that also pushes the head of the dialog, with its Close button, out of sight.
+  const names = boards.value?.offsetHeight ?? 0
+  scroller.scrollTop += target.getBoundingClientRect().top - scroller.getBoundingClientRect().top - names - 16
+  jump = { to: group.id, top: scroller.scrollTop }
+  look()
+}
+
+onMounted(() => {
+  let element = root.value?.parentElement
+  while (element && !/auto|scroll/.test(getComputedStyle(element).overflowY)) element = element.parentElement
+  scroller = element ?? document.documentElement
+  ;(element ?? window).addEventListener('scroll', look, { passive: true })
+  onBeforeUnmount(() => (element ?? window).removeEventListener('scroll', look))
+  look()
+})
+watch(groups, () => { jump = undefined; look() }, { flush: 'post' })
+/* On a phone the row of names is wider than the screen: the current one stays in sight. */
+watch(board, () => {
+  const name = boards.value?.querySelector<HTMLElement>('[aria-current]')
+  if (name) boards.value!.scrollTo({ left: name.offsetLeft - boards.value!.clientWidth / 3 })
+}, { flush: 'post' })
+
+/* ---------------------------------------------------------------- one box is in the tab order, arrows walk the rest */
 const active = ref<string>()
 const activeId = computed(() =>
   flat.value.some(f => f.id === active.value) ? active.value
@@ -174,7 +218,13 @@ async function importFile(event: Event) {
       <p v-else>{{ t('film.shelf.noFilms') }}</p>
     </div>
 
-    <section v-for="group in visible" :key="group.id" class="group" :aria-labelledby="`${id}-${group.id}`">
+    <nav v-if="groups.length > 1" ref="boards" class="boards" :aria-label="t('film.shelf.boards')">
+      <button v-for="group in groups" :key="group.id" type="button" :aria-current="group.id === board || undefined" @click="goTo(group)">
+        {{ t(`film.shelfName.${group.id}`) }} <span class="many">{{ group.films.length }}</span>
+      </button>
+    </nav>
+
+    <section v-for="group in visible" :key="group.id" class="group" :data-board="group.id" :aria-labelledby="`${id}-${group.id}`">
       <h3 :id="`${id}-${group.id}`">{{ t(`film.shelfName.${group.id}`) }}</h3>
       <ul class="row" role="list" data-own-keys>
         <li v-for="film in group.films" :key="film.id" class="slot" :class="{ loaded: film.id === choice.loadedId.value }">
@@ -239,7 +289,7 @@ async function importFile(event: Event) {
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
   gap: var(--s3);
-  margin-bottom: var(--s6);
+  margin-bottom: var(--s4);
 }
 
 .search input {
@@ -332,6 +382,46 @@ async function importFile(event: Event) {
   }
 }
 
+/* ------------------------------------------------------------ from board to board */
+.boards {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: var(--s5);
+  margin: 0 calc(var(--s4) * -1) var(--s5);
+  padding-inline: var(--s4);
+  overflow-x: auto;
+  background: var(--card);
+  scrollbar-width: none;
+}
+
+.boards button {
+  flex: none;
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--ink);
+  font-stretch: var(--condensed);
+  font-weight: 500;
+}
+
+.boards button[aria-current] {
+  box-shadow: inset 0 -3px 0 var(--ink);
+  font-weight: 700;
+}
+
+.boards button:focus-visible {
+  outline-offset: -4px;
+}
+
+.many {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
 /* ------------------------------------------------------------ boards and boxes */
 .group + .group {
   margin-top: var(--s8);
@@ -380,7 +470,8 @@ h3 {
   padding: 0;
   border: 0;
   background: transparent;
-  scroll-margin: var(--s10);
+  /* The names of the boards stay on top: a box that gets the focus must not end up under them. */
+  scroll-margin: calc(var(--target) + var(--s6)) var(--s10) var(--s10);
   transition: transform var(--dur) var(--ease);
 }
 

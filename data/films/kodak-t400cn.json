@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-t400cn",
+  "name": "Kodak T400 CN",
+  "maker": "Kodak",
+  "description": "Chromogenic black-and-white film developed in C-41, printable on black-and-white or colour paper: T-Grain emulsions, extremely fine grain, extremely high sharpness and wide latitude.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,1.702],[390,1.702],[400,1.702],[410,0.7529],[420,0.5493],[430,0.5237],[440,0.5141],[450,0.5023],[460,0.4861],[470,0.4691],[480,0.458],[490,0.4522],[500,0.4519],[510,0.4773],[520,0.5312],[530,0.5273],[540,0.4569],[550,0.4134],[560,0.4126],[570,0.4094],[580,0.3722],[590,0.341],[600,0.3273],[610,0.3246],[620,0.3291],[630,0.3355],[640,0.3437],[650,0.3535],[660,0.3628],[670,0.3705],[680,0.3768],[690,0.3809],[700,0.3823],[710,0.3823],[720,0.3823],[730,0.3823]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,1.131],[400.2,1.131],[405.4,1.516],[409.8,1.746],[413.7,1.865],[417.4,1.921],[420.8,1.95],[424.1,1.963],[428.6,1.961],[436.2,1.915],[443.8,1.87],[452.7,1.85],[461.6,1.827],[470.5,1.798],[478.3,1.799],[487.4,1.848],[496.6,1.887],[505.7,1.931],[513.5,2.016],[521.4,2.119],[526.5,2.158],[530.3,2.163],[535.4,2.135],[540.5,2.113],[545.6,2.138],[550.7,2.174],[560.1,2.202],[569.2,2.342],[571.6,2.362],[574,2.365],[577.9,2.345],[585.6,2.277],[592.3,2.197],[599,2.107],[604.1,2.063],[611.9,2.044],[619.7,2.07],[627.5,2.097],[631.2,2.084],[634.5,2.034],[638.3,1.848],[644.6,1.22],[650.8,0.606]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 2.339,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.284,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1244,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 1.605
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 5.228,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.24,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.04044,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 0.7984
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.191,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.172,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 3600,
+          "densityPerCrystal": 0.822
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "neutral dye",
+        "density": [[380,0.8],[390,0.8286],[400,0.8571],[410,0.8857],[420,0.9143],[430,0.9429],[440,0.9714],[450,1],[460,0.995],[470,0.99],[480,0.985],[490,0.98],[500,0.975],[510,0.97],[520,0.965],[530,0.96],[540,0.955],[550,0.95],[560,0.94],[570,0.93],[580,0.92],[590,0.91],[600,0.9],[610,0.89],[620,0.88],[630,0.87],[640,0.86],[650,0.85],[660,0.8337],[670,0.8175],[680,0.8013],[690,0.785],[700,0.7687],[710,0.7525],[720,0.7362],[730,0.72]],
+        "cloudUm": 1.2,
+        "couplerRatio": 5.5
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "C-41",
+    "minutes": 3.25,
+    "celsius": 37.8,
+    "completion": [0.56,0,0,0],
+    "q10": 2.6,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.034,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.1789,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00129,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#e8b423","#3f6f8f"],
+    "edgeText": "KODAK T400 CN"
+  },
+  "provenance": {
+    "datasheets": ["kodak-t400cn"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.12 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0122
+  }
+}

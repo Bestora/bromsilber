@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "rollei-ortho-25",
+  "name": "Rollei Ortho 25",
+  "maker": "Rollei",
+  "description": "Very fine-grained, very sharp orthochromatic black-and-white film on a clear polyester base, blind to red. Works steeply; for reproductions and graphic work, and for pictorial use with a soft developer.",
+  "kind": "bw-negative",
+  "iso": 25,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 100,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.08065],[390,0.08065],[400,0.08065],[410,0.08065],[420,0.08065],[430,0.08065],[440,0.08065],[450,0.08065],[460,0.08065],[470,0.08065],[480,0.08065],[490,0.08065],[500,0.08065],[510,0.08065],[520,0.08065],[530,0.08065],[540,0.08065],[550,0.08065],[560,0.08065],[570,0.08065],[580,0.08065],[590,0.08065],[600,0.08065],[610,0.08065],[620,0.08065],[630,0.08065],[640,0.08065],[650,0.08065],[660,0.08065],[670,0.08065],[680,0.08065],[690,0.08065],[700,0.08065],[710,0.08065],[720,0.08065],[730,0.08065]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[355,-0.422],[360,-0.345],[365,-0.254],[370,-0.177],[375,-0.109],[380,-0.061],[385,-0.028],[390,-0.008],[395,0],[400,-0.004],[410,-0.033],[420,-0.09],[430,-0.16],[440,-0.229],[450,-0.292],[460,-0.354],[470,-0.422],[480,-0.499],[485,-0.542],[490,-0.589],[495,-0.642],[500,-0.692],[505,-0.732],[510,-0.759],[515,-0.765],[520,-0.755],[525,-0.735],[530,-0.713],[535,-0.7],[540,-0.701],[545,-0.722],[550,-0.772],[553,-0.822],[556,-0.893],[558,-0.959],[560,-1.049],[561,-1.112],[562,-1.186],[563,-1.299],[564,-1.486],[564.7,-1.711]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 12.28,
+          "diameterUm": 0.2259,
+          "sizeSpread": 0.328,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2198,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.06926
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 35.22,
+          "diameterUm": 0.1458,
+          "sizeSpread": 0.336,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.06764,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.02883
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 51.51,
+          "diameterUm": 0.09404,
+          "sizeSpread": 0.336,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01473,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.012
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 4,
+    "celsius": 21,
+    "completion": [1.4,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.08
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00107,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#ec6b23","#111111"],
+    "edgeText": "ROLLEI ORTHO 25"
+  },
+  "provenance": {
+    "datasheets": ["rollei-ortho-25"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "low",
+    "fitError": 0.004
+  }
+}

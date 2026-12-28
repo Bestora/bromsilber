@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "bergger-pancro-400",
+  "name": "Bergger Pancro 400",
+  "maker": "Bergger",
+  "description": "Panchromatic black-and-white negative film with two emulsions of different grain size, for a large exposure latitude (ISO 100 to 1600) and an extended grey scale; fine grain and high resolution.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 135,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.3759],[390,0.3759],[400,0.3759],[410,0.3759],[420,0.3759],[430,0.3759],[440,0.3759],[450,0.3759],[460,0.3759],[470,0.3759],[480,0.3759],[490,0.3759],[500,0.3759],[510,0.3759],[520,0.3759],[530,0.3759],[540,0.3759],[550,0.3759],[560,0.3759],[570,0.3759],[580,0.3759],[590,0.3759],[600,0.3759],[610,0.3759],[620,0.3759],[630,0.3759],[640,0.3759],[650,0.3759],[660,0.3759],[670,0.3759],[680,0.3759],[690,0.3759],[700,0.3759],[710,0.3759],[720,0.3759],[730,0.3759]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[418.4,1.845],[426.3,1.879],[435.1,1.874],[441.5,1.828],[449.1,1.793],[458.3,1.783],[466.6,1.752],[474.5,1.718],[482.8,1.689],[488.7,1.641],[492.9,1.585],[496,1.525],[498.9,1.465],[502.3,1.406],[505.9,1.347],[510.6,1.292],[516.8,1.245],[524.9,1.262],[531.3,1.309],[539,1.345],[546.9,1.38],[555,1.413],[564.1,1.419],[573.7,1.416],[582.8,1.402],[591.5,1.376],[600.3,1.351],[609.6,1.349],[617.8,1.379],[625.1,1.419],[632.7,1.457],[641.6,1.478],[650.4,1.502],[657.8,1.467],[661.4,1.409],[663.4,1.347],[665.1,1.285],[666.8,1.223],[668.3,1.161],[669.4,1.098],[670.3,1.035],[671.1,0.972],[671.9,0.909],[672.7,0.846],[673.4,0.783],[674.1,0.72],[674.9,0.657],[675.5,0.594],[676.2,0.531],[676.9,0.468],[677.5,0.405],[678.1,0.342],[678.7,0.278],[679.4,0.215],[680.7,0.153]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.96,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.205,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3408,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.313,
+          "densityPerCrystal": 0.3632
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 10.87,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.204,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.09331,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.25,
+          "densityPerCrystal": 0.1512
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 39.37,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.164,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 5.02,
+          "densityPerCrystal": 0.06293
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 9,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00139,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#7b1d23","#ffffff"],
+    "edgeText": "BERGGER PANCRO 400"
+  },
+  "provenance": {
+    "datasheets": ["bergger-pancro-400"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0325
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "kodak-ektapan",
+  "name": "Kodak Ektapan",
+  "maker": "Kodak",
+  "description": "A medium-speed panchromatic black-and-white sheet and long-roll film with very fine grain and retouching surfaces on both sides, for portraits and close-ups with electronic flash and for commercial work.",
+  "kind": "bw-negative",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 178,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.08517],[390,0.08517],[400,0.08517],[410,0.08517],[420,0.08517],[430,0.08517],[440,0.08517],[450,0.08517],[460,0.08517],[470,0.08517],[480,0.08517],[490,0.08517],[500,0.08517],[510,0.08517],[520,0.08517],[530,0.08517],[540,0.08517],[550,0.08517],[560,0.08517],[570,0.08517],[580,0.08517],[590,0.08517],[600,0.08517],[610,0.08517],[620,0.08517],[630,0.08517],[640,0.08517],[650,0.08517],[660,0.08517],[670,0.08517],[680,0.08517],[690,0.08517],[700,0.08517],[710,0.08517],[720,0.08517],[730,0.08517]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[370,-0.134],[380.2,-0.073],[388.3,-0.028],[392.9,-0.008],[394.7,-0.003],[396.9,0],[399.6,-0.001],[403.5,-0.007],[409.3,-0.023],[417.7,-0.056],[428.4,-0.104],[439.5,-0.155],[449.2,-0.204],[459.6,-0.26],[470.1,-0.319],[480.1,-0.378],[488.3,-0.431],[493.7,-0.47],[499.5,-0.504],[504.6,-0.526],[509.4,-0.54],[514.2,-0.548],[520.1,-0.55],[529.6,-0.549],[543.2,-0.545],[555.9,-0.54],[560.6,-0.543],[567.6,-0.554],[574.7,-0.572],[580.8,-0.594],[585.5,-0.619],[589,-0.644],[593.1,-0.674],[598.1,-0.7],[603.8,-0.721],[609.2,-0.735],[613.4,-0.74],[615.7,-0.74],[618.7,-0.738],[622.2,-0.739],[624.6,-0.743],[626.6,-0.75],[628.5,-0.76],[630.3,-0.777],[632,-0.803],[633.4,-0.844],[634.9,-0.922],[636.8,-1.012],[638.7,-1.103],[640.8,-1.194],[642.9,-1.284],[645.1,-1.375],[647.4,-1.464],[649.8,-1.553],[652.4,-1.638],[655,-1.713]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 3.219,
+          "diameterUm": 0.4254,
+          "sizeSpread": 0.217,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3021,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0747,
+          "densityPerCrystal": 0.2514
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 12.78,
+          "diameterUm": 0.2745,
+          "sizeSpread": 0.211,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.05087,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.299,
+          "densityPerCrystal": 0.1046
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 40.21,
+          "diameterUm": 0.1771,
+          "sizeSpread": 0.181,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 1.19,
+          "densityPerCrystal": 0.04355
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "hc-110-b",
+    "minutes": 7,
+    "celsius": 20,
+    "completion": [1.4,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 0,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.14
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0337,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#f0b922","#6b6e72"],
+    "edgeText": "KODAK EKTAPAN"
+  },
+  "provenance": {
+    "datasheets": ["kodak-ektapan"],
+    "origin": "fitted",
+    "notes": "Spectral sensitivity not published; taken from a related product. Exposure axis moved by -0.11 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "low",
+    "fitError": 0.0115
+  }
+}

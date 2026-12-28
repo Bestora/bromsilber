@@ -12,6 +12,7 @@
       "close": "Close",
       "search": "Search films",
       "searchHint": "Name, maker or speed",
+      "boards": "Boards of the shelf",
       "character": "Character",
       "favourites": "Favourites",
       "count": "No films | 1 film | {n} films",

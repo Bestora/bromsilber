@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "rollei-infrared-400",
+  "name": "Rollei Infrared 400",
+  "maker": "Rollei",
+  "description": "Black-and-white negative film sensitised into the near infrared (to about 750 nm) on a clear polyester base, fine-grained and sharp. Used with red and infrared filters and for general photography. Camera files hold no infrared, so leaves stay dark here.",
+  "kind": "bw-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 100,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.1535],[390,0.1535],[400,0.1535],[410,0.1535],[420,0.1535],[430,0.1535],[440,0.1535],[450,0.1535],[460,0.1535],[470,0.1535],[480,0.1535],[490,0.1535],[500,0.1535],[510,0.1535],[520,0.1535],[530,0.1535],[540,0.1535],[550,0.1535],[560,0.1535],[570,0.1535],[580,0.1535],[590,0.1535],[600,0.1535],[610,0.1535],[620,0.1535],[630,0.1535],[640,0.1535],[650,0.1535],[660,0.1535],[670,0.1535],[680,0.1535],[690,0.1535],[700,0.1535],[710,0.1535],[720,0.1535],[730,0.1535]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 16.5,
+      "sensitivity": [[380,1.324],[382.5,1.324],[396.9,1.314],[411.1,1.296],[425,1.265],[439.3,1.244],[451.7,1.197],[462.7,1.131],[474.1,1.062],[484.4,0.993],[494.7,0.917],[508.7,0.923],[519.2,0.997],[530.4,1.06],[543.7,1.099],[558.1,1.11],[571.5,1.152],[584.8,1.195],[598.7,1.178],[612.9,1.165],[627.4,1.167],[641.7,1.189],[654.8,1.226],[667.8,1.273],[680.5,1.25],[685.9,1.148],[688.8,1.04],[692.3,0.933],[695.4,0.826],[706.4,0.772],[719.5,0.736],[726.2,0.639],[730.7,0.534],[733.9,0.427],[736.3,0.318],[738.3,0.209],[740,0.1],[741.5,-0.01],[743.1,-0.12],[744.7,-0.229],[746.1,-0.339],[747.5,-0.448],[753.9,-0.541],[757,-0.646],[759.5,-0.755],[763.6,-0.86],[767.6,-0.966],[771.7,-1.072],[776,-1.177],[780.5,-1.282],[784.7,-1.387],[789,-1.492],[793,-1.598],[795.4,-1.707],[803.6,-1.79],[807.4,-1.896]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.739,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.364,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1938,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.1678
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 18.09,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.313,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.05331,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.06983
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 93.28,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.215,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.02907
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "rollei-supergrain",
+    "minutes": 11,
+    "celsius": 20,
+    "completion": [0.56,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0417,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#d4116f","#111111"],
+    "edgeText": "ROLLEI INFRARED 400"
+  },
+  "provenance": {
+    "datasheets": ["rollei-infrared-400"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -0.44 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0041
+  }
+}

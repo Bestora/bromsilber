@@ -1,0 +1,232 @@
+{
+  "schema": "film/1",
+  "id": "polaroid-690",
+  "name": "Polaroid 690",
+  "maker": "Polaroid",
+  "description": "Peel-apart Polacolor pack film for professional proofs, final art and passport pictures: sharp, bright, well saturated colours with medium contrast and medium grain.",
+  "kind": "color-reversal",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "paper",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.05625],[390,0.05625],[400,0.05625],[410,0.05625],[420,0.05625],[430,0.05625],[440,0.05625],[450,0.05625],[460,0.06052],[470,0.06479],[480,0.06905],[490,0.07332],[500,0.07759],[510,0.08185],[520,0.08612],[530,0.09041],[540,0.0947],[550,0.09763],[560,0.09921],[570,0.1009],[580,0.1025],[590,0.1041],[600,0.1057],[610,0.1073],[620,0.109],[630,0.1106],[640,0.1122],[650,0.1122],[660,0.1122],[670,0.1122],[680,0.1122],[690,0.1122],[700,0.1122],[710,0.1122],[720,0.1122],[730,0.1122]]
+  },
+  "emulsions": [
+    {
+      "id": "blue",
+      "label": "Blue-sensitive",
+      "lane": 2,
+      "thicknessUm": 5,
+      "sensitivity": [[345.5,0.934],[352.6,0.997],[357.3,1.095],[367.5,1.099],[378.8,1.121],[383.2,1.03],[386.9,1.035],[396.7,1.279],[401.4,1.185],[405.6,1.158],[408.8,1.214],[411.1,1.319],[414.4,1.4],[419.2,1.455],[424.8,1.471],[433.7,1.388],[441.1,1.246],[449.3,1.213],[460.1,1.229],[463.4,1.184],[469.4,1.072],[475.5,0.939],[485.5,0.661],[493.4,0.48],[500.5,0.327],[509.4,0.106],[513.2,0.007]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.5858,
+          "diameterUm": 0.6336,
+          "sizeSpread": 0.185,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.3874,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 1.047
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 1.577,
+          "diameterUm": 0.4088,
+          "sizeSpread": 0.155,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2314,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.3921
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.309,
+          "diameterUm": 0.2637,
+          "sizeSpread": 0.18,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01365,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 9.739e-7
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "yellow dye",
+        "density": [[380,0.3978],[390,0.4876],[400,0.6038],[410,0.7223],[420,0.833],[430,0.9232],[440,0.9722],[450,0.9959],[460,0.9996],[470,0.9797],[480,0.9175],[490,0.8252],[500,0.6976],[510,0.4926],[520,0.3061],[530,0.1548],[540,0.07235],[550,0.03792],[560,0.02197],[570,0.01445],[580,0.01147],[590,0.01371],[600,0.01611],[610,0.01943],[620,0.02276],[630,0.02609],[640,0.02942],[650,0.03275],[660,0.03701],[670,0.02885],[680,0.02069],[690,0.01429],[700,0.008234],[710,0.002514],[720,0.001951],[730,0.001501]],
+        "cloudUm": 0.493,
+        "couplerRatio": 0.42
+      },
+      "scatter": {
+        "coreUm": 2.5,
+        "wideUm": 10,
+        "wideWeight": 0.12
+      }
+    },
+    {
+      "id": "green",
+      "label": "Green-sensitive",
+      "lane": 1,
+      "thicknessUm": 6,
+      "sensitivity": [[479.1,0.002],[483.7,0.103],[489.3,0.283],[496.3,0.553],[500.5,0.729],[504.2,0.866],[509.7,1.037],[514.2,1.143],[519.6,1.244],[524.3,1.317],[531.4,1.325],[535.5,1.336],[540,1.357],[547.5,1.429],[551.5,1.369],[554.5,1.237],[556.3,1.088],[558.2,0.869],[561.2,0.687],[565.8,0.521],[569.5,0.399],[575.6,0.205],[581.5,0.079],[586.6,-0.024]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.5858,
+          "diameterUm": 0.6336,
+          "sizeSpread": 0.171,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2408,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 2.11
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 1.577,
+          "diameterUm": 0.4088,
+          "sizeSpread": 0.168,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2004,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.6061
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.309,
+          "diameterUm": 0.2637,
+          "sizeSpread": 0.18,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01482,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 9.739e-7
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "magenta dye",
+        "density": [[380,0.1905],[390,0.1647],[400,0.1432],[410,0.1373],[420,0.1504],[430,0.1696],[440,0.1927],[450,0.2196],[460,0.2553],[470,0.3193],[480,0.3889],[490,0.4656],[500,0.5749],[510,0.6929],[520,0.7946],[530,0.8905],[540,0.9597],[550,0.9945],[560,0.9975],[570,0.9319],[580,0.8202],[590,0.5863],[600,0.3687],[610,0.2221],[620,0.1353],[630,0.09873],[640,0.07392],[650,0.0562],[660,0.03776],[670,0.02969],[680,0.02162],[690,0.01475],[700,0.008454],[710,0.002614],[720,0.002033],[730,0.001569]],
+        "cloudUm": 0.493,
+        "couplerRatio": 0.6
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    },
+    {
+      "id": "red",
+      "label": "Red-sensitive",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[580,0.018],[584.5,0.194],[589.6,0.361],[594.7,0.498],[599.5,0.636],[603.6,0.736],[608.7,0.87],[613.5,1.018],[618.6,1.171],[622.4,1.247],[625.8,1.299],[629.6,1.363],[632.6,1.402],[633.6,1.398],[637.5,1.206],[640.5,1.102],[643.6,1.004],[648.5,0.788],[650.5,0.602],[651.6,0.481],[652.5,0.331]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 0.5858,
+          "diameterUm": 0.6336,
+          "sizeSpread": 0.147,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2879,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 3.05
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 1.577,
+          "diameterUm": 0.4088,
+          "sizeSpread": 0.158,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.2263,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.5019
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 6.309,
+          "diameterUm": 0.2637,
+          "sizeSpread": 0.18,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01414,
+          "efficiencySpread": 0,
+          "threshold": 4,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 9.739e-7
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "cyan dye",
+        "density": [[380,0.1859],[390,0.1672],[400,0.1451],[410,0.1248],[420,0.109],[430,0.09577],[440,0.08502],[450,0.07662],[460,0.07066],[470,0.06714],[480,0.06592],[490,0.06706],[500,0.07063],[510,0.07664],[520,0.08612],[530,0.1104],[540,0.1509],[550,0.2011],[560,0.2606],[570,0.3281],[580,0.401],[590,0.4993],[600,0.5983],[610,0.6819],[620,0.758],[630,0.8394],[640,0.9267],[650,1],[660,0.8825],[670,0.6991],[680,0.5158],[690,0.3338],[700,0.2002],[710,0.1031],[720,0.05515],[730,0.03792]],
+        "cloudUm": 0.493,
+        "couplerRatio": 0.6
+      },
+      "scatter": {
+        "coreUm": 5,
+        "wideUm": 18,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "instant",
+    "minutes": 1.5,
+    "celsius": 25,
+    "completion": [2.5,2.5,2.5,0],
+    "q10": 2.6,
+    "fog": [0.008,0.008,0.008,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.0701,
+    "inductionMinutes": 1,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.403,0.618,0.2883,0],[0.6989,0.403,0.6247,0],[0.3224,0.618,0.3604,0],[0,0,0,0]],
+    "diffusionUm": 28,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "none",
+    "transmittance": 1,
+    "gain": [0,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#f2f2ee","#111111","#d9342b"],
+    "edgeText": "POLAROID 690",
+    "format": "pack-film"
+  },
+  "provenance": {
+    "datasheets": ["polaroid-690"],
+    "origin": "fitted",
+    "notes": "Dye curves taken from a related product. Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00933
+  }
+}

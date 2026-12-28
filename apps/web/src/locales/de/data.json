@@ -138,7 +138,7 @@
       "foma-retropan-320": "Panchromatischer Schwarzweiß-Negativfilm für weiche, kontrastarme Negative mit vielen Halbtönen und feinem Korn, abgestimmt auf Fomas Retro-Special-Entwickler. Für Stillleben, Architektur, Landschaft und Porträt.",
       "fomapan-r-100": "Panchromatischer Schwarzweiß-Umkehrfilm für Dias und Schmalfilm. Feine Grauwerttrennung in Lichtern und Schatten, gute Schärfe, kräftige Lichthofschutzschicht, die sich bei der Entwicklung entfärbt.",
       "orwo-n75": "Hochempfindlicher panchromatischer Schwarzweiß-Kinefilm aus Wolfen auf grauem Träger, für wenig und schwieriges Licht, Dokumentation und Reportage; großer Belichtungsspielraum.",
-      "rollei-infrared-400": "Schwarzweiß-Negativfilm mit Empfindlichkeit bis ins nahe Infrarot (etwa 750 nm) auf klarem Polyesterträger, feinkörnig und scharf. Für Rot- und Infrarotfilter wie für die allgemeine Fotografie; hinter einem Infrarotfilter braucht er mehrere Blenden mehr Belichtung.",
+      "rollei-infrared-400": "Schwarzweiß-Negativfilm mit Empfindlichkeit bis ins nahe Infrarot (etwa 750 nm) auf klarem Polyesterträger, feinkörnig und scharf. Für Rot- und Infrarotfilter wie für die allgemeine Fotografie; Kamerabilder enthalten kein Infrarot, deshalb bleibt Laub hier dunkel.",
       "rollei-ortho-25": "Sehr feinkörniger, sehr scharfer orthochromatischer Schwarzweißfilm auf klarem Polyesterträger, rotblind. Arbeitet steil; für Reproduktionen und Grafik, mit weichem Entwickler auch bildmäßig.",
       "rollei-pan-25": "Niedrigempfindlicher panchromatischer Schwarzweißfilm auf glasklarem Polyesterträger mit sehr feinem Korn, hoher Auflösung und scharfen Kanten; für große Vergrößerungen und Schwarzweiß-Dias.",
       "rollei-retro-400s": "Panchromatischer Schwarzweiß-Negativfilm aus Agfa-Luftbildmaterial, weit ins Rot empfindlich, feinkörnig und scharf, auf klarem Polyesterträger. Lässt sich auf ISO 800 pushen und als Dia entwickeln.",
@@ -150,7 +150,7 @@
       "agfacolor-optima-200": "Professioneller Tageslicht-Farbnegativfilm mit ISO 200, der Allrounder der Optima-Reihe: hohe Farbsättigung, feines Korn und gute Schärfe.",
       "agfacolor-optima-400": "Professioneller Tageslicht-Farbnegativfilm mit ISO 400 für schwaches Licht und bewegte Motive: hohe Farbsättigung und für seine Empfindlichkeit feines Korn.",
       "fuji-64t-type-ii": "Professioneller Kunstlicht-Diafilm mit ISO 64 für 3100 K: feines Korn, kräftige Farben, reiche Abstufung. Für Produkte, Innenräume, Architektur und Reproduktionen.",
-      "fuji-npz-800": "Professioneller Farbnegativfilm mit ISO 800 für Porträt und Hochzeit bei vorhandenem Licht: weiche Abstufung, natürliche Hauttöne und für seine Empfindlichkeit feines Korn. Vorgänger des Pro 800Z. Der Vorgänger von Pro 800Z, nach Fujifilms Daten fast gleich.",
+      "fuji-npz-800": "Professioneller Farbnegativfilm mit ISO 800 für Porträt und Hochzeit bei vorhandenem Licht: weiche Abstufung, natürliche Hauttöne und für seine Empfindlichkeit feines Korn. Vorgänger des Pro 800Z und nach Fujifilms Daten fast gleich.",
       "fuji-provia-400f": "Professioneller Tageslicht-Diafilm mit ISO 400: für seine Empfindlichkeit sehr feines Korn, Farben und Abstufung wie bei den 100er Filmen. Für Reportage, Sport, Mode und Landschaft.",
       "fuji-sensia-200": "Diafilm für Amateure mit ISO 200: feines Korn, gute Schärfe und natürliche, leuchtende Farben, für draußen, drinnen und bewegte Motive.",
       "fuji-sensia-400": "Diafilm für Amateure mit ISO 400: treue Farben und reiche Tonwerte wie bei 100er Filmen, feines Korn für seine Empfindlichkeit. Für Sport, dunkle Innenräume, Nachtaufnahmen und lange Brennweiten.",
@@ -191,7 +191,7 @@
       "fuji-f-250d-8562": "Tageslicht-Kinonegativ der Super-F-Serie mit mittlerer bis hoher Empfindlichkeit.",
       "fuji-f-250t-8552": "Kunstlicht-Kinonegativ der Super-F-Serie mit feinem Korn, satten Farben und großem Belichtungsspielraum.",
       "fuji-f-64d-8522": "Niedrig empfindliches Tageslicht-Kinonegativ der Super-F-Serie mit sehr feinem Korn.",
-      "kodak-500t-5230": "Hochempfindliches Kunstlicht-Kinonegativ, das Unter- und Überbelichtung gut verträgt: weiche, scharfe Bilder, schöne Hauttöne und berechenbare Farben.",
+      "kodak-500t-5230": "Hochempfindliches Kunstlicht-Kinonegativ, das Unter- und Überbelichtung gut verträgt: weiche Abstufung, scharfe Bilder und natürliche Hauttöne.",
       "kodak-ektachrome-64t-7280": "Kunstlicht-Farbumkehrfilm mit 64 ASA für Super 8, im E-6-Prozess zum Positiv für Projektion oder Abtastung entwickelt.",
       "kodak-exr-200t-5293": "Kunstlicht-Kinonegativ mittlerer bis hoher Empfindlichkeit aus der EXR-Familie.",
       "kodak-exr-500t-5298": "Hochempfindliches Kunstlicht-Kinonegativ mit feinem Korn, hoher Schärfe, großem Spielraum und genauen Farben und Hauttönen.",
@@ -207,7 +207,7 @@
       "kodak-vision2-500t-5260": "Kunstlicht-Kinonegativ mit 500 ASA: satte, lebhafte Farben wie bei den Vision-Filmen und das feinere Korn von Vision2.",
       "kodak-vision2-50d-5201": "Niedrig empfindliches Tageslicht-Kinonegativ mit feinen Details, sehr scharfen Bildern und großem Umfang, der auch bei hartem Sonnenlicht die Schatten hält.",
       "kodak-vision2-expression-500t-5229": "Hochempfindliches Kunstlicht-Kinonegativ mit zurückhaltendem Kontrast und gedämpfter Farbsättigung für weiche Hauttöne, bei wenig Korn.",
-      "agfacolor-portrait-160": "Professioneller Porträtfilm mit ISO 160: zurückhaltende Sättigung, flacher Kontrast, äußerst feines Korn und sehr schöne Hauttöne. Nimmt satten Farben und hartem Licht die Spitze."
+      "agfacolor-portrait-160": "Professioneller Porträtfilm mit ISO 160: zurückhaltende Sättigung, flacher Kontrast und äußerst feines Korn, abgestimmt auf Hauttöne. Nimmt satten Farben und hartem Licht die Spitze."
     },
     "papers": {
       "fuji-crystal-archive-dpii": "Satte Farben auf sehr weißem Papier, tiefes Schwarz.",

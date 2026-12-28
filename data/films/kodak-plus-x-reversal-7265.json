@@ -1,0 +1,111 @@
+{
+  "schema": "film/1",
+  "id": "kodak-plus-x-reversal-7265",
+  "name": "Kodak Plus-X Reversal 7265",
+  "maker": "Kodak",
+  "description": "Medium-speed black-and-white reversal film for 16 mm, processed to a positive: for general exterior and interior work with good sharpness.",
+  "kind": "bw-reversal",
+  "iso": 100,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.291],[390,0.291],[400,0.291],[410,0.291],[420,0.291],[430,0.291],[440,0.291],[450,0.291],[460,0.291],[470,0.291],[480,0.291],[490,0.291],[500,0.291],[510,0.291],[520,0.291],[530,0.291],[540,0.291],[550,0.291],[560,0.291],[570,0.291],[580,0.291],[590,0.291],[600,0.291],[610,0.291],[620,0.291],[630,0.291],[640,0.291],[650,0.291],[660,0.291],[670,0.291],[680,0.291],[690,0.291],[700,0.291],[710,0.291],[720,0.291],[730,0.291]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,0.879],[400.19,0.879],[408.46,0.862],[416.36,0.83],[423.91,0.791],[431.35,0.748],[438.87,0.708],[446.66,0.674],[454.77,0.649],[463.02,0.63],[471.23,0.61],[479.31,0.585],[487.67,0.591],[495.76,0.616],[503.18,0.658],[510.19,0.707],[518.29,0.731],[526.62,0.745],[535.04,0.749],[543.42,0.758],[551.67,0.776],[559.77,0.801],[567.56,0.835],[575.82,0.847],[584.24,0.842],[592.6,0.832],[600.24,0.794],[606.53,0.735],[612.75,0.675],[619.11,0.618],[623.25,0.541],[626.35,0.457],[628.82,0.372],[630.85,0.285],[632.51,0.198],[633.77,0.109],[635.1,0.021],[636.41,-0.067],[637.72,-0.156],[638.84,-0.244],[640.22,-0.332]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.84,
+          "diameterUm": 0.4254,
+          "sizeSpread": 0.176,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1306,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.3573
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 4.193,
+          "diameterUm": 0.2745,
+          "sizeSpread": 0.227,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.08559,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.1487
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 2.45,
+          "diameterUm": 0.1771,
+          "sizeSpread": 0.248,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.03944,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.06191
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 2.97,
+        "wideUm": 104,
+        "wideWeight": 0.105
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 24,
+    "completion": [2.5,0,0,0],
+    "q10": 2.4,
+    "fog": [0.008,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "dyed-base",
+    "transmittance": 0.6,
+    "gain": [0.0344,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#f2b300","#111111"],
+    "edgeText": "KODAK PLUS-X REVERSAL 7265"
+  },
+  "provenance": {
+    "datasheets": ["kodak-plus-x-reversal-7265"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00839
+  }
+}

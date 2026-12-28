@@ -1,0 +1,111 @@
+{
+  "schema": "film/1",
+  "id": "kodak-tri-x-reversal-7266",
+  "name": "Kodak Tri-X Reversal 7266",
+  "maker": "Kodak",
+  "description": "High-speed black-and-white reversal film with fine grain and high sharpness, rich blacks and strong contrast, for general interior and low-light work.",
+  "kind": "bw-reversal",
+  "iso": 200,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.2261],[390,0.2261],[400,0.2261],[410,0.2261],[420,0.2261],[430,0.2261],[440,0.2261],[450,0.2261],[460,0.2261],[470,0.2261],[480,0.2261],[490,0.2261],[500,0.2261],[510,0.2261],[520,0.2261],[530,0.2261],[540,0.2261],[550,0.2261],[560,0.2261],[570,0.2261],[580,0.2261],[590,0.2261],[600,0.2261],[610,0.2261],[620,0.2261],[630,0.2261],[640,0.2261],[650,0.2261],[660,0.2261],[670,0.2261],[680,0.2261],[690,0.2261],[700,0.2261],[710,0.2261],[720,0.2261],[730,0.2261]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,1.298],[380.14,1.298],[389.1,1.303],[397.9,1.321],[406.64,1.307],[415.17,1.277],[423.26,1.237],[430.52,1.181],[437.52,1.121],[444.51,1.062],[451.7,1.005],[459.35,0.955],[467.5,0.916],[475.81,0.88],[484.52,0.858],[493.4,0.868],[501.65,0.905],[509.15,0.957],[516.37,1.013],[524.45,1.053],[533.27,1.07],[542.15,1.075],[550.94,1.094],[559.71,1.114],[567.42,1.162],[576.02,1.157],[584.43,1.125],[592.53,1.084],[599.67,1.027],[606.44,0.965],[613.94,0.914],[620.8,0.857],[625.2,0.774],[628.49,0.686],[630.87,0.594],[632.6,0.501],[634.17,0.407],[635.65,0.313],[637.07,0.219],[638.42,0.125],[639.92,0.031]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 1.047,
+          "diameterUm": 0.5389,
+          "sizeSpread": 0.34,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.3426,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 1.113
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 3.015,
+          "diameterUm": 0.3477,
+          "sizeSpread": 0.324,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1551,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.4631
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 0.7502,
+          "diameterUm": 0.2243,
+          "sizeSpread": 0.273,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.06796,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 60,
+          "densityPerCrystal": 0.1927
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.13,
+        "wideUm": 58,
+        "wideWeight": 0.0939
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 24,
+    "completion": [2.5,0,0,0],
+    "q10": 2.4,
+    "fog": [0.008,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00109,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#f2b300","#c8102e"],
+    "edgeText": "KODAK TRI-X REVERSAL 7266"
+  },
+  "provenance": {
+    "datasheets": ["kodak-tri-x-reversal-7266"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by 0.11 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.00466
+  }
+}

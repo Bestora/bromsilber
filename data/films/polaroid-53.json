@@ -1,0 +1,111 @@
+{
+  "schema": "film/1",
+  "id": "polaroid-53",
+  "name": "Polaroid 53",
+  "maker": "Polaroid",
+  "description": "Fast (ISO 800) coaterless 4x5 black and white instant film with medium contrast and a wide tonal range, for microscopy, test shots and copy work.",
+  "kind": "bw-reversal",
+  "iso": 800,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "paper",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.0697],[390,0.0697],[400,0.0697],[410,0.0697],[420,0.0697],[430,0.0697],[440,0.0697],[450,0.0697],[460,0.0697],[470,0.0697],[480,0.0697],[490,0.0697],[500,0.0697],[510,0.0697],[520,0.0697],[530,0.0697],[540,0.0697],[550,0.0697],[560,0.0697],[570,0.0697],[580,0.0697],[590,0.0697],[600,0.0697],[610,0.0697],[620,0.0697],[630,0.0697],[640,0.0697],[650,0.0697],[660,0.0697],[670,0.0697],[680,0.0697],[690,0.0697],[700,0.0697],[710,0.0697],[720,0.0697],[730,0.0697]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[350,1.48],[362.5,1.737],[370.4,1.846],[377.3,1.908],[380.4,1.904],[388.7,1.786],[406.1,1.596],[410.4,1.597],[427.5,1.697],[436.8,1.678],[440.6,1.649],[447.6,1.558],[462.5,1.454],[468.2,1.367],[471.5,1.297],[473.9,1.225],[476.3,1.07],[478.3,1.02],[484,0.942],[494.7,0.874],[502.3,0.894],[515.3,0.964],[535.7,1.156],[541.5,1.22],[546,1.291],[549.8,1.315],[552.4,1.312],[557.3,1.226],[559.8,1.205],[563.7,1.232],[566.7,1.302],[572.4,1.314],[587.5,1.136],[595.5,1.086],[603.7,1.086],[612.6,1.128],[618.7,1.182],[624.4,1.253],[635.1,1.438],[642,1.489],[646.3,1.462],[650.8,1.36],[656.4,1.176],[660.8,0.998],[663,0.874]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 3.943,
+          "diameterUm": 0.838,
+          "sizeSpread": 0.17,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.4549,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.573,
+          "densityPerCrystal": 0.3718
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 1.947,
+          "diameterUm": 0.5407,
+          "sizeSpread": 0.208,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2433,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.143,
+          "densityPerCrystal": 0.1547
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 0.403,
+          "diameterUm": 0.3488,
+          "sizeSpread": 0.232,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01003,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0358,
+          "densityPerCrystal": 0.06441
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 50.1,
+        "wideUm": 137,
+        "wideWeight": 0.198
+      }
+    }
+  ],
+  "process": {
+    "id": "instant",
+    "minutes": 1.5,
+    "celsius": 25,
+    "completion": [2.5,0,0,0],
+    "q10": 2.4,
+    "fog": [0.008,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "none",
+    "transmittance": 1,
+    "gain": [0,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#111111","#d9342b"],
+    "edgeText": "POLAROID 53",
+    "format": "4x5"
+  },
+  "provenance": {
+    "datasheets": ["polaroid-53"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0117
+  }
+}

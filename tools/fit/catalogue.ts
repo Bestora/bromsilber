@@ -58,6 +58,8 @@ export const DESCRIPTIONS: Record<string, string> = {
     'A newer daylight motion picture negative from Kodak, rated ISO 200.',
   'kodak-vision-320t-5277':
     'Tungsten-balanced motion picture negative rated ISO 320, known for its soft, flat rendering.',
+  'rollei-infrared-400':
+    'Black-and-white negative film sensitised into the near infrared (to about 750 nm) on a clear polyester base, fine-grained and sharp. Used with red and infrared filters and for general photography. Camera files hold no infrared, so leaves stay dark here.',
   'kodak-high-speed-infrared':
     'Black-and-white infrared film without antihalation layer: coarse grain and a glow around bright things. Camera files hold no infrared, so leaves do not turn white here. A red filter darkens the sky.',
 }

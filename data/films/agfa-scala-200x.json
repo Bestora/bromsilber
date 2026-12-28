@@ -1,0 +1,111 @@
+{
+  "schema": "film/1",
+  "id": "agfa-scala-200x",
+  "name": "Agfa Scala 200x",
+  "maker": "Agfa",
+  "description": "Black and white slide film for Agfa's own Scala process: neutral black, very sharp and fine grained, with contrast matched to RSX 100 and speed variable from ISO 100 to 1600 by pull and push.",
+  "kind": "bw-reversal",
+  "iso": 200,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 120,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.07062],[390,0.07062],[400,0.07062],[410,0.07062],[420,0.07062],[430,0.07062],[440,0.07062],[450,0.07062],[460,0.07062],[470,0.07062],[480,0.07062],[490,0.07062],[500,0.07062],[510,0.07062],[520,0.07062],[530,0.07062],[540,0.07062],[550,0.07062],[560,0.07062],[570,0.07062],[580,0.07062],[590,0.07062],[600,0.07062],[610,0.07062],[620,0.07062],[630,0.07062],[640,0.07062],[650,0.07062],[660,0.07062],[670,0.07062],[680,0.07062],[690,0.07062],[700,0.07062],[710,0.07062],[720,0.07062],[730,0.07062]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[380,1.216],[380.4,1.216],[384.6,1.195],[388.9,1.165],[399.2,1.069],[405.3,1.014],[416.2,0.931],[424.6,0.887],[436.9,0.851],[443,0.833],[451.5,0.795],[465.6,0.694],[474.5,0.613],[484,0.531],[489.1,0.496],[493.8,0.473],[495.7,0.475],[497.6,0.488],[508,0.602],[514.6,0.654],[521.2,0.682],[529.2,0.689],[533.9,0.718],[545.6,0.832],[560.2,1.001],[562.6,1.022],[564.9,1.03],[567.3,1.019],[569.6,0.983],[580.9,0.689],[584.7,0.621],[588.5,0.582],[590.8,0.57],[593.7,0.568],[597.9,0.573],[604,0.588],[611.1,0.587],[620,0.559],[629,0.544],[634.6,0.515],[637.9,0.48],[640.7,0.423],[644.5,0.272],[650.1,-0.108],[657.7,-0.77],[660,-0.916],[662.4,-1.003]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.155,
+          "diameterUm": 0.5389,
+          "sizeSpread": 0.175,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.4003,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.444,
+          "densityPerCrystal": 0.3982
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 6.672,
+          "diameterUm": 0.3477,
+          "sizeSpread": 0.288,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1769,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.444,
+          "densityPerCrystal": 0.1657
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 0.7369,
+          "diameterUm": 0.2243,
+          "sizeSpread": 0.256,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.05721,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.444,
+          "densityPerCrystal": 0.06899
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.18,
+        "wideUm": 8.88,
+        "wideWeight": 0.59
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "d-76",
+    "minutes": 8,
+    "celsius": 20,
+    "completion": [2.5,0,0,0],
+    "q10": 2.4,
+    "fog": [0.008,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00108,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#111111","#d7262f"],
+    "edgeText": "AGFA SCALA 200X"
+  },
+  "provenance": {
+    "datasheets": ["agfa-scala-200x"],
+    "origin": "fitted",
+    "notes": "Exposure axis moved by -1.54 log H so that the curves give the box speed. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0109
+  }
+}

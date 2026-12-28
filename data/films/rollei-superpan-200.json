@@ -1,0 +1,110 @@
+{
+  "schema": "film/1",
+  "id": "rollei-superpan-200",
+  "name": "Rollei Superpan 200",
+  "maker": "Rollei",
+  "description": "Panchromatic black-and-white negative film from Agfa aerial stock with sensitivity far into the red (to about 750 nm) on a clear polyester base. Lower blue sensitivity, good haze penetration, wide exposure latitude; can be reversed to slides.",
+  "kind": "bw-negative",
+  "iso": 200,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "pet",
+    "thicknessUm": 100,
+    "refractiveIndex": 1.57,
+    "dmin": [[380,0.09914],[390,0.09914],[400,0.09914],[410,0.09914],[420,0.09914],[430,0.09914],[440,0.09914],[450,0.09914],[460,0.09914],[470,0.09914],[480,0.09914],[490,0.09914],[500,0.09914],[510,0.09914],[520,0.09914],[530,0.09914],[540,0.09914],[550,0.09914],[560,0.09914],[570,0.09914],[580,0.09914],[590,0.09914],[600,0.09914],[610,0.09914],[620,0.09914],[630,0.09914],[640,0.09914],[650,0.09914],[660,0.09914],[670,0.09914],[680,0.09914],[690,0.09914],[700,0.09914],[710,0.09914],[720,0.09914],[730,0.09914]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[338.2,0.178],[340.2,0.254],[341.2,0.33],[342.3,0.406],[343.6,0.482],[345.6,0.558],[346.8,0.634],[351.8,0.707],[354.1,0.782],[358.1,0.857],[362.1,0.932],[367.4,1.005],[373.3,1.078],[379.7,1.15],[387.2,1.221],[395.8,1.29],[407.7,1.346],[425.9,1.375],[445.4,1.369],[463.9,1.344],[482.9,1.32],[502.3,1.309],[518.5,1.351],[530.7,1.411],[538.2,1.482],[544.8,1.554],[554.1,1.618],[567,1.676],[583.1,1.719],[600.5,1.693],[619.5,1.676],[633.2,1.621],[650.7,1.588],[666.5,1.62],[678.5,1.663],[696.7,1.641],[709.8,1.689],[719.5,1.756],[732.8,1.802],[740.6,1.733],[743.8,1.658],[745.7,1.582],[746.7,1.506],[748.1,1.43],[752,1.356],[752.7,1.28],[753.9,1.204],[755.3,1.128],[756.7,1.052],[758.1,0.976],[759.6,0.9],[760.9,0.824],[762.2,0.747],[763.6,0.671],[764.9,0.595],[766.3,0.519],[767.6,0.443],[769,0.367],[770.4,0.291],[772.7,0.216]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 4.313,
+          "diameterUm": 0.5389,
+          "sizeSpread": 0.245,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.07186,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0909,
+          "densityPerCrystal": 0.268
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 6.715,
+          "diameterUm": 0.3477,
+          "sizeSpread": 0.267,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.02847,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0909,
+          "densityPerCrystal": 0.1115
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 21.72,
+          "diameterUm": 0.2243,
+          "sizeSpread": 0.267,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 0.8,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.0909,
+          "densityPerCrystal": 0.04643
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 3.5,
+        "wideUm": 14,
+        "wideWeight": 0.12
+      }
+    }
+  ],
+  "process": {
+    "id": "BW",
+    "developer": "rollei-supergrain",
+    "minutes": 10,
+    "celsius": 20,
+    "completion": [1.4,0,0,0],
+    "q10": 2.4,
+    "fog": [0.02,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 1
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.0017,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#5b3d8f","#ffffff"],
+    "edgeText": "ROLLEI SUPERPAN 200"
+  },
+  "provenance": {
+    "datasheets": ["rollei-superpan-200"],
+    "origin": "fitted",
+    "notes": "Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.00879
+  }
+}

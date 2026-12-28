@@ -1,0 +1,111 @@
+{
+  "schema": "film/1",
+  "id": "polaroid-72",
+  "name": "Polaroid 72",
+  "maker": "Polaroid",
+  "description": "Panchromatic ISO 400 black and white instant film (Polapan 400) with medium contrast, fine grain and good gradation, for proofs, test shots by flash and scientific work.",
+  "kind": "bw-reversal",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "paper",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,0.1059],[390,0.1059],[400,0.1059],[410,0.1059],[420,0.1059],[430,0.1059],[440,0.1059],[450,0.1059],[460,0.1059],[470,0.1059],[480,0.1059],[490,0.1059],[500,0.1059],[510,0.1059],[520,0.1059],[530,0.1059],[540,0.1059],[550,0.1059],[560,0.1059],[570,0.1059],[580,0.1059],[590,0.1059],[600,0.1059],[610,0.1059],[620,0.1059],[630,0.1059],[640,0.1059],[650,0.1059],[660,0.1059],[670,0.1059],[680,0.1059],[690,0.1059],[700,0.1059],[710,0.1059],[720,0.1059],[730,0.1059]]
+  },
+  "emulsions": [
+    {
+      "id": "pan",
+      "label": "Panchromatic",
+      "lane": 0,
+      "thicknessUm": 11,
+      "sensitivity": [[350,1.282],[354.2,1.387],[363.9,1.581],[377.6,1.709],[383.2,1.694],[394.4,1.532],[404.2,1.419],[409.9,1.387],[412.4,1.387],[413.7,1.416],[423.6,1.484],[429.2,1.5],[434.7,1.484],[445.8,1.403],[450,1.339],[464.1,1.21],[469.7,1.113],[472.6,1.022],[473.8,0.941],[474.6,0.914],[479.4,0.778],[483.5,0.699],[494.6,0.652],[509.8,0.699],[529.2,0.873],[547.2,1.081],[550.1,1.096],[555,1.055],[557,1.002],[560,0.985],[562.7,1.002],[566.9,1.081],[572.5,1.095],[583.7,0.953],[593.5,0.873],[599.2,0.858],[616.3,0.905],[623.4,0.986],[624.7,1.03],[634.6,1.226],[641.4,1.274],[648.6,1.242],[652.8,1.097],[654.3,0.945],[659.7,0.652]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 8.636,
+          "diameterUm": 0.672,
+          "sizeSpread": 0.16,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.2963,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.192,
+          "densityPerCrystal": 0.1901
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 1.075,
+          "diameterUm": 0.4335,
+          "sizeSpread": 0.233,
+          "aspectRatio": 1.2,
+          "habit": "irregular",
+          "quantumEfficiency": 0.1283,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 0.768,
+          "densityPerCrystal": 0.07913
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 0.3239,
+          "diameterUm": 0.2797,
+          "sizeSpread": 0.25,
+          "aspectRatio": 1,
+          "habit": "cubic",
+          "quantumEfficiency": 0.01051,
+          "efficiencySpread": 0,
+          "threshold": 3.5,
+          "stateLifetimeS": 3.07,
+          "densityPerCrystal": 0.03294
+        }
+      ],
+      "image": {
+        "type": "silver",
+        "name": "silver",
+        "density": [[380,1],[390,0.9976],[400,0.9953],[410,0.9929],[420,0.9906],[430,0.9882],[440,0.9859],[450,0.9835],[460,0.9812],[470,0.9788],[480,0.9765],[490,0.9741],[500,0.9718],[510,0.9694],[520,0.9671],[530,0.9647],[540,0.9624],[550,0.96],[560,0.9578],[570,0.9556],[580,0.9533],[590,0.9511],[600,0.9489],[610,0.9467],[620,0.9444],[630,0.9422],[640,0.94],[650,0.9378],[660,0.9356],[670,0.9333],[680,0.9311],[690,0.9289],[700,0.9267],[710,0.9244],[720,0.9222],[730,0.92]],
+        "cloudUm": 0
+      },
+      "scatter": {
+        "coreUm": 34.4,
+        "wideUm": 34.4,
+        "wideWeight": 0
+      }
+    }
+  ],
+  "process": {
+    "id": "instant",
+    "minutes": 1.5,
+    "celsius": 25,
+    "completion": [2.5,0,0,0],
+    "q10": 2.4,
+    "fog": [0.008,0,0,0],
+    "thresholdGain": 1,
+    "exhaustion": 0.2,
+    "inductionMinutes": 0.5,
+    "exposureGain": 2
+  },
+  "interimage": {
+    "inhibition": [[0.3,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "none",
+    "transmittance": 1,
+    "gain": [0,0,0,0]
+  },
+  "packaging": {
+    "colors": ["#111111","#e8b800"],
+    "edgeText": "POLAROID 72",
+    "format": "4x5"
+  },
+  "provenance": {
+    "datasheets": ["polaroid-72"],
+    "origin": "fitted",
+    "notes": "Granularity is an estimate. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "medium",
+    "fitError": 0.0169
+  }
+}

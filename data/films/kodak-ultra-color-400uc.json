@@ -1,0 +1,230 @@
+{
+  "schema": "film/1",
+  "id": "kodak-ultra-color-400uc",
+  "name": "Kodak Ultra Color 400UC",
+  "maker": "Kodak",
+  "description": "The fast Ultra Color film: deep, saturated colour that still keeps skin tones, very fine grain for its speed and high sharpness, for fashion, landscape, nature and wildlife.",
+  "kind": "color-negative",
+  "iso": 400,
+  "balanceKelvin": 5500,
+  "base": {
+    "material": "acetate",
+    "thicknessUm": 127,
+    "refractiveIndex": 1.49,
+    "dmin": [[380,1.493],[390,1.493],[400,1.493],[410,1.15],[420,1.097],[430,1.104],[440,1.095],[450,1.064],[460,1.026],[470,0.9881],[480,0.9524],[490,0.9146],[500,0.9081],[510,0.9141],[520,0.8602],[530,0.7911],[540,0.7606],[550,0.7459],[560,0.7273],[570,0.6466],[580,0.5167],[590,0.3989],[600,0.3301],[610,0.3057],[620,0.2989],[630,0.3024],[640,0.3103],[650,0.3265],[660,0.3419],[670,0.3548],[680,0.3641],[690,0.3669],[700,0.3649],[710,0.3649],[720,0.3649],[730,0.3649]]
+  },
+  "emulsions": [
+    {
+      "id": "blue",
+      "label": "Blue-sensitive",
+      "lane": 2,
+      "thicknessUm": 5,
+      "sensitivity": [[380,0.951],[381,0.951],[384.8,1.002],[386,1.027],[389.8,1.134],[391.6,1.215],[395.7,1.47],[399.7,1.748],[405.2,2.156],[408.3,2.324],[410.9,2.419],[413.3,2.481],[415.9,2.518],[418.4,2.543],[422.2,2.566],[426,2.588],[429.8,2.605],[435,2.649],[440.3,2.695],[442.2,2.689],[445.9,2.65],[450.9,2.616],[454.7,2.593],[458.3,2.585],[461.6,2.599],[467.1,2.675],[469,2.692],[470.8,2.695],[472.7,2.678],[475.3,2.624],[477.7,2.509],[481.5,2.234],[484.8,1.889],[488.2,1.588],[493.2,1.246],[498.2,0.965],[503.1,0.732],[507.5,0.563],[511.9,0.396],[516.3,0.222],[520.7,0.047]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 1.83,
+          "diameterUm": 0.96,
+          "sizeSpread": 0.244,
+          "aspectRatio": 7.11,
+          "habit": "tabular",
+          "quantumEfficiency": 0.07717,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 2.923
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 4.88,
+          "diameterUm": 0.6194,
+          "sizeSpread": 0.272,
+          "aspectRatio": 4.59,
+          "habit": "tabular",
+          "quantumEfficiency": 0.03575,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 0.8263
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 9.76,
+          "diameterUm": 0.3996,
+          "sizeSpread": 0.214,
+          "aspectRatio": 2.96,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01282,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 1.129
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "yellow dye",
+        "density": [[380,0.4965],[390,0.4965],[400,0.4965],[410,0.5606],[420,0.7205],[430,0.8658],[440,0.9672],[450,1],[460,0.96],[470,0.8445],[480,0.6768],[490,0.4976],[500,0.3444],[510,0.2244],[520,0.1506],[530,0.1051],[540,0.07548],[550,0.05627],[560,0.03999],[570,0.02718],[580,0.01816],[590,0.01174],[600,0.007269],[610,0.003533],[620,0.001166],[630,0],[640,0],[650,0],[660,0],[670,0],[680,0],[690,0],[700,0],[710,0],[720,0.001431],[730,0.002686]],
+        "cloudUm": 0.567,
+        "couplerRatio": 3.3
+      },
+      "scatter": {
+        "coreUm": 2.33,
+        "wideUm": 10.9,
+        "wideWeight": 0.353
+      }
+    },
+    {
+      "id": "green",
+      "label": "Green-sensitive",
+      "lane": 1,
+      "thicknessUm": 6,
+      "sensitivity": [[380,0.519],[395.9,0.519],[400.6,0.796],[405.2,1.066],[408.3,1.162],[412.1,1.209],[416.6,1.218],[421,1.238],[424.8,1.224],[427.2,1.198],[433.5,1.101],[439.7,1.005],[443.4,0.979],[447.1,0.988],[452.1,1.027],[457.1,1.063],[460.9,1.066],[465.5,1.053],[470.2,1.044],[472.7,1.072],[474.6,1.108],[476.5,1.176],[480.8,1.462],[485.1,1.779],[488.2,1.892],[494.5,2],[500.7,2.099],[505.7,2.139],[510.7,2.172],[515.1,2.212],[519.5,2.251],[523.8,2.325],[528,2.403],[535.6,2.512],[540.6,2.56],[545.6,2.582],[550,2.537],[554.5,2.492],[560.1,2.47],[565.7,2.436],[570.1,2.353],[574.4,2.273],[576.3,2.206],[581.3,1.858],[587.1,1.268],[593,0.718],[600.5,0.168]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 2.44,
+          "diameterUm": 0.96,
+          "sizeSpread": 0.255,
+          "aspectRatio": 7.11,
+          "habit": "tabular",
+          "quantumEfficiency": 0.05259,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 2.017
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 7.015,
+          "diameterUm": 0.6194,
+          "sizeSpread": 0.278,
+          "aspectRatio": 4.59,
+          "habit": "tabular",
+          "quantumEfficiency": 0.04436,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 0.7772
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 16.47,
+          "diameterUm": 0.3996,
+          "sizeSpread": 0.207,
+          "aspectRatio": 2.96,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 0.9062
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "magenta dye",
+        "density": [[380,0],[390,0],[400,0],[410,0],[420,0],[430,0],[440,0],[450,0],[460,0.002008],[470,0.06605],[480,0.1683],[490,0.3094],[500,0.4809],[510,0.6535],[520,0.8078],[530,0.9383],[540,1],[550,0.9614],[560,0.8259],[570,0.6344],[580,0.4511],[590,0.3112],[600,0.2197],[610,0.1626],[620,0.1281],[630,0.1066],[640,0.09331],[650,0.08598],[660,0.07948],[670,0.07582],[680,0.07214],[690,0.06848],[700,0.0644],[710,0.05968],[720,0.05447],[730,0.04871]],
+        "cloudUm": 0.567,
+        "couplerRatio": 5.5
+      },
+      "scatter": {
+        "coreUm": 2.25,
+        "wideUm": 7.01,
+        "wideWeight": 0.548
+      }
+    },
+    {
+      "id": "red",
+      "label": "Red-sensitive",
+      "lane": 0,
+      "thicknessUm": 7,
+      "sensitivity": [[485.8,0.143],[490.8,0.188],[495.8,0.269],[501.9,0.404],[508.1,0.544],[512.5,0.63],[516.9,0.701],[520.7,0.729],[524.4,0.78],[526.8,0.797],[533.1,0.78],[539.4,0.76],[543,0.772],[545.6,0.8],[550.6,0.94],[555.7,1.086],[560.9,1.167],[566.2,1.257],[570.1,1.302],[572.5,1.4],[577.2,1.685],[581.8,1.956],[588,2.175],[590.6,2.24],[596.8,2.344],[603,2.45],[607.9,2.501],[613.6,2.532],[619.3,2.56],[621.7,2.554],[629.2,2.481],[636.6,2.363],[641.6,2.231],[647.2,2.046],[652.8,1.869],[656.6,1.777],[660.3,1.729],[666.5,1.676],[670.9,1.612],[675.3,1.544],[682.8,1.513],[684.9,1.49],[689.2,1.257],[695.4,0.654]],
+      "crystals": [
+        {
+          "label": "fast",
+          "coveragePerUm2": 1.83,
+          "diameterUm": 1.16,
+          "sizeSpread": 0.253,
+          "aspectRatio": 8.59,
+          "habit": "tabular",
+          "quantumEfficiency": 0.04124,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 1.167
+        },
+        {
+          "label": "medium",
+          "coveragePerUm2": 6.71,
+          "diameterUm": 0.7484,
+          "sizeSpread": 0.227,
+          "aspectRatio": 5.54,
+          "habit": "tabular",
+          "quantumEfficiency": 0.0706,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 0.9512
+        },
+        {
+          "label": "slow",
+          "coveragePerUm2": 15.25,
+          "diameterUm": 0.4828,
+          "sizeSpread": 0.19,
+          "aspectRatio": 3.58,
+          "habit": "tabular",
+          "quantumEfficiency": 0.01,
+          "efficiencySpread": 1,
+          "threshold": 4,
+          "stateLifetimeS": 300,
+          "densityPerCrystal": 0.9408
+        }
+      ],
+      "image": {
+        "type": "dye",
+        "name": "cyan dye",
+        "density": [[380,0.2212],[390,0.2212],[400,0.2212],[410,0.2212],[420,0.1954],[430,0.1525],[440,0.117],[450,0.08518],[460,0.06079],[470,0.04683],[480,0.03894],[490,0.03227],[500,0.03019],[510,0.02917],[520,0.03391],[530,0.03956],[540,0.05297],[550,0.07821],[560,0.1156],[570,0.1534],[580,0.1975],[590,0.2591],[600,0.3489],[610,0.4522],[620,0.5523],[630,0.6513],[640,0.7425],[650,0.8217],[660,0.8912],[670,0.9472],[680,0.9852],[690,1],[700,0.9881],[710,0.947],[720,0.8773],[730,0.7866]],
+        "cloudUm": 0.612,
+        "couplerRatio": 5.5
+      },
+      "scatter": {
+        "coreUm": 4.03,
+        "wideUm": 11,
+        "wideWeight": 0.469
+      }
+    }
+  ],
+  "process": {
+    "id": "C-41",
+    "minutes": 3.25,
+    "celsius": 37.8,
+    "completion": [1.4,1.4,1.4,0],
+    "q10": 2.6,
+    "fog": [0.015,0.015,0.015,0],
+    "thresholdGain": 1.5,
+    "exhaustion": 0.039,
+    "inductionMinutes": 0.975
+  },
+  "interimage": {
+    "inhibition": [[3.445,5.283,3.217,0],[5.971,3.445,6.97,0],[2.757,5.283,4.02,0],[0,0,0,0]],
+    "diffusionUm": 36,
+    "lifetime": 0.6
+  },
+  "halation": {
+    "layer": "undercoat",
+    "transmittance": 0.2,
+    "gain": [0.00151,0.000152,1.51e-8,0]
+  },
+  "packaging": {
+    "colors": ["#e9c77e","#6a2c8a"],
+    "edgeText": "KODAK ULTRA COLOR 400UC"
+  },
+  "provenance": {
+    "datasheets": ["kodak-ultra-color-400uc"],
+    "origin": "fitted",
+    "notes": "Dye curves of a related product, shifted and widened to match the published midscale neutral. Granularity converted from the print grain index. Crystal sizes and numbers, development constants and inhibitor strength follow from the film class, not from measurements.",
+    "confidence": "high",
+    "fitError": 0.0151
+  }
+}
