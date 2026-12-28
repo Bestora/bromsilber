@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#c8102e","#f2b300"],
-    "edgeText": "KODAK EASTMAN EXR 200T 5293"
+    "edgeText": "KODAK EASTMAN EXR 200T 5293",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-exr-200t-5293"],

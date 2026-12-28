@@ -4,7 +4,7 @@
  */
 import { readFile, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
-import { createSession, developer, film, paper, scanner, writePng, type Recipe } from '../../packages/engine/src/index.ts'
+import { createSession, developer, film, mainFormat, paper, scanner, writePng, type Recipe } from '../../packages/engine/src/index.ts'
 import { testGpu } from '../../packages/engine/src/testing/index.ts'
 import { decode } from '../../packages/raw/src/index.ts'
 import { decodeScene } from '../scenes/load.ts'
@@ -18,7 +18,7 @@ const session = createSession(await testGpu())
 const stock = film(filmId)
 const { suggestedEv } = await session.load(source)
 const recipe: Recipe = {
-  schema: 'recipe/1', filmId, seed: 7, frame: { format: stock.packaging?.format ?? '35mm' },
+  schema: 'recipe/1', filmId, seed: 7, frame: { format: mainFormat(stock) },
   exposure: { ev: suggestedEv + Number(values.ev ?? 0), white: stock.balanceKelvin < 4000 || input.startsWith('night') ? 'film' : 'corrected' },
   development: { pushStops: 0, celsiusOffset: 0, agitation: 'normal', developerId: stock.process.developer },
   output: values.print

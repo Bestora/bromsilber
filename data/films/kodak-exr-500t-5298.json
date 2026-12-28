@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#c8102e","#111111"],
-    "edgeText": "KODAK EASTMAN EXR 500T 5298"
+    "edgeText": "KODAK EASTMAN EXR 500T 5298",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-exr-500t-5298"],

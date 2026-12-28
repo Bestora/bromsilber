@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#1b2a63","#f2efe6"],
-    "edgeText": "ORWO UN 54"
+    "edgeText": "ORWO UN 54",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["orwo-un-54"],

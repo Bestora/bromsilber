@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#f0b922","#6b6e72"],
-    "edgeText": "KODAK EKTAPAN"
+    "edgeText": "KODAK EKTAPAN",
+    "format": "4x5"
   },
   "provenance": {
     "datasheets": ["kodak-ektapan"],

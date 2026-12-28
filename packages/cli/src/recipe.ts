@@ -9,7 +9,7 @@ import { scanners } from '@bromsilber/engine/scan/scanners'
 import { listFilters } from '@bromsilber/engine/spectral/library'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import type { PaperStock } from '@bromsilber/engine/types/paper'
-import { FORMAT_MM, type FilmFormat, type Recipe } from '@bromsilber/engine/types/recipe'
+import { FORMAT_MM, mainFormat, type FilmFormat, type Recipe } from '@bromsilber/engine/types/recipe'
 import { CliError, usage } from './io.ts'
 import { unknown } from './options.ts'
 
@@ -182,7 +182,7 @@ export function buildRecipe(film: FilmStock, file: RecipeFile, choices: Choices,
   return {
     schema: 'recipe/1',
     filmId: film.id,
-    frame: { format: film.packaging?.format ?? '35mm', ...(file.frame as Partial<Recipe['frame']>), ...(choices.format ? { format: choices.format } : {}) },
+    frame: { format: mainFormat(film), ...(file.frame as Partial<Recipe['frame']>), ...(choices.format ? { format: choices.format } : {}) },
     exposure,
     development,
     output: outputOf(film, { ...file, output }, choices),

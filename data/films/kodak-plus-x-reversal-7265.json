@@ -99,7 +99,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#111111"],
-    "edgeText": "KODAK PLUS-X REVERSAL 7265"
+    "edgeText": "KODAK PLUS-X REVERSAL 7265",
+    "format": "super-8"
   },
   "provenance": {
     "datasheets": ["kodak-plus-x-reversal-7265"],

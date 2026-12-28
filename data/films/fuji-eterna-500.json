@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#1f7a5c","#eef0ea"],
-    "edgeText": "FUJI ETERNA 500"
+    "edgeText": "FUJI ETERNA 500",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["fuji-eterna-500"],

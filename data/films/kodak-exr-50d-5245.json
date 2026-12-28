@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#f0c230","#2b6a4a"],
-    "edgeText": "KODAK EASTMAN EXR 50D 5245"
+    "edgeText": "KODAK EASTMAN EXR 50D 5245",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-exr-50d-5245"],

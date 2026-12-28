@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#8c8c8c"],
-    "edgeText": "KODAK VISION2 EXPRESSION 500T 5229"
+    "edgeText": "KODAK VISION2 EXPRESSION 500T 5229",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision2-expression-500t-5229"],

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#7a8a99","#f2b300"],
-    "edgeText": "KODAK VISION 500T 5263"
+    "edgeText": "KODAK VISION 500T 5263",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision-500t-5263"],

@@ -134,4 +134,10 @@ export const FORMAT_MM: Record<FilmFormat, [number, number]> = {
   polaroid: [79, 79], 'pack-film': [95, 73],
 }
 
+/** The size a film is mainly sold in (`Packaging.format`). A file from elsewhere may name one that does not exist. */
+export function mainFormat(film: { packaging?: { format?: FilmFormat } }): FilmFormat {
+  const format = film.packaging?.format
+  return format && format in FORMAT_MM ? format : '35mm'
+}
+
 export type LaneValues = Vec4

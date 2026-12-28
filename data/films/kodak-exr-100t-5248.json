@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK EXR 100T 5248"
+    "edgeText": "KODAK EXR 100T 5248",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-exr-100t-5248"],

@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#10357a","#ffffff"],
-    "edgeText": "ORWO N75"
+    "edgeText": "ORWO N75",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["orwo-n75"],

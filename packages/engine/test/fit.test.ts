@@ -12,6 +12,7 @@ import { densitometer } from '../src/spectral/tables.ts'
 import { sampleBlackAndWhite, sampleNegative } from '../src/testing/sample-films.ts'
 import type { Points, Xy } from '../src/types/common.ts'
 import type { FilmStock } from '../src/types/film.ts'
+import { FORMAT_MM, mainFormat } from '../src/types/recipe.ts'
 
 const sheet = (id: string): Datasheet => JSON.parse(readFileSync(new URL(`../../../data/datasheets/${id}.json`, import.meta.url), 'utf8')) as Datasheet
 
@@ -123,6 +124,16 @@ describe('the film library', () => {
   it('has no film that is physically impossible', () => {
     for (const stock of stocks) expect(validateFilm(stock).filter(i => i.severity === 'error'), stock.id).toEqual([])
     expect(films.filter(f => f.origin === 'designed').length).toBeGreaterThanOrEqual(6)
+  })
+
+  it('knows the size every film is mainly sold in', () => {
+    const size = (id: string) => mainFormat(stocks.find(s => s.id === id)!)
+    expect(['kodak-portra-400', 'kodak-verichrome-pan', 'kodak-ektapan', 'kodak-ektachrome-64t-7280', 'kodak-5222', 'polaroid-600', 'cinestill-800t'].map(size))
+      .toEqual(['35mm', '6x6', '4x5', 'super-8', 'super-35', 'polaroid', '35mm'])
+    for (const stock of stocks) {
+      if (stock.packaging?.format) expect(FORMAT_MM, stock.id).toHaveProperty([stock.packaging.format])
+      if (stock.process.id === 'ECN-2') expect(mainFormat(stock), stock.id).toBe('super-35')
+    }
   })
 
   it('reproduces every datasheet: curves, box speed and granularity', () => {

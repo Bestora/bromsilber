@@ -8,7 +8,7 @@ export type * from './types/film.ts'
 export type * from './types/image.ts'
 export type * from './types/paper.ts'
 export type * from './types/recipe.ts'
-export { FORMAT_MM } from './types/recipe.ts'
+export { FORMAT_MM, mainFormat } from './types/recipe.ts'
 
 export { film, films, type FilmEntry } from './film/library.ts'
 export { paper, papers } from './print/papers.ts'

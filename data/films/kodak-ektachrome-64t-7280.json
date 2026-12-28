@@ -219,7 +219,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#0067a5"],
-    "edgeText": "KODAK EKTACHROME 64T 7280"
+    "edgeText": "KODAK EKTACHROME 64T 7280",
+    "format": "super-8"
   },
   "provenance": {
     "datasheets": ["kodak-ektachrome-64t-7280"],

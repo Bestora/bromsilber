@@ -219,7 +219,8 @@
   },
   "packaging": {
     "colors": ["#a3173f","#1d6f63"],
-    "edgeText": "KODAK AEROCHROME III INFRARED FILM 1443"
+    "edgeText": "KODAK AEROCHROME III INFRARED FILM 1443",
+    "format": "6x6"
   },
   "provenance": {
     "datasheets": ["kodak-aerochrome-iii-infrared-film-1443"],

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK VERITA 200D 5206"
+    "edgeText": "KODAK VERITA 200D 5206",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-verita-200d-5206"],

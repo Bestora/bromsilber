@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK VISION3 250D 5207"
+    "edgeText": "KODAK VISION3 250D 5207",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision3-250d-5207"],

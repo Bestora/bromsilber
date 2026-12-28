@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#f2c531","#1c1c1c","#c9372c"],
-    "edgeText": "KODAK PLUS-X 5231"
+    "edgeText": "KODAK PLUS-X 5231",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-plus-x-5231"],

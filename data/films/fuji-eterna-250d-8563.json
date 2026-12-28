@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#d9801f","#111111"],
-    "edgeText": "FUJIFILM ETERNA 250D 8563"
+    "edgeText": "FUJIFILM ETERNA 250D 8563",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["fuji-eterna-250d-8563"],

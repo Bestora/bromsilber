@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#0066b3","#ffffff"],
-    "edgeText": "KODAK VISION2 50D 5201"
+    "edgeText": "KODAK VISION2 50D 5201",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision2-50d-5201"],

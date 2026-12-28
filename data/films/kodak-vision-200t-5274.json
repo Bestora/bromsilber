@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#d81f26","#f2b300"],
-    "edgeText": "KODAK VISION 200T 5274"
+    "edgeText": "KODAK VISION 200T 5274",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision-200t-5274"],

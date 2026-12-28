@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#f2b705","#56637a"],
-    "edgeText": "KODAK PRO 100T"
+    "edgeText": "KODAK PRO 100T",
+    "format": "6x6"
   },
   "provenance": {
     "datasheets": ["kodak-pro-100t"],

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#00965e","#d0006f"],
-    "edgeText": "FUJIFILM F-125 8532"
+    "edgeText": "FUJIFILM F-125 8532",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["fuji-f-125-8532"],

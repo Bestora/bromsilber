@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK AEROCOLOR IV 2460"
+    "edgeText": "KODAK AEROCOLOR IV 2460",
+    "format": "6x6"
   },
   "provenance": {
     "datasheets": ["kodak-aerocolor-iv-2460"],

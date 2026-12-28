@@ -204,15 +204,29 @@ export const DX_NUMBERS: Record<string, string> = {
   'konica-centuria-super-1600': '26-4', 'konica-centuria-super-200': '26-3', 'konica-vx-super-400': '28-7',
 }
 
-/** Picture sizes of the instant films, from their data sheets: 600 integral, 660-type packs, 4 × 5 inch single sheets. */
-const INSTANT_FORMAT: Record<string, Packaging['format']> = {
+/**
+ * The size a film is mainly sold in, where that is not 35 mm: a film that was ever sold in 35 mm cartridges counts as small format, every other
+ * one as the smallest size of its data sheet, roll film as 6 × 6. Colour film for the cinema goes by its process.
+ */
+const MAIN_FORMAT: Record<string, Packaging['format']> = {
+  // Rolls of 120, some of them sheets as well (Kodak F-7, F-4017, E-29)
+  'kodak-verichrome-pan': '6x6', 'kodak-tri-x-320': '6x6', 'kodak-pro-100t': '6x6',
+  // Rolls 70 mm wide, for cameras in aircraft
+  'kodak-aerochrome-iii-infrared-film-1443': '6x6', 'kodak-aerocolor-iv-2460': '6x6',
+  // Sheets (F-10)
+  'kodak-ektapan': '4x5',
+  // Cinema
+  'kodak-5222': 'super-35', 'kodak-plus-x-5231': 'super-35', 'orwo-un-54': 'super-35', 'orwo-n75': 'super-35',
+  'kodak-plus-x-reversal-7265': 'super-8', 'kodak-tri-x-reversal-7266': 'super-8', 'kodak-ektachrome-64t-7280': 'super-8',
+  // Instant film has no other size
   'fuji-fp-100c': 'pack-film', 'fuji-instax-color': 'instax-mini', 'polaroid-55': '4x5', 'polaroid-55-negative': '4x5', 'polaroid-600': 'polaroid',
   'polaroid-664': 'pack-film', 'polaroid-667': 'pack-film', 'polaroid-669': 'pack-film',
   'polaroid-52': '4x5', 'polaroid-53': '4x5', 'polaroid-64t': '4x5', 'polaroid-665-negative': 'pack-film', 'polaroid-665': 'pack-film',
   'polaroid-690': 'pack-film', 'polaroid-72': '4x5',
 }
 
-export function packagingFor(id: string, name: string, maker = ''): Packaging {
+export function packagingFor(id: string, name: string, maker = '', process = ''): Packaging {
+  const format = MAIN_FORMAT[id] ?? (process === 'ECN-2' ? 'super-35' : undefined)
   const key = Object.keys(BY_MAKER).find(m => maker.includes(m) || name.includes(m))
-  return { colors: COLOURS[id] ?? (key ? BY_MAKER[key] : ['#8d8a83', '#1f1f1f']), edgeText: EDGE_TEXT[id] ?? name.toUpperCase(), ...(DX_NUMBERS[id] ? { dx: DX_NUMBERS[id] } : {}), ...(INSTANT_FORMAT[id] ? { format: INSTANT_FORMAT[id] } : {}) }
+  return { colors: COLOURS[id] ?? (key ? BY_MAKER[key] : ['#8d8a83', '#1f1f1f']), edgeText: EDGE_TEXT[id] ?? name.toUpperCase(), ...(DX_NUMBERS[id] ? { dx: DX_NUMBERS[id] } : {}), ...(format ? { format } : {}) }
 }

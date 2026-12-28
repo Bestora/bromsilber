@@ -99,7 +99,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#c8102e"],
-    "edgeText": "KODAK TRI-X REVERSAL 7266"
+    "edgeText": "KODAK TRI-X REVERSAL 7266",
+    "format": "super-8"
   },
   "provenance": {
     "datasheets": ["kodak-tri-x-reversal-7266"],

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#f2b300","#00843d"],
-    "edgeText": "KODAK VISION2 100T 5212"
+    "edgeText": "KODAK VISION2 100T 5212",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision2-100t-5212"],

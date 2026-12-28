@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "EASTMAN 5222"
+    "edgeText": "EASTMAN 5222",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-5222"],

@@ -81,7 +81,7 @@ function fit(id: string): FilmStock {
     dyeFamily: [family.cyan!, family.magenta!, family.yellow!],
     sensitivity: sheet.kind === 'bw-negative' && !sheet.spectralSensitivity?.pan ? sheetOf(SENSITIVITY_FAMILY).spectralSensitivity!.pan : undefined,
     rms: RMS_ESTIMATES[id],
-    packaging: packagingFor(id, sheet.name, sheet.manufacturer),
+    packaging: packagingFor(id, sheet.name, sheet.manufacturer, sheet.process),
   })
   stock.description = DESCRIPTIONS[id] ?? stock.description
   if (TAKING_FILTERS[id]) stock.provenance!.notes += ' The spectral sensitivity includes the filter the film is exposed through.'

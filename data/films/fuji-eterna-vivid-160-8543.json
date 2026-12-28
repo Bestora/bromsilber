@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#c8102e","#f39800"],
-    "edgeText": "FUJIFILM ETERNA VIVID 160 8543"
+    "edgeText": "FUJIFILM ETERNA VIVID 160 8543",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["fuji-eterna-vivid-160-8543"],

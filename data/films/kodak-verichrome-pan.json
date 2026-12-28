@@ -98,7 +98,8 @@
   },
   "packaging": {
     "colors": ["#e9b824","#2f6b46"],
-    "edgeText": "KODAK VERICHROME PAN"
+    "edgeText": "KODAK VERICHROME PAN",
+    "format": "6x6"
   },
   "provenance": {
     "datasheets": ["kodak-verichrome-pan"],

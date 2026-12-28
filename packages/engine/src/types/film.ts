@@ -146,7 +146,7 @@ export interface Packaging {
   edgeText?: string
   /** DX number of a 135 film, "part 1-part 2" as in "95-13": printed along the edge as a barcode. */
   dx?: string
-  /** The one size an instant film is sold in: its picture is not enlarged. */
+  /** The size the film is mainly sold in, default 35 mm. An instant film has no other: its picture is not enlarged. */
   format?: FilmFormat
 }
 

@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e6a823","#1f6f8b"],
-    "edgeText": "KODAK VISION 250D 5246"
+    "edgeText": "KODAK VISION 250D 5246",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision-250d-5246"],

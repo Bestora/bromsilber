@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK VISION3 50D 5203"
+    "edgeText": "KODAK VISION3 50D 5203",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision3-50d-5203"],

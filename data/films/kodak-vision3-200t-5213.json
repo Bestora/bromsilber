@@ -218,7 +218,8 @@
   },
   "packaging": {
     "colors": ["#e3a92b","#40302a"],
-    "edgeText": "KODAK 5213 EO"
+    "edgeText": "KODAK 5213 EO",
+    "format": "super-35"
   },
   "provenance": {
     "datasheets": ["kodak-vision3-200t-5213"],
