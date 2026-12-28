@@ -38,22 +38,41 @@ Input is scene-linear XYZ (scaled so that mid grey has Y = 0.18, see `SourceImag
 gives three numbers, a film layer sees every wavelength. Of all spectra with that chromaticity we take the flattest one relative to the
 film's balance illuminant `L_ref`:
 
-    L(λ) = L_ref(λ) · exp(z(λ)),   Σ (z(λ+5 nm) − z(λ) − w·r(λ))² → minimum,   r = 0.02 from 600 nm on, 0 below
+    L(λ) = L_ref(λ) · exp(z(λ)),   Σ (z(λ+5 nm) − z(λ) − r(λ))² → minimum
 
 z is solved by Newton's method so that L has the requested XYZ; the matrix is tridiagonal, which makes a solution cost a few microseconds.
-Where the eye sees nothing a step costs without helping, so z runs level into both ends of the spectrum, as real surfaces do: the foliage
-patch of a ColorChecker reflects at 700 nm still 60 % of what it does at 550 nm. r is a rise towards red: what is warm (skin, wood, earth, incandescent light) keeps getting
-brighter there. w goes from 0 at the white of `L_ref` to 1 at 0.03 more in x, and stays 0 for cool colours. The neutral of the balance
-illuminant gives exactly `L_ref`, a warmer light something very close to a Planckian radiator (2700 K on daylight film: red record 0.03 stops
-low), saturated colours narrow bands. Chromaticities outside the spectral locus (sensor noise) are first pulled towards white until they are
-1 % inside.
+Where the eye sees nothing a step costs without helping, so z runs level into both ends of the spectrum, as most surfaces do. That is where
+three numbers say least and film differs most from the eye, so what is known about the things in photographs goes in there, as the steps r we
+expect:
 
-How well that works can be measured: 18 patches of the ColorChecker and 7 samples of human skin have known reflectances, so what 12 colour
-films really see of them is known, too. Difference of the red and the green record, root mean square over patches and films: 0.17 stops; blue
-against green: 0.08. The bell-shaped spectra used before (exp of a parabola) missed by 0.41 and 0.21: they fell to zero in the far red, so
-greens came out purer than they are, and differently on every film (foliage −0.22 ± 0.26 stops, now 0.00 ± 0.02). Worst now: a deep blue
-patch that reflects in the far red (0.4 stops). `test/spectral.test.ts` holds these numbers. Paints and skin are all we have measured
-spectra of; living leaves, with their absorption at 675 nm and the steep rise behind it, are not among them.
+* **Warm things** (skin, wood, earth, dry grass, incandescent light) keep getting brighter towards the red end: r = 0.02 per 5 nm from 600 nm on.
+  Counts from 0 at the white of `L_ref` to full at 0.03 more in x.
+* **Leaves** are darkest where chlorophyll absorbs, at 675 nm, and bright from 700 nm on: r = −0.035 from 600 to 675 nm, 0.2 beyond. Counts in full
+  between 106 and 130° of CIELAB hue, not at all below 88° and above 155°, and from 0 at white to full at a chroma of 36 (at Y = 1). It
+  replaces the warm rise.
+
+The neutral of the balance illuminant gives exactly `L_ref`, a warmer light something very close to a Planckian radiator (2700 K on daylight
+film: red record 0.03 stops low), saturated colours narrow bands. Chromaticities outside the spectral locus (sensor noise) are first pulled
+towards white until they are 1 % inside.
+
+How well that works can be measured. The USGS Spectral Library holds 36 spectra of fresh green leaves, needles and grasses, 65 of dry
+grass and yellow leaves, 96 of soils. What a film really sees of them is known, and what it sees of the spectrum we make from their colour
+alone, too. Mean and root mean square error of the red record against the green one, in stops:
+
+| | Portra 400 | Gold 200 | Ektar 100 | Velvia 50 | Provia 100F | Kodachrome 64 |
+|---|---|---|---|---|---|---|
+| green plants, taken for any warm thing | 0.21 (0.22) | 0.28 (0.29) | 0.24 (0.25) | 0.33 (0.34) | 0.22 (0.23) | 0.29 (0.30) |
+| green plants, as above | 0.01 (0.06) | 0.01 (0.07) | 0.01 (0.06) | 0.01 (0.08) | −0.01 (0.06) | 0.02 (0.07) |
+| dry grass, yellow leaves | 0.04 (0.07) | 0.06 (0.09) | 0.04 (0.07) | 0.07 (0.11) | 0.04 (0.07) | 0.06 (0.09) |
+| soils | 0.04 (0.08) | 0.05 (0.10) | 0.04 (0.08) | 0.07 (0.12) | 0.04 (0.09) | 0.05 (0.10) |
+
+The mean error of the blue record is at most 0.05 stops for green plants and soils, and at most 0.1 for dry grass. So Velvia's lush greens are not a matter of taste: its red layer looks at 650 nm,
+where leaves are dark. The 18 colours of the ColorChecker and 7 samples of human skin come out with an error of 0.18 stops (red against
+green) and 0.07 (blue against green). The bell-shaped spectra used at first (exp of a parabola) missed by 0.41 and 0.21: they fell to zero in the far red.
+
+What is made by people can deviate more. Green paint is no leaf: the painted foliage of a ColorChecker is taken for one, and its red record comes
+out 0.3 stops low. Blue dyes and plastics often reflect in the far red, 0.5 stops more than we think; the blue that fills most photographs, the
+sky, does not. `test/spectral.test.ts` holds these numbers for the chart, the skin and twelve plants (`tools/scenes/leaves.ts`).
 
 `L_ref` is a blackbody up to 3500 K and CIE daylight from 4500 K. In between the two spectra are mixed with a smoothstep, so a
 film balance moved across the range has no step (the two loci are about 0.007 apart in xy).
@@ -72,8 +91,8 @@ There are no spectra outside the locus, but the cubic needs values there. The ta
 (X + 15Y + 3Z), linearly along the normal of the 1 % limit for three cells, which is exact for a lane that is a combination of
 the colour matching functions. Such support values may be negative; further out they are held.
 
-Against the exact spectra (five measured films, 5500 K) the 99th percentile of the relative error is 0.2 % inside sRGB (at most 0.6 %) and
-1 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response bends within one cell). Low
+Against the exact spectra (five measured films, 5500 K) the 99th percentile of the relative error is 0.3 % inside sRGB (at most 3 %, where leaves
+begin among saturated yellows) and 1 % over the whole locus (at most about 20 %, in weakly responding lanes next to the locus, where the response bends within one cell). Low
 balance temperatures are harder outside sRGB: over the whole locus the 99th percentile is 3 % at 3200 K, and at 1500 K the table is good for
 ordinary colours only.
 

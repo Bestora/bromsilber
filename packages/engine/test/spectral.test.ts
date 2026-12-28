@@ -10,6 +10,7 @@ import { sampleNegative } from '../src/testing/sample-films.ts'
 import type { Xy } from '../src/types/common.ts'
 import { film } from '../src/film/library.ts'
 import checker from '../../../tools/scenes/data/colorchecker.json' with { type: 'json' }
+import leaves from '../../../tools/scenes/data/leaves.json' with { type: 'json' }
 import skin from '../../../tools/scenes/data/skin-reflectance.json' with { type: 'json' }
 
 const largestRatio = (a: Float64Array, b: Float64Array) => Math.max(...a.map((v, i) => Math.abs(v / b[i] - 1)))
@@ -162,13 +163,16 @@ describe('spectrum for a chromaticity', () => {
     const patches = checker.patches.slice(0, 18).map(p => ({ name: p.name, errors: off(surface(p.reflectance, 10)) }))
     const faces = skin.samples.flatMap(s => off(surface(s.reflectance, 5)))
     const all = patches.flatMap(p => p.errors)
-    // The bell-shaped spectra used before were off by 0.41 and 0.21 stops.
-    expect(rms(all, 0)).toBeLessThan(0.2)
+    // The bell-shaped spectra used at first were off by 0.41 and 0.21 stops. The painted greens of the chart are taken for leaves.
+    expect(rms(all, 0)).toBeLessThan(0.22)
     expect(rms(all, 1)).toBeLessThan(0.1)
     expect(rms(faces, 0)).toBeLessThan(0.12)
     expect(rms(faces, 1)).toBeLessThan(0.1)
-    // Foliage looks the same to every film, as it does in reality; before, the films disagreed by half a stop.
-    for (const [red] of patches.find(p => p.name === 'foliage')!.errors) expect(Math.abs(red)).toBeLessThan(0.06)
+    // Living leaves are darker in deep red than their colour tells: without that knowledge every film saw 0.2 stops too much red in them.
+    const plants = leaves.samples.map(s => off(surface(s.reflectance, 5)))
+    expect(rms(plants.flat(), 0)).toBeLessThan(0.09)
+    expect(rms(plants.flat(), 1)).toBeLessThan(0.07)
+    layers.forEach((_, i) => expect(Math.abs(plants.reduce((s, p) => s + p[i][0], 0) / plants.length)).toBeLessThan(0.07))
   })
 
   it('pulls impossible chromaticities inside the locus, towards white', () => {

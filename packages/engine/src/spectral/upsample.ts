@@ -5,10 +5,30 @@ import { observer } from './tables.ts'
 /** Error of the tristimulus values (Y = 1) at which the Newton iteration stops. */
 const TOLERANCE = 1e-7
 /**
- * What is warm keeps getting brighter towards the red end: skin, wood, earth and incandescent light alike. Rise of log L / L_ref per grid
- * step from this wavelength on, and how far in x from white it takes to count in full. Measured, see docs/PHYSICS.md section 1.
+ * What is known of the red end, where three numbers say little: wanted steps of log L / L_ref from one wavelength of GRID to the next.
+ * Measured, see docs/PHYSICS.md section 1.
  */
-const WARM = { rise: 0.02, from: 600, within: 0.03 }
+const steps = (slope: (nm: number) => number) => Float64Array.from({ length: GRID.length - 1 }, (_, i) => slope(GRID[i]))
+/** Warm things keep getting brighter: skin, wood, earth and incandescent light alike. */
+const WARM = steps(nm => (nm >= 600 ? 0.02 : 0))
+/** Leaves are darkest where chlorophyll absorbs, at 675 nm, and bright from 700 nm on. The eye hardly sees either, film does. */
+const LEAF = steps(nm => (nm < 600 ? 0 : nm < 680 ? -0.035 : 0.2))
+
+const smooth = (from: number, to: number, v: number) => {
+  const u = Math.min(1, Math.max(0, (v - from) / (to - from)))
+  return u * u * (3 - 2 * u)
+}
+/**
+ * How much a colour counts as warm, and as a leaf: 0 at white, and never both. Leaves are known by their hue in CIELAB, which hardly depends
+ * on the light: 98 to 132° in 36 measured plants. Dry grass lies below 92°, most green paints and fabrics above 140°.
+ */
+function kindOf([x, y]: Xy, white: Xy): { warm: number; leaf: number } {
+  const a = 500 * (Math.cbrt((x / y) * (white[1] / white[0])) - 1)
+  const b = 200 * (1 - Math.cbrt(((1 - x - y) / y) * (white[1] / (1 - white[0] - white[1]))))
+  const hue = (Math.atan2(b, a) * 180) / Math.PI
+  const leaf = smooth(0, 36, Math.hypot(a, b)) * smooth(88, 106, hue) * smooth(155, 130, hue)
+  return { warm: smooth(0, 0.03, x - white[0]) * (1 - leaf), leaf }
+}
 
 /** Tristimulus values of a spectrum on GRID (no scaling). */
 export const tristimulus = (spectrum: ArrayLike<number>): [number, number, number] => [
@@ -71,19 +91,18 @@ export function spectrumFamily(reference: ArrayLike<number>) {
   /** Tristimulus weights of exp(z), with quadrature and reference multiplied in: the reference itself has Y = 1. */
   const [wx, wy, wz] = [observer.x, observer.y, observer.z].map(cmf =>
     Float64Array.from(GRID, (_, i) => ((i === 0 || i === n - 1 ? 0.5 : 1) * GRID_STEP * reference[i] * cmf[i]) / unit))
-  /** Gradient of the wanted rise: −1 at the first step that rises, +1 at the last. */
-  const firstRise = GRID.findIndex(nm => nm >= WARM.from)
-
   /** Right-hand sides of one Newton step, the gradient and the three conditions, solved in place; and the conditions themselves. */
   const g = new Float64Array(n), px = new Float64Array(n), py = new Float64Array(n), pz = new Float64Array(n)
   const bx = new Float64Array(n), by = new Float64Array(n), bz = new Float64Array(n), factor = new Float64Array(n)
+  /** What the wanted steps add to the gradient. */
+  const bend = new Float64Array(n)
 
   /**
    * One Newton step in place. Returns the largest change of z and the largest error of the conditions before the step. The matrix of
    * second differences is tridiagonal, so one elimination over the wavelengths serves all four right-hand sides. Written out, because a
    * table of colours takes some fifty thousand of these steps.
    */
-  function step({ z, multipliers }: Shape, target: number[], rise: number): { change: number; error: number } {
+  function step({ z, multipliers }: Shape, target: number[]): { change: number; error: number } {
     const [l0, l1, l2] = multipliers
     let ex = -target[0], ey = -target[1], ez = -target[2]
     let before = 0
@@ -95,9 +114,7 @@ export function spectrumFamily(reference: ArrayLike<number>) {
       ez += q
       const pull = l0 * x + l1 * y + l2 * q
       const after = i < n - 1 ? z[i] - z[i + 1] : 0
-      let gi = -2 * (before + after) - pull
-      if (i === firstRise) gi -= 2 * rise
-      if (i === n - 1) gi += 2 * rise
+      const gi = bend[i] - 2 * (before + after) - pull
       before = -after
       // Second difference with free ends, twice, plus the curvature of the conditions. The last term keeps a level z solvable.
       const diagonal = (i === 0 || i === n - 1 ? 2 : 4) + pull + 1e-7
@@ -153,12 +170,17 @@ export function spectrumFamily(reference: ArrayLike<number>) {
 
   function newton([x, y]: Xy, start?: Shape): { shape: Shape; solved: boolean } {
     const target = [x / y, 1, (1 - x - y) / y]
-    const u = Math.min(1, Math.max(0, (x - white[0]) / WARM.within))
-    const rise = WARM.rise * u * u * (3 - 2 * u)
+    const { warm, leaf } = kindOf([x, y], white)
+    let last = 0
+    for (let i = 0; i < n; i++) {
+      const wanted = i < n - 1 ? warm * WARM[i] + leaf * LEAF[i] : 0
+      bend[i] = 2 * (last - wanted)
+      last = wanted
+    }
     const shape: Shape = start ? { z: start.z.slice(), multipliers: [...start.multipliers] } : { z: new Float64Array(n), multipliers: [0, 0, 0] }
     const size = Math.max(...target)
     for (let iteration = 0; iteration < 60; iteration++) {
-      const { change, error } = step(shape, target, rise)
+      const { change, error } = step(shape, target)
       if (!Number.isFinite(change)) break
       // Newton's method squares its error: after a change this small the next one would be far below the tolerance.
       if (error <= 1e3 * TOLERANCE * size && change < 1e-3) return { shape, solved: true }

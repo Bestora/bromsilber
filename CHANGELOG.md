@@ -33,7 +33,9 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 ### Changed
 
 * Colours of all films are closer to what real film sees. A camera gives three numbers, a film layer sees every wavelength; the spectrum put in between
-  is now the flattest one. Against measured surfaces the error is less than half of before. Greens and skies lose their turquoise tint.
+  is now the flattest one that has that colour, except in deep red, where film looks and the eye does not: skin, wood and earth get brighter there,
+  leaves are dark. Against 36 measured plants the error went from a quarter of a stop to nothing. Greens are as lush as each film makes them, skies
+  lose their turquoise tint.
 * The lab scan keeps the contrast of each film. Before, every colour negative came out with the same grey scale.
 * Slides follow the current film model: more colour, no blue cast. Grain follows the published granularity of each film, and a small preview
   is no grainier than the large picture.
