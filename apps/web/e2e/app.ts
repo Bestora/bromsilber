@@ -62,6 +62,17 @@ export async function openSample(page: Page) {
   return settled(page)
 }
 
+/** Black and white films that may be among the suggestions: which one is there changes with the library. */
+const BLACK_AND_WHITE = /^Load ((?:Agfapan|Fomapan|Ilford|Kentmere|Kodak Tri-X|Kodak T-Max|Fujifilm Neopan|Fuji Neopan)[^,]*), ISO/
+
+/** The tile of the suggested black and white film, and its name. */
+export async function blackAndWhiteTile(page: Page) {
+  const tile = controls(page).getByRole('button', { name: BLACK_AND_WHITE }).first()
+  await expect(tile).toBeVisible()
+  const label = (await tile.getAttribute('aria-label')) ?? ''
+  return { tile, name: BLACK_AND_WHITE.exec(label)![1]! }
+}
+
 /** Types a number into the field of a slider and confirms it. */
 export async function enter(field: Locator, value: string) {
   await field.focus()

@@ -16,8 +16,8 @@ test('builds a film from a template, saves it and develops the photo on it', asy
   const name = page.getByRole('textbox', { name: 'Name of the film' })
   await name.fill('Test emulsion 7')
   await name.press('Enter')
-  await page.getByRole('button', { name: 'Save film' }).click()
-  await page.getByRole('button', { name: 'Use on my photo' }).click()
+  await page.getByRole('button', { name: /^Save( film)?$/ }).click()
+  await page.getByRole('button', { name: /^(Use on my photo|Use it)$/ }).click()
 
   await expect(page).toHaveURL(/#\/darkroom\//)
   await changed(page, portra)

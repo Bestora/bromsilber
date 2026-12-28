@@ -1,6 +1,6 @@
 /** Language, safelight, keyboard and the basics of access. */
 import type { Locator, Page } from '@playwright/test'
-import { controls, expect, goTo, openSample, settled, start, test } from './app.ts'
+import { blackAndWhiteTile, controls, expect, goTo, openSample, settled, start, test } from './app.ts'
 
 const settings = async (page: Page) => {
   await page.getByRole('button', { name: /^(Settings|Einstellungen)$/ }).click()
@@ -64,16 +64,17 @@ test('the five stations work with the keyboard alone', async ({ page, isMobile }
   await settled(page)
 
   await page.keyboard.press('1')
-  await tabTo(page, controls(page).getByRole('button', { name: /^Load Fomapan 400 Action/ }))
+  const { tile, name } = await blackAndWhiteTile(page)
+  await tabTo(page, tile)
   await page.keyboard.press('Enter')
-  await expect(controls(page).getByRole('region', { name: 'In the camera' })).toContainText('Fomapan 400 Action')
+  await expect(controls(page).getByRole('region', { name: 'In the camera' })).toContainText(name)
 
   await page.keyboard.press('2')
   await expect(page).toHaveURL(/expose$/)
   const exposure = controls(page).getByRole('slider', { name: 'Exposure compensation' })
   await tabTo(page, exposure)
   await page.keyboard.press('ArrowRight')
-  await expect(controls(page).getByRole('textbox', { name: /^Exposure compensation/ })).toHaveValue('+⅔')
+  await expect(controls(page).getByRole('textbox', { name: /^Exposure compensation/ })).toHaveValue('+⅓')
 
   await page.keyboard.press('3')
   await expect(page).toHaveURL(/develop$/)
@@ -125,7 +126,7 @@ async function audit(page: Page, where: string) {
   expect(await duplicateIds(page), `ids used twice: ${where}`).toEqual([])
 }
 
-test('every control has a name and no id is used twice', async ({ page }) => {
+test('every control has a name and no id is used twice', async ({ page, isMobile }) => {
   await start(page)
   await audit(page, 'empty roll')
   await openSample(page)
@@ -146,6 +147,8 @@ test('every control has a name and no id is used twice', async ({ page }) => {
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Roll' }).click()
   await audit(page, 'roll')
+  // On a phone the roll has no way to the stations but through a picture.
+  if (isMobile) await page.getByRole('button', { name: /^Frame \d, / }).first().click()
   await goTo(page, 'Film')
   await controls(page).getByRole('button', { name: 'Make a variation' }).click()
   await expect(page.getByRole('heading', { name: 'Emulsion lab' })).toBeAttached()

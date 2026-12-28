@@ -1,5 +1,5 @@
 /** Working on one picture: film, exposure, development, print and the look at the grain. */
-import { changed, choose, controls, enter, expect, goTo, loadedFilm, loadFilm, openSample, picture, settled, stage, start, test } from './app.ts'
+import { blackAndWhiteTile, changed, choose, controls, enter, expect, goTo, loadedFilm, loadFilm, openSample, picture, settled, stage, start, test } from './app.ts'
 
 test.beforeEach(async ({ page }) => {
   await start(page)
@@ -7,19 +7,22 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('another film changes the picture', async ({ page }) => {
-  const portra = await settled(page, [[0.5, 0.1]])
+  // A wall in the light of the street lamps of the night scene.
+  const wall: [number, number][] = [[0.8, 0.4]]
+  const portra = await settled(page, wall)
   const [red, , blue] = portra.spots[0]!
-  expect(blue - red, 'the sky is blue on colour film').toBeGreaterThan(30)
+  expect(red! - blue!, 'lamp light is warm on colour film').toBeGreaterThan(30)
 
-  await controls(page).getByRole('button', { name: /^Load Fomapan 400 Action/ }).click()
-  const foma = await changed(page, portra, [[0.5, 0.1]])
+  const { tile, name } = await blackAndWhiteTile(page)
+  await tile.click()
+  const silver = await changed(page, portra, wall)
   await goTo(page, 'Expose')
-  await expect(loadedFilm(page, 'Fomapan 400 Action')).toBeVisible()
-  const grey = foma.spots[0]!
+  await expect(loadedFilm(page, name)).toBeVisible()
+  const grey = silver.spots[0]!
   expect(Math.max(...grey) - Math.min(...grey), 'black and white film has no colour').toBeLessThan(3)
 
   await loadFilm(page, 'Fuji Velvia 50')
-  await changed(page, foma)
+  await changed(page, silver)
   await expect(controls(page).getByRole('region', { name: 'In the camera' })).toContainText('Fuji Velvia 50')
 })
 
@@ -29,7 +32,7 @@ test('exposure changes the picture, with undo and redo', async ({ page }) => {
   const exposure = controls(page).getByRole('textbox', { name: /^Exposure compensation/ })
   const undo = page.getByRole('button', { name: 'Undo' })
   const redo = page.getByRole('button', { name: 'Redo' })
-  await expect(exposure).toHaveValue('+⅓')
+  await expect(exposure).toHaveValue('0')
   await expect(undo).toBeDisabled()
 
   await enter(exposure, '3')
@@ -38,7 +41,7 @@ test('exposure changes the picture, with undo and redo', async ({ page }) => {
   expect(over.mean).toBeGreaterThan(metered.mean + 5)
 
   await undo.click()
-  await expect(exposure).toHaveValue('+⅓')
+  await expect(exposure).toHaveValue('0')
   expect((await changed(page, over)).print).toBe(metered.print)
 
   await redo.click()

@@ -1,6 +1,6 @@
 /** What people do most: their own JPEG, a film, a picture for Instagram or as a file, also without a network and in German. */
 import type { Page } from '@playwright/test'
-import { addFiles, changed, choose, controls, download, enter, expect, goTo, openSample, settled, stage, start, test } from './app.ts'
+import { addFiles, blackAndWhiteTile, changed, choose, controls, download, enter, expect, goTo, openSample, settled, stage, start, test } from './app.ts'
 import { jpeg, jpegSize, tiffTags } from './files.ts'
 
 async function openJpeg(page: Page) {
@@ -22,7 +22,7 @@ test('opens a JPEG, loads a film and shows the picture on it', async ({ page }) 
   expect(opened.spread).toBeGreaterThan(20)
 
   await goTo(page, 'Film')
-  await controls(page).getByRole('button', { name: /^Load Fomapan 400 Action/ }).click()
+  await (await blackAndWhiteTile(page)).tile.click()
   const black = await changed(page, opened, [[0.5, 0.1]])
   const sky = black.spots[0]!
   expect(Math.max(...sky) - Math.min(...sky), 'the blue sky is grey on black and white film').toBeLessThan(3)
