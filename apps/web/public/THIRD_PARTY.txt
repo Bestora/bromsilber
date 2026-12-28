@@ -78,6 +78,10 @@ NIST Atomic Spectra Database, and our own calculations and estimates. The scanne
 from the same places or from estimates of ours, as each file says. The xenon spectrum is the measured "Kinoton 75P"
 from colour-science (https://github.com/colour-science/colour) (BSD 3-Clause).
 
+tools/scenes/data/leaves.json holds the reflectance of twelve plants, for the tests only, from the USGS Spectral Library Version 7: Kokaly R.F. et
+al. (2017), U.S. Geological Survey Data Series 1035, https://doi.org/10.3133/ds1035, public domain; resampled to 5 nm. How the engine treats greens
+was checked against this library.
+
 The status M and status A weights in data/spectra/densitometry.json are computed from the tables of ANSI/ISO 5-3:1995 as
 reprinted for US regulation (https://law.resource.org/pub/us/cfr/ibr/001/aimm.it2.18.1996.pdf). We treat the values as
 facts; this has not been checked by a lawyer.
