@@ -32,6 +32,11 @@ describe('film files', () => {
     expect(withSafePackaging(stock).packaging!.colors).toEqual(['#f00', 'rgb(1 2 3)'])
   })
 
+  it('keeps the size of a film, if there is such a size', () => {
+    const of = (format: string) => withSafePackaging({ ...sampleNegative, packaging: { colors: [], format: format as never } }).packaging!.format
+    expect(['6x6', 'super-8', 'toString', 'huge'].map(of)).toEqual(['6x6', 'super-8', undefined, undefined])
+  })
+
   it('makes ids that are free', () => {
     expect(uniqueId('Mein Film Ü!', () => false)).toBe('mein-film-u')
     expect(uniqueId('a', id => id === 'a' || id === 'a-2')).toBe('a-3')

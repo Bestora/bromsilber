@@ -87,6 +87,7 @@
       "forNewPhotos": "Für deine nächsten Fotos eingelegt",
       "format": "Filmformat",
       "formatLabel": "Format",
+      "usual": "{format} (üblich)",
       "formatNeedsPhoto": "Öffne ein Foto, um das Format zu wählen.",
       "onFilm": {
         "billion": "{width} × {height} mm, {count} Milliarden Kristalle",
@@ -105,6 +106,23 @@
       "large": "Großformat",
       "cine": "Kino",
       "instant": "Sofortbild"
+    },
+    "soldAs": {
+      "35mm": "Kleinbildfilm in Patronen",
+      "half-frame": "Kleinbildfilm in Patronen",
+      "110": "Pocketfilm 110",
+      "645": "Rollfilm 120",
+      "6x6": "Rollfilm 120",
+      "6x7": "Rollfilm 120",
+      "6x9": "Rollfilm 120",
+      "4x5": "Planfilm 4×5 Zoll",
+      "8x10": "Planfilm 8×10 Zoll",
+      "super-35": "Kinofilm, 35 mm breit",
+      "super-16": "Kinofilm, 16 mm breit",
+      "super-8": "Super-8-Kassette",
+      "instax-mini": "Instax-Mini-Kassette",
+      "polaroid": "Polaroid-600-Kassette",
+      "pack-film": "Trennbildfilm 3¼×4¼ Zoll"
     },
     "format": {
       "35mm": "Kleinbild 35 mm",
@@ -139,6 +157,7 @@
       "balance": "Abgestimmt auf",
       "daylight": "Tageslicht, {kelvin} K",
       "tungsten": "Kunstlicht, {kelvin} K",
+      "sold": "Filmformat",
       "crystals": "Kristalle",
       "billion": "{count} Milliarden",
       "million": "{count} Millionen",

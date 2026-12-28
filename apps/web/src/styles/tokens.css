@@ -10,6 +10,9 @@
   --ink: #000000;
   --ink-soft: #1f1f1f;
   --paper: #f7f7f7;
+  /* The light table: brightest above its lamps. Writing on it is dark in every room. */
+  --table: radial-gradient(110% 100% at 50% 30%, #fcfcfc 0%, #f2f2f2 55%, #dadada 100%);
+  --on-table: #000000;
   /* Text on an --ink background (primary buttons, selected segments). */
   --ink-inverse: var(--panel-raised);
   /* Colour of the loaded film's box; the app sets both on <html> at run time. */
@@ -71,6 +74,31 @@
   :root { --dur: 0ms; }
 }
 
+/* The darkroom with the light on the pictures: whatever is not a picture, film or a light table stays in the dark. The usual theme. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --card: #141414;
+  --panel: #1f1f1f;
+  --panel-raised: #363636;
+  --groove: #474747;
+  --ink: #f4f4f4;
+  --ink-soft: #b6b6b6;
+  --ink-inverse: #141414;
+  --on-table: #141414;
+  --focus: #ffffff;
+  --focus-ring: #000000;
+  --scrim: rgb(0 0 0 / 0.7);
+  --print-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 18px rgb(0 0 0 / 0.28);
+  --on-groove: var(--ink);
+  --mark: var(--ink);
+  --mark-ink: var(--ink-inverse);
+  --knob-off: #b6b6b6;
+  --toast: var(--ink);
+  --toast-ink: var(--ink-inverse);
+  --overlay-line: var(--groove);
+}
+
 [data-theme='safelight'] {
   color-scheme: dark;
 
@@ -81,6 +109,7 @@
   --ink: #ff4a26;
   --ink-soft: #e53e1f;
   --paper: #ff4a26;
+  --table: var(--paper);
   --focus: #ff9a80;
   --focus-ring: #000000;
   --scrim: rgb(0 0 0 / 0.75);

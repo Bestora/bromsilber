@@ -3,6 +3,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FilmCurves } from '@bromsilber/engine/contracts'
+import { mainFormat } from '@bromsilber/engine/types/recipe'
 import { useDataText } from '../../data-text.ts'
 import { formatFixed, formatNumber } from '../../i18n.ts'
 import { engine } from '../../engine/client.ts'
@@ -42,7 +43,8 @@ const story = computed(() => (film.value ? describe('films', film.value) : ''))
 /** A built-in film without a translation still speaks English; the words of own films are in whatever language they are. */
 const storyLang = computed(() => (!own.value && story.value === film.value?.description ? 'en' : undefined))
 const isLoaded = computed(() => choice.loadedId.value === props.filmId)
-const format = computed(() => darkroom.recipe?.frame.format ?? '35mm')
+/** The loaded film in the size it has in the camera, any other one in its own. */
+const format = computed(() => (isLoaded.value && darkroom.recipe?.frame.format) || (film.value ? mainFormat(film.value) : '35mm'))
 
 /* ---------------------------------------------------------------- measured on the simulated film */
 const curves = shallowRef<FilmCurves>()
@@ -256,6 +258,10 @@ async function remove() {
       <div>
         <dt>{{ t('film.details.balance') }}</dt>
         <dd>{{ t(film.balanceKelvin >= 4500 ? 'film.details.daylight' : 'film.details.tungsten', { kelvin: film.balanceKelvin }) }}</dd>
+      </div>
+      <div>
+        <dt>{{ t('film.details.sold') }}</dt>
+        <dd>{{ t(`film.soldAs.${mainFormat(film)}`) }}</dd>
       </div>
       <div>
         <dt>{{ t('film.details.crystals') }}</dt>

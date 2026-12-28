@@ -61,8 +61,8 @@ describe('devices', () => {
 })
 
 describe('menu commands', () => {
-  const state = () => ({ darkroom: { view: 'roll' as const, station: 'film' as const }, settings: { theme: 'auto' as const } })
-  const page = { documentElement: { dataset: { theme: 'safelight' } } } as unknown as Document
+  const state = () => ({ darkroom: { view: 'roll' as const, station: 'film' as const }, settings: { toggleSafelight: vi.fn() } })
+  const page = {} as Document
 
   it('moves between places and switches the light', () => {
     const targets = state()
@@ -71,6 +71,6 @@ describe('menu commands', () => {
     runCommand('lab', targets, page)
     expect(targets.darkroom.view).toBe('lab')
     runCommand('safelight', targets, page)
-    expect(targets.settings.theme).toBe('grey-card')
+    expect(targets.settings.toggleSafelight).toHaveBeenCalledOnce()
   })
 })

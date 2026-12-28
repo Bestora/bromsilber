@@ -4,10 +4,10 @@ import type { ManifestOptions, VitePWAOptions } from 'vite-plugin-pwa'
 import { HANDLED_TYPES, SHARE_ACCEPT } from './formats.ts'
 import { SHARE_ACTION, SHARE_FIELD } from './share-target.ts'
 
-/** The 18 % grey card. */
-export const CARD_GREY = '#777777'
+/** The dark room behind the pictures (`--card` and `--panel` in tokens.css). */
+export const ROOM = '#141414'
 /** The top bar; the window frame continues it (the running app follows the theme itself). */
-export const PANEL_GREY = '#8f8f8f'
+export const PANEL = '#1f1f1f'
 
 /**
  * The page may run and load only what came with it: a film or picture from a stranger cannot make it call home.
@@ -46,8 +46,8 @@ export function webManifest(base: string): Partial<ManifestOptions> {
     scope: '.',
     display: 'standalone',
     // No `orientation`: "any" would turn the app on Android even with the rotation lock on.
-    background_color: CARD_GREY,
-    theme_color: PANEL_GREY,
+    background_color: ROOM,
+    theme_color: PANEL,
     categories: ['photo', 'graphics'],
     icons: [
       png('icon-192.png', 192, 'any'),
@@ -115,7 +115,7 @@ export function headTags(site?: string): Plugin {
       const tags = []
       if (!/rel=["']icon["']/.test(html)) tags.push({ tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: `${base}icon.svg` }, injectTo: 'head' as const })
       if (!/rel=["']apple-touch-icon["']/.test(html)) tags.push({ tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}icons/apple-touch-icon.png` }, injectTo: 'head' as const })
-      if (!/name=["']theme-color["']/.test(html)) tags.push({ tag: 'meta', attrs: { name: 'theme-color', content: PANEL_GREY }, injectTo: 'head' as const })
+      if (!/name=["']theme-color["']/.test(html)) tags.push({ tag: 'meta', attrs: { name: 'theme-color', content: PANEL }, injectTo: 'head' as const })
       // Before everything it has to govern.
       if (build) tags.push({ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' as const })
       if (site) {

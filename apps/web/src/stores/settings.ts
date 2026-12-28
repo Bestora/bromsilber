@@ -24,7 +24,8 @@ export const useSettings = defineStore('settings', () => {
   const savedTheme = local.get(THEME_KEY) as Theme | undefined
 
   const language = ref<Language>(saved.language ?? (globalThis.navigator?.language.startsWith('de') ? 'de' : 'en'))
-  const theme = ref<Theme>(savedTheme && ['grey-card', 'safelight', 'auto'].includes(savedTheme) ? savedTheme : 'grey-card')
+  const theme = ref<Theme>(savedTheme && ['dark', 'grey-card', 'safelight', 'auto'].includes(savedTheme) ? savedTheme : 'dark')
+  let before: Theme = theme.value === 'safelight' ? 'dark' : theme.value
   const dragQuality = ref<'fast' | 'full'>(saved.dragQuality ?? 'fast')
   // Where the screen shows more than sRGB, film colours should too.
   const displayP3 = ref(saved.displayP3 ?? matches('(color-gamut: p3)'))
@@ -33,11 +34,12 @@ export const useSettings = defineStore('settings', () => {
   const dark = globalThis.matchMedia?.('(prefers-color-scheme: dark)')
   const applyTheme = () => {
     if (typeof document === 'undefined') return
-    document.documentElement.dataset.theme = theme.value === 'auto' ? (dark?.matches ? 'safelight' : 'grey-card') : theme.value
+    document.documentElement.dataset.theme = theme.value === 'auto' ? (dark?.matches ? 'dark' : 'grey-card') : theme.value
   }
   dark?.addEventListener('change', applyTheme)
 
   watch(theme, value => {
+    if (value !== 'safelight') before = value
     local.set(THEME_KEY, value)
     applyTheme()
   }, { immediate: true, flush: 'sync' })
@@ -55,5 +57,7 @@ export const useSettings = defineStore('settings', () => {
     local.set(KEY, JSON.stringify({ language: language.value, dragQuality: dragQuality.value, displayP3: displayP3.value, defaultFilmId: defaultFilmId.value } satisfies Saved))
   }, { flush: 'sync' })
 
-  return { language, theme, dragQuality, displayP3, defaultFilmId }
+  const toggleSafelight = () => void (theme.value = theme.value === 'safelight' ? before : 'safelight')
+
+  return { language, theme, toggleSafelight, dragQuality, displayP3, defaultFilmId }
 })

@@ -144,7 +144,9 @@ export interface LibraryStore {
 /** stores/settings.ts: `useSettings()`, saved in localStorage. */
 export interface SettingsStore {
   language: Ref<'en' | 'de'>
-  theme: Ref<'grey-card' | 'safelight' | 'auto'>
+  theme: Ref<'dark' | 'grey-card' | 'safelight' | 'auto'>
+  /** Switches the red light on, and back to the light there was before. */
+  toggleSafelight(): void
   /** Longest side of the preview while dragging a control. */
   dragQuality: Ref<'fast' | 'full'>
   displayP3: Ref<boolean>

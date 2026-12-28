@@ -123,7 +123,7 @@ useShortcuts((action: Action) => {
     case 'addFiles':
       return pickFiles()
     case 'toggleSafelight':
-      return void (settings.theme = document.documentElement.dataset.theme === 'safelight' ? 'grey-card' : 'safelight')
+      return settings.toggleSafelight()
     case 'settings':
       return void (dialog.value = 'settings')
     case 'shortcuts':

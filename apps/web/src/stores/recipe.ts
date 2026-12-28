@@ -3,7 +3,7 @@ import { usualPaper } from '@bromsilber/engine/print/pairing'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import type { SourceExif } from '@bromsilber/engine/types/image'
 import type { PaperStock } from '@bromsilber/engine/types/paper'
-import { FORMAT_MM, type DevelopmentSettings, type ExposureSettings, type FilmFormat, type Recipe } from '@bromsilber/engine/types/recipe'
+import { mainFormat, type DevelopmentSettings, type ExposureSettings, type Recipe } from '@bromsilber/engine/types/recipe'
 import type { DeepPartial } from '../contracts.ts'
 
 export type OutputMode = Recipe['output']['mode']
@@ -75,17 +75,11 @@ export function defaultDevelopment(film: FilmStock): DevelopmentSettings {
   return { pushStops: 0, celsiusOffset: 0, agitation: film.process.id === 'BW' ? 'normal' : 'continuous', ...(developerId ? { developerId } : {}) }
 }
 
-/** The size of an instant film. A film file from elsewhere may name one that does not exist. */
-const ownFormat = (film: FilmStock): FilmFormat | undefined => {
-  const format = film.packaging?.format
-  return format && format in FORMAT_MM ? format : undefined
-}
-
 export function defaultRecipe(film: FilmStock, context: RecipeContext = {}): Recipe {
   return {
     schema: 'recipe/1',
     filmId: film.id,
-    frame: { format: ownFormat(film) ?? '35mm' },
+    frame: { format: mainFormat(film) },
     exposure: defaultExposure(context),
     development: defaultDevelopment(film),
     output: defaultOutput(defaultMode(film, context.papers), film, context.papers),
@@ -150,10 +144,8 @@ function adaptToFilm(recipe: Recipe, from: FilmStock | undefined, to: FilmStock,
     recipe.development.developerId = to.process.developer
   }
 
-  // An instant film is as large as its picture. After it, the next film is small format again.
-  const own = ownFormat(to)
-  if (own) recipe.frame.format = own
-  else if (from && recipe.frame.format === ownFormat(from)) recipe.frame.format = '35mm'
+  // A film comes in the size it is mainly sold in, unless another size was chosen for the one before. An instant film has no other.
+  if (to.process.id === 'instant' || (from && recipe.frame.format === mainFormat(from))) recipe.frame.format = mainFormat(to)
 
   const output = recipe.output
   const usualBefore = from && defaultMode(from, papers)

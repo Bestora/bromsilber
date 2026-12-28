@@ -3,6 +3,7 @@
  * could exist is then the engine's `validateFilm`.
  */
 import type { FilmStock } from '@bromsilber/engine/types/film'
+import { FORMAT_MM } from '@bromsilber/engine/types/recipe'
 
 type Check = (value: unknown, path: string) => string | undefined
 
@@ -69,9 +70,9 @@ const COLOUR = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|hsl|hwb|lab|lch|oklab|oklch)a?\([\d
 /** Box colours are put into styles: only colours get through. */
 export function withSafePackaging(stock: FilmStock): FilmStock {
   if (!stock.packaging) return stock
-  const { colors, edgeText, dx } = stock.packaging
+  const { colors, edgeText, dx, format } = stock.packaging
   const safe = (Array.isArray(colors) ? colors : []).filter(c => typeof c === 'string' && COLOUR.test(c.trim())).slice(0, 4)
-  return { ...stock, packaging: { colors: safe, ...(typeof edgeText === 'string' ? { edgeText: edgeText.slice(0, 80) } : {}), ...(typeof dx === 'string' ? { dx: dx.slice(0, 8) } : {}) } }
+  return { ...stock, packaging: { colors: safe, ...(typeof edgeText === 'string' ? { edgeText: edgeText.slice(0, 80) } : {}), ...(typeof dx === 'string' ? { dx: dx.slice(0, 8) } : {}), ...(format && Object.hasOwn(FORMAT_MM, format) ? { format } : {}) } }
 }
 
 /** `id`, or `id-2`, `id-3` … until it is free. */

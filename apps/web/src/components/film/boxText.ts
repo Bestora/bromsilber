@@ -1,11 +1,14 @@
 /** What is printed on the front of the box and how large, in box units (100 wide, 140 high). */
 import type { FilmStock } from '@bromsilber/engine/types/film'
+import { mainFormat, type FilmFormat } from '@bromsilber/engine/types/recipe'
 
 export interface BoxText {
   maker: string
   makerStretch: number
   /** Process code as the lab knows it ("C-41"); black and white has none. */
   code: string
+  /** Size of the film as it stands on real boxes and cans: "135", "120", "4×5". */
+  size: string
   isoSize: number
   isoBaseline: number
   /** Speed alone on a small box. */
@@ -13,6 +16,11 @@ export interface BoxText {
   /** Name without the maker, on one or two lines. */
   lines: string[]
   nameSize: number
+}
+
+const SIZES: Record<FilmFormat, string> = {
+  '35mm': '135', 'half-frame': '135', '110': '110', '645': '120', '6x6': '120', '6x7': '120', '6x9': '120', '4x5': '4×5', '8x10': '8×10',
+  'super-35': '35 mm', 'super-16': '16 mm', 'super-8': 'Super 8', 'instax-mini': 'mini', polaroid: '600', 'pack-film': '3¼×4¼',
 }
 
 /** Advance widths as a share of the font size, measured for Archivo: expanded heavy digits and normal bold text. */
@@ -59,6 +67,7 @@ export function boxText(film: FilmStock): BoxText {
     makerStretch: maker.length > 13 ? 70 : 100,
     // edge print is in capitals: "instant" too
     code: film.process.id === 'BW' ? '' : film.process.id.toUpperCase(),
+    size: SIZES[mainFormat(film)],
     isoSize: round(isoSize),
     isoBaseline: round(19 + isoSize * 0.72),
     iconSize: round(Math.min(52, 90 / (digits * DIGIT))),

@@ -2,6 +2,7 @@
 import { onBeforeUnmount, watch } from 'vue'
 import { fileName } from '../print/files.ts'
 import type { PrintSource } from '../print/source.ts'
+import { PERFORATED } from '../roll/layout.ts'
 import { drawShare, GLOW_REACH } from './draw.ts'
 import { planShare } from './layout.ts'
 import { developing, failed, settings, show } from './state.ts'
@@ -70,7 +71,7 @@ export function useSharePicture(source: PrintSource): SharePicture {
     try {
       const { format, look, watermark } = settings
       const title = photo.title?.trim() ?? ''
-      const plan = planShare(format, look, negative.width / negative.height, { title, watermark }, photo.shift)
+      const plan = planShare(format, look, negative.width / negative.height, { title, watermark }, photo.shift, PERFORATED.has(source.format.value))
       const { image } = plan
       const asked = photoOf(Math.round(image.width), Math.round(image.height))
       developing.value = !arrived.has(asked)

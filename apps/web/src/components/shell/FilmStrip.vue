@@ -1,14 +1,16 @@
 <script setup lang="ts">
-/** The roll as a strip of 35 mm film along the bottom of the darkroom. */
+/** The roll as a strip of film along the bottom of the darkroom. */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
+import type { FilmFormat } from '@bromsilber/engine/types/recipe'
 import type { Photo } from '../../contracts.ts'
+import { PERFORATED } from '../roll/layout.ts'
 import UiIcon from '../ui/UiIcon.vue'
 import { blankPieces, edgeText, stripColours, stripStep } from './filmStrip.ts'
 import StripFrame from './StripFrame.vue'
 
-const props = defineProps<{ photos: Photo[]; currentId?: string; film?: FilmStock }>()
+const props = defineProps<{ photos: Photo[]; currentId?: string; film?: FilmStock; format?: FilmFormat }>()
 const emit = defineEmits<{ open: [id: string]; add: [] }>()
 const { t } = useI18n()
 
@@ -16,6 +18,7 @@ const frames = computed(() => [...props.photos].sort((a, b) => a.frame - b.frame
 const lettering = computed(() => edgeText(props.film))
 const dx = computed(() => props.film?.packaging?.dx)
 const colours = computed(() => stripColours(props.film?.kind))
+const plain = computed(() => props.format !== undefined && !PERFORATED.has(props.format))
 /* Unexposed film runs on to the end of the window: one frame holds the add button, the rest are blank. */
 const size = ref({ width: 0, piece: 0 })
 const blanks = computed(() => blankPieces(frames.value.length, size.value.width, size.value.piece))
@@ -95,6 +98,7 @@ function name(photo: Photo): string {
               :image="photo.thumbnailUrl"
               :lettering="i % 2 === 0 ? lettering : ''"
               :dx="dx"
+              :plain="plain"
               :developed="photo.developed"
               :busy="photo.status === 'decoding' || photo.status === 'developing' || photo.status === 'queued'"
               :progress="photo.progress"
@@ -104,12 +108,12 @@ function name(photo: Photo): string {
         </li>
         <li class="add">
           <button type="button" class="adder" @click="emit('add')">
-            <StripFrame :lettering="frames.length % 2 === 0 ? lettering : ''" />
+            <StripFrame :plain="plain" :lettering="frames.length % 2 === 0 ? lettering : ''" />
             <span class="invite"><UiIcon name="plus" /><span>{{ t('shell.strip.add') }}</span></span>
           </button>
         </li>
         <li v-for="i in blanks" :key="`blank-${i}`" aria-hidden="true">
-          <StripFrame :lettering="(frames.length + i) % 2 === 0 ? lettering : ''" />
+          <StripFrame :plain="plain" :lettering="(frames.length + i) % 2 === 0 ? lettering : ''" />
         </li>
       </ul>
     </div>
@@ -134,6 +138,12 @@ ul {
   display: flex;
   width: max-content;
   padding: 0;
+  /* What shows through the perforations. */
+  background: var(--behind, var(--card));
+}
+/* In the dark a dim light lies behind the film, or its holes could not be seen. */
+[data-theme='dark'] .strip {
+  --behind: #707070;
 }
 li {
   flex: none;

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 /** One 38 mm piece of film: base with perforations, the frame, and what the edge says beside it. All units are mm. */
 import { computed, ref, watch } from 'vue'
-import { bars, DX_MODULE_MM, DX_MODULES, dxCode, edgeNumbers, edgeType, FILM, GATE, SEGMENT_MM, SEGMENT_PATH } from './filmStrip.ts'
+import { bars, DX_MODULE_MM, DX_MODULES, dxCode, edgeNumbers, edgeType, FILM, GATE, PLAIN, SEGMENT_MM, SEGMENT_PATH } from './filmStrip.ts'
 
 const props = defineProps<{
   /** Missing on the unexposed pieces at the end of the strip. */
   frame?: number
   image?: string
+  /** Film without perforations. */
+  plain?: boolean
   /** Edge lettering above this frame, empty on the frames in between. */
   lettering?: string
   /** DX number of the film: a barcode follows each frame number. */
@@ -20,6 +22,7 @@ const props = defineProps<{
 
 const numbers = computed(() => (props.frame === undefined ? undefined : edgeNumbers(props.frame)))
 const type = computed(() => edgeType(props.lettering ?? ''))
+const gate = computed(() => (props.plain ? PLAIN.gate : GATE))
 
 /* The clock track beside the perforations, the data track along the very edge: one path for both codes of a frame. */
 const TRACKS = { clock: 33.1, data: 34, height: 0.9 }
@@ -28,7 +31,7 @@ const CODES = [0, 19].map(start => start + 19 - DX_MODULES * DX_MODULE_MM)
 const barcode = computed(() =>
   [false, true]
     .flatMap((half, i) => {
-      const code = props.frame === undefined ? undefined : dxCode(props.dx, props.frame, half)
+      const code = props.frame === undefined || props.plain ? undefined : dxCode(props.dx, props.frame, half)
       if (!code) return []
       return (['clock', 'data'] as const).flatMap(track =>
         bars(code[track]).map(([at, long]) => `M${(CODES[i]! + at * DX_MODULE_MM).toFixed(2)} ${TRACKS[track]}h${(long * DX_MODULE_MM).toFixed(2)}v${TRACKS.height}h${(-long * DX_MODULE_MM).toFixed(2)}z`),
@@ -53,21 +56,21 @@ watch(
   },
   { immediate: true },
 )
-const centre = { x: GATE.x + GATE.width / 2, y: GATE.y + GATE.height / 2 }
+const centre = { x: SEGMENT_MM / 2, y: FILM.width / 2 }
 const placed = computed(() =>
   upright.value
-    ? { x: centre.x - GATE.height / 2, y: centre.y - GATE.width / 2, width: GATE.height, height: GATE.width, transform: `rotate(-90 ${centre.x} ${centre.y})` }
-    : { x: GATE.x, y: GATE.y, width: GATE.width, height: GATE.height },
+    ? { x: centre.x - gate.value.height / 2, y: centre.y - gate.value.width / 2, width: gate.value.height, height: gate.value.width, transform: `rotate(-90 ${centre.x} ${centre.y})` }
+    : gate.value,
 )
 </script>
 
 <template>
   <svg class="segment" :viewBox="`0 0 ${SEGMENT_MM} ${FILM.width}`" aria-hidden="true" focusable="false">
-    <path class="base" :d="SEGMENT_PATH" fill-rule="evenodd" />
-    <rect class="gate" :x="GATE.x" :y="GATE.y" :width="GATE.width" :height="GATE.height" />
+    <path class="base" :d="plain ? PLAIN.path : SEGMENT_PATH" fill-rule="evenodd" />
+    <rect class="gate" v-bind="gate" />
     <image v-if="image" v-bind="placed" :href="image" preserveAspectRatio="xMidYMid slice" />
     <!-- not developed yet: darker, without taking on the colour of the base -->
-    <rect v-if="image && !developed" class="latent" :x="GATE.x" :y="GATE.y" :width="GATE.width" :height="GATE.height" />
+    <rect v-if="image && !developed" class="latent" v-bind="gate" />
     <g class="print">
       <text v-if="lettering" x="7" y="1.86" :style="{ fontWeight: type.weight, fontStretch: type.stretch, letterSpacing: `${type.spacing * 2.5}px` }">{{ lettering }}</text>
       <template v-if="numbers">
@@ -78,8 +81,8 @@ const placed = computed(() =>
       </template>
     </g>
     <g v-if="busy" class="wind">
-      <rect :x="GATE.x + 2" :y="GATE.y + GATE.height - 4" :width="GATE.width - 4" height="2" rx="0.5" class="track" />
-      <rect :x="GATE.x + 2" :y="GATE.y + GATE.height - 4" :width="(GATE.width - 4) * Math.min(1, Math.max(0, progress ?? 0))" height="2" rx="0.5" class="fill" />
+      <rect :x="gate.x + 2" :y="gate.y + gate.height - 4" :width="gate.width - 4" height="2" rx="0.5" class="track" />
+      <rect :x="gate.x + 2" :y="gate.y + gate.height - 4" :width="(gate.width - 4) * Math.min(1, Math.max(0, progress ?? 0))" height="2" rx="0.5" class="fill" />
     </g>
     <g v-if="failed" class="fault" :transform="`translate(${centre.x - 6} ${centre.y - 6}) scale(0.6)`">
       <rect width="20" height="20" rx="4" class="plate" />

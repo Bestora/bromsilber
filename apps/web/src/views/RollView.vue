@@ -335,7 +335,7 @@ onBeforeUnmount(() => {
       @command="run"
       @notes="noted = $event"
     />
-    <EmptyTable v-else class="table empty-table" :film-id="settings.defaultFilmId" :sample="scene !== undefined" :busy="loadingSample" @add="choose" @folder="chooseFolder" @sample="sample" />
+    <EmptyTable v-else class="table empty-table" :sample="scene !== undefined" :busy="loadingSample" @add="choose" @folder="chooseFolder" @sample="sample" />
 
     <SelectionActions v-if="table.selected.size" class="thumb" bar :selected="table.selected.size" @command="run" />
     <QueueBar @show-failed="showFailed" @dismissed="backToTable" />
@@ -399,16 +399,11 @@ onBeforeUnmount(() => {
 .roll {
   /* Film base: black, as developed film held over a light table looks. */
   --strip: color-mix(in srgb, var(--groove) 25%, black);
-  --on-table: var(--ink);
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-height: 0;
-}
-/* Under the safelight the table glows red and writing on it is black. */
-:global([data-theme='safelight'] .roll) {
-  --on-table: var(--card);
 }
 .table {
   flex: 1;

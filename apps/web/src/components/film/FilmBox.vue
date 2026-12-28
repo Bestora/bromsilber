@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * The front of a film box, drawn from the film itself (see box.ts). Fills the width it is given, from 40 px to 400 px:
- * below 88 px only the speed and the bands stay, from 240 px on the edge print of the film appears as well.
+ * A film box, drawn from the film itself (see box.ts), seen a little from above and from the right. Fills the width it is given, from 40 px
+ * to 400 px: below 88 px only the front with the speed and the bands stays, from 240 px on the edge print of the film appears as well.
  * Where the size is known in advance (`width`, `size`) no container query is needed: with a whole shelf of boxes that
  * makes the browser's layout several times faster.
  */
@@ -25,6 +25,12 @@ const design = computed(() => boxDesign(props.film))
 const text = computed(() => boxText(props.film))
 const spoken = computed(() => props.label ?? `${props.film.name}, ISO ${props.film.iso}`)
 
+/** How far the box goes back, in box units: to the right and up. An icon is the front alone. */
+const DEEP = { x: 11, y: 8 }
+const flat = computed(() => variant.value === 'icon')
+/** A stretch of the front's right edge, continued on the side of the box. */
+const side = (from: number, to: number) => `M100 ${from}l${DEEP.x} ${-DEEP.y}V${to - DEEP.y}l${-DEEP.x} ${DEEP.y}z`
+
 /** Rectangles of the bands in box units. */
 const bands = computed(() => {
   const { arrangement, bandHeight, bands } = design.value
@@ -38,17 +44,25 @@ const bands = computed(() => {
       : { x: 0, y: top + from * bandHeight, width: 100, height: band.share * bandHeight, color: band.color }
   })
 })
+/** Bands of layers run on around the corner; of a step wedge only the last step does. */
+const sideBands = computed(() => (design.value.arrangement === 'wedge' ? bands.value.slice(-1) : bands.value))
 </script>
 
 <template>
   <span class="film-box" :class="variant" :style="width ? { width: `${width}px` } : undefined">
     <svg
-      viewBox="0 0 100 140"
+      :viewBox="flat ? '0 0 100 140' : `0 ${-DEEP.y} ${100 + DEEP.x} ${140 + DEEP.y}`"
       :role="spoken ? 'img' : undefined"
       :aria-label="spoken || undefined"
       :aria-hidden="spoken ? undefined : true"
       focusable="false"
     >
+      <!-- light comes from above: the lid catches it, the side lies in the shade -->
+      <g v-if="!flat" :style="{ '--face': design.main }">
+        <path class="lid" :class="{ black: design.black }" :d="`M0 0l${DEEP.x} ${-DEEP.y}h100L100 0z`" />
+        <path class="side" :class="{ black: design.black }" :d="side(0, 140)" />
+        <path v-for="(band, i) in sideBands" :key="i" class="side" :style="{ '--face': band.color }" :d="side(band.y, band.y + band.height)" />
+      </g>
       <rect width="100" height="140" :fill="design.main" />
       <g :fill="design.ink">
         <g class="detail">
@@ -62,6 +76,8 @@ const bands = computed(() => {
       <rect v-for="(band, i) in bands" :key="i" :x="band.x" :y="band.y" :width="band.width + 0.2" :height="band.height + 0.2" :fill="band.color" />
       <!-- only where it can be read: the light the film is balanced for, and the edge print the film itself carries -->
       <text class="large balance" :fill="design.ink" x="7" :y="140 - design.bandHeight - 5">{{ film.balanceKelvin }} K</text>
+      <text class="detail code" :fill="design.ink" x="93" :y="140 - design.bandHeight - 5" text-anchor="end">{{ text.size }}</text>
+      <path v-if="!flat" class="edges" d="M0 0H100V140" />
       <text v-if="film.packaging?.edgeText" class="large edge" :fill="design.ink" transform="translate(95.5 20) rotate(90)">{{ film.packaging.edgeText }}</text>
     </svg>
   </span>
@@ -79,9 +95,33 @@ svg {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 7;
   font-family: var(--font, 'Archivo Variable', sans-serif);
   font-variant-numeric: lining-nums;
+}
+
+/* The shade is mixed from the colour itself; on a black box only a lighter face can be seen. */
+.lid {
+  fill: color-mix(in srgb, var(--face) 74%, white);
+}
+
+.side {
+  fill: color-mix(in srgb, var(--face) 62%, black);
+}
+
+.lid.black {
+  fill: color-mix(in srgb, var(--face) 72%, white);
+}
+
+.side.black {
+  fill: color-mix(in srgb, var(--face) 86%, white);
+}
+
+/* The folds of the cardboard. */
+.edges {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.28;
+  stroke-width: 0.7;
 }
 
 .maker {

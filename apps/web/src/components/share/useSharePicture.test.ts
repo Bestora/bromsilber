@@ -47,6 +47,7 @@ beforeEach(async () => {
   const source = {
     photo: shallowRef({ id: '1', fileName: 'a.dng', frame: 1, get title() { return title.value } }),
     film: computed(() => ({ name: 'Ilford HP5', kind: 'bw-negative' })),
+    format: ref('35mm'),
     negative: computed(() => ({ width: 3000, height: 2000 })),
     revision: ref('1'),
     pushStops: ref(0),

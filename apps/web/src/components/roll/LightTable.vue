@@ -342,7 +342,7 @@ defineExpose({ focusFrame, focusTable, focused })
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  background: var(--paper);
+  background: var(--table);
   color: var(--on-table);
 }
 .content {

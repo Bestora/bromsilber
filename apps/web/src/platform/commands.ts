@@ -4,7 +4,7 @@ import type { DesktopCommand } from './desktop.ts'
 
 export interface CommandTargets {
   darkroom: { view: ViewName; station: Station }
-  settings: { theme: 'grey-card' | 'safelight' | 'auto' }
+  settings: { toggleSafelight(): void }
 }
 
 const isTextEntry = (element: Element | null) => Boolean(element?.matches('input:not([type=range],[type=checkbox],[type=radio],[type=button]), textarea, [contenteditable=""], [contenteditable="true"]'))
@@ -19,7 +19,7 @@ export function runCommand(command: DesktopCommand, { darkroom, settings }: Comm
       else page.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, shiftKey: command === 'redo', bubbles: true, cancelable: true }))
       return
     case 'safelight':
-      settings.theme = page.documentElement.dataset.theme === 'safelight' ? 'grey-card' : 'safelight'
+      settings.toggleSafelight()
       return
     case 'roll':
     case 'lab':

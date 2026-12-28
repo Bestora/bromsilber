@@ -107,7 +107,7 @@ function createWindow() {
     minWidth: 360,
     minHeight: 560,
     show: false,
-    backgroundColor: '#777777',
+    backgroundColor: '#141414',
     title: 'bromsilber',
     webPreferences: {
       preload: path.join(here, 'preload.cjs'),

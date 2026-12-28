@@ -235,6 +235,20 @@ describe('roll', () => {
     settings.language = 'en'
   })
 
+  it('starts in the dark, and goes back to the light there was when the safelight is switched off', () => {
+    const settings = useSettings()
+    expect(settings.theme).toBe('dark')
+    settings.toggleSafelight()
+    expect(settings.theme).toBe('safelight')
+    settings.toggleSafelight()
+    expect(settings.theme).toBe('dark')
+    settings.theme = 'grey-card'
+    settings.toggleSafelight()
+    settings.toggleSafelight()
+    expect(settings.theme).toBe('grey-card')
+    settings.theme = 'dark'
+  })
+
   it('takes a new file for a frame whose original is gone, for its duplicates too', async () => {
     const { roll, darkroom, id } = await opened()
     const other = await roll.duplicate(id)

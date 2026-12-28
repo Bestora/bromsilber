@@ -464,6 +464,8 @@ h3 {
 
 .pick {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   display: block;
   width: min(100%, 168px);
   margin-inline: auto;
@@ -519,12 +521,14 @@ h3 {
   transform: translateX(-50%);
 }
 
-/* The board reaches into the gaps, so that a row of boxes stands on one plank, to the end of the shelf even when it is not full. */
+/* The board reaches into the gaps, so that a row of boxes stands on one plank, to the end of the shelf even when it is not full. Its top is seen
+   from above, as the lids of the boxes are, and its front edge lies in the shade. */
 .board {
+  --plank: linear-gradient(to bottom, var(--groove) 0 11px, color-mix(in srgb, var(--groove) 55%, black) 11px);
   position: relative;
-  height: 6px;
-  margin: 7px calc(var(--gap) / -2) 0;
-  background: var(--groove);
+  height: 17px;
+  margin: -9px calc(var(--gap) / -2) 0;
+  background: var(--plank);
 }
 
 .board::after {
@@ -532,12 +536,43 @@ h3 {
   position: absolute;
   inset: 0 auto 0 100%;
   width: 100cqw;
-  background: var(--groove);
+  background: var(--plank);
+}
+
+/* What the box takes from the light behind it. */
+.pick::before {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  left: 14px;
+  height: 7px;
+  z-index: -1;
+  background: rgb(0 0 0 / 0.42);
+  transform: skewX(-50deg);
 }
 
 .ledge {
   display: flex;
   justify-content: center;
+  color: var(--ink-soft);
+}
+
+/* With a mouse the marks appear at the box they belong to; a favourite keeps its star. */
+@media (hover: hover) and (pointer: fine) {
+  .ledge .mark:not([aria-pressed='true']) {
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  .slot:hover .mark,
+  .slot:focus-within .mark {
+    opacity: 1 !important;
+  }
+
+  .row {
+    row-gap: var(--s3);
+  }
 }
 
 .mark {

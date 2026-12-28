@@ -31,6 +31,8 @@ export interface Band {
 export interface BoxDesign {
   /** Front of the box. */
   main: string
+  /** So dark that a shade of it cannot be told from it. */
+  black: boolean
   /** Text on the front, at least 4.5:1 against `main`. */
   ink: string
   /** `layers`: horizontal bands stacked like the emulsion. `wedge`: vertical steps side by side. */
@@ -154,6 +156,8 @@ const designs = new WeakMap<FilmStock, BoxDesign>()
 export function boxDesign(stock: FilmStock): BoxDesign {
   let design = designs.get(stock)
   if (design) return design
+  const front = { ...boxColours(stock), black: false }
+  front.black = (luminance(front.main) ?? 1) < 0.02
   const layers = stock.emulsions
   const total = layers.reduce((sum, e) => sum + maxDensity(e), 0) || 1
   if (stock.kind.startsWith('bw')) {
@@ -162,10 +166,10 @@ export function boxDesign(stock: FilmStock): BoxDesign {
       const image = densityAtStops(stock, stops)
       return colourOfDensity(base.map(d => d + image))
     })
-    design = { ...boxColours(stock), arrangement: 'wedge', bands: steps.map(color => ({ color, share: 1 / steps.length })), bandHeight: room(total * 3) }
+    design = { ...front, arrangement: 'wedge', bands: steps.map(color => ({ color, share: 1 / steps.length })), bandHeight: room(total * 3) }
   } else {
     design = {
-      ...boxColours(stock),
+      ...front,
       arrangement: 'layers',
       bands: layers.map(e => ({ color: imageColour(e.image.density), share: maxDensity(e) / total })),
       bandHeight: room(total),

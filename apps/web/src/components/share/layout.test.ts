@@ -72,6 +72,20 @@ describe('numbers and barcodes along the edge', () => {
   })
 })
 
+describe('film without perforations', () => {
+  it.each(cases)('%s, aspect %f: no holes and no barcodes, and more of the photo', (format, aspect) => {
+    for (const look of ['film', 'frame'] as const) {
+      const roll = planShare(format, look, aspect, signed, 0, false), small = planShare(format, look, aspect, signed)
+      expect(roll.film!.holes).toEqual([])
+      expect(roll.film!.marks.some(mark => mark.what === 'dx')).toBe(false)
+      expect(roll.film!.marks.some(mark => mark.what === 'number' && mark.step === 0)).toBe(true)
+      if (look === 'film') expect(roll.film!.band).toBeLessThan(0.65 * small.film!.band)
+      else expect(roll.image.width).toBeGreaterThanOrEqual(small.image.width)
+      for (const place of places(roll)) expect(inside(place, roll.width, roll.height)).toBe(true)
+    }
+  })
+})
+
 describe('one frame of film', () => {
   it.each(cases)('%s, aspect %f: the whole photo, clear of the perforations', (format, aspect) => {
     for (const words of everyWords) {

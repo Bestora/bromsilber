@@ -1,15 +1,10 @@
 <script setup lang="ts">
-/** The first visit: an empty strip on a lit table, waiting for pictures, and how to get good ones. */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+/** The first visit: film with pictures on it lies on the lit table, and next to it what to do and how to get good photos. */
 import { useI18n } from 'vue-i18n'
-import { useLibrary } from '../../stores/library.ts'
 import UiButton from '../ui/UiButton.vue'
-import FilmBase from './FilmBase.vue'
-import { stripLayout } from './layout.ts'
+import StartStrips from './StartStrips.vue'
 
-const props = defineProps<{
-  /** Film new pictures will be put on: its name is printed on the waiting strip. */
-  filmId: string
+defineProps<{
   /** A sample scene can be loaded. */
   sample: boolean
   busy: boolean
@@ -17,56 +12,13 @@ const props = defineProps<{
 const emit = defineEmits<{ add: []; folder: []; sample: [] }>()
 
 const { t } = useI18n()
-const library = useLibrary()
-
-const box = ref<HTMLElement>()
-const width = ref(0)
-let observer: ResizeObserver | undefined
-onMounted(() => {
-  observer = new ResizeObserver(([entry]) => (width.value = entry.contentRect.width))
-  observer.observe(box.value!)
-})
-onBeforeUnmount(() => observer?.disconnect())
-
-const strip = computed(() => {
-  if (!width.value) return undefined
-  const frames = Array.from({ length: 6 }, (_, i) => ({ id: String(i), filmId: props.filmId, format: '35mm' as const }))
-  return stripLayout(frames, { width: Math.min(width.value, 960), coarse: width.value < 500, space: 0 })[0].strips[0]
-})
-
-const edgeText = computed(() => {
-  const film = library.film(props.filmId)
-  return film?.packaging?.edgeText ?? film?.name ?? ''
-})
-
 const DEVICES = ['pixel', 'samsung', 'iphone', 'camera'] as const
 </script>
 
 <template>
   <div class="empty">
-    <div ref="box" class="column">
-      <!-- A second way to the same file dialog as the button below, for the pointer only. -->
-      <div v-if="strip" class="strip" aria-hidden="true" :style="{ width: `${strip.width}px`, height: `${strip.height}px` }" @click="emit('add')">
-        <FilmBase
-          :width="strip.width"
-          :height="strip.height"
-          :margin="strip.margin"
-          :gap="strip.gap"
-          :frames="strip.frames"
-          :numbers="strip.frames.map((_, i) => String(i + 1))"
-          :edge-text="edgeText"
-          perforated
-        />
-        <span
-          v-for="(frame, i) in strip.frames"
-          :key="i"
-          class="window"
-          :style="{ left: `${frame.x}px`, top: `${strip.margin}px`, width: `${frame.width}px`, height: `${frame.height}px` }"
-        >
-          <template v-if="i === 0">+</template>
-        </span>
-      </div>
-
+    <StartStrips class="strips" />
+    <div class="column">
       <h2>{{ t('roll.empty.headline') }}</h2>
 
       <p class="next">{{ t('roll.empty.next') }}</p>
@@ -92,40 +44,37 @@ const DEVICES = ['pixel', 'samsung', 'iphone', 'camera'] as const
 
 <style scoped>
 .empty {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(380px, 9fr) 11fr;
   min-height: 0;
-  overflow: auto;
-  padding: var(--s8) var(--s8) var(--s10);
-  background: var(--paper);
+  overflow: hidden auto;
+  background: var(--table);
   color: var(--on-table);
 }
 .column {
-  max-width: 960px;
+  align-self: center;
+  grid-row: 1;
+  max-width: 600px;
+  padding: var(--s10) var(--s8) var(--s10) clamp(var(--s8), 5vw, 88px);
 }
-.strip {
-  position: relative;
-  margin-bottom: var(--s10);
-  box-shadow: var(--print-shadow);
-  cursor: pointer;
-}
-.window {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  /* Unexposed film: a shade lighter than the developed base around it. */
-  background: color-mix(in srgb, var(--paper) 14%, var(--strip));
-  color: var(--paper);
-  font-size: var(--text-28);
-  font-weight: 300;
-}
-.strip:hover .window:first-of-type {
-  background: color-mix(in srgb, var(--paper) 26%, var(--strip));
+.strips {
+  --zoom: clamp(0.72, 0.1 + 0.055 * (100vw / 100px), 1.15);
+  position: sticky;
+  top: 0;
+  grid-row: 1;
+  grid-column: 2;
+  height: 100%;
+  max-height: calc(100dvh - var(--s10));
+  min-height: 420px;
 }
 h2 {
-  max-width: 27ch;
-  font-size: var(--text-28);
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 0.9rem + 1.7vw, var(--text-44));
   font-stretch: var(--wide);
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
   hyphens: manual;
   text-wrap: balance;
 }
@@ -183,15 +132,27 @@ dd {
     display: none;
   }
 }
-@media (max-width: 599px) {
+@media (max-width: 899px) {
   .empty {
-    padding: var(--s4) var(--s3) var(--s8);
+    display: block;
   }
-  .strip {
-    margin-bottom: var(--s6);
+  .strips {
+    --zoom: 0.62;
+    position: relative;
+    height: clamp(230px, 40svh, 420px);
+    min-height: 0;
+  }
+  .column {
+    max-width: 640px;
+    padding: var(--s6) var(--s4) var(--s8);
+  }
+}
+@media (max-width: 599px) {
+  .strips {
+    --zoom: 0.5;
   }
   h2 {
-    font-size: var(--text-20);
+    font-size: var(--text-28);
   }
   .buttons :deep(.button) {
     flex: 1 1 auto;

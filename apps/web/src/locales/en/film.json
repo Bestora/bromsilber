@@ -87,6 +87,7 @@
       "forNewPhotos": "Loaded for your next photos",
       "format": "Film size",
       "formatLabel": "Format",
+      "usual": "{format} (usual)",
       "formatNeedsPhoto": "Open a photo to choose the film size.",
       "onFilm": {
         "billion": "{width} × {height} mm, {count} billion crystals",
@@ -105,6 +106,23 @@
       "large": "Large format",
       "cine": "Cinema",
       "instant": "Instant"
+    },
+    "soldAs": {
+      "35mm": "35 mm film in cartridges",
+      "half-frame": "35 mm film in cartridges",
+      "110": "110 cartridges",
+      "645": "120 roll film",
+      "6x6": "120 roll film",
+      "6x7": "120 roll film",
+      "6x9": "120 roll film",
+      "4x5": "sheet film, 4×5 inch",
+      "8x10": "sheet film, 8×10 inch",
+      "super-35": "cinema film, 35 mm wide",
+      "super-16": "cinema film, 16 mm wide",
+      "super-8": "Super 8 cartridges",
+      "instax-mini": "Instax mini cartridges",
+      "polaroid": "Polaroid 600 cartridges",
+      "pack-film": "pack film, 3¼×4¼ inch"
     },
     "format": {
       "35mm": "35 mm",
@@ -139,6 +157,7 @@
       "balance": "Made for",
       "daylight": "Daylight, {kelvin} K",
       "tungsten": "Tungsten light, {kelvin} K",
+      "sold": "Film size",
       "crystals": "Crystals",
       "billion": "{count} billion",
       "million": "{count} million",

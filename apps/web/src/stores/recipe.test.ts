@@ -9,7 +9,8 @@ const reversalPaper = { ...paper('ilfochrome', 'color-paper'), emulsions: [{ cur
 const papers = [reversalPaper, paper('ra4', 'color-paper'), paper('vc', 'bw-paper'), paper('cine', 'print-film')]
 const instant = (id: string, format: string) => ({ ...sampleReversal, id, process: { ...sampleReversal.process, id: 'instant' }, packaging: { colors: [], format: format as never } })
 const films = [sampleNegative, sampleBlackAndWhite, sampleReversal, { ...sampleNegative, id: 'cine', process: { ...sampleNegative.process, id: 'ECN-2' } },
-  instant('sx', 'polaroid'), instant('pack', 'pack-film'), instant('odd', 'no such size')]
+  instant('sx', 'polaroid'), instant('pack', 'pack-film'), { ...sampleNegative, id: 'odd', packaging: { colors: [], format: 'no such size' as never } },
+  { ...sampleBlackAndWhite, id: 'roll', packaging: { colors: [], format: '6x6' as const } }, { ...sampleNegative, id: 'super8', packaging: { colors: [], format: 'super-8' as const } }]
 const context = { film: (id: string) => films.find(f => f.id === id), papers }
 const merge = (r: Recipe, patch: Parameters<typeof mergeRecipe>[1]) => mergeRecipe(r, patch, context)
 
@@ -64,9 +65,23 @@ describe('merging', () => {
     expect(of(sx)).toBe('polaroid')
     expect(of(merge(sx, { filmId: 'pack' }))).toBe('pack-film')
     expect(of(merge(sx, { filmId: sampleNegative.id }))).toBe('35mm')
-    // A size chosen by hand stays with ordinary film, and a film file with a size nobody knows changes nothing.
+    // A size chosen by hand stays with ordinary film, and a film file with a size nobody knows counts as small format.
     expect(of(merge(merge(sx, { frame: { format: '4x5' } }), { filmId: sampleNegative.id }))).toBe('4x5')
     expect(of(merge(merge(base, { frame: { format: '6x6' } }), { filmId: 'odd' }))).toBe('6x6')
+    expect(of(merge(sx, { filmId: 'odd' }))).toBe('35mm')
+  })
+
+  it('loads a film in the size it is mainly sold in, unless another one was chosen', () => {
+    const of = (r: Recipe) => r.frame.format
+    expect(of(defaultRecipe(films.find(f => f.id === 'roll')!, { papers }))).toBe('6x6')
+    const roll = merge(base, { filmId: 'roll' })
+    expect(of(roll)).toBe('6x6')
+    expect(of(merge(roll, { filmId: 'super8' }))).toBe('super-8')
+    expect(of(merge(roll, { filmId: sampleNegative.id }))).toBe('35mm')
+    // Chosen for the film before: it stays, also for a film that is usually larger. Instant film has no other size.
+    const chosen = merge(base, { frame: { format: '4x5' } })
+    expect(of(merge(chosen, { filmId: 'roll' }))).toBe('4x5')
+    expect(of(merge(chosen, { filmId: 'sx' }))).toBe('polaroid')
   })
 
   it('starts a new output mode from its defaults', () => {

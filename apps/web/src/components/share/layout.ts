@@ -67,10 +67,12 @@ export const SHARE_SIZE: Record<ShareFormat, [number, number]> = { story: [1080,
 /** Instagram lays its own controls over these parts of a story: nothing that has to be read may lie there. */
 export const STORY_COVERED = { top: 250, bottom: 340 }
 
-/** 35 mm film in millimetres: frame, distance from its edge to the picture, and KS perforations. */
-export const FILM = { long: 36, short: 24, margin: 5.5, along: 1.98, across: 2.79, edge: 2.01, pitch: 4.75, radius: 0.5 }
+/** 35 mm film in millimetres: frame, distance from its edge to the picture (`plainMargin`: on film without perforations), and KS perforations. */
+export const FILM = { long: 36, short: 24, margin: 5.5, plainMargin: 2.6, along: 1.98, across: 2.79, edge: 2.01, pitch: 4.75, radius: 0.5 }
 /** Along the number edge, in mm: half a frame from number to number, of it the DX barcode, and before that the room for the number. */
 export const EDGE = { label: 19 - DX_MODULES * DX_MODULE_MM, code: DX_MODULES * DX_MODULE_MM, half: 19, track: 0.85, number: 1.9, halfNumber: 1.6 }
+/** Room for the number of a frame and the barcode after it, if there is one. */
+const numberRoom = (perforated: boolean) => EDGE.label + (perforated ? EDGE.code : 0)
 /** The film goes on beyond the border of the format. */
 const BEYOND = 200
 
@@ -86,9 +88,9 @@ const overlaps = (a: Rect, b: Rect): boolean => a.x < b.x + b.width && b.x < a.x
 /**
  * Frame numbers and barcodes along an edge of `long` pixels, as the factory exposed them: every half frame, whatever else lies there.
  * `first`: where the number of this frame begins. `at` turns a stretch of the edge into a place. What `taken` covers is left out,
- * and so is a number that the border of the format would cut; a barcode may run beyond it.
+ * and so is a number that the border of the format would cut; a barcode may run beyond it. Only perforated film has barcodes.
  */
-function numbering(long: number, scale: number, first: number, taken: Rect[], at: (start: number, length: number, size: number) => Place): Mark[] {
+function numbering(long: number, scale: number, first: number, taken: Rect[], barcodes: boolean, at: (start: number, length: number, size: number) => Place): Mark[] {
   const [label, code, pitch] = [EDGE.label * scale, EDGE.code * scale, EDGE.half * scale]
   const free = (place: Place) => !taken.some(other => overlaps(place, other))
   const marks: Mark[] = []
@@ -97,7 +99,7 @@ function numbering(long: number, scale: number, first: number, taken: Rect[], at
     // The number stands in the middle of its room; half numbers are printed smaller.
     const number: Place = { ...at(start, label, (step % 2 ? EDGE.halfNumber : EDGE.number) * scale), align: 'center' }, dx = at(start + label, code, EDGE.track * scale)
     if (start >= 0 && start + label <= long && free(number)) marks.push({ what: 'number', step, place: number })
-    if (start + label + code > 0 && start + label < long && free(dx)) marks.push({ what: 'dx', step, place: dx })
+    if (barcodes && start + label + code > 0 && start + label < long && free(dx)) marks.push({ what: 'dx', step, place: dx })
   }
   return marks
 }
@@ -112,14 +114,14 @@ const readable = (format: ShareFormat): [number, number] => {
 const OVER = { text: 54, scale: 18, inner: 13 }
 
 /** The photo fills the format, and the film lies over it. Title and address stand on its edges, where there is always room for them. */
-function film(format: ShareFormat, aspect: number, words: Words, shift: Shift): SharePlan {
+function film(format: ShareFormat, aspect: number, words: Words, shift: Shift, perforated: boolean): SharePlan {
   const [width, height] = SHARE_SIZE[format]
   // A film runs along the longer side of the format; in a square along that of the photo.
   const upright = height > width || aspect < 1
   const { text, scale, inner } = OVER
-  const band = text + FILM.across * scale + inner
+  const band = text + (perforated ? FILM.across * scale : 0) + inner
   const [long, short] = upright ? [height, width] : [width, height]
-  const holes = [text, short - text - FILM.across * scale].flatMap(at => perforate(long, scale).map(along => (upright
+  const holes = (perforated ? [text, short - text - FILM.across * scale] : []).flatMap(at => perforate(long, scale).map(along => (upright
     ? { x: at, y: along, width: FILM.across * scale, height: FILM.along * scale }
     : { x: along, y: at, width: FILM.along * scale, height: FILM.across * scale })))
   const [from, to] = upright ? readable(format) : [40, width - 40]
@@ -136,10 +138,10 @@ function film(format: ShareFormat, aspect: number, words: Words, shift: Shift): 
   // The other edge is the one with the numbers. This frame's number ends where reading ends; the address takes what lies before it.
   const edge = (start: number, length: number, size: number): Place =>
     upright ? { x: short - text, y: long - start - length, width: text, height: length, size, turned: true } : { x: start, y: short - text, width: length, height: text, size }
-  const first = (upright ? long - from : to) - (EDGE.label + EDGE.code) * scale
+  const first = (upright ? long - from : to) - numberRoom(perforated) * scale
   const begin = upright ? long - to : from
   if (words.watermark) plan.address = edge(begin, first - 24 - begin, 31)
-  marks.push(...numbering(long, scale, first, plan.address ? [plan.address] : [], edge))
+  marks.push(...numbering(long, scale, first, plan.address ? [plan.address] : [], perforated, edge))
   return plan
 }
 
@@ -147,16 +149,17 @@ function film(format: ShareFormat, aspect: number, words: Words, shift: Shift): 
  * One frame of film, as large as the format allows without cutting off anything of the photo. Upright and square photos stand on half-frame film,
  * which is made for them: there the film fills a story from top to bottom, with its perforations where Instagram has its controls.
  */
-function frame(format: ShareFormat, aspect: number, words: Words): SharePlan {
+function frame(format: ShareFormat, aspect: number, words: Words, _shift: Shift, perforated: boolean): SharePlan {
   const [width, height] = SHARE_SIZE[format]
   const upright = aspect <= 1
   const [wide, tall] = upright ? [FILM.short * aspect, FILM.short] : [FILM.long, FILM.long / aspect]
   // Beside an upright photo there is room for title and address.
-  const scale = Math.min(width / (wide + (upright ? 2.5 : 1.4)), height / (tall + 2 * FILM.margin))
-  const high = (tall + 2 * FILM.margin) * scale
+  const margin = perforated ? FILM.margin : FILM.plainMargin
+  const scale = Math.min(width / (wide + (upright ? 2.5 : 1.4)), height / (tall + 2 * margin))
+  const high = (tall + 2 * margin) * scale
   const top = (height - high) / 2
-  const image = { x: (width - wide * scale) / 2, y: top + FILM.margin * scale, width: wide * scale, height: tall * scale }
-  const holes = [top + FILM.edge * scale, top + high - (FILM.edge + FILM.across) * scale].flatMap(y =>
+  const image = { x: (width - wide * scale) / 2, y: top + margin * scale, width: wide * scale, height: tall * scale }
+  const holes = (perforated ? [top + FILM.edge * scale, top + high - (FILM.edge + FILM.across) * scale] : []).flatMap(y =>
     perforate(width, scale).map(x => ({ x, y, width: FILM.along * scale, height: FILM.across * scale })))
   const edge = FILM.edge * scale
   // The film goes on beside the frame: its top edge carries name and title, its bottom edge the numbers and the address.
@@ -165,7 +168,7 @@ function frame(format: ShareFormat, aspect: number, words: Words): SharePlan {
   const below = row(top + high - edge, 0.92 * scale)
   const marks: Mark[] = []
   const plan: SharePlan = { width, height, look: 'frame', image, film: { body: { x: -BEYOND, y: top, width: width + 2 * BEYOND, height: high }, holes, scale, band: 0, upright: false, marks } }
-  const unit = (EDGE.label + EDGE.code) * scale
+  const unit = numberRoom(perforated) * scale
   const size = Math.min(42, edge * 0.72)
   if (upright) {
     const side = image.x
@@ -182,7 +185,7 @@ function frame(format: ShareFormat, aspect: number, words: Words): SharePlan {
     if (words.watermark) plan.address = { ...below, x: below.x + unit + 24, width: Math.max(below.width, width - 48) - unit - 24, size: size * 0.86, align: 'right' }
   }
   const first = Math.min(below.x, width - unit - 4)
-  marks.push(...numbering(width, scale, first, plan.address && !upright ? [plan.address] : [], (start, length, size) => ({ ...below, x: start, width: length, size })))
+  marks.push(...numbering(width, scale, first, plan.address && !upright ? [plan.address] : [], perforated, (start, length, size) => ({ ...below, x: start, width: length, size })))
   return plan
 }
 
@@ -237,9 +240,9 @@ export function dragged(format: ShareFormat, aspect: number, shift: Shift, dx: n
   return Math.round(100 * Math.min(1, Math.max(-1, shift - (2 * by) / over))) / 100
 }
 
-/** `aspect`: width / height of the photo. */
-export function planShare(format: ShareFormat, look: ShareLook, aspect: number, words: Words, shift: Shift = 0): SharePlan {
-  return { film, frame, print, full }[look](format, aspect, words, shift)
+/** `aspect`: width / height of the photo. `perforated`: film with holes along its edges, which roll film and sheets do not have. */
+export function planShare(format: ShareFormat, look: ShareLook, aspect: number, words: Words, shift: Shift = 0, perforated = true): SharePlan {
+  return { film, frame, print, full }[look](format, aspect, words, shift, perforated)
 }
 
 /** Whether a photo loses something in this format and look. */

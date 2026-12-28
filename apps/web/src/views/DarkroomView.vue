@@ -68,7 +68,7 @@ watch(
         <component :is="panel" />
       </div>
     </section>
-    <FilmStrip id="film-strip" class="strip" :photos="roll.photos" :current-id="roll.currentId" :film="darkroom.film" @open="roll.open($event)" @add="pickFiles" />
+    <FilmStrip id="film-strip" class="strip" :photos="roll.photos" :current-id="roll.currentId" :film="darkroom.film" :format="darkroom.recipe?.frame.format" @open="roll.open($event)" @add="pickFiles" />
     <StationNav class="dock" layout="dock" :current="darkroom.station" @select="darkroom.station = $event" />
     <StationNav class="rail" layout="rail" :current="darkroom.station" @select="darkroom.station = $event" />
   </div>

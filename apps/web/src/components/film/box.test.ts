@@ -128,6 +128,11 @@ describe('text on the box', () => {
     expect(wrap('Portra 400', 12)).toEqual(['Portra 400'])
   })
 
+  it('names the size as real boxes do', () => {
+    const at = (format?: string) => boxText({ ...sampleNegative, packaging: { colors: [], format: format as never } }).size
+    expect([undefined, '6x6', '6x9', '4x5', 'super-35', 'super-8', 'pack-film', 'nonsense'].map(at)).toEqual(['135', '120', '120', '4×5', '35 mm', 'Super 8', '3¼×4¼', '135'])
+  })
+
   it('shrinks the speed as it gets longer', () => {
     const at = (iso: number) => boxText({ ...sampleNegative, iso }).isoSize
     expect(at(50)).toBeGreaterThan(at(400) - 0.001)

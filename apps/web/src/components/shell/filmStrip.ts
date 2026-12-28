@@ -39,6 +39,12 @@ const round = (v: number) => Math.round(v * 1000) / 1000
 /** Every piece of film has the same outline. */
 export const SEGMENT_PATH = segmentPath()
 
+/** Roll film and sheets have no perforations: the picture reaches up to the rim that carries the edge print. */
+export const PLAIN = {
+  path: `M0 0H${SEGMENT_MM + 0.05}V${FILM.width}H0z`,
+  gate: { x: 1, y: 2.6, width: SEGMENT_MM - 2, height: FILM.width - 5.2 },
+}
+
 /** What is printed along the edge: the film's own text, else its name in capitals as film does it. */
 export function edgeText(film: { name: string; packaging?: { edgeText?: string } } | undefined): string {
   return (film?.packaging?.edgeText ?? film?.name ?? '').toUpperCase()

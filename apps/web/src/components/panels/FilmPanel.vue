@@ -2,7 +2,7 @@
 /** The Film station: what is in the camera, how large the film is, and the open photo on a few other films. */
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { FORMAT_MM, type FilmFormat } from '@bromsilber/engine/types/recipe'
+import { FORMAT_MM, mainFormat, type FilmFormat } from '@bromsilber/engine/types/recipe'
 import { formatNumber } from '../../i18n.ts'
 import { useDarkroom } from '../../stores/darkroom.ts'
 import { useLibrary } from '../../stores/library.ts'
@@ -49,8 +49,12 @@ const FORMAT_GROUPS: { key: string; formats: FilmFormat[] }[] = [
   { key: 'cine', formats: ['super-35', 'super-16', 'super-8'] },
   { key: 'instant', formats: ['polaroid', 'pack-film', 'instax-mini'] },
 ]
+const usual = computed(() => (film.value ? mainFormat(film.value) : '35mm'))
 const formatGroups = computed(() =>
-  FORMAT_GROUPS.map(g => ({ label: t(`film.formatGroup.${g.key}`), options: g.formats.map(value => ({ value, label: t(`film.format.${value}`) })) })))
+  FORMAT_GROUPS.map(g => ({
+    label: t(`film.formatGroup.${g.key}`),
+    options: g.formats.map(value => ({ value, label: value === usual.value ? t('film.panel.usual', { format: t(`film.format.${value}`) }) : t(`film.format.${value}`) })),
+  })))
 
 const format = computed<FilmFormat>({
   get: () => darkroom.recipe?.frame.format ?? '35mm',
@@ -112,7 +116,9 @@ const samples = useSamples(() => {
   const long = 320
   const width = Math.round(aspect.value >= 1 ? long : long * aspect.value)
   const height = Math.round(aspect.value >= 1 ? long / aspect.value : long)
-  const frame = darkroom.recipe?.frame
+  // Every film in its usual size, as it will be when it is loaded, unless another size was chosen.
+  const { format: size, ...uncut } = darkroom.recipe?.frame ?? { format: '35mm' }
+  const frame = darkroom.recipe && (size === usual.value ? uncut : darkroom.recipe.frame)
   const ev = darkroom.recipe?.exposure.ev
   return {
     films: photoReady.value ? tileFilms.value : [],

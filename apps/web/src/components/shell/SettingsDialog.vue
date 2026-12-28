@@ -31,7 +31,7 @@ const filmOptions = computed(() => {
       <!-- Language names stay in their own language. -->
       <UiSegments v-model="language" :label="t('shell.settings.language')" :options="[{ value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }]" />
       <div>
-        <UiSegments v-model="theme" :label="t('shell.settings.theme')" :options="[{ value: 'grey-card', label: t('shell.settings.greyCard') }, { value: 'safelight', label: t('shell.settings.safelight') }, { value: 'auto', label: t('shell.settings.auto') }]" />
+        <UiSegments v-model="theme" :label="t('shell.settings.theme')" :options="[{ value: 'dark', label: t('shell.settings.dark') }, { value: 'grey-card', label: t('shell.settings.greyCard') }, { value: 'safelight', label: t('shell.settings.safelight') }, { value: 'auto', label: t('shell.settings.auto') }]" />
         <p class="hint">{{ t('shell.settings.themeHint') }}</p>
       </div>
       <div>
