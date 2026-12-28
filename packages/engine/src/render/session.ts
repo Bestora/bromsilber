@@ -216,12 +216,14 @@ class Session implements FilmSession {
       await current()
 
       const view = options.view ?? 'final'
-      const mode: CrystalMode = options.grain === 'off' ? 'mean' : window.scale <= 1 ? 'explicit' : 'auto'
       const margin = window.scale <= 1
         // Only the output stage still looks at neighbours; the tiles bring their own apron.
         ? Math.ceil((4.5 * SCANNER_BLUR_UM) / scene.geometry.umPerPixel) + 1
         : apronFor(scene.plan.film, window.scale * scene.geometry.umPerPixel, SCANNER_BLUR_UM)
       const field = fieldFor(scene.geometry, window, margin)
+      // Single crystals where they can be told from their statistics. In a pixel of a small photo, or of a large film, there are too many of
+      // them for that, and a view of it would mean billions: the microscope and the finished file still draw every one.
+      const mode = options.grain === 'off' ? 'mean' : resolveMode(scene.plan.film, field.region, 'auto')
       const xyz = view === 'bath'
         ? this.bathView(scene, coarse, field)
         : view === 'exposure' || view === 'halation'

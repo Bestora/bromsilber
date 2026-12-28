@@ -97,6 +97,15 @@ describe('preview', () => {
     expect(maxDiff((await look(40)).data, (await look(4096)).data)).toBeLessThanOrEqual(1)
   })
 
+  it('does not draw billions of crystals one by one to show a small photo large', async () => {
+    // On 35 mm film a pixel of this photo is half a millimetre wide.
+    const s = await session(rgbSource(72, 48), setup({ frame: { format: '35mm' } }))
+    const { image, stats } = await s.preview({ maxWidth: 288, maxHeight: 192 })
+    expect([image.width, image.height]).toEqual([288, 192])
+    expect(stats.crystals).toBeGreaterThan(5e8)
+    expect(stats.mode).toBe('statistical')
+  })
+
   it('averages sensor blocks when zoomed in further than the copy of the frame resolves', async () => {
     // Longer than 4096 pixels: the frame copy averages blocks of three, a preview at scale 2 needs finer ones.
     const source = rgbSource(4200, 24)

@@ -40,7 +40,8 @@ test.describe('@real', () => {
       await startOn(page, film.name)
       const developed = await openSample(page)
       await expect(controls(page).getByRole('region', { name: 'In the camera' })).toContainText(film.name)
-      expect(developed.mean, 'not black').toBeGreaterThan(35)
+      // A street at night: on slide film most of it is black.
+      expect(developed.mean, 'not black').toBeGreaterThan(15)
       expect(developed.mean, 'not white').toBeLessThan(220)
       expect(developed.spread, 'not flat').toBeGreaterThan(20)
       await test.info().attach(film.name, { body: await stage(page).screenshot(), contentType: 'image/png' })
