@@ -80,7 +80,8 @@ jobs:
           path: apps/web/dist
 
   deploy:
-    needs: [test, build]
+    # Nothing goes online that fails anywhere above.
+    needs: [test, e2e, build]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
