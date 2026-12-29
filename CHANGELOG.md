@@ -6,6 +6,9 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Added
 
+* **Find a film** without knowing any. 211 boxes are hard to choose from, so the app asks like an optician: your photo on two films, better like this, or
+  like this? The better one stays, a new one takes the place of the other, and after five to nine answers you have a film and three that come close. The
+  names are only told at the end. It is in the Film station and on top of the film shelf.
 * A dark room is now the usual surround: only pictures, film boxes and the light table shine. The grey card and the safelight are in the settings.
 * The first page shows what the app does: three strips of film with pictures it has developed itself.
 * Every film comes in the size it was mainly sold in: cinema film as Super 35, Verichrome Pan and Tri-X 320 as roll film, Ektapan as sheet film, films
@@ -37,6 +40,7 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Changed
 
+* Slides open as a scan, bright as from a lab. Before, they opened as on a light table, which looks dark and dull on a screen; that view is still there.
 * Colours of all films are closer to what real film sees. A camera gives three numbers, a film layer sees every wavelength; the spectrum put in between
   is now the flattest one that has that colour, except in deep red, where film looks and the eye does not: skin, wood and earth get brighter there,
   leaves are dark. Against 36 measured plants the error went from a quarter of a stop to nothing. Greens are as lush as each film makes them, skies
@@ -53,6 +57,8 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Fixed
 
+* Saving a very small photo with "Every crystal" takes seconds instead of minutes. Where more than 20,000 crystals lie on a pixel, they are calculated
+  together, and the app says so.
 * A small photo shown larger than it is took minutes, because every single crystal was drawn. It takes less than a second now.
 * Gold 100 was far too grainy, and the skin of ProImage 100 too red: numbers of their data sheets were read wrongly.
 * Eleven ways to lose photos, edits or queued work: reloads during an import, a second tab, a closed database, sharing into the app.

@@ -71,6 +71,14 @@ Left aligned throughout. The panel is 340 px wide. The film strip shows perforat
 
 Other views: **Roll** (light table with all photos), **Film shelf** (inside the Film station: boxes on shelves; the names of the boards stay on top and lead to them), **Emulsion lab** (full screen).
 
+**Find a film** (`finder/`): 211 boxes are too many to choose from, and most people know the names of three. So the app asks what an optician asks: two
+pictures of the open photo, "Better like this… or like this?". The question stands above the pictures it is about, and nothing else on the screen
+competes with them. The better picture stays where it is; only the other one changes. Names are told at the end, because people choose brands when they
+see them: then the box takes the place of the picture that lost. Which film comes next follows from the answers (`duel.ts`): films are points in a space of
+measured colour differences (`data/looks.json`), and the next question is the one whose answer tells the most. The colours count as much as there is of them
+in the photo, or half of the pairs could hardly be told apart in a picture of the night. Simulated people with a secret favourite get there in five to seven
+questions; one of the four films at the end then looks like it.
+
 **First page** (`EmptyTable.vue`): three strips of film lie across the light table, with pictures the app has developed on them (`tools/render/start.ts`);
 the words stand beside their cut ends. The strips being laid down is the only thing that moves.
 

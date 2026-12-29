@@ -51,10 +51,11 @@ MIT licence (CIE tables stay CC BY-SA 4.0, see `THIRD_PARTY.md`).
 4. Fit the crystal model: `node tools/fit/fit-all.ts <id>`. It writes `data/films/<id>.json` and the film list, and prints how
    far the simulation is from the datasheet. Do not edit the fitted file by hand.
 5. Add a German description under `about.films.<id>` in `apps/web/src/locales/de/data.json`.
-6. `npx vitest run apps/web/src/data-text.test.ts apps/web/src/components/film/box.test.ts`
+6. Measure what its pictures look like, so that "Find a film" knows it: `node tools/looks/build.ts` (all films, a few minutes).
+7. `npx vitest run apps/web/src/data-text.test.ts apps/web/src/components/film/box.test.ts apps/web/src/components/finder`
 
 For papers and print films do steps 1 and 2, then run `node tools/papers/build.ts` (without ids, so that the list of papers is
-rewritten), describe them under `about.papers` and run the tests of step 6.
+rewritten), describe them under `about.papers` and run the tests of step 7.
 
 ## Design a film
 
@@ -63,7 +64,7 @@ share the result as a `.film.json` file.
 
 To ship one with the app, add an entry to `DESIGNS` in `tools/fit/design.ts`. Either change a fitted film (`needs` names it)
 or, for black and white, call `invent()` with a few numbers for the curve, a spectral sensitivity and a granularity. Give it a
-name of its own, not somebody's trademark. Then run `node tools/fit/fit-all.ts <id>` and do steps 5 and 6 above.
+name of its own, not somebody's trademark. Then run `node tools/fit/fit-all.ts <id>` and do steps 5 to 7 above.
 
 ## Add a printer
 

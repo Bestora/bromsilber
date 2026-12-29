@@ -30,6 +30,7 @@ tools/             scripts that build and check the data
 | source | `source/*`, `stages/demosaic.ts` |
 | meter | `stages/meter.ts`, `film/curves.ts` |
 | fit | `film/fit.ts`, `tools/fit`, `data/films` |
+| looks (how alike two films are, for finding one) | `tools/looks`, `data/looks.json`, `apps/web/src/components/finder` |
 | session | `render/*` |
 | export | `export/*` |
 
