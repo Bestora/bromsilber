@@ -22,7 +22,7 @@ export const isSlide = (film: FilmStock): boolean => film.kind.endsWith('reversa
 
 /** A slide is a positive already: there is nothing to print. A negative can be printed once there is a paper for it. */
 export function modesFor(film: FilmStock, papers: PaperStock[]): OutputMode[] {
-  if (isSlide(film)) return ['direct', 'scan']
+  if (isSlide(film)) return film.process.id === 'instant' ? ['direct', 'scan'] : ['scan', 'direct']
   return negativePapers(film, papers).length ? ['scan', 'print', 'direct'] : ['scan', 'direct']
 }
 

@@ -59,7 +59,8 @@ describe('recipe', () => {
     expect(buildRecipe(portra, {}, {}, 1).output).toMatchObject({ mode: 'scan', scannerId: 'minilab' })
     expect(buildRecipe(triX, {}, {}, 1).output).toMatchObject({ mode: 'print', grade: 2 })
     expect(buildRecipe(triX, {}, {}, 1).development.developerId).toBe(triX.process.developer)
-    expect(buildRecipe(slide, {}, {}, 1).output).toMatchObject({ mode: 'direct', view: 'lightbox' })
+    expect(buildRecipe(slide, {}, {}, 1).output).toMatchObject({ mode: 'scan', scannerId: 'minilab' })
+    expect(buildRecipe(film('polaroid-600'), {}, {}, 1).output).toMatchObject({ mode: 'direct', view: 'lightbox' })
     expect(buildRecipe(portra, {}, {}, 1).development).toEqual({ pushStops: 0, celsiusOffset: 0, agitation: 'continuous' })
   })
 

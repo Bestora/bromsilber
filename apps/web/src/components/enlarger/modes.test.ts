@@ -10,7 +10,8 @@ const scan: Recipe['output'] = { mode: 'scan', scannerId: 'drum', inversion: 'ba
 
 describe('output modes', () => {
   it('offers no darkroom for slides or without paper', () => {
-    expect(modesFor(film('color-reversal'), [paper])).toEqual(['direct', 'scan'])
+    expect(modesFor(film('color-reversal'), [paper])).toEqual(['scan', 'direct'])
+    expect(modesFor({ ...film('color-reversal'), process: { id: 'instant' } } as FilmStock, [paper])).toEqual(['direct', 'scan'])
     expect(modesFor(film('color-negative'), [paper])).toEqual(['scan', 'print', 'direct'])
     expect(modesFor(film('bw-negative'), [paper])).toEqual(['scan', 'direct'])
   })

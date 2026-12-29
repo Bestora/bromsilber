@@ -446,7 +446,9 @@ No measurement of a real print of this chart is at hand to check these. Printing
 motion picture printers do, changes them by 0.03 or less.
 Variable-contrast black-and-white paper is three emulsions that are equally sensitive to blue and differently sensitive to green: blue light
 makes them respond together (hard), green light one after the other (soft).
-Reversal film can be projected or scanned directly.
+Reversal film can be projected or scanned directly. The app opens slides as a scan with mid grey at 18 %, like the scans of a lab: mid grey on a slide has
+a density of 1.1 above its clear parts, which is right for a projector in a dark room and too dark for a screen in a lit one. An instant print is shown
+as it is.
 
 ## 9. Output
 

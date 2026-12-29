@@ -103,7 +103,7 @@ const multigrade = (paper: PaperStock) => paper.kind === 'bw-paper' && paper.emu
 const printedOn = (film: FilmStock): PaperStock | undefined => (isReversal(film) ? undefined : usualPaper(film, papers.filter(p => paperFits(film, p))))
 
 function usualMode(film: FilmStock): 'scan' | 'print' | 'direct' {
-  if (isReversal(film)) return 'direct'
+  if (isReversal(film)) return film.process.id === 'instant' ? 'direct' : 'scan'
   const paper = printedOn(film)
   return paper && (isBw(film) || paper.kind === 'print-film') ? 'print' : 'scan'
 }

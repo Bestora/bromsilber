@@ -50,7 +50,8 @@ const preferredPaper = (film: FilmStock, papers: PaperStock[]) => usualPaper(fil
  * there is no paper), colour negative scanned, cine negative printed on print film.
  */
 export function defaultMode(film: FilmStock, papers: PaperStock[] = []): OutputMode {
-  if (isReversal(film)) return 'direct'
+  // An instant print is looked at as it is. A slide is made for a dark room: on a screen it is dark and dull, so it opens as the scan a lab hands out.
+  if (isReversal(film)) return film.process.id === 'instant' ? 'direct' : 'scan'
   const paper = preferredPaper(film, papers)
   if (!paper) return 'scan'
   return isBw(film) || paper.kind === 'print-film' ? 'print' : 'scan'
@@ -155,7 +156,9 @@ function adaptToFilm(recipe: Recipe, from: FilmStock | undefined, to: FilmStock,
   // Someone who looked at the film the usual way wants the new film's usual way; a deliberate choice stays if it still works.
   // A cinema film is usually seen as a cinema print, a stills negative as a scan: whoever has not touched the output gets that.
   const otherWay = untouched && usualBefore !== defaultMode(to, papers)
-  if (!paperFits || (!sameFamily && (wasUsual || output.mode === 'print')) || otherWay) recipe.output = keepingLocal(defaultOutput(defaultMode(to, papers), to, papers), output)
+  // A slide on the light table is a picture; the negative in its place would be orange and inside out.
+  const onTable = from && isReversal(from) && output.mode === 'direct'
+  if (!paperFits || (!sameFamily && (wasUsual || onTable || output.mode === 'print')) || otherWay) recipe.output = keepingLocal(defaultOutput(defaultMode(to, papers), to, papers), output)
   // In the darkroom the material that went with the old film makes way for the one that goes with the new.
   else if (from && output.mode === 'print' && output.paperId === preferredPaper(from, papers)?.id) output.paperId = preferredPaper(to, papers)!.id
 }

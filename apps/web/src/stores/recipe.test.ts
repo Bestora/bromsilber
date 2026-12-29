@@ -15,10 +15,11 @@ const context = { film: (id: string) => films.find(f => f.id === id), papers }
 const merge = (r: Recipe, patch: Parameters<typeof mergeRecipe>[1]) => mergeRecipe(r, patch, context)
 
 describe('default recipe', () => {
-  it('scans colour negative, prints black and white, shows slides on the light table', () => {
+  it('scans colour negative, prints black and white, and opens slides as scans', () => {
     expect(defaultRecipe(sampleNegative, { papers }).output.mode).toBe('scan')
     expect(defaultRecipe(sampleBlackAndWhite, { papers }).output).toMatchObject({ mode: 'print', paperId: 'vc', grade: 2 })
-    expect(defaultRecipe(sampleReversal, { papers }).output).toMatchObject({ mode: 'direct', view: 'lightbox' })
+    expect(defaultRecipe(sampleReversal, { papers }).output).toMatchObject({ mode: 'scan', inversion: 'profiled' })
+    expect(defaultRecipe(films.find(f => f.id === 'sx')!, { papers }).output).toMatchObject({ mode: 'direct', view: 'lightbox' })
     expect(defaultRecipe(films[3], { papers }).output).toMatchObject({ mode: 'print', paperId: 'cine' })
     expect(defaultRecipe(sampleBlackAndWhite, { papers: [] }).output.mode).toBe('scan')
   })
@@ -111,7 +112,15 @@ describe('merging', () => {
 
   it('never leaves a slide on paper', () => {
     const printed = merge(base, { output: { mode: 'print' } as never })
-    expect(merge(printed, { filmId: sampleReversal.id }).output.mode).toBe('direct')
+    expect(merge(printed, { filmId: sampleReversal.id }).output.mode).toBe('scan')
+  })
+
+  it('never shows a negative as it is because the slide before it lay on the light table', () => {
+    const slide = merge(merge(base, { filmId: sampleReversal.id }), { output: { mode: 'direct' } as never })
+    expect(slide.output.mode).toBe('direct')
+    expect(merge(slide, { filmId: sampleNegative.id }).output.mode).toBe('scan')
+    // Another slide stays where it is.
+    expect(merge(slide, { filmId: 'sx' }).output.mode).toBe('direct')
   })
 })
 
