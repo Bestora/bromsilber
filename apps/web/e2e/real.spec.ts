@@ -9,8 +9,8 @@ import { dng, WEDGE_STOPS } from './files.ts'
 
 const FILMS = [
   { name: 'Kodak Portra 400', kind: 'colour negative', monochrome: false, cast: 12 },
-  // Slides keep the grey of their published curves, and that of Velvia 50 is cool (docs/PHYSICS.md, section 7).
-  { name: 'Fuji Velvia 50', kind: 'slide', monochrome: false, cast: 18 },
+  // Slides keep the grey of their published curves, and that of Velvia 50 is cool (docs/PHYSICS.md, section 7): 125, 137, 145 on the scan.
+  { name: 'Fuji Velvia 50', kind: 'slide', monochrome: false, cast: 24 },
   { name: 'Ilford HP5 Plus', kind: 'black and white', monochrome: true, cast: 3 },
 ]
 
