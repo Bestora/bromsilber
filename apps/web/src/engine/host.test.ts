@@ -28,7 +28,7 @@ function host() {
     createSession: () => (sessions.push(session()), sessions.at(-1)!) as unknown as FilmSession,
     read: vi.fn(async () => source),
     scene: vi.fn(async () => source),
-    shrink: () => source,
+    shrink: vi.fn(() => source),
     bitmap: async () => 'bitmap',
     jpeg: async () => new Blob(['jpeg']),
     thumbnail: vi.fn(async () => new Blob(['small'])),
@@ -73,6 +73,26 @@ describe('engine host', () => {
     expect(sessions).toHaveLength(2)
     expect(deps.scene).toHaveBeenCalledOnce()
     expect(sessions[0].configure).not.toHaveBeenCalled()
+  })
+
+  it('makes tiles from a small copy of the photo, and goes through the camera file only once', async () => {
+    const { call, sessions, deps } = host()
+    const tile = { scene: 'current', width: 320, height: 213 }
+    const sides = () => vi.mocked(deps.shrink).mock.calls.map(([, side]) => side)
+    await call('load', 'p', file, '')
+    await call('sample', setup(), tile)
+    await call('sample', setup(1), tile)
+    expect(sides()).toEqual([1024, 512])
+    expect(sessions[1].load).toHaveBeenCalledOnce()
+
+    await call('sample', setup(), { ...tile, width: 1024, height: 683 })
+    await call('sample', setup(), { ...tile, width: 213, height: 320 })
+    expect(sides()).toEqual([1024, 512, 512])
+    expect(sessions[1].load).toHaveBeenCalledTimes(3)
+
+    await call('load', 'q', file, '')
+    await call('sample', setup(), tile)
+    expect(sides().slice(3)).toEqual([1024, 512])
   })
 
   it('develops in a session of its own and lets it go', async () => {

@@ -41,7 +41,13 @@ export interface HostDeps {
 }
 
 const THUMBNAIL_SIDE = 480
+/**
+ * Longest side of the copies of the open photo that test pictures are made from. The work grows with their area, not with that of the picture:
+ * up to SMALL_SAMPLE pixels the smaller copy is enough. The colours are half a unit of CIELAB off on average, and it takes a quarter of the time.
+ */
 const CURRENT_SAMPLE_SIDE = 1024
+const SMALL_SAMPLE_SIDE = 512
+const SMALL_SAMPLE = 480
 /** Width of the sample scene files. */
 const SCENE_WIDTH = 768
 
@@ -94,6 +100,8 @@ export function createHost(deps: HostDeps): Handlers {
   let loads = 0
   /** What the test session holds, so that the same scene is not uploaded again for every film. */
   let testLoaded: string | undefined
+  /** The larger copy of the open photo; the smaller one is made from it, because a camera file has fifty million pixels to go through. */
+  let photoCopy: SourceImage | undefined
 
   const open = () => {
     if (!current || !setup || !mainSession) throw new EngineError('noPhoto')
@@ -121,11 +129,12 @@ export function createHost(deps: HostDeps): Handlers {
   /** Load a test picture into the test session and set it up. Without a scene any picture will do: curves need none. */
   async function prepare(scene: SceneName | undefined, wanted: FilmSetup, large = false): Promise<FilmSession> {
     const session = (testSession ??= await newSession())
-    const key = scene === 'current' ? `current ${current?.photoId}` : scene ? `${scene}${large ? ' large' : ''}` : (testLoaded ?? 'grey')
+    const key = scene === 'current' ? `current ${current?.photoId}${large ? ' large' : ''}` : scene ? `${scene}${large ? ' large' : ''}` : (testLoaded ?? 'grey')
     if (testLoaded !== key) {
       if (scene === 'current' && !current) throw new EngineError('noPhoto')
       testLoaded = undefined
-      await session.load(!scene ? greyCard() : scene === 'current' ? deps.shrink(current!.source, CURRENT_SAMPLE_SIDE) : await deps.scene(scene, large))
+      if (scene === 'current') photoCopy ??= deps.shrink(current!.source, CURRENT_SAMPLE_SIDE)
+      await session.load(!scene ? greyCard() : scene !== 'current' ? await deps.scene(scene, large) : large ? photoCopy! : deps.shrink(photoCopy!, SMALL_SAMPLE_SIDE))
       testLoaded = key
     }
     session.configure(wanted)
@@ -185,11 +194,11 @@ export function createHost(deps: HostDeps): Handlers {
       const stillWanted = () => {
         if (ticket !== loads) throw abortError()
       }
-      current = whole = undefined
+      current = whole = photoCopy = undefined
       return main(async () => {
         // Stepping through the roll faster than it decodes: skip the frames that were passed.
         stillWanted()
-        current = whole = undefined
+        current = whole = photoCopy = undefined
         const session = (mainSession ??= await newSession())
         stillWanted()
         const source = await deps.read(file, name)
@@ -201,12 +210,13 @@ export function createHost(deps: HostDeps): Handlers {
         const suggestedEv = meteredEv(source, loaded.suggestedEv)
         current = { photoId, source, suggestedEv }
         stale = true
+        photoCopy = undefined
         if (testLoaded?.startsWith('current ')) testLoaded = undefined
         return { width, height, suggestedEv, suggestedLamps: loaded.suggestedLamps, heldStops: loaded.heldStops, exif: source.exif, warnings: source.warnings }
       })
     },
 
-    unload: () => main(() => void (current = whole = undefined)),
+    unload: () => main(() => void (current = whole = photoCopy = undefined)),
 
     /** `undefined`: there is no film to render with, e.g. the open photo's own film was deleted. */
     configure: (context, next: FilmSetup | undefined) => {
@@ -244,7 +254,7 @@ export function createHost(deps: HostDeps): Handlers {
       test(async () => {
         // The open photo may still be on its way in.
         if (scene === 'current') await main(() => {})
-        const session = await prepare(scene, wanted, width > SCENE_WIDTH)
+        const session = await prepare(scene, wanted, scene === 'current' ? Math.max(width, height) > SMALL_SAMPLE : width > SCENE_WIDTH)
         const { image } = await session.preview({ maxWidth: width, maxHeight: height, colorSpace })
         const bitmap = await deps.bitmap(image)
         context.transfer(bitmap)
