@@ -241,7 +241,8 @@ describe('roll', () => {
     darkroom.change({ exposure: { ev: 1.5 }, development: { pushStops: 1 } })
     const { recipeOn, key, ready, scene } = usePhotoOnFilm()
     expect([ready.value, scene.value]).toEqual([true, 'current'])
-    for (const id of ['fuji-velvia-50', 'ilford-hp5-plus', 'kodak-vision3-500t-5219', 'kodak-ektapan', 'fuji-fp-100c']) {
+    // Its size included: on 35 mm a Polaroid would be twice as blurred as it is.
+    for (const id of ['fuji-velvia-50', 'ilford-hp5-plus', 'kodak-vision3-500t-5219', 'kodak-ektapan', 'fuji-fp-100c', 'kodak-verichrome-pan', 'polaroid-600']) {
       const before = key.value
       const shown = recipeOn(useLibrary().film(id)!)
       darkroom.change({ filmId: id })
@@ -250,10 +251,7 @@ describe('roll', () => {
       darkroom.undo()
       expect(key.value).toBe(before)
     }
-    // A square film would show another part of the photo: next to the others it keeps their frame.
-    const square = recipeOn(useLibrary().film('kodak-verichrome-pan')!)
-    expect(square.frame).toEqual(darkroom.recipe!.frame)
-    expect(square.output).toMatchObject({ mode: 'print' })
+    expect(recipeOn(useLibrary().film('polaroid-600')!).frame).toEqual({ format: 'polaroid' })
   })
 
   it('remembers what stands on the shelf', () => {

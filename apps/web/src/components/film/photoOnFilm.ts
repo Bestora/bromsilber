@@ -1,7 +1,7 @@
 /** The open photo on other films, exactly as it will be when one of them is loaded: for tiles, for the contact sheet and for finding a film. */
 import { computed } from 'vue'
 import type { FilmStock } from '@bromsilber/engine/types/film'
-import { FORMAT_MM, mainFormat, type Recipe } from '@bromsilber/engine/types/recipe'
+import type { Recipe } from '@bromsilber/engine/types/recipe'
 import type { DeepPartial } from '../../contracts.ts'
 import { useDarkroom } from '../../stores/darkroom.ts'
 import { useLibrary } from '../../stores/library.ts'
@@ -26,13 +26,10 @@ export function usePhotoOnFilm() {
     return Math.min(2, Math.max(0.5, aspectOf({ width: photo.width, height: photo.height, developed: true, recipe: darkroom.recipe })))
   })
 
-  /** What the settings of the photo become on this film. A square film would show another part of it: it keeps the frame of the others. */
+  /** What the settings of the photo become on this film, its size included: on a large picture grain is finer and everything sharper. */
   function recipeOn(film: FilmStock): DeepPartial<Recipe> {
     const recipe = darkroom.recipe
-    if (!recipe) return {}
-    const onFilm = mergeRecipe(recipe, { filmId: film.id }, { film: library.film, papers: library.papers })
-    const [long, short] = FORMAT_MM[mainFormat(film)]
-    return long / short < 1.2 ? { ...onFilm, frame: recipe.frame } : onFilm
+    return recipe ? mergeRecipe(recipe, { filmId: film.id }, { film: library.film, papers: library.papers }) : {}
   }
 
   /** Changes when the pictures on all films have to be made again. */
