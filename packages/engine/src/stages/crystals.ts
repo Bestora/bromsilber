@@ -24,9 +24,9 @@ export type CrystalMode = 'explicit' | 'statistical' | 'mean' | 'auto'
 export const EXPLICIT_LIMIT = 2000
 
 /** Which mode `auto` stands for. */
-export function resolveMode(film: CompiledFilm, region: Region, mode: CrystalMode): 'explicit' | 'statistical' | 'mean' {
+export function resolveMode(film: CompiledFilm, region: Pick<Region, 'scale' | 'umPerPixel'>, mode: CrystalMode, limit = EXPLICIT_LIMIT): 'explicit' | 'statistical' | 'mean' {
   if (mode !== 'auto') return mode
-  return crystalsPerUm2(film) * (region.scale * region.umPerPixel) ** 2 <= EXPLICIT_LIMIT ? 'explicit' : 'statistical'
+  return crystalsPerUm2(film) * (region.scale * region.umPerPixel) ** 2 <= limit ? 'explicit' : 'statistical'
 }
 
 /**

@@ -5,7 +5,9 @@ import { useI18n } from 'vue-i18n'
 import { UiButton, UiPanel, UiProgress, UiSegments, UiSelect, UiSlider, useToasts } from '../ui/index.ts'
 import { formatNumber, formatPercent } from '../../i18n.ts'
 import { whileAwake } from '../../platform/wake-lock.ts'
+import { DEVELOP_LIMIT } from '@bromsilber/engine/contracts'
 import type { OutputSpace } from '@bromsilber/engine/types/image'
+import { crystalsOnFrame } from '../film/traits.ts'
 import { DEPTHS, estimateBytes, exportOptions, fileName, normalise, outputSize, spacesFor, type Depth, type FileFormat } from './files.ts'
 import { canShare, download, formatBytes } from './platform.ts'
 import { useShare } from './share.ts'
@@ -43,6 +45,15 @@ const maxSide = computed({
   get: () => (sizes.value.some((s) => s.value === file.maxSide) ? file.maxSide : 0),
   set: (v: number) => (file.maxSide = v),
 })
+/** Crystals on one pixel. On a small photo there are so many that the engine calculates them together. */
+const crowd = computed(() => {
+  const film = source.film?.value
+  return film && photo.value ? crystalsOnFrame(film, source.format.value) / (photo.value.width * photo.value.height) : 0
+})
+const grainHelp = computed(() =>
+  file.grain === 'crystals' && crowd.value > DEVELOP_LIMIT
+    ? t('paper-station.file.grainHelp.crowd', { count: formatNumber(Math.round(crowd.value / 1000) * 1000, 0) })
+    : t(`paper-station.file.grainHelp.${file.grain}`))
 const resolutions = [150, 240, 300, 360, 600].map((value) => ({ value, label: `${value} dpi` }))
 
 const size = computed(() => (photo.value ? outputSize(photo.value, maxSide.value) : undefined))
@@ -120,7 +131,7 @@ onBeforeUnmount(() => abort?.abort())
       <UiSlider v-if="file.format === 'jpeg'" v-model="file.quality" :label="t('paper-station.file.quality')" :min="0.6" :max="1" :step="0.01" :default="0.92" :format="formatPercent" />
       <UiSelect v-model="maxSide" :label="t('paper-station.file.size')" :options="sizes" />
       <UiSegments :model-value="file.grain" :label="t('paper-station.file.grain')" :options="grains" @update:model-value="set('grain', $event as typeof file.grain)" />
-      <p class="hint">{{ t(`paper-station.file.grainHelp.${file.grain}`) }}</p>
+      <p class="hint">{{ grainHelp }}</p>
       <UiSelect :model-value="file.colorSpace" :label="t('paper-station.file.space')" :options="spaces" @update:model-value="set('colorSpace', $event as OutputSpace)" />
       <p class="hint">{{ t(`paper-station.spaceHelp.${file.colorSpace}`) }}</p>
       <UiSelect v-model="file.dpi" :label="t('paper-station.file.dpi')" :options="resolutions" />

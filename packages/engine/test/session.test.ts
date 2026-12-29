@@ -104,6 +104,13 @@ describe('preview', () => {
     expect([image.width, image.height]).toEqual([288, 192])
     expect(stats.crystals).toBeGreaterThan(5e8)
     expect(stats.mode).toBe('statistical')
+
+    // Nor to develop it, although every crystal was asked for: there are more than 100,000 on each pixel.
+    const started = performance.now()
+    const full = await s.develop({ colorSpace: 'srgb', bits: 8, grain: 'crystals' })
+    expect(full.stats.mode).toBe('statistical')
+    expect(performance.now() - started).toBeLessThan(20_000)
+    expect(mean(crop(full.image, 0, 0, 72, 48))).toBeCloseTo(mean(crop(image, 0, 0, 288, 192)), 0)
   })
 
   it('averages sensor blocks when zoomed in further than the copy of the frame resolves', async () => {

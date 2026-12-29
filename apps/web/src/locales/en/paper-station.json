@@ -163,7 +163,8 @@
     },
     "grainHelp": {
       "crystals": "Simulates each crystal of the negative. Takes longer, above all on phones.",
-      "fast": "Same amount of grain, calculated statistically. Ready in seconds."
+      "fast": "Same amount of grain, calculated statistically. Ready in seconds.",
+      "crowd": "This photo is so small that {count} crystals lie on every pixel. They are calculated together; one by one it would look the same."
     }
   },
   "space": {

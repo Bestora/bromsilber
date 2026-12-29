@@ -8,6 +8,7 @@
 import type {
   DevelopOptions, ExposeParams, FilmCurves, FilmSession, FilmSetup, MicroscopeView, PreviewOptions, Region, RenderStats, LoadedImage,
 } from '../contracts.ts'
+import { DEVELOP_LIMIT } from '../contracts.ts'
 import { encodeTransfer, SPACES } from '../color/spaces.ts'
 import { filmCurves } from '../film/curves.ts'
 import { suggestEv } from '../film/metering.ts'
@@ -458,7 +459,6 @@ class Session implements FilmSession {
 
   async develop(options: DevelopOptions): Promise<{ image: OutputImage; stats: RenderStats }> {
     const { colorSpace, bits, maxSide, onProgress, signal } = options
-    const mode = options.grain === 'fast' ? 'statistical' : 'explicit'
     const plan = this.plan
     const start = performance.now()
     const slots = new Slots(this.gpu)
@@ -482,6 +482,7 @@ class Session implements FilmSession {
       const result = allocate(width, height, bits)
       const sums = smaller ? new AreaAverage(frameWidth, frameHeight, width, height) : undefined
       const { output, film } = scene.plan
+      const mode = options.grain === 'fast' ? 'statistical' : resolveMode(film, { scale: 1, umPerPixel }, 'auto', DEVELOP_LIMIT) as 'explicit' | 'statistical'
       const tiles = cut({ x: 0, y: 0, width: frameWidth, height: frameHeight }, this.sideFor(scene, mode), apronFor(film, umPerPixel, output.mode === 'scan' ? output.program.blurUm : 0))
       const seed = scene.plan.setup.recipe.seed
 

@@ -163,7 +163,8 @@
     },
     "grainHelp": {
       "crystals": "Simuliert jeden Kristall des Negativs. Dauert länger, vor allem am Handy.",
-      "fast": "Gleich starkes Korn, statistisch berechnet. In Sekunden fertig."
+      "fast": "Gleich starkes Korn, statistisch berechnet. In Sekunden fertig.",
+      "crowd": "Dieses Foto ist so klein, dass auf jedem Pixel {count} Kristalle liegen. Sie werden zusammen berechnet; einzeln sähe es genauso aus."
     }
   },
   "space": {

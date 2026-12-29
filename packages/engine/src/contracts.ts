@@ -57,6 +57,12 @@ export interface ChromaLut {
 export type BuildChromaLut = (energySensitivity: Float64Array[], reference: Float64Array, filter?: Float64Array, size?: number) => ChromaLut
 
 /* ------------------------------------------------------------------ film model  (owner: film) */
+/**
+ * A full development draws every crystal, up to this many per pixel. Beyond, their number differs by less than 0.7 % from one pixel to the
+ * next, which no file shows, while a photo the size of a stamp would take as long as the largest: there they are calculated together.
+ */
+export const DEVELOP_LIMIT = 20_000
+
 
 export const LOG_H = { min: -6, max: 4, count: 512 } as const
 export const POPULATION_STRIDE = 16
@@ -324,7 +330,7 @@ export interface RenderStats {
 }
 
 export interface DevelopOptions {
-  /** `crystals` (default): every crystal is simulated. `fast`: grain with the same mean and variance, without single crystals. */
+  /** `crystals` (default): every crystal is simulated, up to DEVELOP_LIMIT of them per pixel. `fast`: grain with the same mean and variance, without single crystals. */
   grain?: 'crystals' | 'fast'
   colorSpace: OutputSpace
   bits: 8 | 16 | 32
