@@ -60,6 +60,8 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Fixed
 
+* Text fields no longer lose what is being typed when a result comes in at the same moment: names, descriptions and edge print in the emulsion lab,
+  and own paper sizes.
 * Saving a very small photo with "Every crystal" takes seconds instead of minutes. Where more than 20,000 crystals lie on a pixel, they are calculated
   together, and the app says so.
 * A small photo shown larger than it is took minutes, because every single crystal was drawn. It takes less than a second now.

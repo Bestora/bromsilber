@@ -6,6 +6,7 @@ import type { FilmCurves } from '@bromsilber/engine/contracts'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import FilmBox from '@/components/film/FilmBox.vue'
 import CurveGraph from '@/components/graphs/CurveGraph.vue'
+import { vCommitted } from '@/components/ui/committed.ts'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiSegments from '@/components/ui/UiSegments.vue'
 import UiSlider from '@/components/ui/UiSlider.vue'
@@ -205,11 +206,9 @@ async function useOnPhoto() {
   if (id) props.services.useOnPhoto?.(id)
 }
 const rename = (event: Event) => {
-  const input = event.target as HTMLInputElement
-  const name = input.value.trim()
-  if (name) draft.set({ ...film.value, name })
+  const name = (event.target as HTMLInputElement).value.trim()
   // A film cannot be nameless: an emptied field gets the old name back.
-  else input.value = film.value.name
+  if (name) draft.set({ ...film.value, name })
 }
 
 /* ------------------------------------------------------------------ keys */
@@ -251,7 +250,7 @@ const measuredIso = computed(() => (curves.value.value?.speedIso ? curves.value.
         <template v-if="wide" #default>{{ t('lab.back') }}</template>
       </UiButton>
       <h1 class="visually-hidden">{{ t('lab.title') }}</h1>
-      <input class="filmname t-box" type="text" :value="film.name" :aria-label="t('lab.film.name')" maxlength="40" @change="rename" />
+      <input class="filmname t-box" type="text" v-committed="film.name" :aria-label="t('lab.film.name')" maxlength="40" @change="rename" />
       <div class="tools">
         <!-- On a phone the bar is one line: files open from "New film", sharing lives with the box, undo sits under the thumb. -->
         <UiButton kind="plain" icon="flask" :aria-label="t('lab.start.button')" :title="t('lab.start.button')" @click="startOpen = true">

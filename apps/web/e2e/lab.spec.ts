@@ -14,7 +14,10 @@ test('builds a film from a template, saves it and develops the photo on it', asy
   await expect(page.getByRole('list', { name: 'Layers, top to bottom' }).getByRole('button', { name: /layer, \d+ µm thick/ })).toHaveCount(2)
 
   const name = page.getByRole('textbox', { name: 'Name of the film' })
-  await name.fill('Test emulsion 7')
+  // As slowly as a person: the first results of the new film come in meanwhile, and must not take the letters away.
+  await name.fill('')
+  await name.pressSequentially('Test emulsion 7', { delay: 60 })
+  await expect(name).toHaveValue('Test emulsion 7')
   await name.press('Enter')
   await page.getByRole('button', { name: /^Save( film)?$/ }).click()
   await page.getByRole('button', { name: /^(Use on my photo|Use it)$/ }).click()

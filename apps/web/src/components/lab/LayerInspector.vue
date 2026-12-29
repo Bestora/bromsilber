@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import type { FilmIssue } from '@bromsilber/engine/contracts'
 import type { CrystalHabit, CrystalPopulation, Emulsion, FilmStock } from '@bromsilber/engine/types/film'
 import type { Points } from '@bromsilber/engine/types/common'
+import { vCommitted } from '@/components/ui/committed.ts'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
 import UiSegments from '@/components/ui/UiSegments.vue'
@@ -114,7 +115,7 @@ const rename = (event: Event) => patch({ label: (event.target as HTMLInputElemen
 <template>
   <div class="inspector">
     <header class="head">
-      <input class="title" type="text" :value="layerName(layer, t)" :aria-label="t('lab.layer.name')" maxlength="40" @change="rename" />
+      <input class="title" type="text" v-committed="layerName(layer, t)" :aria-label="t('lab.layer.name')" maxlength="40" @change="rename" />
       <div class="actions">
         <UiButton kind="quiet" icon="chevron-up" :aria-label="t('lab.layer.up')" :title="t('lab.layer.up')" :disabled="index === 0" @click="emit('move', index, index - 1)" />
         <UiButton kind="quiet" icon="chevron-down" :aria-label="t('lab.layer.down')" :title="t('lab.layer.down')" :disabled="index === film.emulsions.length - 1" @click="emit('move', index, index + 1)" />

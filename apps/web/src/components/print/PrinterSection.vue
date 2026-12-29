@@ -3,6 +3,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { PRINTERS } from '@bromsilber/printing/printers'
+import { vCommitted } from '../ui/committed.ts'
 import { UiButton, UiField, UiPanel, UiSelect } from '../ui/index.ts'
 import { useLabels } from './labels.ts'
 import { OTHER } from './options.ts'
@@ -44,7 +45,7 @@ function number(key: (typeof FIELDS)[number], event: Event) {
     <UiSelect v-model="setup.printerId" :label="t('paper-station.printer.printer')" :options="printers" :groups="groups" />
     <div v-if="setup.printerId === OTHER" class="custom">
       <UiField v-for="key in FIELDS" :key="key" v-slot="field" :label="t(`paper-station.printer.${key}`)">
-        <input v-bind="field" type="number" inputmode="decimal" min="0" :value="setup.custom[key]" @change="number(key, $event)" />
+        <input v-bind="field" type="number" inputmode="decimal" min="0" v-committed="setup.custom[key]" @change="number(key, $event)" />
       </UiField>
     </div>
     <UiSelect v-else v-model="paper" :label="t('paper-station.printer.paper')" :options="media" />

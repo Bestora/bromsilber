@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import type { FilmIssue } from '@bromsilber/engine/contracts'
 import type { FilmBase, FilmStock, Halation } from '@bromsilber/engine/types/film'
 import type { Vec4 } from '@bromsilber/engine/types/common'
+import { vCommitted } from '@/components/ui/committed.ts'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiIcon from '@/components/ui/UiIcon.vue'
@@ -119,7 +120,7 @@ const maker = (event: Event) => patch({ maker: (event.target as HTMLInputElement
 
     <section v-if="tab === 'film'" class="part" :aria-label="t('lab.film.tabFilm')">
       <UiField v-slot="field" :label="t('lab.film.name')">
-        <input v-bind="field" class="input" type="text" maxlength="40" :value="film.name" @change="name" />
+        <input v-bind="field" class="input" type="text" maxlength="40" v-committed="film.name" @change="name" />
       </UiField>
       <LogSlider
         :label="t('lab.film.iso')"
@@ -172,7 +173,7 @@ const maker = (event: Event) => patch({ maker: (event.target as HTMLInputElement
           @preview="v => base({ thicknessUm: v }, false)" @update:model-value="v => base({ thicknessUm: v })"
         />
         <UiField v-slot="field" :label="t('lab.film.description')">
-          <textarea v-bind="field" class="input" rows="3" maxlength="240" :value="film.description" @change="description" />
+          <textarea v-bind="field" class="input" rows="3" maxlength="240" v-committed="film.description" @change="description" />
         </UiField>
       </details>
     </section>
@@ -263,10 +264,10 @@ const maker = (event: Event) => patch({ maker: (event.target as HTMLInputElement
         </div>
       </div>
       <UiField v-slot="field" :label="t('lab.box.edge')" :help="t('lab.box.edgeHelp')">
-        <input v-bind="field" class="input edge" type="text" maxlength="28" :value="film.packaging?.edgeText" @change="edge" />
+        <input v-bind="field" class="input edge" type="text" maxlength="28" v-committed="film.packaging?.edgeText" @change="edge" />
       </UiField>
       <UiField v-slot="field" :label="t('lab.box.maker')">
-        <input v-bind="field" class="input" type="text" maxlength="24" :value="film.maker" @change="maker" />
+        <input v-bind="field" class="input" type="text" maxlength="24" v-committed="film.maker" @change="maker" />
       </UiField>
     </section>
   </div>
