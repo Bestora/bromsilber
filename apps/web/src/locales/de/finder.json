@@ -24,5 +24,17 @@
   "again": "Von vorn",
   "finalists": "Im Finale",
   "show": "{name} groß zeigen",
-  "sample": "Ein Testbild, weil gerade kein Foto offen ist."
+  "sample": "Ein Testbild, weil gerade kein Foto offen ist.",
+  "trait": {
+    "brighter": "heller",
+    "darker": "dunkler",
+    "harder": "kontrastreicher",
+    "softer": "weicher",
+    "richer": "farbiger",
+    "paler": "blasser",
+    "warmer": "wärmer",
+    "cooler": "kühler",
+    "pinker": "rötlicher",
+    "greener": "grünlicher"
+  }
 }

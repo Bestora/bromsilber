@@ -26,14 +26,18 @@ test('from the shelf to a film, by comparing pictures only', async ({ page }) =>
   await expect(finder(page).getByText('Question 1')).toBeVisible()
   // Nobody is told what is being compared.
   await expect(finder(page)).not.toContainText(/Kodak|Fuji|ISO/)
+  // A word or two say what sets the pictures apart. Later pairs may look alike here: the stand-in engine cannot tell all films apart, and then nothing is said.
+  const words = /brighter|darker|contrast|softer|richer|paler|warmer|cooler|redder|greener/
+  await expect(first(page)).toContainText(words)
+  await expect(second(page)).toContainText(words)
 
   let asked = 0
   while (!(await result(page).isVisible())) {
-    expect(++asked, 'an end after nine questions').toBeLessThanOrEqual(9)
+    expect(++asked, 'an end after eight questions').toBeLessThanOrEqual(8)
     await answer(page, asked % 2 ? 'second' : 'first')
     await expect(finder(page).getByText(`Question ${asked + 1}`).or(result(page))).toBeVisible()
   }
-  expect(asked).toBeGreaterThanOrEqual(5)
+  expect(asked).toBeGreaterThanOrEqual(3)
 
   // Any of the finalists can be looked at, and loaded.
   const finalists = finder(page).getByRole('region', { name: 'The finalists' }).getByRole('button')

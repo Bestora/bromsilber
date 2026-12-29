@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
  * The way to a film without knowing any: the open photo on two films, and the question an optician asks. The better one stays, the
- * other makes way for a new one, and after a handful of answers the film is found (duel.ts). Names are only told at the end.
+ * other makes way for a new one, and after a handful of answers the film is found (duel.ts). A word or two say what sets the pictures
+ * apart (difference.ts); names are only told at the end.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -19,9 +20,10 @@ import { useSamples } from '../film/useSamples.ts'
 import { pixelsOf } from '../print/pixels.ts'
 import UiButton from '../ui/UiButton.vue'
 import UiSegments from '../ui/UiSegments.vue'
-import { arrange, pixelsFor } from './arrange.ts'
+import { arrange, pixelsFor, WIDE } from './arrange.ts'
+import { difference, impression, opposite, type Impression, type Trait } from './difference.ts'
 import { createDuel, type Answer } from './duel.ts'
-import { contenders, groupOf, shares, STARTS, type Group } from './looks.ts'
+import { contenders, GLANCE_FILM, groupOf, shares, WISH, type Group } from './looks.ts'
 
 const emit = defineEmits<{
   /** The film was loaded: the finder has done its work. */
@@ -48,7 +50,7 @@ const group = ref<Group>(loadedFilm ? groupOf(loadedFilm) : 'colour')
 const groups = computed(() => (['colour', 'bw'] as const).map(value => ({ value, label: t(`finder.group.${value}`) })))
 /** Which colours the photo is made of: two films may differ in greens that a street at night does not have. */
 const weight = shallowRef<Float64Array>()
-const duel = computed(() => createDuel(contenders(library.films, group.value, library.isOwn, weight.value)))
+const duel = computed(() => createDuel(contenders(library.films, group.value, library.isOwn, weight.value), WISH[group.value]))
 
 const answers = ref<Answer[]>([])
 /** The round for every question asked so far, the open one last. None: nothing is left to ask. */
@@ -62,32 +64,30 @@ const looking = ref(true)
 let run = 0
 async function begin() {
   const ticket = ++run
-  const loaded = choice.loadedId.value
-  const start = duel.value.has(loaded) ? loaded : STARTS[group.value]
   answers.value = []
   rounds.value = []
   goal.value = 0
-  champion.value = start
   looking.value = true
-  const found = await colours(start)
+  const found = await colours()
   if (ticket !== run) return
   weight.value = found
-  const other = duel.value.challenger(start, [])
-  rounds.value = [other === undefined ? undefined : { places: [start, other], champion: start }]
+  const places = duel.value.opening()
+  champion.value = places?.[0] ?? duel.value.favourites([], 1)[0]!
+  rounds.value = [places && { places, champion: champion.value }]
   looking.value = false
 }
 
-/** Side of the picture whose colours are counted. */
+/** Side of the small pictures whose colours are counted. */
 const GLANCE = 96
-async function colours(id: string): Promise<Float64Array | undefined> {
-  const film = library.film(id)
+async function colours(): Promise<Float64Array | undefined> {
+  const film = library.film(GLANCE_FILM)
   if (!film) return undefined
   try {
     const picture = await engine.sample(film, { scene: scene.value, width: GLANCE, height: GLANCE, recipe: recipeOn(film) })
     if (!picture) return undefined
     const { data } = pixelsOf(picture)
     picture.close()
-    return shares(data, id)
+    return shares(data, GLANCE_FILM)
   } catch {
     // Then all colours count the same.
     return undefined
@@ -127,13 +127,19 @@ function back() {
 const more = () => (goal.value = answers.value.length + MORE)
 
 /* ---------------------------------------------------------------- the result: the film that stayed, and what comes close to it */
-const finalists = (best: string, given: readonly Answer[]) => [best, ...duel.value.favourites(given, 3, best)]
+const FINALISTS = 6
+const finalists = (best: string, given: readonly Answer[]) => [best, ...duel.value.favourites(given, FINALISTS - 1, best)]
 const found = computed(() => (done.value ? finalists(champion.value, answers.value) : []))
 const picked = ref<string>()
 watch(done, () => (picked.value = undefined))
 const shown = computed(() => library.film(picked.value ?? champion.value))
-/** Under a small picture: without the maker, whose name everybody has read above. */
-const nameOf = (id: string) => { const film = library.film(id); return film ? plainName(shortName(film.name, film.maker)) : '' }
+/** Under a small picture: without the maker, unless only a number would be left. */
+function nameOf(id: string): string {
+  const film = library.film(id)
+  if (!film) return ''
+  const short = plainName(shortName(film.name, film.maker))
+  return /\D/.test(short) ? short : plainName(film.name)
+}
 const isLoaded = computed(() => shown.value?.id === choice.loadedId.value)
 
 function load() {
@@ -149,7 +155,7 @@ const space = ref({ width: 0, height: 0 })
 let watcher: ResizeObserver | undefined
 onMounted(() => {
   watcher = new ResizeObserver(([entry]) => {
-    // On a phone the result is as long as it needs to be: its height says nothing about the room for pictures.
+    // A result that scrolls says nothing about the room for pictures.
     if (flows.value) return
     const { width, height } = entry!.contentRect
     space.value = { width, height }
@@ -162,13 +168,14 @@ onMounted(() => {
 onBeforeUnmount(() => watcher?.disconnect())
 
 const layout = computed(() => arrange(space.value.width, space.value.height, aspect.value))
-const flows = computed(() => done.value && layout.value.stacked)
+/** Beside a narrow picture, or in a low window, there is no room for a film and what is known of it: then the result is as long as it needs to be. */
+const flows = computed(() => done.value && (layout.value.stacked || layout.value.width < WIDE || space.value.height < 420))
 watch([group, photoReady], begin, { immediate: true })
 
 /** The pictures on screen, then those of the next question, whichever way this one is answered. */
 const wanted = computed(() => {
   const now = round.value, given = answers.value
-  if (looking.value) return [champion.value]
+  if (looking.value) return []
   if (done.value || !now) return found.value
   const ids: string[] = [...now.places]
   for (const better of now.places) {
@@ -190,6 +197,36 @@ const samples = useSamples(() => {
 })
 /** Nobody can compare what is not there yet. */
 const ready = computed(() => round.value?.places.every(id => samples.has(id)) ?? false)
+
+/* ---------------------------------------------------------------- where to look: what sets the pictures apart */
+const impressions = new WeakMap<ImageBitmap, Impression>()
+function impressionOf(id: string): Impression | undefined {
+  const picture = samples.get(id)
+  if (!picture || picture === 'failed') return undefined
+  let found = impressions.get(picture)
+  if (!found) {
+    const scale = GLANCE / Math.max(picture.width, picture.height)
+    const canvas = new OffscreenCanvas(Math.max(1, Math.round(picture.width * scale)), Math.max(1, Math.round(picture.height * scale)))
+    const context = canvas.getContext('2d', { willReadFrequently: true })!
+    context.drawImage(picture, 0, 0, canvas.width, canvas.height)
+    found = impression(context.getImageData(0, 0, canvas.width, canvas.height).data)
+    impressions.set(picture, found)
+  }
+  return found
+}
+const inWords = (traits: Trait[]) => traits.map(trait => t(`finder.trait.${trait}`)).join(', ')
+/** For the two pictures of the question, in their places. */
+const apart = computed<[string, string]>(() => {
+  const [first, second] = round.value?.places.map(impressionOf) ?? []
+  if (!first || !second) return ['', '']
+  const traits = difference(first, second)
+  return [inWords(traits), inWords(traits.map(opposite))]
+})
+/** For a finalist, beside the film that won. */
+function besideWinner(id: string): string {
+  const [own, best] = [impressionOf(id), impressionOf(champion.value)]
+  return own && best && id !== champion.value ? inWords(difference(own, best)) : ''
+}
 
 /* ---------------------------------------------------------------- keys, wherever in the window the focus is: a button that was just switched off has lost it */
 const pictures = ref<HTMLElement>()
@@ -218,17 +255,17 @@ watch(done, async is => {
 </script>
 
 <template>
-  <div class="finder" :class="{ flows }" :style="{ '--w': `${layout.width}px`, '--h': `${layout.height}px` }">
+  <div class="finder" :class="{ flows }" :style="{ '--w': `${layout.width}px`, '--h': `${layout.height}px`, '--label': `${layout.label}px` }">
     <div class="top">
       <UiSegments v-model="group" class="group" :label="t('finder.group.label')" :options="groups" />
       <p v-if="!done" class="count t-tight" role="status">{{ t('finder.question', { n: answers.length + 1 }) }}</p>
     </div>
 
     <div ref="arena" class="arena">
-      <div v-if="!done" ref="pictures" class="pair" :class="{ stacked: layout.stacked }">
+      <div v-if="!done" ref="pictures" class="pair" :class="{ stacked: layout.stacked, narrow: layout.width < WIDE }">
         <!-- keyed by place: the better picture stays, and so does the focus -->
         <button
-          v-for="(id, place) in round?.places ?? [champion, '']"
+          v-for="(id, place) in round?.places ?? ['', '']"
           :key="place"
           type="button"
           class="choice"
@@ -236,7 +273,10 @@ watch(done, async is => {
           :aria-disabled="!ready || undefined"
           @click="choose(id)"
         >
-          <span class="words t-box">{{ t(place ? 'finder.second' : 'finder.first') }}</span>
+          <span class="words">
+            <span class="ask t-box">{{ t(place ? 'finder.second' : 'finder.first') }}</span>
+            <span class="apart t-tight">{{ apart[place] }}</span>
+          </span>
           <SampleCanvas :key="id" class="picture" :sample="samples.get(id)" />
         </button>
       </div>
@@ -275,6 +315,7 @@ watch(done, async is => {
             <button type="button" class="small" :aria-pressed="id === shown?.id" :aria-label="t('finder.show', { name: library.film(id)?.name })" @click="picked = id">
               <SampleCanvas class="thumb" :sample="samples.get(id)" />
               <span class="t-tight">{{ nameOf(id) }}</span>
+              <span class="t-tight soft">{{ besideWinner(id) }}</span>
             </button>
           </li>
         </ul>
@@ -339,6 +380,11 @@ watch(done, async is => {
   grid-template-columns: var(--w);
 }
 
+/* The words need more room than a very small picture. */
+.narrow:not(.stacked) {
+  grid-template-columns: repeat(2, min(50% - var(--gap) / 2, max(var(--w), 165px)));
+}
+
 .choice {
   display: block;
   padding: 0;
@@ -349,12 +395,35 @@ watch(done, async is => {
   text-align: left;
 }
 
+/* The question on the left, on the same line on the right what to look for; above a narrow picture it stands below the question. */
 .words {
-  display: block;
-  height: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: start;
+  justify-content: space-between;
+  column-gap: var(--s3);
+  height: var(--label);
   padding-top: var(--s1);
   font-size: var(--text-20);
   line-height: 1.2;
+}
+
+/* A question that breaks into two lines reads as two. */
+.ask {
+  white-space: nowrap;
+}
+
+.apart {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--text-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.narrow .apart {
+  flex: 0 0 100%;
 }
 
 .picture {
@@ -415,7 +484,7 @@ button.choice:active .picture {
   grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
   align-content: end;
   gap: var(--s4) var(--s5);
-  padding-top: 36px;
+  padding-top: var(--label);
 }
 
 .box {
@@ -460,7 +529,7 @@ button.choice:active .picture {
 
 .others ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 132px));
+  grid-template-columns: repeat(6, minmax(0, 132px));
   gap: var(--s2);
   margin-top: var(--s2);
 }
@@ -479,6 +548,10 @@ button.choice:active .picture {
   overflow-wrap: anywhere;
 }
 
+.small > span:not(.thumb) {
+  display: block;
+}
+
 .thumb {
   width: 100%;
   aspect-ratio: v-bind(aspect);
@@ -490,15 +563,33 @@ button.choice:active .picture {
   outline-width: 2px;
 }
 
-/* ---- one above the other, the result is longer than the window: it scrolls ---- */
+/* ---- the result is longer than the window: it scrolls ---- */
 .flows {
   grid-template-rows: auto;
   height: auto;
 }
 
+/* What is known of the film stands beside the picture if there is room for it, else below. */
 .flows .result {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
   height: auto;
+}
+
+/* Never higher than the window: the whole picture is what counts. */
+.flows .choice {
+  width: min(100%, 80vh * v-bind(aspect));
+}
+
+@media (min-width: 720px) {
+  .flows .result:not(.stacked) .choice {
+    width: min(50% - var(--gap) / 2, 80vh * v-bind(aspect));
+  }
+}
+
+.flows .words {
+  height: 36px;
 }
 
 .flows .picture {
@@ -508,7 +599,9 @@ button.choice:active .picture {
 }
 
 .flows .about {
+  flex: 1 1 330px;
   grid-template-columns: 92px minmax(0, 1fr);
+  max-width: 640px;
   padding-top: 0;
 }
 
@@ -524,6 +617,10 @@ button.choice:active .picture {
 
   .words {
     font-size: var(--text-16);
+  }
+
+  .others ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .name {

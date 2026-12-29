@@ -4,12 +4,19 @@ import { mainFormat } from '@bromsilber/engine/types/recipe'
 import measured from '../../../../../data/looks.json'
 import { CLASSICS, familyOf, isInfrared } from '../film/traits.ts'
 import type { Contender } from './duel.ts'
+import { labOf } from './lab.ts'
 
 export type Group = 'colour' | 'bw'
 export const groupOf = (film: FilmStock): Group => (film.kind.startsWith('bw') ? 'bw' : 'colour')
 
-/** What the test begins with when no film of that kind is loaded: the films most people have seen pictures of. */
-export const STARTS: Record<Group, string> = { colour: 'kodak-portra-400', bw: 'kodak-tri-x-400' }
+/**
+ * How much two pictures should differ to stand side by side, in CIELAB ΔE averaged over the picture. At 6 colour pictures look the same, at 8 one
+ * has to search, from 10 on everybody sees it. Black and white differs in contrast alone, where less is enough and there is less to be had.
+ */
+export const WISH: Record<Group, number> = { colour: 11, bw: 8 }
+
+/** The film on which the photo is looked at to learn its colours, also for black and white: there sky and stone may be the same grey. */
+export const GLANCE_FILM = 'kodak-portra-400'
 
 const PATCHES = 24
 /** Grain twice as coarse is a difference about as clear as this many units of colour. */
@@ -20,15 +27,6 @@ const GLOW = 12
 /** A colour that takes up nothing of the photo still counts a little: a red coat in the snow is small and matters. */
 const REST = 0.05
 const EQUAL = new Float64Array(PATCHES).fill(1 / PATCHES)
-
-/** CIELAB (D65) of 8 bit sRGB. */
-function labOf(r: number, g: number, b: number): [number, number, number] {
-  const linear = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)
-  const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116)
-  const [R, G, B] = [linear(r), linear(g), linear(b)]
-  const x = f((0.4124564 * R + 0.3575761 * G + 0.1804375 * B) / 0.95047), y = f(0.2126729 * R + 0.7151522 * G + 0.072175 * B)
-  return [116 * y - 16, 500 * (x - y), 200 * (y - f((0.0193339 * R + 0.119192 * G + 0.9503041 * B) / 1.08883))]
-}
 
 /**
  * How much of a photo looks like each patch of the chart: every pixel (RGBA) of the photo on a film counts for the patch that is most like
@@ -53,11 +51,19 @@ export function shares(pixels: ArrayLike<number>, filmId: string): Float64Array 
   return count.map(n => (1 - REST) * (n / all) + REST / PATCHES)
 }
 
-/** A point whose distance from another one is the mean colour difference between two pictures; `weight`: see `shares`. */
-export function place(numbers: readonly number[], weight: ArrayLike<number> = EQUAL): Float64Array {
-  const lab = numbers.slice(0, PATCHES * 3).map((v, i) => v * Math.sqrt(weight[Math.floor(i / 3)]!))
+/**
+ * `look`: a point whose distance from another one is the mean difference between two pictures in colour and contrast (`weight`: see `shares`).
+ * `feel`: how bright the picture is as a whole, which can be set for every film, so that two pictures which differ in nothing else are the same film
+ * to most people; grain, which only shows in a large picture; and the glow around lamps.
+ */
+export function place(numbers: readonly number[], weight: ArrayLike<number> = EQUAL): Pick<Contender, 'look' | 'feel'> {
+  const lab = numbers.slice(0, PATCHES * 3)
   const [grain, glow] = numbers.slice(PATCHES * 3) as [number, number]
-  return Float64Array.from([...lab, GRAIN * Math.log2(Math.max(2, grain / 10)), (GLOW * glow) / 100])
+  const brightness = lab.reduce((sum, v, i) => (i % 3 ? sum : sum + v * weight[i / 3]!), 0)
+  return {
+    look: lab.map((v, i) => (i % 3 ? v : v - brightness) * Math.sqrt(weight[Math.floor(i / 3)]!)),
+    feel: [brightness, GRAIN * Math.log2(Math.max(2, grain / 10)), (GLOW * glow) / 100],
+  }
 }
 
 /** How much rather people have a film they have heard of, when two look alike. */
@@ -74,6 +80,6 @@ export function contenders(films: readonly FilmStock[], group: Group, isOwn: (id
     const look = looks[film.id]
     if (!look || groupOf(film) !== group || familyOf(film, isOwn(film.id)) === 'special') return []
     if ((group === 'colour' && isInfrared(film)) || film.id.endsWith('-negative') || mainFormat(film) === 'super-8') return []
-    return { id: film.id, look: place(look, weight), prior: CLASSICS.includes(film.id) ? KNOWN : 1 }
+    return { id: film.id, ...place(look, weight), prior: CLASSICS.includes(film.id) ? KNOWN : 1 }
   })
 }

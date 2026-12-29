@@ -74,10 +74,18 @@ Other views: **Roll** (light table with all photos), **Film shelf** (inside the 
 **Find a film** (`finder/`): 211 boxes are too many to choose from, and most people know the names of three. So the app asks what an optician asks: two
 pictures of the open photo, "Better like this… or like this?". The question stands above the pictures it is about, and nothing else on the screen
 competes with them. The better picture stays where it is; only the other one changes. Names are told at the end, because people choose brands when they
-see them: then the box takes the place of the picture that lost. Which film comes next follows from the answers (`duel.ts`): films are points in a space of
-measured colour differences (`data/looks.json`), and the next question is the one whose answer tells the most. The colours count as much as there is of them
-in the photo, or half of the pairs could hardly be told apart in a picture of the night. Simulated people with a secret favourite get there in five to seven
-questions; one of the four films at the end then looks like it.
+see them: then the box takes the place of the picture that lost.
+
+* **Everybody has to see the difference, and it has to be the film.** How bright a picture is as a whole does not count: it can be set for every film,
+  and a darker copy looks like the same film. Neither does grain, which cannot be seen at this size. In colour and contrast a photo differs by less than
+  7 units of CIELAB on half of all pairs of colour films, and then one has to search. So the test begins with two opposite tastes, and shows only pairs
+  that lie above 11 (8 in black and white, which differs less by nature; on a photo that is nearly black, close to the most films can do).
+* **Where to look** stands beside the question in a word or two ("warmer, paler"), measured on the two pictures themselves (`difference.ts`).
+* **The next question** is the one whose answer tells the most (`duel.ts`). Films are points in a space of measured colour differences
+  (`data/looks.json`), and each colour counts as much as there is of it in the photo; the photo is looked at on a colour film for that, also when black
+  and white is asked for, because there sky and stone may be the same grey. What is foretold is within a fifth of what real pictures show.
+* **Four questions** are usually enough, and then many films are still possible, because pictures that differ clearly say nothing about small differences.
+  So six films are shown at the end that stand for all of them: for nine in ten simulated people with a secret favourite one of them looks the same.
 
 **Contact sheet** (`FilmShelf.vue` with `shelfView: 'photo'`): the same shelf, with the open photo on every film in place of its box, the way photographers
 compare pictures. No boards, no shadows, nothing but pictures and names; the loaded film has the mark of the grease pencil. Upright photos stand closer

@@ -15,7 +15,7 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 * **211 films.** 201 are fitted to the data sheets of their makers: Portra, Ektar, Gold, Superia, Kodachrome, Velvia, Ektachrome, Tri-X, HP5, APX,
   Neopan, Optima, Centuria, Scala, Polaroid, Vision3 … CineStill's two are made from Kodak's Vision3, and 8 are our own. Each comes in
   the size it was mainly sold in: 35 mm, roll film, sheets, Super 35, Super 8, instant.
-* **Find your film.** Too many to choose from? The app shows your photo on two films and asks which is better. After five to nine answers you have yours.
+* **Find your film.** Too many to choose from? The app shows your photo on two films and asks which is better. After four to eight answers you have yours.
   Or look at it on all of them at once, like on a contact sheet.
 * **Build your own film.** The emulsion lab shows the film as a cross-section to scale. Change crystals, layers, dyes and chemistry,
   and see the result at once. Films are small JSON files that you can share.
@@ -33,7 +33,7 @@ and no LUTs. Grain, halation, contrast and colour come out of the simulation.
 
 ![The film shelf as a contact sheet: a photo from a Galaxy S23 on every film](docs/images/contact-sheet.jpg)
 
-![Find a film: the photo on two films, better like this or like this? At the end the film and three that come close](docs/images/finder.jpg)
+![Find a film: the photo on two films, better like this or like this? At the end a film, and five others to choose from](docs/images/finder.jpg)
 
 ![The first page: strips of film with pictures the app has developed](docs/images/start.jpg)
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import looks from '../../../../../data/looks.json'
 import { builtInFilms } from '../../stores/data.ts'
 import { arrange, pixelsFor } from './arrange.ts'
-import { contenders, groupOf, place, shares, STARTS } from './looks.ts'
+import { contenders, GLANCE_FILM, groupOf, place, shares } from './looks.ts'
 
 describe('films to choose from', () => {
   it('knows the look of every film that ships', () => {
@@ -14,8 +14,8 @@ describe('films to choose from', () => {
   it('takes real films of one kind, without the invented ones and the exotic ones', () => {
     const colour = contenders(builtInFilms, 'colour', () => false).map(c => c.id)
     const bw = contenders(builtInFilms, 'bw', () => false).map(c => c.id)
-    expect(colour).toContain(STARTS.colour)
-    expect(bw).toContain(STARTS.bw)
+    expect(colour).toContain(GLANCE_FILM)
+    expect(bw).toContain('kodak-tri-x-400')
     expect(colour.length).toBeGreaterThan(120)
     expect(bw.length).toBeGreaterThan(50)
     expect(colour.filter(id => bw.includes(id))).toEqual([])
@@ -30,15 +30,22 @@ describe('films to choose from', () => {
     expect(contenders([own], groupOf(own), () => true)).toEqual([])
   })
 
-  it('counts coarser grain and the glow around lamps as a difference', () => {
+  it('tells what makes a film from what does not: how bright the picture is, its grain, and the glow around lamps', () => {
     const numbers = [...Array.from({ length: 72 }, () => 50), 60, 0]
     const at = (grain: number, glow: number) => place([...numbers.slice(0, 72), grain, glow])
-    const far = (a: Float64Array, b: Float64Array) => Math.hypot(...a.map((v, i) => v - b[i]!))
-    expect(far(at(60, 0), at(120, 0))).toBeCloseTo(3)
-    expect(far(at(60, 0), at(60, 40))).toBeCloseTo(4.8)
-    // Ten units of lightness on every patch are ten units apart.
-    const lighter = place(numbers.map((v, i) => (i < 72 && i % 3 === 0 ? v + 10 : v)))
-    expect(far(at(60, 0), lighter)).toBeCloseTo(10)
+    const far = (a: ArrayLike<number>, b: ArrayLike<number>) => Math.hypot(...Array.from(a, (v, i) => v - b[i]!))
+    expect(far(at(60, 0).feel!, at(120, 0).feel!)).toBeCloseTo(3)
+    expect(far(at(60, 0).feel!, at(60, 40).feel!)).toBeCloseTo(4.8)
+    expect(far(at(60, 0).look, at(120, 40).look)).toBe(0)
+    // The same picture, only brighter: anybody can have that from any film.
+    const brighter = place(numbers.map((v, i) => (i < 72 && i % 3 === 0 ? v + 10 : v)))
+    expect(far(at(60, 0).look, brighter.look)).toBeCloseTo(0)
+    expect(far(at(60, 0).feel!, brighter.feel!)).toBeCloseTo(10)
+    // More contrast, or another colour: ten units on every patch are ten units apart.
+    const harder = place(numbers.map((v, i) => (i < 72 && i % 3 === 0 ? v + (i % 2 ? 10 : -10) : v)))
+    expect(far(at(60, 0).look, harder.look)).toBeCloseTo(10)
+    const warmer = place(numbers.map((v, i) => (i < 72 && i % 3 === 2 ? v + 10 : v)))
+    expect(far(at(60, 0).look, warmer.look)).toBeCloseTo(10)
   })
 })
 
@@ -73,22 +80,23 @@ describe('what the photo is made of', () => {
 
 describe('two pictures in one window', () => {
   it('puts them side by side or one above the other, whichever makes them larger', () => {
-    expect(arrange(1400, 700, 1.5)).toMatchObject({ stacked: false, width: 692 })
+    expect(arrange(1400, 700, 1.5)).toMatchObject({ stacked: false, width: 692, label: 36 })
     expect(arrange(366, 640, 1.5)).toMatchObject({ stacked: true, width: 366, height: 244 })
-    expect(arrange(366, 640, 2 / 3)).toMatchObject({ stacked: false, width: 175 })
+    // Too narrow for the question and what to look for on one line.
+    expect(arrange(366, 640, 2 / 3)).toMatchObject({ stacked: false, width: 175, label: 56 })
     expect(arrange(0, 0, 1.5)).toMatchObject({ width: 0, height: 0 })
   })
 
   it('always leaves room for the words', () => {
     for (const [w, h] of [[1400, 700], [366, 640], [800, 360], [320, 420]] as const) for (const aspect of [0.67, 1, 1.5]) {
-      const { stacked, width, height } = arrange(w, h, aspect)
+      const { stacked, width, height, label } = arrange(w, h, aspect)
       expect(stacked ? width : 2 * width + 16).toBeLessThanOrEqual(w)
-      expect(stacked ? 2 * (height + 36) + 16 : height + 36).toBeLessThanOrEqual(h)
+      expect(stacked ? 2 * (height + label) + 16 : height + label).toBeLessThanOrEqual(h)
     }
   })
 
   it('renders in steps, sharp and not too large', () => {
-    const at = (width: number, density: number) => pixelsFor({ stacked: false, width, height: width / 1.5 }, density)
+    const at = (width: number, density: number) => pixelsFor({ width, height: width / 1.5 }, density)
     expect(at(692, 1)).toEqual({ width: 704, height: 469 })
     expect(at(690, 1)).toEqual(at(692, 1))
     expect(at(692, 2)).toEqual({ width: 1024, height: 683 })

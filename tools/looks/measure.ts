@@ -51,7 +51,8 @@ export async function chart(gpu: Gpu): Promise<FilmSession> {
   return session
 }
 
-export async function look(session: FilmSession, stock: FilmStock): Promise<Look> {
+/** Sets a film up as the app shows it by default. */
+export function showAsApp(session: FilmSession, stock: FilmStock): void {
   const recipe = defaultRecipe(stock, { papers: [...papers] })
   const { output, development } = recipe
   session.configure({
@@ -60,6 +61,10 @@ export async function look(session: FilmSession, stock: FilmStock): Promise<Look
     scanner: output.mode === 'scan' ? scanner(output.scannerId) : undefined,
     developer: development.developerId ? developer(development.developerId) : undefined,
   })
+}
+
+export async function look(session: FilmSession, stock: FilmStock): Promise<Look> {
+  showAsApp(session, stock)
   const { image } = await session.preview({ maxWidth: COLUMNS * SIDE, maxHeight: ROWS * SIDE, grain: 'off' })
   const lab = PATCHES.flatMap((_, i) => {
     const at = ((Math.floor(i / COLUMNS) * SIDE + 1) * image.width + (i % COLUMNS) * SIDE + 1) * image.channels

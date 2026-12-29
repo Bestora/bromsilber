@@ -7,8 +7,9 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 ### Added
 
 * **Find a film** without knowing any. 211 boxes are hard to choose from, so the app asks like an optician: your photo on two films, better like this, or
-  like this? The better one stays, a new one takes the place of the other, and after five to nine answers you have a film and three that come close. The
-  names are only told at the end. It is in the Film station and on top of the film shelf.
+  like this? The two pictures always look clearly different, and a word or two say how. The better one stays, a new one takes the place of the other, and
+  after four to eight answers you have a film, and five others to choose from. Names are only told at the end. It is in the Film station and on top of the
+  film shelf.
 * The film shelf can show your photo on every film instead of the boxes, like a contact sheet. Only what is on screen is developed, and each picture is
   what you get when you load that film.
 * A dark room is now the usual surround: only pictures, film boxes and the light table shine. The grey card and the safelight are in the settings.

@@ -24,5 +24,17 @@
   "again": "Start again",
   "finalists": "The finalists",
   "show": "Show {name} large",
-  "sample": "A test picture, because no photo is open."
+  "sample": "A test picture, because no photo is open.",
+  "trait": {
+    "brighter": "brighter",
+    "darker": "darker",
+    "harder": "more contrast",
+    "softer": "softer",
+    "richer": "richer",
+    "paler": "paler",
+    "warmer": "warmer",
+    "cooler": "cooler",
+    "pinker": "redder",
+    "greener": "greener"
+  }
 }
