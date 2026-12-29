@@ -25,7 +25,21 @@ type SampleRequest = { film: FilmStock; options: Parameters<EngineClient['sample
 /** Restarts within this window before giving up. */
 const RESTART_WINDOW_MS = 60_000
 const RESTART_LIMIT = 3
+/** Test pictures that are kept: tiles by the dozen, or some of the large ones that are compared to find a film. */
 const SAMPLE_CACHE = 80
+const SAMPLE_CACHE_PIXELS = 12e6
+
+/** How many of the oldest pictures have to go for the others to stay within bounds. The newest always stays. */
+export function surplus(pictures: readonly { width: number; height: number }[], most = SAMPLE_CACHE, area = SAMPLE_CACHE_PIXELS): number {
+  let pixels = pictures.reduce((sum, p) => sum + p.width * p.height, 0)
+  let old = 0
+  while (old < pictures.length - 1 && (pictures.length - old > most || pixels > area)) {
+    pixels -= pictures[old]!.width * pictures[old]!.height
+    old++
+  }
+  return old
+}
+
 /** How long test pictures wait for the first picture of a photo to be asked for, once it is loaded. */
 export const FIRST_PICTURE_MS = 4000
 
@@ -262,8 +276,7 @@ export function createEngine(spawn: () => WorkerLike, copyBitmap: (bitmap: Image
 
   function keepSample(key: string, bitmap: ImageBitmap): void {
     samples.set(key, bitmap)
-    for (const [old, image] of samples) {
-      if (samples.size <= SAMPLE_CACHE) break
+    for (const [old, image] of [...samples].slice(0, surplus([...samples.values()]))) {
       image.close()
       samples.delete(old)
     }

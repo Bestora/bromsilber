@@ -1,7 +1,7 @@
 import { sampleNegative } from '@bromsilber/engine/testing/sample-films'
 import { describe, expect, it, vi } from 'vitest'
 import { defaultRecipe } from '../stores/recipe.ts'
-import { createEngine, FIRST_PICTURE_MS, type WorkerLike } from './client.ts'
+import { createEngine, FIRST_PICTURE_MS, surplus, type WorkerLike } from './client.ts'
 import { EngineError } from './errors.ts'
 import { serve, type Handlers, type Port } from './rpc.ts'
 
@@ -131,6 +131,16 @@ describe('engine client', () => {
     await expect(running).rejects.toMatchObject({ name: 'AbortError' })
     await settle()
     expect(signal.aborted).toBe(true)
+  })
+
+  it('keeps many small test pictures, but only a few large ones', () => {
+    const many = (count: number, width: number, height: number) => Array.from({ length: count }, () => ({ width, height }))
+    expect(surplus(many(80, 320, 213))).toBe(0)
+    expect(surplus(many(83, 320, 213))).toBe(3)
+    // 17 pictures of 1024 × 683 are 12 million pixels, 48 MB.
+    expect(surplus(many(20, 1024, 683))).toBe(3)
+    expect(surplus(many(1, 9000, 9000))).toBe(0)
+    expect(surplus([])).toBe(0)
   })
 
   it('renders a test picture once per film and settings', async () => {

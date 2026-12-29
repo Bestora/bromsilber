@@ -24,7 +24,11 @@ import UiIcon from '../ui/UiIcon.vue'
 import UiPanel from '../ui/UiPanel.vue'
 import UiSelect from '../ui/UiSelect.vue'
 import UiSheet from '../ui/UiSheet.vue'
+import { part } from '../shell/part.ts'
 import { useModal } from '../ui/useModal.ts'
+
+/** Only fetched by whoever looks for a film. */
+const FilmFinder = part(import.meta.glob('../finder/FilmFinder.vue'), 'FilmFinder')
 
 const { t } = useI18n()
 const darkroom = useDarkroom()
@@ -35,10 +39,11 @@ const id = useId()
 
 const film = computed(() => library.film(choice.loadedId.value))
 
-/* ---------------------------------------------------------------- shelf and data sheet */
-const shelfOpen = ref(false)
+/* ---------------------------------------------------------------- shelf, finder and data sheet */
+/** What fills the window: all films, or two pictures to choose between. */
+const room = ref<'shelf' | 'finder'>()
 const shelf = ref<HTMLDialogElement>()
-const modal = useModal(shelf, () => shelfOpen.value, () => (shelfOpen.value = false))
+const modal = useModal(shelf, () => room.value !== undefined, () => (room.value = undefined))
 const detailsOpen = ref(false)
 
 /* ---------------------------------------------------------------- format */
@@ -165,7 +170,8 @@ const recent = computed(() =>
       </div>
       <p v-else class="missing" role="alert"><UiIcon name="warning" /><span>{{ t('film.panel.missing') }}</span></p>
       <div class="buttons">
-        <UiButton kind="primary" icon="film" @click="shelfOpen = true">{{ t('film.panel.allFilms') }}</UiButton>
+        <UiButton kind="primary" icon="film" @click="room = 'shelf'">{{ t('film.panel.allFilms') }}</UiButton>
+        <UiButton icon="compare" @click="room = 'finder'">{{ t('finder.open') }}</UiButton>
         <UiButton v-if="film" icon="info" @click="detailsOpen = true">{{ t('film.panel.about') }}</UiButton>
       </div>
     </UiPanel>
@@ -216,19 +222,21 @@ const recent = computed(() =>
     <dialog
       ref="shelf"
       class="shelf-dialog"
+      :class="{ wide: room === 'finder' }"
       :aria-labelledby="`${id}-shelf`"
       @pointerdown="modal.pointerdown"
       @click="modal.click"
       @cancel="modal.cancel"
       @close="modal.closed"
     >
-      <div v-if="shelfOpen" class="shelf-inner">
+      <div v-if="room" class="shelf-inner">
         <header>
-          <h2 :id="`${id}-shelf`">{{ t('film.shelf.title') }}</h2>
-          <UiButton icon="close" @click="shelfOpen = false">{{ t('film.shelf.close') }}</UiButton>
+          <h2 :id="`${id}-shelf`">{{ t(room === 'shelf' ? 'film.shelf.title' : 'finder.title') }}</h2>
+          <UiButton icon="close" @click="room = undefined">{{ t('film.shelf.close') }}</UiButton>
         </header>
         <div class="scroll">
-          <FilmShelf @loaded="shelfOpen = false" @leave="shelfOpen = false" />
+          <FilmShelf v-if="room === 'shelf'" @loaded="room = undefined" @leave="room = undefined" @find="room = 'finder'" />
+          <component :is="FilmFinder" v-else @loaded="room = undefined" />
         </div>
       </div>
     </dialog>
@@ -366,6 +374,11 @@ const recent = computed(() =>
   overflow: hidden;
 }
 
+/* Two pictures side by side are worth all the width there is. */
+.shelf-dialog.wide {
+  width: min(1800px, calc(100% - var(--s8)));
+}
+
 .shelf-dialog::backdrop {
   background: var(--scrim);
 }
@@ -400,7 +413,8 @@ const recent = computed(() =>
 }
 
 @media (max-width: 719px), (max-height: 500px) {
-  .shelf-dialog {
+  .shelf-dialog,
+  .shelf-dialog.wide {
     width: 100%;
     height: 100dvh;
     border: 0;

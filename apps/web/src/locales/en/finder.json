@@ -1,0 +1,27 @@
+{
+  "title": "Find a film",
+  "open": "Find a film",
+  "invite": "Hard to decide? Compare two pictures until you have found your film.",
+  "group": {
+    "label": "Kind",
+    "colour": "Colour",
+    "bw": "Black and white"
+  },
+  "first": "Better like this…",
+  "second": "…or like this?",
+  "chooseFirst": "The first picture is better",
+  "chooseSecond": "The second picture is better",
+  "same": "No difference",
+  "back": "Back",
+  "question": "Question {n}",
+  "blind": "You will see at the end which films these are.",
+  "keys": "The arrow keys are quicker.",
+  "result": "Your film",
+  "load": "Load it",
+  "loaded": "Already loaded",
+  "more": "Keep comparing",
+  "again": "Start again",
+  "finalists": "The finalists",
+  "show": "Show {name} large",
+  "sample": "A test picture, because no photo is open."
+}

@@ -24,6 +24,8 @@ const emit = defineEmits<{
   loaded: [id: string]
   /** The person left for the emulsion lab. */
   leave: []
+  /** Too many boxes to decide: compare pictures instead. */
+  find: []
 }>()
 
 const { t } = useI18n()
@@ -187,6 +189,10 @@ async function importFile(event: Event) {
 
 <template>
   <div ref="root" class="shelf">
+    <div class="invite">
+      <p>{{ t('finder.invite') }}</p>
+      <UiButton kind="primary" icon="compare" @click="emit('find')">{{ t('finder.open') }}</UiButton>
+    </div>
     <div class="tools">
       <label class="search">
         <span class="visually-hidden">{{ t('film.shelf.search') }}</span>
@@ -281,6 +287,22 @@ async function importFile(event: Event) {
   container-type: inline-size;
   padding: var(--s4);
   background: var(--card);
+}
+
+/* ------------------------------------------------------------ for whoever cannot decide */
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s4);
+  padding: var(--s2) var(--s2) var(--s2) var(--s4);
+  background: var(--panel);
+}
+
+.invite p {
+  flex: 1 1 24ch;
 }
 
 /* ------------------------------------------------------------ search and filters */

@@ -1,0 +1,27 @@
+{
+  "title": "Film finden",
+  "open": "Film finden",
+  "invite": "Schwer zu entscheiden? Vergleiche zwei Bilder, bis dein Film feststeht.",
+  "group": {
+    "label": "Art",
+    "colour": "Farbe",
+    "bw": "Schwarzweiß"
+  },
+  "first": "Besser so …",
+  "second": "… oder so?",
+  "chooseFirst": "Das erste Bild ist besser",
+  "chooseSecond": "Das zweite Bild ist besser",
+  "same": "Kein Unterschied",
+  "back": "Zurück",
+  "question": "Frage {n}",
+  "blind": "Welche Filme das sind, siehst du am Ende.",
+  "keys": "Schneller geht es mit den Pfeiltasten.",
+  "result": "Dein Film",
+  "load": "Einlegen",
+  "loaded": "Schon eingelegt",
+  "more": "Weiter vergleichen",
+  "again": "Von vorn",
+  "finalists": "Im Finale",
+  "show": "{name} groß zeigen",
+  "sample": "Ein Testbild, weil gerade kein Foto offen ist."
+}

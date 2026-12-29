@@ -10,7 +10,8 @@ export interface SampleJob {
   scene: 'current' | 'portrait' | 'landscape'
   width: number
   height: number
-  recipe?: DeepPartial<Recipe>
+  /** Settings of the photo, or what they become on each film. */
+  recipe?: DeepPartial<Recipe> | ((film: FilmStock) => DeepPartial<Recipe>)
   /** Changes when the pictures have to be made again. */
   key: string
 }
@@ -43,7 +44,7 @@ export function useSamples(job: () => SampleJob) {
       if (ticket !== run) return
       let picture: Sample | undefined
       try {
-        picture = await engine.sample(film, { scene, width, height, recipe })
+        picture = await engine.sample(film, { scene, width, height, recipe: typeof recipe === 'function' ? recipe(film) : recipe })
       } catch {
         picture = 'failed'
       }
