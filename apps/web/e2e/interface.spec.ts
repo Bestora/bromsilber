@@ -141,6 +141,8 @@ test('every control has a name and no id is used twice', async ({ page, isMobile
   await goTo(page, 'Film')
   await controls(page).getByRole('button', { name: 'All films' }).click()
   await audit(page, 'film shelf')
+  await page.getByRole('dialog', { name: 'Film shelf' }).getByText('Your photo', { exact: true }).click()
+  await audit(page, 'film shelf with the photo')
   await page.keyboard.press('Escape')
   await (await settings(page)).waitFor()
   await audit(page, 'settings')

@@ -5,22 +5,18 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { FilmStock } from '@bromsilber/engine/types/film'
-import { FORMAT_MM, mainFormat } from '@bromsilber/engine/types/recipe'
 import { useDataText } from '../../data-text.ts'
 import { engine } from '../../engine/client.ts'
-import { useDarkroom } from '../../stores/darkroom.ts'
 import { useLibrary } from '../../stores/library.ts'
-import { mergeRecipe } from '../../stores/recipe.ts'
 import { useRoll } from '../../stores/roll.ts'
 import { plainName, shortName } from '../film/boxText.ts'
 import FilmBox from '../film/FilmBox.vue'
+import { usePhotoOnFilm } from '../film/photoOnFilm.ts'
 import SampleCanvas from '../film/SampleCanvas.vue'
 import { kindOf } from '../film/traits.ts'
 import { useFilmChoice } from '../film/useFilmChoice.ts'
 import { useSamples } from '../film/useSamples.ts'
 import { pixelsOf } from '../print/pixels.ts'
-import { aspectOf } from '../roll/layout.ts'
 import UiButton from '../ui/UiButton.vue'
 import UiSegments from '../ui/UiSegments.vue'
 import { arrange, pixelsFor } from './arrange.ts'
@@ -34,7 +30,6 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { describe } = useDataText()
-const darkroom = useDarkroom()
 const library = useLibrary()
 const roll = useRoll()
 const choice = useFilmChoice()
@@ -148,6 +143,7 @@ function load() {
 }
 
 /* ---------------------------------------------------------------- the pictures */
+const { scene, ready: photoReady, aspect, recipeOn, key: photoKey } = usePhotoOnFilm()
 const arena = ref<HTMLElement>()
 const space = ref({ width: 0, height: 0 })
 let watcher: ResizeObserver | undefined
@@ -165,26 +161,8 @@ onMounted(() => {
 })
 onBeforeUnmount(() => watcher?.disconnect())
 
-const aspect = computed(() => {
-  const photo = roll.current
-  if (!photo || !darkroom.recipe) return 3 / 2
-  return Math.min(2, Math.max(0.5, aspectOf({ width: photo.width, height: photo.height, developed: true, recipe: darkroom.recipe })))
-})
 const layout = computed(() => arrange(space.value.width, space.value.height, aspect.value))
 const flows = computed(() => done.value && layout.value.stacked)
-/** The photo is in the engine; before that there is nothing to develop. */
-const photoReady = computed(() => !roll.current || !['new', 'decoding', 'error'].includes(roll.current.status))
-
-/** What the photo will look like once this film is loaded. A square film would show another part of it: it keeps the frame of the others. */
-function recipeOn(film: FilmStock) {
-  const recipe = darkroom.recipe
-  if (!recipe) return {}
-  const onFilm = mergeRecipe(recipe, { filmId: film.id }, { film: library.film, papers: library.papers })
-  const [long, short] = FORMAT_MM[mainFormat(film)]
-  return long / short < 1.2 ? { ...onFilm, frame: recipe.frame } : onFilm
-}
-
-const scene = computed(() => (roll.current ? 'current' : 'portrait'))
 watch([group, photoReady], begin, { immediate: true })
 
 /** The pictures on screen, then those of the next question, whichever way this one is answered. */
@@ -207,7 +185,7 @@ const samples = useSamples(() => {
     width,
     height,
     recipe: recipeOn,
-    key: JSON.stringify([photoReady.value, roll.currentId, width, height, darkroom.recipe, wanted.value]),
+    key: JSON.stringify([photoKey.value, width, height, wanted.value]),
   }
 })
 /** Nobody can compare what is not there yet. */

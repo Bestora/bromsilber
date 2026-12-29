@@ -16,6 +16,12 @@
       "character": "Character",
       "favourites": "Favourites",
       "count": "No films | 1 film | {n} films",
+      "view": {
+        "label": "Show on the shelf",
+        "boxes": "Boxes",
+        "photo": "Your photo",
+        "sample": "Test picture"
+      },
       "showAll": "Show all films",
       "keys": "Arrow keys move between films, Enter loads, F marks a favourite, I shows details.",
       "noMatch": "No film matches this search and these filters.",

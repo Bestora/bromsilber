@@ -1,7 +1,8 @@
 {
   "title": "Find a film",
   "open": "Find a film",
-  "invite": "Hard to decide? Compare two pictures until you have found your film.",
+  "invite": "Hard to decide?",
+  "inviteMore": "Compare two pictures until you have found your film.",
   "group": {
     "label": "Kind",
     "colour": "Colour",

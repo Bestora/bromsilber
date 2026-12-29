@@ -9,6 +9,7 @@ import { useLibrary } from './library.ts'
 import { useRoll } from './roll.ts'
 import { provideServices } from './services.ts'
 import { useSettings } from './settings.ts'
+import { usePhotoOnFilm } from '../components/film/photoOnFilm.ts'
 import { useToasts } from '../components/ui/useToasts.ts'
 import { memoryStorage, type AppStorage } from './storage.ts'
 
@@ -233,6 +234,40 @@ describe('roll', () => {
     await nextTick()
     expect(roll.photos[0].error).toMatch(/ist beschädigt/)
     settings.language = 'en'
+  })
+
+  it('makes a test picture with the settings the photo will have once the film is loaded', async () => {
+    const { darkroom } = await opened()
+    darkroom.change({ exposure: { ev: 1.5 }, development: { pushStops: 1 } })
+    const { recipeOn, key, ready, scene } = usePhotoOnFilm()
+    expect([ready.value, scene.value]).toEqual([true, 'current'])
+    for (const id of ['fuji-velvia-50', 'ilford-hp5-plus', 'kodak-vision3-500t-5219', 'kodak-ektapan', 'fuji-fp-100c']) {
+      const before = key.value
+      const shown = recipeOn(useLibrary().film(id)!)
+      darkroom.change({ filmId: id })
+      expect(shown, id).toEqual(darkroom.recipe)
+      expect(key.value).not.toBe(before)
+      darkroom.undo()
+      expect(key.value).toBe(before)
+    }
+    // A square film would show another part of the photo: next to the others it keeps their frame.
+    const square = recipeOn(useLibrary().film('kodak-verichrome-pan')!)
+    expect(square.frame).toEqual(darkroom.recipe!.frame)
+    expect(square.output).toMatchObject({ mode: 'print' })
+  })
+
+  it('remembers what stands on the shelf', () => {
+    const kept = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => kept.set(key, value), removeItem: (key: string) => kept.delete(key) })
+    try {
+      reload()
+      expect(useSettings().shelfView).toBe('boxes')
+      useSettings().shelfView = 'photo'
+      reload()
+      expect(useSettings().shelfView).toBe('photo')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('starts in the dark, and goes back to the light there was when the safelight is switched off', () => {

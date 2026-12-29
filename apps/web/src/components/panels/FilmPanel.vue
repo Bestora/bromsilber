@@ -7,12 +7,14 @@ import { formatNumber } from '../../i18n.ts'
 import { useDarkroom } from '../../stores/darkroom.ts'
 import { useLibrary } from '../../stores/library.ts'
 import { useRoll } from '../../stores/roll.ts'
+import { useSettings } from '../../stores/settings.ts'
 import { bigCount } from '../film/facts.ts'
 import { plainName } from '../film/boxText.ts'
 import FilmBox from '../film/FilmBox.vue'
 import FilmDetails from '../film/FilmDetails.vue'
 import FilmShelf from '../film/FilmShelf.vue'
 import { recentFilms } from '../film/recent.ts'
+import { usePhotoOnFilm } from '../film/photoOnFilm.ts'
 import SampleCanvas from '../film/SampleCanvas.vue'
 import { tryOns } from '../film/shelf.ts'
 import { boxDesign } from '../film/box.ts'
@@ -34,6 +36,7 @@ const { t } = useI18n()
 const darkroom = useDarkroom()
 const library = useLibrary()
 const roll = useRoll()
+const settings = useSettings()
 const choice = useFilmChoice()
 const id = useId()
 
@@ -107,31 +110,15 @@ function tryFilm(filmId: string) {
   if (name) said.value = t('film.toast.loaded', { name })
 }
 
-const scene = computed(() => (roll.current ? 'current' : 'portrait'))
-/** The photo is in the engine; before that there is nothing to render it from. */
-const photoReady = computed(() => !roll.current || !['new', 'decoding', 'error'].includes(roll.current.status))
-const aspect = computed(() => {
-  const { width, height } = roll.current ?? {}
-  if (!width || !height) return 3 / 2
-  const turned = (darkroom.recipe?.frame.turns ?? 0) % 2 === 1
-  return Math.min(1.8, Math.max(0.66, turned ? height / width : width / height))
-})
-
+const { scene, ready: photoReady, aspect, recipeOn, key: photoKey, sized } = usePhotoOnFilm()
 const samples = useSamples(() => {
-  const long = 320
-  const width = Math.round(aspect.value >= 1 ? long : long * aspect.value)
-  const height = Math.round(aspect.value >= 1 ? long / aspect.value : long)
-  // Every film in its usual size, as it will be when it is loaded, unless another size was chosen.
-  const { format: size, ...uncut } = darkroom.recipe?.frame ?? { format: '35mm' }
-  const frame = darkroom.recipe && (size === usual.value ? uncut : darkroom.recipe.frame)
-  const ev = darkroom.recipe?.exposure.ev
+  const size = sized(320)
   return {
     films: photoReady.value ? tileFilms.value : [],
     scene: scene.value,
-    width,
-    height,
-    recipe: frame ? { frame, exposure: { ev } } : undefined,
-    key: JSON.stringify([photoReady.value, roll.currentId, width, height, frame, ev, tileFilms.value.map(f => f.id)]),
+    ...size,
+    recipe: recipeOn,
+    key: JSON.stringify([photoKey.value, size, tileFilms.value.map(f => f.id)]),
   }
 })
 
@@ -222,7 +209,7 @@ const recent = computed(() =>
     <dialog
       ref="shelf"
       class="shelf-dialog"
-      :class="{ wide: room === 'finder' }"
+      :class="{ wide: room === 'finder' || settings.shelfView === 'photo' }"
       :aria-labelledby="`${id}-shelf`"
       @pointerdown="modal.pointerdown"
       @click="modal.click"
@@ -374,7 +361,7 @@ const recent = computed(() =>
   overflow: hidden;
 }
 
-/* Two pictures side by side are worth all the width there is. */
+/* Pictures are worth all the width there is. */
 .shelf-dialog.wide {
   width: min(1800px, calc(100% - var(--s8)));
 }

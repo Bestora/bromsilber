@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * The film shelf: boxes standing on boards, one board per kind of film. A tap loads the film into the open photo.
+ * The film shelf: boxes standing on boards, one board per kind of film, or a contact sheet with the open photo on every one of them. A tap
+ * loads the film into the open photo.
  * Keyboard: arrows move between boxes, Enter loads, F marks a favourite, I opens the data sheet.
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
@@ -8,16 +9,23 @@ import { useI18n } from 'vue-i18n'
 import type { FilmStock } from '@bromsilber/engine/types/film'
 import { useDataText } from '../../data-text.ts'
 import { useLibrary } from '../../stores/library.ts'
+import { useRoll } from '../../stores/roll.ts'
+import { useSettings } from '../../stores/settings.ts'
 import UiButton from '../ui/UiButton.vue'
 import UiIcon from '../ui/UiIcon.vue'
 import UiSegments from '../ui/UiSegments.vue'
 import UiSheet from '../ui/UiSheet.vue'
 import { useToasts } from '../ui/useToasts.ts'
+import { plainName } from './boxText.ts'
 import FilmBox from './FilmBox.vue'
 import FilmDetails from './FilmDetails.vue'
+import { usePhotoOnFilm } from './photoOnFilm.ts'
+import SampleCanvas from './SampleCanvas.vue'
 import { arrange, emptyFilter, firstBoxes, isFiltered, move, type ShelfFilter, type ShelfGroup, type SpeedRange } from './shelf.ts'
 import { TRAITS, type ShelfId, type Trait } from './traits.ts'
+import { useContactSheet } from './useContactSheet.ts'
 import { useFilmChoice } from './useFilmChoice.ts'
+import { useInView } from './useInView.ts'
 
 const emit = defineEmits<{
   /** A film was chosen: a parent that covers the picture can get out of the way. */
@@ -30,6 +38,8 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const library = useLibrary()
+const roll = useRoll()
+const settings = useSettings()
 const toasts = useToasts()
 const choice = useFilmChoice()
 const { describe } = useDataText()
@@ -111,6 +121,43 @@ watch(board, () => {
   if (name) boards.value!.scrollTo({ left: name.offsetLeft - boards.value!.clientWidth / 3 })
 }, { flush: 'post' })
 
+/* ---------------------------------------------------------------- the photo on every film, instead of the boxes */
+const asPhoto = computed(() => settings.shelfView === 'photo')
+const views = computed(() => [
+  { value: 'boxes' as const, label: t('film.shelf.view.boxes') },
+  { value: 'photo' as const, label: t(roll.current ? 'film.shelf.view.photo' : 'film.shelf.view.sample') },
+])
+const { scene, ready: photoReady, aspect, recipeOn, key: photoKey, sized } = usePhotoOnFilm()
+const inView = useInView(root)
+/** What is on screen comes first, from the top; then what comes next when somebody scrolls. */
+const wanted = computed(() => {
+  const { seen, near } = inView
+  const soon = flat.value.filter(film => near.value.has(film.id))
+  return [...soon.filter(film => seen.value.has(film.id)), ...soon.filter(film => !seen.value.has(film.id))]
+})
+/** Longer side of a picture in pixels: sharp on a phone, too, and still a few hundred kilobytes. */
+const LONG = (globalThis.devicePixelRatio ?? 1) >= 1.5 ? 400 : 320
+const samples = useContactSheet(() => {
+  const size = sized(LONG)
+  return {
+    films: wanted.value,
+    scene: scene.value,
+    ...size,
+    recipe: recipeOn,
+    key: asPhoto.value && photoReady.value ? JSON.stringify([photoKey.value, size]) : undefined,
+  }
+})
+let watching = false
+function watchPictures() {
+  if (watching && asPhoto.value) return inView.update()
+  if (watching === asPhoto.value) return
+  watching = asPhoto.value
+  if (watching) inView.start(scroller === document.documentElement ? null : (scroller ?? null))
+  else inView.stop()
+}
+onMounted(watchPictures)
+watch([asPhoto, visible], watchPictures, { flush: 'post' })
+
 /* ---------------------------------------------------------------- one box is in the tab order, arrows walk the rest */
 const active = ref<string>()
 const activeId = computed(() =>
@@ -190,7 +237,7 @@ async function importFile(event: Event) {
 <template>
   <div ref="root" class="shelf">
     <div class="invite">
-      <p>{{ t('finder.invite') }}</p>
+      <p>{{ t('finder.invite') }} <span class="more">{{ t('finder.inviteMore') }}</span></p>
       <UiButton kind="primary" icon="compare" @click="emit('find')">{{ t('finder.open') }}</UiButton>
     </div>
     <div class="tools">
@@ -207,11 +254,14 @@ async function importFile(event: Event) {
           {{ t(`film.trait.${trait}`) }}
         </button>
       </div>
-      <p class="count t-tight" role="status">
-        <span>{{ t('film.shelf.count', flat.length) }}</span>
-        <span v-if="hint">{{ hint }}.</span>
-        <UiButton v-if="isFiltered(filter) && flat.length" kind="quiet" @click="clearFilter">{{ t('film.shelf.showAll') }}</UiButton>
-      </p>
+      <div class="sum">
+        <p class="count t-tight" role="status">
+          <span>{{ t('film.shelf.count', flat.length) }}</span>
+          <span v-if="hint">{{ hint }}.</span>
+          <UiButton v-if="isFiltered(filter) && flat.length" kind="quiet" @click="clearFilter">{{ t('film.shelf.showAll') }}</UiButton>
+        </p>
+        <UiSegments v-model="settings.shelfView" class="view" :label="t('film.shelf.view.label')" :options="views" />
+      </div>
     </div>
 
     <p :id="`${id}-keys`" class="visually-hidden">{{ t('film.shelf.keys') }}</p>
@@ -232,8 +282,8 @@ async function importFile(event: Event) {
 
     <section v-for="group in visible" :key="group.id" class="group" :data-board="group.id" :aria-labelledby="`${id}-${group.id}`">
       <h3 :id="`${id}-${group.id}`">{{ t(`film.shelfName.${group.id}`) }}</h3>
-      <ul class="row" role="list" data-own-keys>
-        <li v-for="film in group.films" :key="film.id" class="slot" :class="{ loaded: film.id === choice.loadedId.value }">
+      <ul class="row" :class="{ photos: asPhoto, upright: aspect < 1 }" role="list" data-own-keys>
+        <li v-for="film in group.films" :key="film.id" class="slot" :class="{ loaded: film.id === choice.loadedId.value }" :data-in-view="film.id">
           <button
             type="button"
             class="pick"
@@ -245,10 +295,17 @@ async function importFile(event: Event) {
             @keydown="onKey($event, film)"
             @focus="active = film.id"
           >
-            <FilmBox :film="film" size="front" label="" />
+            <template v-if="asPhoto">
+              <SampleCanvas class="picture" :style="{ aspectRatio: aspect }" :sample="samples.get(film.id)" />
+              <span class="caption">
+                <FilmBox :film="film" :width="22" label="" />
+                <span class="t-tight">{{ plainName(film.name) }}</span>
+              </span>
+            </template>
+            <FilmBox v-else :film="film" size="front" label="" />
             <span v-if="film.id === choice.loadedId.value" class="tag" aria-hidden="true">{{ t('film.box.tag') }}</span>
           </button>
-          <span class="board" aria-hidden="true" />
+          <span v-if="!asPhoto" class="board" aria-hidden="true" />
           <span class="ledge">
             <button
               type="button"
@@ -302,7 +359,14 @@ async function importFile(event: Event) {
 }
 
 .invite p {
-  flex: 1 1 24ch;
+  flex: 1 1 0;
+}
+
+/* On a phone every line above the films is one too many. */
+@container (max-width: 559px) {
+  .more {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------ search and filters */
@@ -334,7 +398,20 @@ async function importFile(event: Event) {
   filter: grayscale(1) brightness(0.4);
 }
 
-.speed :deep(legend) {
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+}
+
+.view {
+  flex: 0 1 240px;
+}
+
+.speed :deep(legend),
+.view :deep(legend) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -399,7 +476,7 @@ async function importFile(event: Event) {
   }
 
   .chips,
-  .count {
+  .sum {
     grid-column: 1 / -1;
   }
 }
@@ -613,6 +690,94 @@ h3 {
   background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
+/* ------------------------------------------------------------ a contact sheet: the photo on every film, two in a row on a phone */
+.photos {
+  --cell: 148px;
+  --gap: var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr));
+  row-gap: var(--s3);
+}
+
+.photos.upright {
+  --cell: 104px;
+}
+
+@container (min-width: 560px) {
+  .photos {
+    --cell: 200px;
+    --gap: var(--s4);
+  }
+
+  .photos.upright {
+    --cell: 148px;
+  }
+}
+
+.photos .slot {
+  justify-content: flex-start;
+}
+
+.photos .pick {
+  width: 100%;
+  text-align: left;
+}
+
+.photos .pick::before {
+  display: none;
+}
+
+.picture {
+  width: 100%;
+  outline: 0 solid var(--ink);
+  transition: outline-width var(--dur) var(--ease);
+}
+
+.photos .ledge {
+  justify-content: flex-start;
+  /* The star stands under the edge of the picture, not its touch area. */
+  margin-left: calc((18px - var(--target)) / 2);
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--target);
+  padding-top: var(--s1);
+  font-size: var(--text-14);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .photos .pick:hover {
+    transform: none;
+  }
+
+  .photos .pick:hover .picture {
+    outline-width: 3px;
+  }
+}
+
+/* With a mouse the marks lie at the end of the name instead of taking a row of their own. */
+@media (hover: hover) and (pointer: fine) {
+  .photos {
+    row-gap: var(--s5);
+  }
+
+  .photos .ledge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  .photos .mark {
+    background: var(--card);
+  }
+}
+
 /* A phone held sideways: the boxes matter more than the room around the tools. */
 @media (max-height: 500px) {
   .shelf {
@@ -624,7 +789,7 @@ h3 {
     margin-bottom: var(--s4);
   }
 
-  .row {
+  .row:not(.photos) {
     grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   }
 }

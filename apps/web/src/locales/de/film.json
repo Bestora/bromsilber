@@ -16,6 +16,12 @@
       "character": "Charakter",
       "favourites": "Favoriten",
       "count": "Keine Filme | 1 Film | {n} Filme",
+      "view": {
+        "label": "Im Regal zeigen",
+        "boxes": "Schachteln",
+        "photo": "Dein Foto",
+        "sample": "Testbild"
+      },
       "showAll": "Alle Filme zeigen",
       "keys": "Pfeiltasten wechseln zwischen Filmen, Enter legt ein, F merkt als Favorit, I zeigt Details.",
       "noMatch": "Kein Film passt zu dieser Suche und diesen Filtern.",

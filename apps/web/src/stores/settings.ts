@@ -15,6 +15,7 @@ interface Saved {
   dragQuality?: 'fast' | 'full'
   displayP3?: boolean
   defaultFilmId?: string
+  shelfView?: 'boxes' | 'photo'
 }
 
 const matches = (query: string): boolean => globalThis.matchMedia?.(query).matches ?? false
@@ -30,6 +31,7 @@ export const useSettings = defineStore('settings', () => {
   // Where the screen shows more than sRGB, film colours should too.
   const displayP3 = ref(saved.displayP3 ?? matches('(color-gamut: p3)'))
   const defaultFilmId = ref(saved.defaultFilmId ?? 'kodak-portra-400')
+  const shelfView = ref<'boxes' | 'photo'>(saved.shelfView === 'photo' ? 'photo' : 'boxes')
 
   const dark = globalThis.matchMedia?.('(prefers-color-scheme: dark)')
   const applyTheme = () => {
@@ -53,11 +55,13 @@ export const useSettings = defineStore('settings', () => {
     services.engine.setDisplay({ colorSpace: displayP3.value ? 'display-p3' : 'srgb', dragMaxSide: dragQuality.value === 'fast' ? DRAG_MAX_SIDE : 0 })
   }, { immediate: true, flush: 'sync' })
 
-  watch([language, dragQuality, displayP3, defaultFilmId], () => {
-    local.set(KEY, JSON.stringify({ language: language.value, dragQuality: dragQuality.value, displayP3: displayP3.value, defaultFilmId: defaultFilmId.value } satisfies Saved))
+  watch([language, dragQuality, displayP3, defaultFilmId, shelfView], () => {
+    local.set(KEY, JSON.stringify({
+      language: language.value, dragQuality: dragQuality.value, displayP3: displayP3.value, defaultFilmId: defaultFilmId.value, shelfView: shelfView.value,
+    } satisfies Saved))
   }, { flush: 'sync' })
 
   const toggleSafelight = () => void (theme.value = theme.value === 'safelight' ? before : 'safelight')
 
-  return { language, theme, toggleSafelight, dragQuality, displayP3, defaultFilmId }
+  return { language, theme, toggleSafelight, dragQuality, displayP3, defaultFilmId, shelfView }
 })

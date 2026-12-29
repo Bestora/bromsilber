@@ -151,6 +151,8 @@ export interface SettingsStore {
   dragQuality: Ref<'fast' | 'full'>
   displayP3: Ref<boolean>
   defaultFilmId: Ref<string>
+  /** What stands on the film shelf: boxes, or the open photo on every film. */
+  shelfView: Ref<'boxes' | 'photo'>
 }
 
 /** engine/client.ts: `engine`: typed bridge to the worker that owns the FilmSession and the RAW decoder. */

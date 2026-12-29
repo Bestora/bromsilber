@@ -1,7 +1,8 @@
 {
   "title": "Film finden",
   "open": "Film finden",
-  "invite": "Schwer zu entscheiden? Vergleiche zwei Bilder, bis dein Film feststeht.",
+  "invite": "Schwer zu entscheiden?",
+  "inviteMore": "Vergleiche zwei Bilder, bis dein Film feststeht.",
   "group": {
     "label": "Art",
     "colour": "Farbe",
