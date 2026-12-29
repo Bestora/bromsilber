@@ -51,6 +51,22 @@ test('from the shelf to a film, by comparing pictures only', async ({ page }) =>
   await expect(controls(page).getByRole('region', { name: 'In the camera' })).toContainText(name)
 })
 
+test('shows the film that was found sharp, also where its picture is larger than those of the questions', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the sample scene is as wide in a question as in the result')
+  await page.setViewportSize({ width: 1280, height: 520 })
+  await controls(page).getByRole('button', { name: 'Find a film' }).click()
+  await expect(first(page)).toBeVisible()
+  const width = () => finder(page).locator('.picture').first().evaluate(picture => picture.getBoundingClientRect().width)
+  const asked = await width()
+  while (!(await result(page).isVisible())) {
+    const count = await finder(page).getByText(/^Question/).textContent()
+    await answer(page, 'first')
+    await expect(finder(page).getByText(count!, { exact: true })).toBeHidden()
+  }
+  expect(await width()).toBeGreaterThan(1.2 * asked)
+  await expect.poll(() => finder(page).locator('.picture canvas').first().evaluate((canvas: HTMLCanvasElement) => canvas.width / canvas.getBoundingClientRect().width)).toBeGreaterThanOrEqual(1)
+})
+
 test('answers with the keys, takes one back, and starts again in black and white', async ({ page, isMobile }) => {
   test.skip(isMobile, 'a phone has no arrow keys')
   await controls(page).getByRole('button', { name: 'Find a film' }).click()

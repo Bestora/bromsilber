@@ -152,17 +152,21 @@ function load() {
 const { scene, ready: photoReady, aspect, recipeOn, key: photoKey } = usePhotoOnFilm()
 const arena = ref<HTMLElement>()
 const space = ref({ width: 0, height: 0 })
+/** The picture in the result, and its size: where the result scrolls it is larger than those of the questions were. */
+const winner = ref<{ $el: HTMLElement }>()
+const large = ref({ width: 0, height: 0 })
 let watcher: ResizeObserver | undefined
 onMounted(() => {
-  watcher = new ResizeObserver(([entry]) => {
-    // A result that scrolls says nothing about the room for pictures.
-    if (flows.value) return
-    const { width, height } = entry!.contentRect
-    space.value = { width, height }
+  watcher = new ResizeObserver(entries => {
+    for (const { target, contentRect: { width, height } } of entries) {
+      if (target !== arena.value) large.value = { width, height }
+      // A result that scrolls says nothing about the room for pictures.
+      else if (!flows.value) space.value = { width, height }
+    }
   })
-  watch(arena, (element, before) => {
-    if (before) watcher?.unobserve(before)
-    if (element) watcher?.observe(element)
+  watch([arena, () => winner.value?.$el], (elements, before) => {
+    for (const element of before) if (element && !elements.includes(element)) watcher?.unobserve(element)
+    for (const element of elements) if (element && !before.includes(element)) watcher?.observe(element)
   }, { immediate: true, flush: 'post' })
 })
 onBeforeUnmount(() => watcher?.disconnect())
@@ -185,7 +189,8 @@ const wanted = computed(() => {
   return [...new Set(ids)]
 })
 const samples = useSamples(() => {
-  const { width, height } = pixelsFor(layout.value, globalThis.devicePixelRatio ?? 1)
+  // The small pictures stay until the large ones are there.
+  const { width, height } = pixelsFor(done.value && large.value.width ? large.value : layout.value, globalThis.devicePixelRatio ?? 1)
   return {
     films: photoReady.value && width ? wanted.value.flatMap(id => library.film(id) ?? []) : [],
     scene: scene.value,
@@ -284,7 +289,7 @@ watch(done, async is => {
       <div v-else-if="shown" ref="result" class="result" :class="{ stacked: layout.stacked }" tabindex="-1">
         <div class="choice">
           <h3 class="words t-box">{{ t('finder.result') }}</h3>
-          <SampleCanvas :key="shown.id" class="picture" :sample="samples.get(shown.id)" />
+          <SampleCanvas :key="shown.id" ref="winner" class="picture" :sample="samples.get(shown.id)" />
         </div>
         <div class="about">
           <div class="box"><FilmBox :key="shown.id" :film="shown" label="" /></div>
