@@ -9,6 +9,8 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 * **Find a film** without knowing any. 211 boxes are hard to choose from, so the app asks like an optician: your photo on two films, better like this, or
   like this? The better one stays, a new one takes the place of the other, and after five to nine answers you have a film and three that come close. The
   names are only told at the end. It is in the Film station and on top of the film shelf.
+* The film shelf can show your photo on every film instead of the boxes, like a contact sheet. Only what is on screen is developed, and each picture is
+  what you get when you load that film.
 * A dark room is now the usual surround: only pictures, film boxes and the light table shine. The grey card and the safelight are in the settings.
 * The first page shows what the app does: three strips of film with pictures it has developed itself.
 * Every film comes in the size it was mainly sold in: cinema film as Super 35, Verichrome Pan and Tri-X 320 as roll film, Ektapan as sheet film, films
@@ -40,6 +42,7 @@ What changes for the people using bromsilber. Versions are tags (`v0.1.0`); the 
 
 ### Changed
 
+* Small test pictures of your photo are ready two to four times as fast.
 * Slides open as a scan, bright as from a lab. Before, they opened as on a light table, which looks dark and dull on a screen; that view is still there.
 * Colours of all films are closer to what real film sees. A camera gives three numbers, a film layer sees every wavelength; the spectrum put in between
   is now the flattest one that has that colour, except in deep red, where film looks and the eye does not: skin, wood and earth get brighter there,

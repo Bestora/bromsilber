@@ -79,6 +79,11 @@ measured colour differences (`data/looks.json`), and the next question is the on
 in the photo, or half of the pairs could hardly be told apart in a picture of the night. Simulated people with a secret favourite get there in five to seven
 questions; one of the four films at the end then looks like it.
 
+**Contact sheet** (`FilmShelf.vue` with `shelfView: 'photo'`): the same shelf, with the open photo on every film in place of its box, the way photographers
+compare pictures. No boards, no shadows, nothing but pictures and names; the loaded film has the mark of the grease pencil. Upright photos stand closer
+together. Only pictures on screen are developed, and what is about to come into view (`useContactSheet.ts`, `useInView.ts`); tiles, contact sheet and the
+finder all show exactly what loading the film gives (`photoOnFilm.ts`).
+
 **First page** (`EmptyTable.vue`): three strips of film lie across the light table, with pictures the app has developed on them (`tools/render/start.ts`);
 the words stand beside their cut ends. The strips being laid down is the only thing that moves.
 
